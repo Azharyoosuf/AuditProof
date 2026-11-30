@@ -1,0 +1,74 @@
+{
+  "version": "v2",
+  "empty_merkle_root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "delimiter_collision_cases": [
+    {
+      "name": "pipe_boundary_shift",
+      "domain_sep": "tenantpro-finance-ledger-v2",
+      "prev_hash": "v2:genesis",
+      "fields_a": ["a|b", "c"],
+      "fields_b": ["a", "b|c"],
+      "expect_equal": false
+    },
+    {
+      "name": "empty_trailing_vs_split",
+      "domain_sep": "tenantpro-finance-ledger-v2",
+      "prev_hash": "",
+      "fields_a": ["ab", ""],
+      "fields_b": ["a", "b"],
+      "expect_equal": false
+    },
+    {
+      "name": "leading_empty_vs_trailing_empty",
+      "domain_sep": "tenantpro-security-audit-v2",
+      "prev_hash": "",
+      "fields_a": ["", "x"],
+      "fields_b": ["x", ""],
+      "expect_equal": false
+    }
+  ],
+  "timestamp_roundtrip_cases": [
+    {
+      "name": "ist_nanos_to_utc_micros",
+      "raw_rfc3339_a": "2026-11-24T17:37:39.123456789+05:30",
+      "raw_rfc3339_b": "2026-11-24T12:07:39.123456Z",
+      "expected_formatted": "2026-11-24T12:07:39.123456Z",
+      "expect_equal": true
+    },
+    {
+      "name": "sub_microsecond_truncation_zero_pad",
+      "raw_rfc3339_a": "2026-01-05T00:00:00.000000999Z",
+      "raw_rfc3339_b": "2026-01-05T00:00:00Z",
+      "expected_formatted": "2026-01-05T00:00:00.000000Z",
+      "expect_equal": true
+    }
+  ],
+  "chain_transition_cases": [
+    {
+      "name": "valid_v1_to_v2_upgrade",
+      "sequence": ["v1", "v1", "v2", "v2"],
+      "expect_valid": true,
+      "expect_downgrade_error": false
+    },
+    {
+      "name": "reject_v2_to_v1_downgrade",
+      "sequence": ["v1", "v2", "v1"],
+      "expect_valid": false,
+      "expect_downgrade_error": true
+    }
+  ],
+  "rfc6962_odd_leaf_cases": [
+    {
+      "name": "three_leaves_distinct_from_duplicated_four",
+      "leaves_a": ["A", "B", "C"],
+      "leaves_b": ["A", "B", "C", "C"],
+      "expect_collision": false
+    },
+    {
+      "name": "five_leaves_distinct_from_duplicated_six",
+      "leaves_a": ["v2:entry1", "v2:entry2", "v2:entry3", "v2:entry4", "v2:entry5"],
+      "leaves_b": ["v2:entry1", "v2:entry2", "v2:entry3", "v2:entry4", "v2:entry5", "v2:entry5"],
+      "expect_collision": false
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Project-local configuration. No global settings, model, network policy,
+# credentials, or approval mode are overridden.
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 3

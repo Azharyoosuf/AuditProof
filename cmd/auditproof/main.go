@@ -1,0 +1,320 @@
+// Command auditproof runs the API, publishes independent checkpoints, or verifies exports.
+package main
+
+import (
+	"context"
+	"crypto/ed25519"
+	"encoding/base64"
+	"encoding/json"
+	"errors"
+	"flag"
+	"fmt"
+	"io"
+	"log/slog"
+	"net/http"
+	"os"
+	"os/signal"
+	"path/filepath"
+	"strings"
+	"syscall"
+	"time"
+
+	proof "github.com/azharyoosuf/auditproof"
+	"github.com/azharyoosuf/auditproof/internal/evidence"
+	"github.com/azharyoosuf/auditproof/internal/httpapi"
+	"github.com/azharyoosuf/auditproof/internal/ledger"
+	"github.com/azharyoosuf/auditproof/migrations"
+	"github.com/azharyoosuf/auditproof/web"
+	"github.com/jackc/pgx/v5"
+)
+
+func main() {
+	if err := run(os.Args[1:]); err != nil {
+		slog.Error("auditproof stopped", "error", err)
+		os.Exit(1)
+	}
+}
+func run(args []string) error {
+	if len(args) == 0 {
+		return errors.New("usage: auditproof <serve|migrate|init|checkpoint|verify> [flags]")
+	}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	switch args[0] {
+	case "serve":
+		return serve(ctx, args[1:])
+	case "init":
+		return initialize(args[1:])
+	case "migrate":
+		return migrate(ctx, args[1:])
+	case "checkpoint":
+		return checkpoint(ctx, args[1:])
+	case "verify":
+		return verify(args[1:])
+	default:
+		return fmt.Errorf("unknown command %q", args[0])
+	}
+}
+func loadKey(path string, n int) ([]byte, error) {
+	b, e := os.ReadFile(path)
+	if e != nil {
+		return nil, e
+	}
+	key, e := base64.RawURLEncoding.DecodeString(strings.TrimSpace(string(b)))
+	if e != nil || len(key) != n {
+		return nil, errors.New("invalid key file")
+	}
+	return key, nil
+}
+func writeNew(path string, data []byte, mode os.FileMode) error {
+	f, e := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, mode)
+	if e != nil {
+		return e
+	}
+	_, e = f.Write(data)
+	if e == nil {
+		e = f.Sync()
+	}
+	closeErr := f.Close()
+	if e != nil {
+		return e
+	}
+	return closeErr
+}
+
+func initialize(args []string) error {
+	f := flag.NewFlagSet("init", flag.ContinueOnError)
+	keys := f.String("keys", ".local/keys", "private signer key directory")
+	config := f.String("config", ".local/config", "server public key and credential policy directory")
+	anchors := f.String("checkpoints", ".local/checkpoints", "independent checkpoint directory")
+	credentialsPath := f.String("credentials-file", ".local/operator-credentials.json", "operator-only initial credential output")
+	tenant := f.String("tenant", "demo", "initial tenant")
+	if e := f.Parse(args); e != nil {
+		return e
+	}
+	if e := ledger.ValidateTenant(*tenant); e != nil {
+		return e
+	}
+	// Initialization never overwrites a key or an existing policy.
+	if _, e := os.Stat(filepath.Join(*config, "auth.json")); e == nil {
+		return errors.New("already initialized; refusing to overwrite credentials")
+	}
+	for _, p := range []string{*keys, *config, *anchors} {
+		if e := os.MkdirAll(p, 0700); e != nil {
+			return e
+		}
+	}
+	pub, priv, e := proof.GenerateKeyPair()
+	if e != nil {
+		return e
+	}
+	writer, e := httpapi.RandomToken()
+	if e != nil {
+		return e
+	}
+	reader, e := httpapi.RandomToken()
+	if e != nil {
+		return e
+	}
+	policy := httpapi.AuthFile{Credentials: []httpapi.Credential{{TenantID: *tenant, Role: "writer", TokenHash: httpapi.TokenHash(writer)}, {TenantID: *tenant, Role: "reader", TokenHash: httpapi.TokenHash(reader)}}}
+	b, e := json.MarshalIndent(policy, "", "  ")
+	if e != nil {
+		return e
+	}
+	if e = writeNew(filepath.Join(*keys, "private.key"), []byte(base64.RawURLEncoding.EncodeToString(priv)+"\n"), 0600); e != nil {
+		return e
+	}
+	if e = writeNew(filepath.Join(*config, "public.key"), []byte(base64.RawURLEncoding.EncodeToString(pub)+"\n"), 0644); e != nil {
+		return e
+	}
+	if e = writeNew(filepath.Join(*config, "auth.json"), b, 0600); e != nil {
+		return e
+	}
+	creds, e := json.MarshalIndent(map[string]string{"writer": writer, "reader": reader}, "", "  ")
+	if e != nil {
+		return e
+	}
+	if e = os.MkdirAll(filepath.Dir(*credentialsPath), 0700); e != nil { return e }
+	if e = writeNew(*credentialsPath, creds, 0600); e != nil {
+		return e
+	}
+	if _, e = (evidence.Directory{Path: *anchors}).Seal(*tenant, nil, pub, priv, time.Now().UTC()); e != nil {
+		return e
+	}
+	fmt.Printf("Initialized tenant %s. Credentials are in %s; protect this file. No secrets were printed.\n", *tenant, *credentialsPath)
+	return nil
+}
+
+func migrate(ctx context.Context, args []string) error {
+	f := flag.NewFlagSet("migrate", flag.ContinueOnError)
+	if e := f.Parse(args); e != nil {
+		return e
+	}
+	dsn := os.Getenv("AUDITPROOF_ADMIN_DATABASE_URL")
+	if dsn == "" {
+		return errors.New("AUDITPROOF_ADMIN_DATABASE_URL is required only for migration")
+	}
+	ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
+	defer cancel()
+	conn, e := pgx.Connect(ctx, dsn)
+	if e != nil {
+		return e
+	}
+	defer conn.Close(context.Background())
+	_, e = conn.Exec(ctx, migrations.SQL)
+	if e != nil {
+		return e
+	}
+	fmt.Println("PostgreSQL schema and append-only roles installed")
+	return nil
+}
+
+func serve(ctx context.Context, args []string) error {
+	f := flag.NewFlagSet("serve", flag.ContinueOnError)
+	addr := f.String("addr", "127.0.0.1:8080", "listen address")
+	origin := f.String("origin", "http://127.0.0.1:8080", "exact browser origin; HTTPS required outside loopback")
+	config := f.String("config", ".local/config", "public key and credential policy directory")
+	anchors := f.String("checkpoints", ".local/checkpoints", "read-only independent checkpoints")
+	maxAge := f.Duration("max-checkpoint-age", 24*time.Hour, "maximum trusted checkpoint age")
+	if e := f.Parse(args); e != nil {
+		return e
+	}
+	pub, e := loadKey(filepath.Join(*config, "public.key"), ed25519.PublicKeySize)
+	if e != nil {
+		return e
+	}
+	credentials, e := httpapi.LoadCredentials(filepath.Join(*config, "auth.json"))
+	if e != nil {
+		return e
+	}
+	dsn := os.Getenv("AUDITPROOF_DATABASE_URL")
+	if dsn == "" {
+		return errors.New("AUDITPROOF_DATABASE_URL is required")
+	}
+	store, e := ledger.New(ctx, dsn)
+	if e != nil {
+		return e
+	}
+	defer store.Close()
+	handler, e := httpapi.New(httpapi.Config{Store: store, Credentials: credentials, PublicKey: pub, Checkpoints: evidence.Directory{Path: *anchors}, Origin: *origin, MaxCheckpointAge: *maxAge, Static: web.Handler()})
+	if e != nil {
+		return e
+	}
+	server := &http.Server{Addr: *addr, Handler: handler, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 30 * time.Second, WriteTimeout: 30 * time.Second, IdleTimeout: 60 * time.Second, MaxHeaderBytes: 16384}
+	errs := make(chan error, 1)
+	go func() { errs <- server.ListenAndServe() }()
+	slog.Info("Auditproof listening", "origin", *origin)
+	select {
+	case e = <-errs:
+		if errors.Is(e, http.ErrServerClosed) {
+			return nil
+		}
+		return e
+	case <-ctx.Done():
+		shutdown, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+		return server.Shutdown(shutdown)
+	}
+}
+
+func checkpoint(ctx context.Context, args []string) error {
+	f := flag.NewFlagSet("checkpoint", flag.ContinueOnError)
+	tenant := f.String("tenant", "demo", "tenant to commit")
+	key := f.String("private-key", ".local/keys/private.key", "signer-only private key")
+	pubPath := f.String("public-key", ".local/config/public.key", "pinned public key")
+	anchors := f.String("checkpoints", ".local/checkpoints", "checkpoint publication directory")
+	watch := f.Duration("watch", 0, "repeat interval; zero signs once")
+	if e := f.Parse(args); e != nil {
+		return e
+	}
+	if *watch < 0 || (*watch > 0 && *watch < time.Second) {
+		return errors.New("watch interval must be zero or at least one second")
+	}
+	pub, e := loadKey(*pubPath, ed25519.PublicKeySize)
+	if e != nil {
+		return e
+	}
+	priv, e := loadKey(*key, ed25519.PrivateKeySize)
+	if e != nil {
+		return e
+	}
+	dsn := os.Getenv("AUDITPROOF_DATABASE_URL")
+	if dsn == "" {
+		return errors.New("AUDITPROOF_DATABASE_URL reader connection is required")
+	}
+	store, e := ledger.New(ctx, dsn)
+	if e != nil {
+		return e
+	}
+	defer store.Close()
+	directory := evidence.Directory{Path: *anchors}
+	seal := func() error {
+		cycle, cancel := context.WithTimeout(ctx, 30*time.Second)
+		defer cancel()
+		events, e := store.Records(cycle, *tenant)
+		if e != nil {
+			return e
+		}
+		cp, e := directory.Seal(*tenant, events, pub, priv, time.Now().UTC())
+		if e == nil {
+			slog.Info("checkpoint published", "tenant", *tenant, "sequence", cp.Sequence, "record_count", cp.RecordCount)
+		}
+		return e
+	}
+	if e = seal(); e != nil {
+		return e
+	}
+	if *watch == 0 {
+		return nil
+	}
+	ticker := time.NewTicker(*watch)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return nil
+		case <-ticker.C:
+			if e = seal(); e != nil {
+				return e
+			}
+		}
+	}
+}
+
+func verify(args []string) error {
+	f := flag.NewFlagSet("verify", flag.ContinueOnError)
+	file := f.String("bundle", "", "JSON export to verify")
+	pubPath := f.String("public-key", ".local/config/public.key", "trusted public key file")
+	tenant := f.String("tenant", "", "expected tenant, never inferred from untrusted export")
+	minimum := f.Int64("min-sequence", 0, "independently retained minimum checkpoint sequence")
+	if e := f.Parse(args); e != nil {
+		return e
+	}
+	if *file == "" || *tenant == "" || *minimum < 0 {
+		return errors.New("bundle and expected tenant are required; minimum sequence must be nonnegative")
+	}
+	pub, e := loadKey(*pubPath, ed25519.PublicKeySize)
+	if e != nil {
+		return e
+	}
+	input, e := os.Open(*file)
+	if e != nil {
+		return e
+	}
+	defer input.Close()
+	var b evidence.Bundle
+	dec := json.NewDecoder(io.LimitReader(input, 64<<20))
+	dec.DisallowUnknownFields()
+	if e = dec.Decode(&b); e != nil {
+		return e
+	}
+	var extra any
+	if e = dec.Decode(&extra); e != io.EOF {
+		return errors.New("trailing or oversized export")
+	}
+	if e = evidence.VerifyBundle(b, *tenant, pub, *minimum); e != nil {
+		return e
+	}
+	fmt.Printf("Verified %d committed events for tenant %s at checkpoint %d. Historical integrity verified; completeness after this checkpoint is not asserted.\n", len(b.Events), *tenant, b.Checkpoint.Sequence)
+	return nil
+}

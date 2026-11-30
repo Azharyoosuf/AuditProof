@@ -1,0 +1,72 @@
+name: auditproof
+services:
+  postgres:
+    image: postgres:18.7
+    environment:
+      POSTGRES_DB: auditproof
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python3 scripts/bootstrap.py first}
+      AUDITPROOF_APP_PASSWORD: ${AUDITPROOF_APP_PASSWORD:?Run bootstrap.py}
+      AUDITPROOF_READER_PASSWORD: ${AUDITPROOF_READER_PASSWORD:?Run bootstrap.py}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./migrations/001_audit_log.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./scripts/docker-roles.sh:/docker-entrypoint-initdb.d/02-roles.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d auditproof"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  setup:
+    build: .
+    image: auditproof:local
+    command: ["init", "--keys", "/state/keys", "--config", "/state/config", "--checkpoints", "/state/checkpoints", "--credentials-file", "/state/operator/credentials.json", "--tenant", "demo"]
+    volumes:
+      - signer-keys:/state/keys
+      - public-config:/state/config
+      - checkpoints:/state/checkpoints
+      - operator-credentials:/state/operator
+    restart: "no"
+  signer:
+    image: auditproof:local
+    command: ["checkpoint", "--private-key", "/state/keys/private.key", "--public-key", "/state/config/public.key", "--checkpoints", "/state/checkpoints", "--tenant", "demo", "--watch", "15s"]
+    environment:
+      AUDITPROOF_DATABASE_URL: postgres://auditproof_signer:${AUDITPROOF_READER_PASSWORD}@postgres:5432/auditproof?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+      setup:
+        condition: service_completed_successfully
+    volumes:
+      - signer-keys:/state/keys:ro
+      - public-config:/state/config:ro
+      - checkpoints:/state/checkpoints
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    restart: on-failure:3
+  api:
+    image: auditproof:local
+    command: ["serve", "--addr", "0.0.0.0:8080", "--origin", "http://127.0.0.1:8080", "--config", "/state/config", "--checkpoints", "/state/checkpoints"]
+    environment:
+      AUDITPROOF_DATABASE_URL: postgres://auditproof_service:${AUDITPROOF_APP_PASSWORD}@postgres:5432/auditproof?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+      setup:
+        condition: service_completed_successfully
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - public-config:/state/config:ro
+      - checkpoints:/state/checkpoints:ro
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    restart: unless-stopped
+volumes:
+  postgres-data:
+  signer-keys:
+  public-config:
+  checkpoints:
+  operator-credentials:

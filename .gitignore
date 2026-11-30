@@ -1,0 +1,77 @@
+# Public repository policy: see docs/REPOSITORY_POLICY.md.
+# Track source, tests/testdata, migrations, go.mod/go.sum, docs/evidence,
+# AGENTS.md, reviewed .agents skills/docs, .codex roles/config and CI/build scripts.
+# Ignoring a path does not remove it from existing Git history or certify it safe.
+
+# Local runtime state, databases, exported customer evidence and backups
+/.local/
+/data/
+/pgdata/
+/backups/
+/checkpoints/
+/exports/
+/secrets/
+/keys/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.dump
+
+# Environment and authentication material; examples must contain placeholders only
+.env
+.env.*
+!.env.example
+!.env.template
+credentials.json
+auth.json
+*.key
+*.pem
+*.p12
+*.pfx
+/.aws/
+/.ssh/
+
+# Generated binaries, builds, dependency caches and test output
+/bin/
+/build/
+/dist/
+/release/
+/releases/
+/auditproof
+/auditproof.exe
+node_modules/
+coverage/
+coverage*.out
+*.test
+*.prof
+*.log
+playwright-report/
+test-results/
+__pycache__/
+*.py[cod]
+
+# Codex: publish reviewed project configuration/roles, exclude other local state
+/.codex/*
+!/.codex/config.toml
+!/.codex/agents/
+/.codex/agents/*
+!/.codex/agents/*.toml
+/.agents/logs/
+/.agents/sessions/
+/.agents/cache/
+/.agents/tmp/
+/.agents/worktrees/
+/.agents/skills/**/__pycache__/
+
+# Worktrees and personal editor/OS files
+/.worktrees/
+/.idea/
+/.vscode/*
+!/.vscode/extensions.json
+!/.vscode/tasks.json
+.DS_Store
+*.swp
+*.swo
+*~

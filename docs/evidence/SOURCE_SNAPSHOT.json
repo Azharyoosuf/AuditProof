@@ -1,0 +1,235 @@
+{
+  "recorded_on": "2026-11-30",
+  "timezone": "Asia/Kolkata",
+  "scope": "Source/configuration files inspected after implementation pause; excludes docs/runtime/secrets",
+  "provenance": "Local SHA-256 inventory; not a signed build attestation or proof of test completion",
+  "current_files": [
+    {
+      "path": ".agents/INTEGRATIONS.md",
+      "sha256": "9f52c2aa062e594e367ca7abbc72bca1aa7064835f79713c33d468764d2d4f68"
+    },
+    {
+      "path": ".agents/ROLE_PERMISSIONS.md",
+      "sha256": "45080133f601d5d13f81e92ba1e0845a1cdff2fc5f001bf4f6116f80b86a3d8a"
+    },
+    {
+      "path": ".agents/skills/audit-console-qa/SKILL.md",
+      "sha256": "abf455bc20e07678108b0c5aa178bfce0f13b62f74087f60400b5b3803c6a1f7"
+    },
+    {
+      "path": ".agents/skills/auditproof-integrity-review/SKILL.md",
+      "sha256": "363e378322df0fd3e25c8a52ae84b20452d6fb4c35bdf6251c6bfe1771205ba1"
+    },
+    {
+      "path": ".agents/skills/auditproof-release-check/SKILL.md",
+      "sha256": "343e9e4d60591c16a789f8760ff4c5869859d80e94705d08f39a8cba9c79da32"
+    },
+    {
+      "path": ".agents/skills/find-skills/SKILL.md",
+      "sha256": "c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f"
+    },
+    {
+      "path": ".agents/skills/postgres-append-only/SKILL.md",
+      "sha256": "15633ebb7e713e524508064211a4f2c2249b89683d82d0d2d421ce6e642720ff"
+    },
+    {
+      "path": ".codex/agents/crypto-reviewer.toml",
+      "sha256": "c82f6db63bb17100563648f86736682018d9d1470dc37d3a8dd5492afcf14072"
+    },
+    {
+      "path": ".codex/agents/frontend-engineer.toml",
+      "sha256": "b2670b9a6634be30358e2aefb8ea24da21073a10ad0efe2707252463d1540e7c"
+    },
+    {
+      "path": ".codex/agents/orchestrator.toml",
+      "sha256": "feeea3713b0ea447040c013f8ca1e0b94c6a1d9a028a660ea3ae4890713a90d9"
+    },
+    {
+      "path": ".codex/agents/postgres-engineer.toml",
+      "sha256": "2ddbb62975ac8ebe9c4745f4ce494fd7125ebdc0568894d51dfcfbf30a88bf81"
+    },
+    {
+      "path": ".codex/agents/qa-security-reviewer.toml",
+      "sha256": "91139fab5adec299954e2976277a386c77ac1225c22d69369fa2fd7dc631a390"
+    },
+    {
+      "path": ".codex/config.toml",
+      "sha256": "1b025d5a847bd8e3f5c0c86260e018107fd4267b68080e5cf79ca870786dc2fe"
+    },
+    {
+      "path": ".dockerignore",
+      "sha256": "e6d72f98c487668242279b7553e634cc064e141ab62f8b3d69e1e6f5c703fde5"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "73204ece17d98018e1f28d824a88c2f7e196f92ceec14fa6d19740cb876d70df"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "e4d9d7e2ea08529d382c005daac48d3b2d231f70d209cb816496fc7fe0f672b1"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "ce0266fbb22166762b5c18072b85d2b6fccfb5005c472eae558d5ab219e72693"
+    },
+    {
+      "path": "Dockerfile",
+      "sha256": "d46ecfe58d3acc9a026bc78087332a71b32f8f5f04bec33c5c80e156dca639e9"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "5b93194aa89c7c90e24a6df96fa8be574bc3a34f668e02650d2f5fa8b64e1cc8"
+    },
+    {
+      "path": "README.md",
+      "sha256": "afaf0b7a2de091723383b819c9bde8c987a552f452af8bd2ba0cebcef49f1bf8"
+    },
+    {
+      "path": "auditproof_test.go",
+      "sha256": "4283646047055ac5e1386a65a7c391d76818357d33d8b68fbcd7d7e0fb4840d3"
+    },
+    {
+      "path": "chain.go",
+      "sha256": "067f421ee48f8ac78e207f5fcbf853f980d38c3b21331a6b382d3f8390bd9910"
+    },
+    {
+      "path": "checkpoint.go",
+      "sha256": "cc1f52171012e8903214835127e4bded0dc30749882bf9999e68ac0644695bf3"
+    },
+    {
+      "path": "cmd/auditproof/main.go",
+      "sha256": "b3b309caabafdd9c70e49c3ec83d1cb9530b4ea23a115df4ef81937023d6f256"
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "a4d1dc92499f980d00ac389a3cdc57d9a9a29e2f7ae139f189db9d1dd49e5120"
+    },
+    {
+      "path": "epoch.go",
+      "sha256": "a774c87c328171127e9c275caa4b3d424a0ab87a737e1b59d66598e622021782"
+    },
+    {
+      "path": "go.mod",
+      "sha256": "774e227d4254da89ab2672c7ca4c6d4e8a5d290a180d5b34ddc83702e501cc22"
+    },
+    {
+      "path": "go.sum",
+      "sha256": "2860e750f46cdf3d489b19cfcb6712c410ed11c924564b614211a41924c829a7"
+    },
+    {
+      "path": "hardening_test.go",
+      "sha256": "7346a3b4cc60a23f8486aa716640982647bdf97b85bb80a6662511070c173b8e"
+    },
+    {
+      "path": "internal/evidence/evidence.go",
+      "sha256": "6e663ed2c2fcae2f18c3947f8b168a13ed1bf59fbc3f42c1069d3d545387fc67"
+    },
+    {
+      "path": "internal/httpapi/auth.go",
+      "sha256": "0b4a971c7f8ea8a5d8bd7d36c8adce2ab740edccafe260bd56c6afd725fb3e4d"
+    },
+    {
+      "path": "internal/httpapi/server.go",
+      "sha256": "a3632d892d7e02e28f36ae5b6915a5ef4991317dd8cb74ff8de7c738e75502b7"
+    },
+    {
+      "path": "internal/ledger/store.go",
+      "sha256": "a3416d457e07fe825f8270ffcbe7b9357551e0eb52b937c514eafa03a3f89b47"
+    },
+    {
+      "path": "internal/ledger/store_test.go",
+      "sha256": "779f58347901dbfbd67e35dccbed3295b3bbca6b9e1393ad6d10a7d78d870010"
+    },
+    {
+      "path": "merkle.go",
+      "sha256": "bf91ff736be886f2fc322d61a4b10f3554c73bfdc0bc8b73cf52188d34ceb74c"
+    },
+    {
+      "path": "migrations/001_audit_log.sql",
+      "sha256": "0a4237bf803a55a332aa41b33bf80f0b8157739607c21b3d1663e516c85711d3"
+    },
+    {
+      "path": "migrations/embed.go",
+      "sha256": "70917c036672c6a4c894f4ef8c76491b46c91c7bf8708e346bba55374ba52413"
+    },
+    {
+      "path": "scripts/bootstrap.py",
+      "sha256": "d18eba7c3574f344d9f876a46233f40110c9735ef0868dc9c86341f44da03877"
+    },
+    {
+      "path": "scripts/docker-roles.sh",
+      "sha256": "a0164aca7b85ffd9a95bdfdc9b061b4cf19f0ce827c49d230d6e6ceaf678b99b"
+    },
+    {
+      "path": "sql_guards.go",
+      "sha256": "4c1e97b2612f50c8c9f25d92dfe6f641503570f380014c7672b4c4779b587468"
+    },
+    {
+      "path": "testdata/v2_golden_vectors.json",
+      "sha256": "ed8411a366ed075d6f33bf02c8f97c245d11e59c26ed9e57c478a62dd354d2bb"
+    },
+    {
+      "path": "web/assets.go",
+      "sha256": "3c3be59e7a7ef88fb2df0a0602aec30960101022dae3e4a6856e52841f98ad56"
+    },
+    {
+      "path": "web/assets_test.go",
+      "sha256": "71d5474506cd46b15853a17e38759a8bc686b0da48344212bec31d6e910d4bae"
+    },
+    {
+      "path": "web/helpers_test.mjs",
+      "sha256": "487b85f2469fdd1c48df3cc911f4dac686fbe0e760634c6a9307378b9a5d7f17"
+    },
+    {
+      "path": "web/public/app.js",
+      "sha256": "f4a89d7168d36461c87d4512e4df0c3cdeb7d5b6c9508324d89320e2f28ecbde"
+    },
+    {
+      "path": "web/public/helpers.mjs",
+      "sha256": "1c4f1befa411f3cfe18e4e538f14267b04918847c8a4a27ba9a30a4dc91eec27"
+    },
+    {
+      "path": "web/public/index.html",
+      "sha256": "fe16c4ddb2d0fc91ff643ca19f307c0332951c112c9b22a75f9ae7d696cfb2b4"
+    },
+    {
+      "path": "web/public/styles.css",
+      "sha256": "29ef7ac46e75eb47b32874dbcf4162be877bda31debc9a960064b8c92399304b"
+    }
+  ],
+  "original_input_files_from_preserved_audit_copy": [
+    {
+      "path": "README.md",
+      "sha256": "afaf0b7a2de091723383b819c9bde8c987a552f452af8bd2ba0cebcef49f1bf8"
+    },
+    {
+      "path": "chain.go",
+      "sha256": "641ac71641d0dd67859e9f74b09c034f2b2aec76bb20a43daf4f7b5e7129e48c"
+    },
+    {
+      "path": "checkpoint.go",
+      "sha256": "637321396370833fe15616a8cc620bca9203b7569927073d0e62304b3fcf4f81"
+    },
+    {
+      "path": "epoch.go",
+      "sha256": "c9db996b0a877129255d88e4041bfe763acd6b4512584f3d213ac3aae47a8894"
+    },
+    {
+      "path": "merkle.go",
+      "sha256": "3e2d7815ea4860fe2fc0d03aea5beb5d7591b706ee5c91a0dd00cd07a9252070"
+    },
+    {
+      "path": "sql_guards.go",
+      "sha256": "3a5d2d051cfd896a504618fff9621336c9e547d5c4b7d570bf65e15c8cbc5983"
+    },
+    {
+      "path": "auditproof_test.go",
+      "sha256": "4283646047055ac5e1386a65a7c391d76818357d33d8b68fbcd7d7e0fb4840d3"
+    },
+    {
+      "path": "testdata/v2_golden_vectors.json",
+      "sha256": "ed8411a366ed075d6f33bf02c8f97c245d11e59c26ed9e57c478a62dd354d2bb"
+    }
+  ],
+  "note": "Refreshed after .gitignore policy update; application implementation remains paused."
+}
