@@ -1,0 +1,26 @@
+[
+  {
+    "kind": "pub-source",
+    "managed_policies": 0,
+    "inline_policy_count": 1,
+    "max_duration": 3600
+  },
+  {
+    "kind": "verify-source",
+    "managed_policies": 0,
+    "inline_policy_count": 1,
+    "max_duration": 3600
+  },
+  {
+    "kind": "publisher",
+    "managed_policies": 0,
+    "inline_policy_count": 1,
+    "max_duration": 3600
+  },
+  {
+    "kind": "verifier",
+    "managed_policies": 0,
+    "inline_policy_count": 1,
+    "max_duration": 3600
+  }
+]

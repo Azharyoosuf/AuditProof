@@ -1,0 +1,139 @@
+=== RUN   TestIndependentLiteralVectors
+=== RUN   TestIndependentLiteralVectors/genesis
+=== RUN   TestIndependentLiteralVectors/head1
+--- PASS: TestIndependentLiteralVectors (0.01s)
+    --- PASS: TestIndependentLiteralVectors/genesis (0.01s)
+    --- PASS: TestIndependentLiteralVectors/head1 (0.00s)
+=== RUN   TestBootstrapAndAdvance
+--- PASS: TestBootstrapAndAdvance (0.01s)
+=== RUN   TestAuthenticInvalidReceipts
+=== RUN   TestAuthenticInvalidReceipts/format
+=== RUN   TestAuthenticInvalidReceipts/missing_predecessor
+=== RUN   TestAuthenticInvalidReceipts/negative
+=== RUN   TestAuthenticInvalidReceipts/tenant
+=== RUN   TestAuthenticInvalidReceipts/domain
+=== RUN   TestAuthenticInvalidReceipts/key
+=== RUN   TestAuthenticInvalidReceipts/ID
+=== RUN   TestAuthenticInvalidReceipts/head
+=== RUN   TestAuthenticInvalidReceipts/count
+=== RUN   TestAuthenticInvalidReceipts/predecessor
+=== RUN   TestAuthenticInvalidReceipts/genesis-count
+=== RUN   TestAuthenticInvalidReceipts/genesis-ID
+=== RUN   TestAuthenticInvalidReceipts/genesis-head
+=== RUN   TestAuthenticInvalidReceipts/genesis-predecessor
+--- PASS: TestAuthenticInvalidReceipts (0.01s)
+    --- PASS: TestAuthenticInvalidReceipts/format (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/missing_predecessor (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/negative (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/tenant (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/domain (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/key (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/ID (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/head (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/count (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/predecessor (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/genesis-count (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/genesis-ID (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/genesis-head (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/genesis-predecessor (0.00s)
+=== RUN   TestHistoryAndCursorFailures
+=== RUN   TestHistoryAndCursorFailures/missing
+=== RUN   TestHistoryAndCursorFailures/truncated
+=== RUN   TestHistoryAndCursorFailures/missing_prefix
+=== RUN   TestHistoryAndCursorFailures/cursor-domain
+=== RUN   TestHistoryAndCursorFailures/cursor-digest
+=== RUN   TestHistoryAndCursorFailures/cursor-format
+=== RUN   TestHistoryAndCursorFailures/cursor-tenant
+=== RUN   TestHistoryAndCursorFailures/cursor-key
+=== RUN   TestHistoryAndCursorFailures/cursor-uppercase_digest
+=== RUN   TestHistoryAndCursorFailures/cursor-head
+=== RUN   TestHistoryAndCursorFailures/cursor-different_head
+=== RUN   TestHistoryAndCursorFailures/cursor-negative
+=== RUN   TestHistoryAndCursorFailures/cursor-overflow
+--- PASS: TestHistoryAndCursorFailures (0.01s)
+    --- PASS: TestHistoryAndCursorFailures/missing (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/truncated (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/missing_prefix (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-domain (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-digest (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-format (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-tenant (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-key (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-uppercase_digest (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-head (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-different_head (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-negative (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-overflow (0.00s)
+=== RUN   TestStrictWireAndBounds
+=== RUN   TestStrictWireAndBounds/missing_key
+=== RUN   TestStrictWireAndBounds/exponent
+=== RUN   TestStrictWireAndBounds/surrogate
+=== RUN   TestStrictWireAndBounds/alternate_escaping
+=== RUN   TestStrictWireAndBounds/oversize
+=== RUN   TestStrictWireAndBounds/leading
+=== RUN   TestStrictWireAndBounds/trailing_whitespace
+=== RUN   TestStrictWireAndBounds/trailing_document
+=== RUN   TestStrictWireAndBounds/unknown
+=== RUN   TestStrictWireAndBounds/duplicate
+=== RUN   TestStrictWireAndBounds/UTF8
+=== RUN   TestStrictWireAndBounds/case_folding
+=== RUN   TestStrictWireAndBounds/head_padded
+=== RUN   TestStrictWireAndBounds/head_short
+=== RUN   TestStrictWireAndBounds/event_blank
+=== RUN   TestStrictWireAndBounds/key_oversized
+=== RUN   TestStrictWireAndBounds/hex_predecessor_uppercase
+=== RUN   TestStrictWireAndBounds/tenant_empty
+=== RUN   TestStrictWireAndBounds/event_empty
+=== RUN   TestStrictWireAndBounds/event_oversized
+=== RUN   TestStrictWireAndBounds/head_wrong_prefix
+=== RUN   TestStrictWireAndBounds/head_long
+=== RUN   TestStrictWireAndBounds/tenant_control
+=== RUN   TestStrictWireAndBounds/tenant_oversized
+=== RUN   TestStrictWireAndBounds/event_control
+=== RUN   TestStrictWireAndBounds/key_empty
+=== RUN   TestStrictWireAndBounds/key_invalid_UTF8
+--- PASS: TestStrictWireAndBounds (0.01s)
+    --- PASS: TestStrictWireAndBounds/missing_key (0.00s)
+    --- PASS: TestStrictWireAndBounds/exponent (0.00s)
+    --- PASS: TestStrictWireAndBounds/surrogate (0.00s)
+    --- PASS: TestStrictWireAndBounds/alternate_escaping (0.00s)
+    --- PASS: TestStrictWireAndBounds/oversize (0.00s)
+    --- PASS: TestStrictWireAndBounds/leading (0.00s)
+    --- PASS: TestStrictWireAndBounds/trailing_whitespace (0.00s)
+    --- PASS: TestStrictWireAndBounds/trailing_document (0.00s)
+    --- PASS: TestStrictWireAndBounds/unknown (0.00s)
+    --- PASS: TestStrictWireAndBounds/duplicate (0.00s)
+    --- PASS: TestStrictWireAndBounds/UTF8 (0.00s)
+    --- PASS: TestStrictWireAndBounds/case_folding (0.00s)
+    --- PASS: TestStrictWireAndBounds/head_padded (0.00s)
+    --- PASS: TestStrictWireAndBounds/head_short (0.00s)
+    --- PASS: TestStrictWireAndBounds/event_blank (0.00s)
+    --- PASS: TestStrictWireAndBounds/key_oversized (0.00s)
+    --- PASS: TestStrictWireAndBounds/hex_predecessor_uppercase (0.00s)
+    --- PASS: TestStrictWireAndBounds/tenant_empty (0.00s)
+    --- PASS: TestStrictWireAndBounds/event_empty (0.00s)
+    --- PASS: TestStrictWireAndBounds/event_oversized (0.00s)
+    --- PASS: TestStrictWireAndBounds/head_wrong_prefix (0.00s)
+    --- PASS: TestStrictWireAndBounds/head_long (0.00s)
+    --- PASS: TestStrictWireAndBounds/tenant_control (0.00s)
+    --- PASS: TestStrictWireAndBounds/tenant_oversized (0.00s)
+    --- PASS: TestStrictWireAndBounds/event_control (0.00s)
+    --- PASS: TestStrictWireAndBounds/key_empty (0.00s)
+    --- PASS: TestStrictWireAndBounds/key_invalid_UTF8 (0.00s)
+=== RUN   TestCanonicalBase64AndExplicitPolicy
+=== RUN   TestCanonicalBase64AndExplicitPolicy/key
+=== RUN   TestCanonicalBase64AndExplicitPolicy/domain
+=== RUN   TestCanonicalBase64AndExplicitPolicy/tenant
+--- PASS: TestCanonicalBase64AndExplicitPolicy (0.00s)
+    --- PASS: TestCanonicalBase64AndExplicitPolicy/key (0.00s)
+    --- PASS: TestCanonicalBase64AndExplicitPolicy/domain (0.00s)
+    --- PASS: TestCanonicalBase64AndExplicitPolicy/tenant (0.00s)
+=== RUN   TestAcceptedPrefixCannotBeSelfConsistentlyRewritten
+--- PASS: TestAcceptedPrefixCannotBeSelfConsistentlyRewritten (0.00s)
+=== RUN   TestReplayStillValidatesHistoryAndTrustedKey
+--- PASS: TestReplayStillValidatesHistoryAndTrustedKey (0.00s)
+=== RUN   TestOversizedBase64RejectedDirectly
+--- PASS: TestOversizedBase64RejectedDirectly (0.00s)
+PASS
+coverage: 94.8% of statements
+ok  	github.com/azharyoosuf/auditproof/internal/receipts	1.186s	coverage: 94.8% of statements

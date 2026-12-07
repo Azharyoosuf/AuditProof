@@ -1,0 +1,134 @@
+[
+  {
+    "check": "build",
+    "command": [
+      "go",
+      "build",
+      "./..."
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 5.05,
+    "log": "build.txt",
+    "skipped_result_lines": [],
+    "warnings": [
+      "nonfatal protected global module stat-cache write denied"
+    ]
+  },
+  {
+    "check": "vet",
+    "command": [
+      "go",
+      "vet",
+      "./..."
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 1.2,
+    "log": "vet.txt",
+    "skipped_result_lines": [],
+    "warnings": []
+  },
+  {
+    "check": "race",
+    "command": [
+      "go",
+      "test",
+      "-race",
+      "-count=1",
+      "-v",
+      "./..."
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 10.08,
+    "log": "race.txt",
+    "skipped_result_lines": [
+      "--- SKIP: TestPostgresIntegration (0.00s)"
+    ],
+    "warnings": []
+  },
+  {
+    "check": "module-verify",
+    "command": [
+      "go",
+      "mod",
+      "verify"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.27,
+    "log": "module-verify.txt",
+    "skipped_result_lines": [],
+    "warnings": []
+  },
+  {
+    "check": "frontend",
+    "command": [
+      "node",
+      "--test",
+      "web/helpers_test.mjs"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.21,
+    "log": "frontend.txt",
+    "skipped_result_lines": [],
+    "warnings": []
+  },
+  {
+    "check": "go126-build",
+    "command": [
+      "go1.26.0",
+      "build",
+      "./..."
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 5.2,
+    "log": "go126-build.txt",
+    "skipped_result_lines": [],
+    "warnings": [
+      "nonfatal protected global module stat-cache write denied"
+    ]
+  },
+  {
+    "check": "go126-vet",
+    "command": [
+      "go1.26.0",
+      "vet",
+      "./..."
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 1.32,
+    "log": "go126-vet.txt",
+    "skipped_result_lines": [],
+    "warnings": []
+  },
+  {
+    "check": "go126-race",
+    "command": [
+      "go1.26.0",
+      "test",
+      "-race",
+      "-count=1",
+      "-v",
+      "./..."
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 9.83,
+    "log": "go126-race.txt",
+    "skipped_result_lines": [
+      "--- SKIP: TestPostgresIntegration (0.00s)"
+    ],
+    "warnings": []
+  },
+  {
+    "check": "make-check-go126",
+    "command": [
+      "make",
+      "check"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.88,
+    "log": "make-check.txt",
+    "skipped_result_lines": [],
+    "warnings": [
+      "nonfatal protected global module stat-cache write denied"
+    ]
+  }
+]

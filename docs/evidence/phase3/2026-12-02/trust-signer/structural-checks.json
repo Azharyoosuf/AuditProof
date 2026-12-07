@@ -1,0 +1,13 @@
+{
+  "identified_sources_still_match": 78,
+  "protected_prior_sources_match": 48,
+  "gofmt_remaining": [],
+  "git_diff_check_exit": 0,
+  "local_document_links_checked": 131,
+  "actual_signer_binary_built": true,
+  "build_output_gitignored": true,
+  "linux_uid_isolation_checked": true,
+  "fixture_cleanup_confirmed": true,
+  "independent_source_review": "no remaining blocker reported; reviewer ran no checks",
+  "scope": "3.1/3.2 local reference complete;3.3/3.4/3.5 and fullrelease unpassed"
+}

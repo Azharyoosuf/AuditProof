@@ -1,0 +1,55 @@
+import pathlib,json,subprocess,os,threading,time,datetime,concurrent.futures,tempfile,re
+root=pathlib.Path('[WORKSPACE]');private=root/'.local/aws-vault-live'
+p=json.loads((private/'plan.json').read_text());state=json.loads((private/'test-state.json').read_text());ref=json.loads((private/'reference.json').read_text())
+assert datetime.datetime.fromisoformat(state['until'].replace('Z','+00:00'))>datetime.datetime.now(datetime.timezone.utc)
+common=['--region',p['region'],'--owner',p['account'],'--bucket',p['bucket'],'--prefix',p['prefix'],'--kms-key',ref['kms_key_arn'],'--publisher-role',p['roles']['publisher'],'--verifier-role',p['roles']['verifier'],'--tenant','tenant-a']
+def credentials(v):
+ keys=['AccessKeyId','SecretAccessKey','SessionToken']
+ assert all(isinstance(v.get(k),str) and v[k] and '\n' not in v[k] and '\r' not in v[k] for k in keys)
+ return {k:v[k] for k in keys}
+def call(args,env):
+ v=subprocess.run(args,env=env,text=True,capture_output=True,timeout=35)
+ if v.returncode:
+  error=re.search(r'An error occurred \(([^)]+)\)',v.stderr)
+  raise RuntimeError('session_preparation_failed:'+str(error.group(1) if error else 'unavailable'))
+ return json.loads(v.stdout)
+# Capture credentials only into process memory. Never print/log provider stdout.
+base=call(['aws','--profile',p['admin_profile'],'--region',p['region'],'configure','export-credentials','--format','process'],dict(os.environ,AWS_MAX_ATTEMPTS='3',AWS_PAGER=''))
+base=credentials(base)
+with tempfile.TemporaryDirectory(prefix='parallel-roles-',dir=private) as directory:
+ directory=pathlib.Path(directory);config=directory/'config';secret=directory/'credentials';config.write_text('[profile publisher]\nregion = '+p['region']+'\n[profile verifier]\nregion = '+p['region']+'\n');config.chmod(0o600)
+ blank=directory/'empty';blank.write_text('');blank.chmod(0o600)
+ def role_env(c):
+  env=dict(os.environ,AWS_CONFIG_FILE=str(blank),AWS_SHARED_CREDENTIALS_FILE=str(blank),AWS_MAX_ATTEMPTS='2',AWS_PAGER='')
+  env.pop('AWS_PROFILE',None);env.pop('AWS_DEFAULT_PROFILE',None)
+  env.update(AWS_ACCESS_KEY_ID=c['AccessKeyId'],AWS_SECRET_ACCESS_KEY=c['SecretAccessKey'],AWS_SESSION_TOKEN=c['SessionToken'])
+  return env
+ def assume(role,c,external=None):
+  args=['aws','--region',p['region'],'--endpoint-url','https://sts.'+p['region']+'.amazonaws.com','--no-cli-pager','--cli-connect-timeout','5','--cli-read-timeout','15','sts','assume-role','--role-arn','arn:aws:iam::'+p['account']+':role/'+p['roles'][role],'--role-session-name','auditproof-parallel-'+role,'--duration-seconds','900']
+  if external:args+=['--external-id',external]
+  return credentials(call(args,role_env(c))['Credentials'])
+ sessions={}
+ for target,source in [('publisher','pub-source'),('verifier','verify-source')]:sessions[target]=assume(target,assume(source,base),p['external_ids'][target])
+ fd=os.open(secret,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+ with os.fdopen(fd,'w') as f:
+  for name,c in sessions.items():f.write('['+name+']\naws_access_key_id = '+c['AccessKeyId']+'\naws_secret_access_key = '+c['SecretAccessKey']+'\naws_session_token = '+c['SessionToken']+'\n')
+ env=dict(os.environ,AWS_CONFIG_FILE=str(config),AWS_SHARED_CREDENTIALS_FILE=str(secret),AWS_MAX_ATTEMPTS='1',AWS_PAGER='')
+ for key in ['AWS_ACCESS_KEY_ID','AWS_SECRET_ACCESS_KEY','AWS_SESSION_TOKEN','AWS_PROFILE','AWS_DEFAULT_PROFILE']:env.pop(key,None)
+ tasks=[('publisher_preflight',['preflight']+common+['--profile','publisher','--as','publisher'],'configuration_preflight_verified_not_custody'),('verifier_pinned_read',['verify']+common+['--profile','verifier','--reference',str(private/'reference.json'),'--expected-sha',state['sha256'],'--retain-until',state['until']],'version_retention_verified_not_latest_or_anchored')]
+ barrier=threading.Barrier(2)
+ def check(task):
+  name,args,expected=task;barrier.wait();start=time.monotonic()
+  try:
+   proc=subprocess.run([str(root/'bin/auditproof-vault')]+args,cwd=root,env=env,text=True,capture_output=True,timeout=45);end=time.monotonic()
+   try:status=json.loads(proc.stdout).get('status')
+   except (json.JSONDecodeError,AttributeError):status=None
+   return dict(name=name,start=start,end=end,exit_code=proc.returncode,status=status,passed=proc.returncode==0 and status==expected,stdout=proc.stdout,stderr=proc.stderr)
+  except subprocess.TimeoutExpired:return dict(name=name,start=start,end=time.monotonic(),exit_code=None,status=None,passed=False,stdout='',stderr='process_timeout')
+ with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:results=list(executor.map(check,tasks))
+ overlap=min(x['end'] for x in results)>max(x['start'] for x in results)
+ full=dict(time_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),same_account=True,resources_modified=False,retention_extended=False,authentication='sequential_temporary_role_sessions_then_concurrent_checks',process_intervals_overlap=overlap,results=results)
+ (private/'parallel-role-results.json').write_text(json.dumps(full,indent=2)+'\n')
+# TemporaryDirectory removed role-session files before writing public summary.
+summary=dict(time_utc=full['time_utc'],same_account=True,resources_modified=False,retention_extended=False,authentication=full['authentication'],process_intervals_overlap=overlap,temporary_session_files_removed=not directory.exists(),results=[{k:r[k] for k in ['name','exit_code','status','passed']} for r in results])
+(private/'parallel-role-summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary,indent=2))
+raise SystemExit(0 if overlap and all(x['passed'] for x in results) else 1)

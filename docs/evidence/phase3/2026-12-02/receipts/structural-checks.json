@@ -1,0 +1,19 @@
+{
+  "identified_source_hashes_match": 48,
+  "protected_prior_sources_match": 39,
+  "gofmt_remaining": [],
+  "git_diff_check_exit": 0,
+  "local_document_links_checked": 92,
+  "receipt_coverage_output": [
+    "coverage: 94.8% of statements",
+    "ok  \tgithub.com/azharyoosuf/auditproof/internal/receipts\t1.186s\tcoverage: 94.8% of statements"
+  ],
+  "database_skips": [
+    "--- SKIP: TestFinancePostgres (0.00s)",
+    "--- SKIP: TestAppendProcessWorker (0.00s)",
+    "--- SKIP: TestPostgresSeparateProcesses (0.00s)",
+    "--- SKIP: TestPostgresIntegration (0.00s)"
+  ],
+  "no_service_or_live_key_created": true,
+  "scope": "receipt portion of Phase3.1 only; no fullphase acceptance"
+}

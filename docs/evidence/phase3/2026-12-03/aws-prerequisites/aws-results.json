@@ -1,0 +1,20 @@
+[
+  {
+    "check": "template-validation",
+    "exit_code": 0,
+    "stdout": "{\n    \"Capabilities\": [\n        \"CAPABILITY_NAMED_IAM\"\n    ],\n    \"Parameters\": [\n        \"BucketName\",\n        \"PublisherRoleName\",\n        \"PublisherExternalID\",\n        \"MaxRetentionDays\",\n        \"MinRetentionDays\",\n        \"DefaultRetentionDays\",\n        \"VerifierRoleName\",\n        \"VerifierExternalID\",\n        \"Prefix\",\n        \"VaultAdministratorRoleARN\",\n        \"PublisherTrustedRoleARN\",\n        \"VerifierTrustedRoleARN\"\n    ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "check": "current-role-inspection",
+    "exit_code": 254,
+    "stdout": "",
+    "stderr": "\naws: [ERROR]: An error occurred (SignatureDoesNotMatch) when calling the GetRole operation (reached max retries: 0): Credential should be scoped to a valid region.\n"
+  },
+  {
+    "check": "current-role-inspection-global-signing-retest",
+    "exit_code": 0,
+    "stdout": "{\n    \"RoleName\": \"AccountFullAccessRole\",\n    \"MaxSessionDuration\": 43200\n}\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "skips": [
+    "--- SKIP: TestSignerCommandWorker (0.00s)",
+    "--- SKIP: TestRecoveryProcessChild (0.00s)",
+    "--- SKIP: TestPublicationDatabaseRestart (0.00s)",
+    "--- SKIP: TestAppendProcessWorker (0.00s)",
+    "--- SKIP: TestPublicationQueueChild (0.00s)"
+  ],
+  "interpretation": "four standalone subprocess helpers exercised through parents; database restart requires separate destructive harness and was not rerun in this review"
+}

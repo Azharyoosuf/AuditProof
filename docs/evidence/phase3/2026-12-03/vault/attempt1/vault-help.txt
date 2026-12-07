@@ -1,0 +1,5 @@
+auditproof-vault <preflight|put|verify> --region REGION --owner ACCOUNT --bucket BUCKET --prefix PREFIX --kms-key ARN --publisher-role ROLE --verifier-role ROLE --profile PROFILE --tenant TENANT
+put: --artifact FILE --kind receipt|state|result|keyring --expected-sha SHA --retain-until UTC --confirm-upload
+verify: --reference FILE --expected-sha SHA --retain-until UTC
+preflight: --as publisher|verifier
+No resources are created. Real uploads create owner-selected COMPLIANCE retention.

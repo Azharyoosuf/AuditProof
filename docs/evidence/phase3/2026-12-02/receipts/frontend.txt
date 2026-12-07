@@ -1,0 +1,14 @@
+✔ missing or stale checkpoints never display a verified state (0.28975ms)
+✔ verification failure overrides an otherwise verified checkpoint label (0.047334ms)
+✔ event data accepts only JSON objects (0.601833ms)
+✔ event filters inspect selected fields without treating payload as markup (0.078458ms)
+✔ API errors support problem details and ordinary errors (0.047125ms)
+✔ commitment placeholders never imply a hash exists (0.068125ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.673875

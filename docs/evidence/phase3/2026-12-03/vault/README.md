@@ -1,0 +1,35 @@
+# Phase3.3 — local AWS vault implementation, real acceptance pending
+
+2026-12-03 (Asia/Kolkata). Base remains owner commit6e08b55 plus existing uncommitted work; no assistant commit/push. This is not a release or complete Phase3.3 acceptance.
+
+## Authorization and actual ownership
+
+Owner requested3.3, selected AWS S3 with setup needed, and separately approved temporary local HTTP/TLS fixtures. No object-storage image was cached, so none was pulled or started. No AWS account/profile/credentials, real bucket/key/roles or synthetic retained cloud versions were accessed/created. No PostgreSQL fixture was started.
+
+Root wrote the [contract](../../../../PHASE3_VAULT_CONTRACT.md) before code, integrated dependencies/artifact and reference encoding/operator CLI/tests/build/evidence. `finance_persistence` authored config/S3 adapter and actual SDK loopback TLS tests; `finance_manifest_models` authored the CloudFormation blueprint/runbook/offline policy subset tests. `finance_security_design_review` performed read-only design/implementation review; reviewer did not execute tests or access AWS. Agent names are session identifiers, not proof of configured role sandbox isolation. Actual model/reasoning/token usage is not independently observable and is not inferred.
+
+## Implemented scope
+
+- Official AWS SDK v2, pinned core1.41.11/config1.32.22/credentials1.19.21/sts1.43.1/s3v1.102.0; Go1.26 unchanged. Downloads used a task-specific temporary module/build cache, checksum verification enabled for initial AWS fetch; final commands offline. Existing pgx/runtime dependency versions preserved. `go mod tidy` corrected direct/indirect annotations and hydrated missing dependency-test modules from the existing file-only cache.
+- Four canonical compact artifact kinds only; mandatory independently expected SHA, configured tenant, derived stable object identity, copied bounded bytes and strict version-reference encoding. This validates shape/bytes, not signatures/history/source truth.
+- Explicit profiles, expected assumed-role/account, pinned regional S3/STS HTTPS endpoints, TLS1.2 minimum, no redirects/SDK logging, bounded responses/retries/whole operations. Trusted owner credential configuration can execute credential providers; never accept it from customer event input.
+- Versioning/Object Lock/public block/ownership/KMS preflight; conditional COMPLIANCE/SSE-KMS upload and exact-version body/checksum/context/retention readback. Ambiguous PUT/412 discovers only a candidate version before full verification; no overwrite or latest/anchored claim. Verifier exposes only reads. CLI creates no infrastructure and requires explicit upload confirmation/owner date.
+- Reviewable [AWS setup](../../../../VAULT_AWS_SETUP.md), template and seven offline synthetic safeguard tests. They are not AWS schema validation, IAM simulation or actual service enforcement. Native COMPLIANCE protects exact retained versions; KMS loss/account closure/admin trust and fresh latest-state anchoring remain limits. Publisher retention authorization also allows bounded extensions; verifier KMS data-key/decrypt capability is service/context constrained.
+
+## Verification and retained failures
+
+[Final commands/results](checks.json), [race output](race.txt), [vet](vet.txt), [build](build.txt), [module verification](modules.txt), [Node helpers](node.txt), [hook tests](hook.txt), [template checks](template.txt), [finish check](finish.txt), [CLI build](vault-binary.txt), [offline help](vault-help.txt). All final commands exit0. Formatting/whitespace also checked. Six explicit [skips](skips.json): four real-DB parent suites and two standalone child helpers; no new PostgreSQL acceptance claimed. Browser, hosted CI, live AWS, app/worker integration, load, restore and external security review were not run.
+
+Tests include actual SDK requests against temporary TLS S3/STS fixtures, request credential scope/owner headers/conditions, role mismatch and weak preflight, exact version despite latest marker, checksum/KMS/body/version/retention negatives, replay/lost response/409, bounded/cancelled requests, endpoint-override resistance, canonical artifacts/references and offline CLI input/file failures. Temporary fixture servers close with tests; no persistent local service created.
+
+[Earlier observations](earlier-observations.txt) preserve cache-miss/offline-tidy and sandbox-bind failures as summaries where original stdout was not saved. [First complete run](attempt1/checks.json) remains separate. Independent review identified a redundant clone before the size guard; root removed it and reran all final checks. No invented coverage percentage, AWS guarantee, benchmark or token saving is claimed.
+
+[Source hashes](source-hashes.json) identify tested code/config and current task documents; [prior comparison](prior-source-comparison.json) shows74of78 previous identified sources unchanged. Only previous Makefile/CI/go.mod/go.sum changed; root cryptographic, receipt, trust/signer, history/finance and migration bytes remain unchanged. [Binary hash](binary-hash.json) identifies the ignored local CLI binary. This does not certify preexisting code or a future tree. Public evidence contains synthetic identifiers only; keep real AWS inputs/references private and sanitize future cloud evidence.
+
+## Remaining acceptance
+
+Real3.3 needs owner-selected account/region/unique bucket/prefix, independent administrator and existing trusted source roles, publisher/verifier profiles/external IDs and retention minimum/default/maximum days. Owner must separately authorize provisioning, charges and dedicated synthetic retained-version/negative permission tests. Run offline parameter validation, administrator review and AWS template/change-set validation before execution. Then demonstrate both roles, pinned readback, rejected overwrite/delete/shortening/out-of-scope/verifier mutations and independent recovery with the owner-selected retention interval. An irreversible retained upload may outlive failed client output.
+
+Until actual service results and independent custody are recorded, **3.3 remains locally implementation-tested / real custody pending**.3.4 queue/API adoption and3.5 integrated recovery remain open. No raw event/source archive is uploaded by this adapter; commitments cannot reconstruct PostgreSQL or source documents.
+
+Primary sources inspected: [Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html), [conditional writes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html), [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html), [retention read](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectRetention.html), [SDK checksums](https://docs.aws.amazon.com/sdk-for-go/v2/developer-guide/s3-checksums.html), [pinned SDK module](https://raw.githubusercontent.com/aws/aws-sdk-go-v2/service/s3/v1.102.0/service/s3/go.mod). IAM/KMS/CloudFormation source links and nonexecuted commands are in the setup runbook.

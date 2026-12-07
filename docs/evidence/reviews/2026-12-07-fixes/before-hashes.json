@@ -1,0 +1,11 @@
+{
+  "merkle.go": "bf91ff736be886f2fc322d61a4b10f3554c73bfdc0bc8b73cf52188d34ceb74c",
+  "hardening_test.go": "7346a3b4cc60a23f8486aa716640982647bdf97b85bb80a6662511070c173b8e",
+  "internal/ledger/store.go": "d73a7f2233c6238611519a03d6462599a933562d3299676d97cc797df3f8b33c",
+  "internal/ledger/reader.go": "3ed2928c8dc81083e0597b619e3adaf42c8d268d4f8e68c1d64890fc21b1df23",
+  "web/public/app.js": "4e0d77ed3a75f6c15ee3ce9615a851c5c921482e29ff79e172cb260bb08b4985",
+  "web/public/helpers.mjs": "0c7db6a40e7ec63dafbaa39a1aa267de90e80686c349f0913e14529dc11a5fa1",
+  "web/helpers_test.mjs": "42fbf3f96f5b54a8819e8212f3d9ffa28065898c847322fe3418bd6a8e649865",
+  "go.mod": "ae4793b337270c726c05cfbc918ab63c445dde68ad291bc70004b557a5c9155c",
+  "go.sum": "9ee27559b7c56db1d6c886fa42fad1af8261c7fe9a70ffd613b03dfb3f4fd3e0"
+}

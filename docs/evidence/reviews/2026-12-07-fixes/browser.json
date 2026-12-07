@@ -1,0 +1,97 @@
+{
+  "version": "Chrome/158.0.8127.108",
+  "result": {
+    "passed": true,
+    "initialCount": 101,
+    "finalCount": 102,
+    "recentAfterAppend": "browser.exact",
+    "duplicateRejected": true,
+    "conflictTitleShown": true,
+    "ledgerPagination": true
+  },
+  "logout": true,
+  "consoleRuntimeExceptions": [],
+  "apiResponses": [
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 201
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 400
+    },
+    {
+      "path": "/api/events",
+      "status": 409
+    },
+    {
+      "path": "/api/session",
+      "status": 204
+    }
+  ],
+  "submittedEventBodies": [
+    "{\"actor\":\"browser\",\"action\":\"browser.exact\",\"resource\":\"fixture\",\"id\":\"browser-exact\",\"data\":{\"integer\":9007199254740993,\"decimal\":1.0}}",
+    "{\"actor\":\"browser\",\"action\":\"browser.duplicate\",\"resource\":\"fixture\",\"id\":\"browser-duplicate\",\"data\":{\"n\":1,\"n\":2}}",
+    "{\"actor\":\"browser\",\"action\":\"browser.conflict\",\"resource\":\"fixture\",\"id\":\"browser-exact\",\"data\":{}}"
+  ]
+}

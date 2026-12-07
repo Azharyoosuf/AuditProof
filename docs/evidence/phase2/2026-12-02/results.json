@@ -1,0 +1,20 @@
+{
+  "build": {
+    "exit_code": 0,
+    "skips": []
+  },
+  "vet": {
+    "exit_code": 0,
+    "skips": []
+  },
+  "race": {
+    "exit_code": 0,
+    "skips": [
+      "--- SKIP: TestPostgresIntegration (0.00s)"
+    ]
+  },
+  "frontend": {
+    "exit_code": 0,
+    "skips": []
+  }
+}

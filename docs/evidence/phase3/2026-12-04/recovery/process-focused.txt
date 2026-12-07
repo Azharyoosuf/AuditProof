@@ -1,0 +1,21 @@
+=== RUN   TestRecoveryProcessChild
+    recovery_process_test.go:74: parent subprocess helper
+--- SKIP: TestRecoveryProcessChild (0.00s)
+=== RUN   TestRecoveryProcessBoundaries
+=== RUN   TestRecoveryProcessBoundaries/REC35-P1
+    recovery_process_test.go:285: controlled fixture expiry via admin SQL
+=== RUN   TestRecoveryProcessBoundaries/REC35-P2
+    recovery_process_test.go:285: controlled fixture expiry via admin SQL
+=== RUN   TestRecoveryProcessBoundaries/REC35-P3
+    recovery_process_test.go:285: controlled fixture expiry via admin SQL
+=== RUN   TestRecoveryProcessBoundaries/REC35-P4
+    recovery_process_test.go:279: observed real 30-second database-clock lease expiry 2026-12-04T13:32:36Z
+=== RUN   TestRecoveryProcessBoundaries/REC35-P5
+--- PASS: TestRecoveryProcessBoundaries (38.27s)
+    --- PASS: TestRecoveryProcessBoundaries/REC35-P1 (1.70s)
+    --- PASS: TestRecoveryProcessBoundaries/REC35-P2 (1.68s)
+    --- PASS: TestRecoveryProcessBoundaries/REC35-P3 (1.63s)
+    --- PASS: TestRecoveryProcessBoundaries/REC35-P4 (31.61s)
+    --- PASS: TestRecoveryProcessBoundaries/REC35-P5 (1.66s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	39.751s

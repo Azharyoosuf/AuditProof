@@ -1,0 +1,10 @@
+{
+  "provenance": "Python stdlib JSON/framing/SHA256; OpenSSL Ed25519; public RFC8032 section7.1 TEST1 synthetic seed",
+  "vectors": {
+    "keyring": "d8250ca5b2abe45be5dbf3a0f29721f18778f3a7e9a5e84516c7633a4614a3b1",
+    "checkpoint1": "e5149cb611d21d251d06d2288f0bed664ab23ab8097c7c53d0f7d9787d6b7348",
+    "state1": "2f8d06c36538d32bcba3738c284bfa0d076ef516d4cd61da0081819bd58a702b",
+    "checkpoint2": "b10091d7fcd890555fa32edf15cb84d6ba350f4359bcd837131cb5d219314714",
+    "state2": "317d53fb6e9b93f3d1e1440925267eae0d575824ce24f4a7248ae650b1ecd2e7"
+  }
+}

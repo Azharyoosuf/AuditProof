@@ -1,0 +1,15 @@
+source_row,invoice_id,status,due_paise,applied_paise,variance_paise,flags
+1,I001,exact,10000,10000,0,
+2,I002,partial,10000,4000,6000,
+3,I003,exact,10000,10000,0,
+4,I004,overpaid,10000,12000,-2000,
+5,I005,unpaid,10000,0,10000,
+6,I006,exact,30,30,0,
+7,I007,ambiguous,,,,duplicate_invoice_key
+8,I007,ambiguous,,,,duplicate_invoice_key
+9,I008,unpaid,10000,0,10000,
+10,I009,unpaid,10000,0,10000,
+11,I010,exact,10000,10000,0,pre_invoice_payment
+12,I011,unpaid,10000,0,10000,
+13,I012,out_of_scope,,,,
+14,I013,unpaid,10000,0,10000,

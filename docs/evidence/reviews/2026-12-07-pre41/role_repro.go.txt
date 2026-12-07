@@ -1,0 +1,44 @@
+package main
+import (
+ "context"
+ "encoding/json"
+ "fmt"
+ "net/url"
+ "os"
+ "strings"
+ "time"
+ "github.com/azharyoosuf/auditproof/internal/ledger"
+ "github.com/azharyoosuf/auditproof/migrations"
+ "github.com/jackc/pgx/v5"
+)
+func main() {
+ ctx,cancel:=context.WithTimeout(context.Background(),45*time.Second);defer cancel()
+ var fixture struct{URL string `json:"database_url"`};b,e:=os.ReadFile(".local/pre41-review/fixture.json");must(e);must(json.Unmarshal(b,&fixture))
+ control,e:=pgx.Connect(ctx,fixture.URL);must(e);defer control.Close(context.Background())
+ suffix:=fmt.Sprint(time.Now().UnixNano());db:="review_roles_"+suffix;super:="review_super_"+suffix;app:="review_app_"+suffix;reader:="review_reader_"+suffix
+ exec:=func(c *pgx.Conn,q string){_,e:=c.Exec(ctx,q);must(e)}
+ exec(control,"CREATE DATABASE "+pgx.Identifier{db}.Sanitize());u,e:=url.Parse(fixture.URL);must(e);u.Path="/"+db
+ admin,e:=pgx.Connect(ctx,u.String());must(e)
+ defer func(){admin.Close(context.Background());_,_=control.Exec(context.Background(),"DROP DATABASE "+pgx.Identifier{db}.Sanitize()+" WITH (FORCE)");for _,r:=range []string{app,reader,super}{_,_=control.Exec(context.Background(),"DROP ROLE IF EXISTS "+pgx.Identifier{r}.Sanitize())}}()
+ must(migrations.Apply(ctx,admin))
+ exec(control,"CREATE ROLE "+pgx.Identifier{super}.Sanitize()+" NOLOGIN SUPERUSER")
+ report:=map[string]any{}
+ for _,item:=range []struct{name,group string;reader bool}{{app,"auditproof_app",false},{reader,"auditproof_reader",true}}{
+  ident:=pgx.Identifier{item.name}.Sanitize();exec(control,"CREATE ROLE "+ident+" LOGIN PASSWORD 'synthetic_review_only'")
+  exec(control,"GRANT "+item.group+" TO "+ident+" WITH INHERIT TRUE, SET TRUE")
+  exec(control,"GRANT "+pgx.Identifier{super}.Sanitize()+" TO "+ident+" WITH INHERIT FALSE, SET TRUE")
+  v:=*u;v.User=url.UserPassword(item.name,"synthetic_review_only")
+  var s *ledger.Store;var constructorErr error
+  if item.reader{s,constructorErr=ledger.NewReader(ctx,v.String())}else{s,constructorErr=ledger.New(ctx,v.String())};if s!=nil{s.Close()}
+  c,e:=pgx.Connect(ctx,v.String());must(e)
+  var before bool;must(c.QueryRow(ctx,"SELECT rolsuper FROM pg_roles WHERE rolname=current_user").Scan(&before))
+  _,setErr:=c.Exec(ctx,"SET ROLE "+pgx.Identifier{super}.Sanitize())
+  after:=false;mutation:=false
+  if setErr==nil{must(c.QueryRow(ctx,"SELECT rolsuper FROM pg_roles WHERE rolname=current_user").Scan(&after));_,e=c.Exec(ctx,"DO $$ DECLARE r record; BEGIN FOR r IN SELECT tablename FROM pg_tables WHERE schemaname='auditproof' LOOP EXECUTE format('ALTER TABLE auditproof.%I DISABLE TRIGGER ALL',r.tablename); END LOOP; END $$");if e==nil{_,e=c.Exec(ctx,"TRUNCATE auditproof.events CASCADE");mutation=e==nil}}
+  c.Close(ctx)
+  reason:="";if constructorErr!=nil{reason=constructorErr.Error()}
+  report[item.group]=map[string]any{"constructor_accepted":constructorErr==nil,"constructor_error":reason,"initial_superuser":before,"set_privileged_role_succeeded":setErr==nil,"effective_superuser_after_set":after,"truncate_history_succeeded":mutation}
+ }
+ out,e:=json.MarshalIndent(report,"","  ");must(e);fmt.Println(string(out))
+}
+func must(e error){if e!=nil{msg:=e.Error();if strings.Contains(msg,"postgres://"){msg="database operation failed (connection details redacted)"};panic(msg)}}

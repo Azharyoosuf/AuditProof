@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-01",
+  "scope": "Design fixture structure/Decimal arithmetic only; no financial-engine execution",
+  "invoice_rows": 14,
+  "payment_rows": 17,
+  "isolated_case_rows": 20,
+  "expected_due_paise": 100030,
+  "expected_applied_paise": 46030,
+  "expected_variance_paise": 54000,
+  "result": "PASS",
+  "sha256": {
+    "FINANCIAL_CASES.csv": "7a1cc2bcac501a0a27edb4456c468f0be8122c993115a1107c3a1d39c6c5625a",
+    "expected_invoices.csv": "383a277210d3d4da5ab86808e7b2164850d7419ee86d1ecdf8586c3cf88a53aa",
+    "expected_payments.csv": "c952cfbc9f43047f9bb400ed239f424652a3fbe9d0ca5b19e86b8e904d070167",
+    "invoices.csv": "36966c82d9e4eab01a345e62593459b49ac805a21f2915642204d24e7691945d",
+    "payments.csv": "4883d6a5e2935397aeadb0270bd9b5525921310355421191311dde8f95d79b16"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-02",
+  "units": "UTF-8 bytes and whitespace-delimited words, not model tokens",
+  "files": {
+    "AGENTS.md": {
+      "before_bytes": 8032,
+      "after_bytes": 4517,
+      "before_words": 1007,
+      "after_words": 526
+    },
+    ".agents/ROLE_PERMISSIONS.md": {
+      "before_bytes": 5831,
+      "after_bytes": 5415,
+      "before_words": 755,
+      "after_words": 675
+    },
+    ".agents/INTEGRATIONS.md": {
+      "before_bytes": 7288,
+      "after_bytes": 4925,
+      "before_words": 934,
+      "after_words": 647
+    },
+    "docs/PHASE_PLAN.md": {
+      "before_bytes": 18401,
+      "after_bytes": 6362,
+      "before_words": 2284,
+      "after_words": 756
+    },
+    "docs/BUILD_EVIDENCE.md": {
+      "before_bytes": 9087,
+      "after_bytes": 7843,
+      "before_words": 1002,
+      "after_words": 837
+    }
+  },
+  "roles": {
+    "count": 12,
+    "before_bytes": 16392,
+    "after_bytes": 8588
+  },
+  "routine_entry_bundle": {
+    "old_root_plus_four_required_docs_bytes": 41387,
+    "new_root_plus_state_bytes": 7688,
+    "limits": "Task-specific references still required; no measured cache-hit/token/latency/quota savings"
+  },
+  "project_state_bytes": 3171
+}

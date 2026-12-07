@@ -1,0 +1,50 @@
+[
+  {
+    "action": "iam:CreateRole",
+    "decision": "allowed",
+    "missing_context": [],
+    "organizations": {
+      "AllowedByOrganizations": true
+    }
+  },
+  {
+    "action": "iam:PutRolePolicy",
+    "decision": "allowed",
+    "missing_context": [],
+    "organizations": {
+      "AllowedByOrganizations": true
+    }
+  },
+  {
+    "action": "s3:CreateBucket",
+    "decision": "allowed",
+    "missing_context": [],
+    "organizations": {
+      "AllowedByOrganizations": true
+    }
+  },
+  {
+    "action": "kms:CreateKey",
+    "decision": "allowed",
+    "missing_context": [],
+    "organizations": {
+      "AllowedByOrganizations": true
+    }
+  },
+  {
+    "action": "cloudformation:CreateStack",
+    "decision": "allowed",
+    "missing_context": [],
+    "organizations": {
+      "AllowedByOrganizations": true
+    }
+  },
+  {
+    "action": "sts:AssumeRole",
+    "decision": "allowed",
+    "missing_context": [],
+    "organizations": {
+      "AllowedByOrganizations": true
+    }
+  }
+]

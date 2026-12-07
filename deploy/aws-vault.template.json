@@ -1,0 +1,937 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "REVIEW ONLY: customer-administered COMPLIANCE commitment vault. Owner chooses all retention inputs. No independent-custody or deployment claim. Standard AWS partition only.",
+  "Parameters": {
+    "BucketName": {
+      "Type": "String",
+      "MinLength": 3,
+      "MaxLength": 63,
+      "AllowedPattern": "^(?!xn--)(?!.*(?:-s3alias|--ol-s3|--x-s3|--table-s3)$)[a-z][a-z0-9-]{1,61}[a-z0-9]$",
+      "Description": "Owner-selected globally unique new general-purpose bucket, lowercase without dots."
+    },
+    "Prefix": {
+      "Type": "String",
+      "MinLength": 1,
+      "MaxLength": 128,
+      "AllowedPattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}(/[A-Za-z0-9][A-Za-z0-9_-]{0,63})*$",
+      "Description": "Owner-selected namespace; no leading/trailing slash, dot components or IAM wildcards."
+    },
+    "MinRetentionDays": {
+      "Type": "Number",
+      "MinValue": 1,
+      "MaxValue": 36500,
+      "Description": "OWNER REQUIRED; no default. Require MinRetentionDays <= DefaultRetentionDays <= MaxRetentionDays; validate parameters offline before change-set review."
+    },
+    "DefaultRetentionDays": {
+      "Type": "Number",
+      "MinValue": 1,
+      "MaxValue": 36500,
+      "Description": "OWNER REQUIRED; no default. Require MinRetentionDays <= DefaultRetentionDays <= MaxRetentionDays; validate parameters offline before change-set review."
+    },
+    "MaxRetentionDays": {
+      "Type": "Number",
+      "MinValue": 1,
+      "MaxValue": 36500,
+      "Description": "OWNER REQUIRED; no default. Require MinRetentionDays <= DefaultRetentionDays <= MaxRetentionDays; validate parameters offline before change-set review."
+    },
+    "PublisherRoleName": {
+      "Type": "String",
+      "MinLength": 1,
+      "MaxLength": 64,
+      "AllowedPattern": "^[A-Za-z0-9_+=,.@-]+$",
+      "Description": "Dedicated runtime role name; different from the other runtime and administrator roles."
+    },
+    "PublisherTrustedRoleARN": {
+      "Type": "String",
+      "AllowedPattern": "^arn:aws:iam::[0-9]{12}:role/[A-Za-z0-9_+=,.@/-]+$",
+      "Description": "Existing independently approved assuming IAM role; never account root, user, wildcard or signing API identity."
+    },
+    "PublisherExternalID": {
+      "Type": "String",
+      "MinLength": 2,
+      "MaxLength": 1224,
+      "AllowedPattern": "^[A-Za-z0-9_+=,.@:/-]+$",
+      "Description": "Explicit owner-coordinated external ID for this role trust; not a secret or authentication substitute."
+    },
+    "VerifierRoleName": {
+      "Type": "String",
+      "MinLength": 1,
+      "MaxLength": 64,
+      "AllowedPattern": "^[A-Za-z0-9_+=,.@-]+$",
+      "Description": "Dedicated runtime role name; different from the other runtime and administrator roles."
+    },
+    "VerifierTrustedRoleARN": {
+      "Type": "String",
+      "AllowedPattern": "^arn:aws:iam::[0-9]{12}:role/[A-Za-z0-9_+=,.@/-]+$",
+      "Description": "Existing independently approved assuming IAM role; never account root, user, wildcard or signing API identity."
+    },
+    "VerifierExternalID": {
+      "Type": "String",
+      "MinLength": 2,
+      "MaxLength": 1224,
+      "AllowedPattern": "^[A-Za-z0-9_+=,.@:/-]+$",
+      "Description": "Explicit owner-coordinated external ID for this role trust; not a secret or authentication substitute."
+    },
+    "VaultAdministratorRoleARN": {
+      "Type": "String",
+      "AllowedPattern": "^arn:aws:iam::[0-9]{12}:role/[A-Za-z0-9_+=,.@/-]+$",
+      "Description": "Existing separate customer vault administration/CloudFormation execution role in this account. Must be able to manage this key; not a runtime or API role."
+    }
+  },
+  "Rules": {
+    "DistinctRuntimeNames": {
+      "Assertions": [
+        {
+          "Assert": {
+            "Fn::Not": [
+              {
+                "Fn::Equals": [
+                  {
+                    "Ref": "PublisherRoleName"
+                  },
+                  {
+                    "Ref": "VerifierRoleName"
+                  }
+                ]
+              }
+            ]
+          },
+          "AssertDescription": "PublisherRoleName and VerifierRoleName must be distinct."
+        }
+      ]
+    },
+    "DistinctAssumingRoles": {
+      "Assertions": [
+        {
+          "Assert": {
+            "Fn::Not": [
+              {
+                "Fn::Equals": [
+                  {
+                    "Ref": "PublisherTrustedRoleARN"
+                  },
+                  {
+                    "Ref": "VerifierTrustedRoleARN"
+                  }
+                ]
+              }
+            ]
+          },
+          "AssertDescription": "PublisherTrustedRoleARN and VerifierTrustedRoleARN must be distinct."
+        }
+      ]
+    },
+    "PublisherSeparateAdministration": {
+      "Assertions": [
+        {
+          "Assert": {
+            "Fn::Not": [
+              {
+                "Fn::Equals": [
+                  {
+                    "Ref": "PublisherTrustedRoleARN"
+                  },
+                  {
+                    "Ref": "VaultAdministratorRoleARN"
+                  }
+                ]
+              }
+            ]
+          },
+          "AssertDescription": "PublisherTrustedRoleARN and VaultAdministratorRoleARN must be distinct."
+        }
+      ]
+    },
+    "VerifierSeparateAdministration": {
+      "Assertions": [
+        {
+          "Assert": {
+            "Fn::Not": [
+              {
+                "Fn::Equals": [
+                  {
+                    "Ref": "VerifierTrustedRoleARN"
+                  },
+                  {
+                    "Ref": "VaultAdministratorRoleARN"
+                  }
+                ]
+              }
+            ]
+          },
+          "AssertDescription": "VerifierTrustedRoleARN and VaultAdministratorRoleARN must be distinct."
+        }
+      ]
+    }
+  },
+  "Resources": {
+    "PublisherRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": {
+          "Ref": "PublisherRoleName"
+        },
+        "MaxSessionDuration": 3600,
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": {
+                  "Ref": "PublisherTrustedRoleARN"
+                }
+              },
+              "Action": "sts:AssumeRole",
+              "Condition": {
+                "StringEquals": {
+                  "sts:ExternalId": {
+                    "Ref": "PublisherExternalID"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "VerifierRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": {
+          "Ref": "VerifierRoleName"
+        },
+        "MaxSessionDuration": 3600,
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": {
+                  "Ref": "VerifierTrustedRoleARN"
+                }
+              },
+              "Action": "sts:AssumeRole",
+              "Condition": {
+                "StringEquals": {
+                  "sts:ExternalId": {
+                    "Ref": "VerifierExternalID"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "VaultKey": {
+      "Type": "AWS::KMS::Key",
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "Properties": {
+        "Description": "Auditproof public commitment vault encryption; not an Ed25519 signing key.",
+        "KeySpec": "SYMMETRIC_DEFAULT",
+        "KeyUsage": "ENCRYPT_DECRYPT",
+        "EnableKeyRotation": true,
+        "BypassPolicyLockoutSafetyCheck": false,
+        "KeyPolicy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "SeparateCustomerAdministration",
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": {
+                  "Ref": "VaultAdministratorRoleARN"
+                }
+              },
+              "Action": [
+                "kms:DescribeKey",
+                "kms:GetKeyPolicy",
+                "kms:PutKeyPolicy",
+                "kms:EnableKey",
+                "kms:DisableKey",
+                "kms:ScheduleKeyDeletion",
+                "kms:CancelKeyDeletion",
+                "kms:EnableKeyRotation",
+                "kms:DisableKeyRotation",
+                "kms:GetKeyRotationStatus",
+                "kms:ListResourceTags",
+                "kms:TagResource",
+                "kms:UntagResource"
+              ],
+              "Resource": "*"
+            },
+            {
+              "Sid": "RuntimeS3EnvelopeCryptographyOnly",
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": [
+                  {
+                    "Fn::GetAtt": [
+                      "PublisherRole",
+                      "Arn"
+                    ]
+                  },
+                  {
+                    "Fn::GetAtt": [
+                      "VerifierRole",
+                      "Arn"
+                    ]
+                  }
+                ]
+              },
+              "Action": [
+                "kms:GenerateDataKey",
+                "kms:Decrypt"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "StringEquals": {
+                  "kms:ViaService": {
+                    "Fn::Sub": "s3.${AWS::Region}.amazonaws.com"
+                  },
+                  "kms:CallerAccount": {
+                    "Ref": "AWS::AccountId"
+                  }
+                },
+                "StringLike": {
+                  "kms:EncryptionContext:aws:s3:arn": {
+                    "Fn::Sub": "arn:aws:s3:::${BucketName}/${Prefix}/v1/*"
+                  }
+                }
+              }
+            },
+            {
+              "Sid": "DenyRuntimeKeyAdministration",
+              "Effect": "Deny",
+              "Principal": {
+                "AWS": [
+                  {
+                    "Fn::GetAtt": [
+                      "PublisherRole",
+                      "Arn"
+                    ]
+                  },
+                  {
+                    "Fn::GetAtt": [
+                      "VerifierRole",
+                      "Arn"
+                    ]
+                  }
+                ]
+              },
+              "NotAction": [
+                "kms:GenerateDataKey",
+                "kms:Decrypt"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    "VaultBucket": {
+      "Type": "AWS::S3::Bucket",
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "Properties": {
+        "BucketName": {
+          "Ref": "BucketName"
+        },
+        "VersioningConfiguration": {
+          "Status": "Enabled"
+        },
+        "ObjectLockEnabled": true,
+        "ObjectLockConfiguration": {
+          "ObjectLockEnabled": "Enabled",
+          "Rule": {
+            "DefaultRetention": {
+              "Mode": "COMPLIANCE",
+              "Days": {
+                "Ref": "DefaultRetentionDays"
+              }
+            }
+          }
+        },
+        "OwnershipControls": {
+          "Rules": [
+            {
+              "ObjectOwnership": "BucketOwnerEnforced"
+            }
+          ]
+        },
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "IgnorePublicAcls": true,
+          "BlockPublicPolicy": true,
+          "RestrictPublicBuckets": true
+        },
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            {
+              "ServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "aws:kms",
+                "KMSMasterKeyID": {
+                  "Fn::GetAtt": [
+                    "VaultKey",
+                    "Arn"
+                  ]
+                }
+              },
+              "BucketKeyEnabled": false
+            }
+          ]
+        }
+      }
+    },
+    "PublisherPermissions": {
+      "Type": "AWS::IAM::Policy",
+      "Properties": {
+        "PolicyName": "auditproof-vault-publisher",
+        "Roles": [
+          {
+            "Ref": "PublisherRole"
+          }
+        ],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ReadBucketSafeguards",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetBucketVersioning",
+                "s3:GetBucketObjectLockConfiguration",
+                "s3:GetBucketPublicAccessBlock",
+                "s3:GetBucketOwnershipControls",
+                "s3:GetEncryptionConfiguration"
+              ],
+              "Resource": {
+                "Fn::GetAtt": [
+                  "VaultBucket",
+                  "Arn"
+                ]
+              }
+            },
+            {
+              "Sid": "ReadPinnedVersionsAndRetention",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObjectVersion",
+                "s3:GetObjectRetention"
+              ],
+              "Resource": {
+                "Fn::Sub": "arn:aws:s3:::${BucketName}/${Prefix}/v1/*"
+              }
+            },
+            {
+              "Sid": "S3ChecksumAndEnvelopeCryptography",
+              "Effect": "Allow",
+              "Action": [
+                "kms:GenerateDataKey",
+                "kms:Decrypt"
+              ],
+              "Resource": {
+                "Fn::GetAtt": [
+                  "VaultKey",
+                  "Arn"
+                ]
+              },
+              "Condition": {
+                "StringEquals": {
+                  "kms:ViaService": {
+                    "Fn::Sub": "s3.${AWS::Region}.amazonaws.com"
+                  },
+                  "kms:CallerAccount": {
+                    "Ref": "AWS::AccountId"
+                  }
+                },
+                "StringLike": {
+                  "kms:EncryptionContext:aws:s3:arn": {
+                    "Fn::Sub": "arn:aws:s3:::${BucketName}/${Prefix}/v1/*"
+                  }
+                }
+              }
+            },
+            {
+              "Sid": "RecoverCandidateVersionByHead",
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": {
+                "Fn::Sub": "arn:aws:s3:::${BucketName}/${Prefix}/v1/*"
+              }
+            },
+            {
+              "Sid": "ConditionalRetainedUpload",
+              "Effect": "Allow",
+              "Action": "s3:PutObject",
+              "Resource": {
+                "Fn::Sub": "arn:aws:s3:::${BucketName}/${Prefix}/v1/*"
+              },
+              "Condition": {
+                "StringEquals": {
+                  "s3:if-none-match": "*",
+                  "s3:x-amz-server-side-encryption": "aws:kms",
+                  "s3:x-amz-server-side-encryption-aws-kms-key-id": {
+                    "Fn::GetAtt": [
+                      "VaultKey",
+                      "Arn"
+                    ]
+                  },
+                  "s3:object-lock-mode": "COMPLIANCE"
+                },
+                "NumericGreaterThanEquals": {
+                  "s3:object-lock-remaining-retention-days": {
+                    "Ref": "MinRetentionDays"
+                  }
+                },
+                "NumericLessThanEquals": {
+                  "s3:object-lock-remaining-retention-days": {
+                    "Ref": "MaxRetentionDays"
+                  }
+                }
+              }
+            },
+            {
+              "Sid": "BoundedComplianceRetentionPermission",
+              "Effect": "Allow",
+              "Action": "s3:PutObjectRetention",
+              "Resource": {
+                "Fn::Sub": "arn:aws:s3:::${BucketName}/${Prefix}/v1/*"
+              },
+              "Condition": {
+                "StringEquals": {
+                  "s3:object-lock-mode": "COMPLIANCE"
+                },
+                "NumericGreaterThanEquals": {
+                  "s3:object-lock-remaining-retention-days": {
+                    "Ref": "MinRetentionDays"
+                  }
+                },
+                "NumericLessThanEquals": {
+                  "s3:object-lock-remaining-retention-days": {
+                    "Ref": "MaxRetentionDays"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "VerifierPermissions": {
+      "Type": "AWS::IAM::Policy",
+      "Properties": {
+        "PolicyName": "auditproof-vault-verifier",
+        "Roles": [
+          {
+            "Ref": "VerifierRole"
+          }
+        ],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "ReadBucketSafeguards",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetBucketVersioning",
+                "s3:GetBucketObjectLockConfiguration",
+                "s3:GetBucketPublicAccessBlock",
+                "s3:GetBucketOwnershipControls",
+                "s3:GetEncryptionConfiguration"
+              ],
+              "Resource": {
+                "Fn::GetAtt": [
+                  "VaultBucket",
+                  "Arn"
+                ]
+              }
+            },
+            {
+              "Sid": "ReadPinnedVersionsAndRetention",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObjectVersion",
+                "s3:GetObjectRetention"
+              ],
+              "Resource": {
+                "Fn::Sub": "arn:aws:s3:::${BucketName}/${Prefix}/v1/*"
+              }
+            },
+            {
+              "Sid": "S3ChecksumAndEnvelopeCryptography",
+              "Effect": "Allow",
+              "Action": [
+                "kms:GenerateDataKey",
+                "kms:Decrypt"
+              ],
+              "Resource": {
+                "Fn::GetAtt": [
+                  "VaultKey",
+                  "Arn"
+                ]
+              },
+              "Condition": {
+                "StringEquals": {
+                  "kms:ViaService": {
+                    "Fn::Sub": "s3.${AWS::Region}.amazonaws.com"
+                  },
+                  "kms:CallerAccount": {
+                    "Ref": "AWS::AccountId"
+                  }
+                },
+                "StringLike": {
+                  "kms:EncryptionContext:aws:s3:arn": {
+                    "Fn::Sub": "arn:aws:s3:::${BucketName}/${Prefix}/v1/*"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "VaultBucketPolicy": {
+      "Type": "AWS::S3::BucketPolicy",
+      "Properties": {
+        "Bucket": {
+          "Ref": "VaultBucket"
+        },
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "DenyInsecureTransport",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": "s3:*",
+              "Resource": [
+                {
+                  "Fn::GetAtt": [
+                    "VaultBucket",
+                    "Arn"
+                  ]
+                },
+                {
+                  "Fn::Sub": "arn:aws:s3:::${BucketName}/*"
+                }
+              ],
+              "Condition": {
+                "Bool": {
+                  "aws:SecureTransport": "false"
+                }
+              }
+            },
+            {
+              "Sid": "DenyRuntimeBucketAdministration",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": [
+                "s3:DeleteBucket",
+                "s3:PutBucketPolicy",
+                "s3:DeleteBucketPolicy",
+                "s3:PutBucketVersioning",
+                "s3:PutBucketObjectLockConfiguration",
+                "s3:PutEncryptionConfiguration",
+                "s3:PutBucketOwnershipControls",
+                "s3:PutBucketPublicAccessBlock",
+                "s3:PutLifecycleConfiguration",
+                "s3:PutReplicationConfiguration",
+                "s3:PutBucketAcl"
+              ],
+              "Resource": {
+                "Fn::GetAtt": [
+                  "VaultBucket",
+                  "Arn"
+                ]
+              },
+              "Condition": {
+                "ArnEquals": {
+                  "aws:PrincipalArn": [
+                    {
+                      "Fn::GetAtt": [
+                        "PublisherRole",
+                        "Arn"
+                      ]
+                    },
+                    {
+                      "Fn::GetAtt": [
+                        "VerifierRole",
+                        "Arn"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "DenyRuntimeObjectDestructionAndAuxiliaryMutation",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": [
+                "s3:DeleteObject",
+                "s3:DeleteObjectVersion",
+                "s3:BypassGovernanceRetention",
+                "s3:PutObjectAcl",
+                "s3:PutObjectVersionAcl",
+                "s3:PutObjectLegalHold",
+                "s3:PutObjectTagging",
+                "s3:PutObjectVersionTagging",
+                "s3:DeleteObjectTagging",
+                "s3:DeleteObjectVersionTagging"
+              ],
+              "Resource": {
+                "Fn::Sub": "arn:aws:s3:::${BucketName}/*"
+              },
+              "Condition": {
+                "ArnEquals": {
+                  "aws:PrincipalArn": [
+                    {
+                      "Fn::GetAtt": [
+                        "PublisherRole",
+                        "Arn"
+                      ]
+                    },
+                    {
+                      "Fn::GetAtt": [
+                        "VerifierRole",
+                        "Arn"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Sid": "DenyVerifierWrites",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": [
+                "s3:PutObject",
+                "s3:PutObjectRetention"
+              ],
+              "Resource": {
+                "Fn::Sub": "arn:aws:s3:::${BucketName}/*"
+              },
+              "Condition": {
+                "ArnEquals": {
+                  "aws:PrincipalArn": {
+                    "Fn::GetAtt": [
+                      "VerifierRole",
+                      "Arn"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "Sid": "RequireConditionalCreation",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": "s3:PutObject",
+              "Resource": {
+                "Fn::Sub": "arn:aws:s3:::${BucketName}/*"
+              },
+              "Condition": {
+                "StringNotEquals": {
+                  "s3:if-none-match": "*"
+                }
+              }
+            },
+            {
+              "Sid": "RequireKMS",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": "s3:PutObject",
+              "Resource": {
+                "Fn::Sub": "arn:aws:s3:::${BucketName}/*"
+              },
+              "Condition": {
+                "StringNotEquals": {
+                  "s3:x-amz-server-side-encryption": "aws:kms"
+                }
+              }
+            },
+            {
+              "Sid": "RequirePinnedKMSKey",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": "s3:PutObject",
+              "Resource": {
+                "Fn::Sub": "arn:aws:s3:::${BucketName}/*"
+              },
+              "Condition": {
+                "StringNotEquals": {
+                  "s3:x-amz-server-side-encryption-aws-kms-key-id": {
+                    "Fn::GetAtt": [
+                      "VaultKey",
+                      "Arn"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "Sid": "RequireCompliance",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": [
+                "s3:PutObject",
+                "s3:PutObjectRetention"
+              ],
+              "Resource": {
+                "Fn::Sub": "arn:aws:s3:::${BucketName}/*"
+              },
+              "Condition": {
+                "StringNotEquals": {
+                  "s3:object-lock-mode": "COMPLIANCE"
+                }
+              }
+            },
+            {
+              "Sid": "RequireExplicitRetentionDate",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": [
+                "s3:PutObject",
+                "s3:PutObjectRetention"
+              ],
+              "Resource": {
+                "Fn::Sub": "arn:aws:s3:::${BucketName}/*"
+              },
+              "Condition": {
+                "Null": {
+                  "s3:object-lock-retain-until-date": "true"
+                }
+              }
+            },
+            {
+              "Sid": "RequireBoundedRemainingDays",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": [
+                "s3:PutObject",
+                "s3:PutObjectRetention"
+              ],
+              "Resource": {
+                "Fn::Sub": "arn:aws:s3:::${BucketName}/*"
+              },
+              "Condition": {
+                "Null": {
+                  "s3:object-lock-remaining-retention-days": "true"
+                }
+              }
+            },
+            {
+              "Sid": "DenyRetentionBelowOwnerMinimum",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": [
+                "s3:PutObject",
+                "s3:PutObjectRetention"
+              ],
+              "Resource": {
+                "Fn::Sub": "arn:aws:s3:::${BucketName}/*"
+              },
+              "Condition": {
+                "NumericLessThan": {
+                  "s3:object-lock-remaining-retention-days": {
+                    "Ref": "MinRetentionDays"
+                  }
+                }
+              }
+            },
+            {
+              "Sid": "DenyRetentionAboveOwnerMaximum",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": [
+                "s3:PutObject",
+                "s3:PutObjectRetention"
+              ],
+              "Resource": {
+                "Fn::Sub": "arn:aws:s3:::${BucketName}/*"
+              },
+              "Condition": {
+                "NumericGreaterThan": {
+                  "s3:object-lock-remaining-retention-days": {
+                    "Ref": "MaxRetentionDays"
+                  }
+                }
+              }
+            },
+            {
+              "Sid": "DenyEventHoldOverride",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": [
+                "s3:PutObject",
+                "s3:PutObjectRetention"
+              ],
+              "Resource": {
+                "Fn::Sub": "arn:aws:s3:::${BucketName}/*"
+              },
+              "Condition": {
+                "StringEquals": {
+                  "s3:object-lock-event-hold": "ON"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "Bucket": {
+      "Value": {
+        "Ref": "VaultBucket"
+      }
+    },
+    "OwnerAccount": {
+      "Value": {
+        "Ref": "AWS::AccountId"
+      }
+    },
+    "Region": {
+      "Value": {
+        "Ref": "AWS::Region"
+      }
+    },
+    "Prefix": {
+      "Value": {
+        "Ref": "Prefix"
+      }
+    },
+    "KMSKeyARN": {
+      "Value": {
+        "Fn::GetAtt": [
+          "VaultKey",
+          "Arn"
+        ]
+      }
+    },
+    "PublisherRoleARN": {
+      "Value": {
+        "Fn::GetAtt": [
+          "PublisherRole",
+          "Arn"
+        ]
+      }
+    },
+    "VerifierRoleARN": {
+      "Value": {
+        "Fn::GetAtt": [
+          "VerifierRole",
+          "Arn"
+        ]
+      }
+    },
+    "CustodyStatus": {
+      "Value": "NOT_VALIDATED_REAL_AWS_ACCEPTANCE_REQUIRED"
+    }
+  }
+}

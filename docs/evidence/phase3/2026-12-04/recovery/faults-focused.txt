@@ -1,0 +1,39 @@
+=== RUN   TestRecoveryFaultF1CustodyOutages
+--- PASS: TestRecoveryFaultF1CustodyOutages (0.70s)
+=== RUN   TestRecoveryFaultF2SignerMissingAndIdleRenewal
+=== RUN   TestRecoveryFaultF2SignerMissingAndIdleRenewal/missing-public-result
+=== RUN   TestRecoveryFaultF2SignerMissingAndIdleRenewal/authentic-stale-to-fresh-idle
+--- PASS: TestRecoveryFaultF2SignerMissingAndIdleRenewal (1.08s)
+    --- PASS: TestRecoveryFaultF2SignerMissingAndIdleRenewal/missing-public-result (0.55s)
+    --- PASS: TestRecoveryFaultF2SignerMissingAndIdleRenewal/authentic-stale-to-fresh-idle (0.52s)
+=== RUN   TestRecoveryFaultF3PrivilegedHistoryDamage
+=== RUN   TestRecoveryFaultF3PrivilegedHistoryDamage/semantic-tamper
+2026/12/04 19:03:54 ERROR request failed error="stored audit chain is inconsistent: HASH_MISMATCH at index 0 (entry retained-first)"
+2026/12/04 19:03:54 ERROR request failed error="stored audit chain is inconsistent: HASH_MISMATCH at index 0 (entry retained-first)"
+=== RUN   TestRecoveryFaultF3PrivilegedHistoryDamage/self-consistent-rewrite
+=== RUN   TestRecoveryFaultF3PrivilegedHistoryDamage/head-truncation
+=== RUN   TestRecoveryFaultF3PrivilegedHistoryDamage/database-snapshot-rollback
+--- PASS: TestRecoveryFaultF3PrivilegedHistoryDamage (3.28s)
+    --- PASS: TestRecoveryFaultF3PrivilegedHistoryDamage/semantic-tamper (0.82s)
+    --- PASS: TestRecoveryFaultF3PrivilegedHistoryDamage/self-consistent-rewrite (0.83s)
+    --- PASS: TestRecoveryFaultF3PrivilegedHistoryDamage/head-truncation (0.85s)
+    --- PASS: TestRecoveryFaultF3PrivilegedHistoryDamage/database-snapshot-rollback (0.78s)
+=== RUN   TestRecoveryFaultF4ContextAndObservedPointer
+=== RUN   TestRecoveryFaultF4ContextAndObservedPointer/policy-context-and-reference-substitution
+=== RUN   TestRecoveryFaultF4ContextAndObservedPointer/policy-context-and-reference-substitution/tenant
+=== RUN   TestRecoveryFaultF4ContextAndObservedPointer/policy-context-and-reference-substitution/domain
+=== RUN   TestRecoveryFaultF4ContextAndObservedPointer/policy-context-and-reference-substitution/key
+=== RUN   TestRecoveryFaultF4ContextAndObservedPointer/policy-context-and-reference-substitution/revoked
+=== RUN   TestRecoveryFaultF4ContextAndObservedPointer/policy-context-and-reference-substitution/retention
+=== RUN   TestRecoveryFaultF4ContextAndObservedPointer/confirmed-rollback-fork-and-restart-limit
+    recovery_faults_test.go:568: confirmed process-local rollback/fork rejection observed; fresh verifier accepted authentic older pointer without independent latest floor; same-account synthetic custody does not establish independent administration
+--- PASS: TestRecoveryFaultF4ContextAndObservedPointer (1.33s)
+    --- PASS: TestRecoveryFaultF4ContextAndObservedPointer/policy-context-and-reference-substitution (0.58s)
+        --- PASS: TestRecoveryFaultF4ContextAndObservedPointer/policy-context-and-reference-substitution/tenant (0.02s)
+        --- PASS: TestRecoveryFaultF4ContextAndObservedPointer/policy-context-and-reference-substitution/domain (0.04s)
+        --- PASS: TestRecoveryFaultF4ContextAndObservedPointer/policy-context-and-reference-substitution/key (0.07s)
+        --- PASS: TestRecoveryFaultF4ContextAndObservedPointer/policy-context-and-reference-substitution/revoked (0.03s)
+        --- PASS: TestRecoveryFaultF4ContextAndObservedPointer/policy-context-and-reference-substitution/retention (0.05s)
+    --- PASS: TestRecoveryFaultF4ContextAndObservedPointer/confirmed-rollback-fork-and-restart-limit (0.75s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	7.844s

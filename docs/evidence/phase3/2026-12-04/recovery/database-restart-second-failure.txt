@@ -1,0 +1,7 @@
+=== RUN   TestPublicationDatabaseRestart
+2026/12/04 19:04:47 ERROR request failed error="begin append: conn closed"
+    recovery_restart_test.go:93: resume committed pending work invalid publication input
+--- FAIL: TestPublicationDatabaseRestart (1.26s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	1.720s
+FAIL

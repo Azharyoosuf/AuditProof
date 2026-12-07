@@ -1,0 +1,240 @@
+[
+  {
+    "time_utc": "2026-12-03T07:45:00.460009+00:00",
+    "service": "iam",
+    "operation": "create-role",
+    "exit_code": 254,
+    "aws_error_code": "MalformedPolicyDocument"
+  },
+  {
+    "time_utc": "2026-12-03T07:46:09.319397+00:00",
+    "service": "iam",
+    "operation": "create-role",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:46:10.513934+00:00",
+    "service": "iam",
+    "operation": "put-role-policy",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:46:11.690926+00:00",
+    "service": "iam",
+    "operation": "list-attached-role-policies",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:46:12.916528+00:00",
+    "service": "iam",
+    "operation": "list-role-policies",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:46:14.195929+00:00",
+    "service": "iam",
+    "operation": "create-role",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:46:15.474263+00:00",
+    "service": "iam",
+    "operation": "put-role-policy",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:46:16.693010+00:00",
+    "service": "iam",
+    "operation": "list-attached-role-policies",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:46:17.845699+00:00",
+    "service": "iam",
+    "operation": "list-role-policies",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:46:49.983173+00:00",
+    "service": "cloudformation",
+    "operation": "create-change-set",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:48:07.246324+00:00",
+    "service": "cloudformation",
+    "operation": "describe-change-set",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:48:33.201808+00:00",
+    "service": "cloudformation",
+    "operation": "describe-change-set",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:48:35.359734+00:00",
+    "service": "cloudformation",
+    "operation": "execute-change-set",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:49:27.876129+00:00",
+    "service": "cloudformation",
+    "operation": "describe-stacks",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:50:03.573487+00:00",
+    "service": "cloudformation",
+    "operation": "describe-stacks",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:51:06.776188+00:00",
+    "service": "iam",
+    "operation": "get-role",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:51:08.027960+00:00",
+    "service": "iam",
+    "operation": "list-attached-role-policies",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:51:09.262360+00:00",
+    "service": "iam",
+    "operation": "list-role-policies",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:51:10.592897+00:00",
+    "service": "iam",
+    "operation": "get-role-policy",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:51:11.844967+00:00",
+    "service": "iam",
+    "operation": "get-role",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:51:13.580864+00:00",
+    "service": "iam",
+    "operation": "list-attached-role-policies",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:51:14.894501+00:00",
+    "service": "iam",
+    "operation": "list-role-policies",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:51:17.233090+00:00",
+    "service": "iam",
+    "operation": "get-role-policy",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:51:18.479904+00:00",
+    "service": "iam",
+    "operation": "get-role",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:51:23.133794+00:00",
+    "service": "iam",
+    "operation": "list-attached-role-policies",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:51:24.276233+00:00",
+    "service": "iam",
+    "operation": "list-role-policies",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:51:25.547308+00:00",
+    "service": "iam",
+    "operation": "get-role-policy",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:51:26.913666+00:00",
+    "service": "iam",
+    "operation": "get-role",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:51:28.093058+00:00",
+    "service": "iam",
+    "operation": "list-attached-role-policies",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:51:29.203030+00:00",
+    "service": "iam",
+    "operation": "list-role-policies",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:51:30.456040+00:00",
+    "service": "iam",
+    "operation": "get-role-policy",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:56:56.461045+00:00",
+    "service": "s3api",
+    "operation": "get-bucket-policy",
+    "exit_code": 255,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:57:25.474617+00:00",
+    "service": "s3api",
+    "operation": "get-bucket-policy",
+    "exit_code": 0,
+    "aws_error_code": null
+  },
+  {
+    "time_utc": "2026-12-03T07:57:26.671452+00:00",
+    "service": "iam",
+    "operation": "simulate-principal-policy",
+    "exit_code": 0,
+    "aws_error_code": null
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "command": "go test -p 1 -race -count=1 -run ^TestPublicationDatabaseRestart$ -v ./internal/integration",
+  "exit_code": 0,
+  "fixture": "approved PostgreSQL 18 cached image; same named volume/localhost port",
+  "failure_injection": "docker kill --signal KILL; observed down request; docker start; pg_isready",
+  "aws_operations": false
+}

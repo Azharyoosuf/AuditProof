@@ -1,0 +1,1 @@
+Observed initial offline check: TestAppendBackpressureIsRetryableAndSanitized failed with status400, checked-calls0 and invalid_event because the synthetic request omitted required application/json Content-Type. Root fixed that test request header. Final race-3.txt contains passing HTTP regression; this was a test-fixture failure, not a production-code change.

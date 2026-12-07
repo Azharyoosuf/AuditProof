@@ -1,0 +1,7 @@
+package main
+import (
+ "fmt"
+ "math"
+ proof "github.com/azharyoosuf/auditproof"
+)
+func main() { fmt.Println("entered exported verifier with math.MaxInt"); fmt.Println(proof.VerifyInclusionProofAt("invalid", "invalid", nil, 0, math.MaxInt)) }

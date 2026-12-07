@@ -1,6 +1,8 @@
 # Two-to-three-day planning track
 
-Status: proposal for owner discussion, 2026-11-30. Application implementation, dependency installation and service startup remain paused. Planning agents may inspect/research and return findings; they may not continue prior implementation. Local commits are permitted, pushes remain owner-only; no local commit is created by this planning document.
+Status: 2026-11-30. Owner approved the annual customer-hosted licensing direction and the ordered method in [LAYERED_BUILD_PLAN.md](LAYERED_BUILD_PLAN.md); detailed contracts remain for review. Application implementation, dependency installation and service startup remain paused. Planning agents may inspect/research and return findings; they may not continue prior implementation. Local commits are permitted, pushes remain owner-only; no local commit is created by this planning document.
+
+Subsequent owner-finalized direction is in [DECISIONS_AND_OPEN_ITEMS.md](DECISIONS_AND_OPEN_ITEMS.md): continuous history, calendar weeks, consecutive 30-day periods, Jan–Dec annual reporting and per-head protected vault commitments. Use its bounded open-item register instead of interpreting every historical proposal below as undecided. Product direction is approved; specific custody/acknowledgement/report/entitlement settings remain unresolved. Current work is still planning.
 
 ## Product direction
 
@@ -27,7 +29,7 @@ Reliable integrations should document transactional outbox capture, stable event
 
 ## Role catalog, not a continuously running workforce
 
-Five custom roles currently exist. The expanded catalog below is proposed; extra role files are not silently created by this plan. Use a small active team within the environment's concurrency cap.
+Twelve role definitions now exist in .codex/agents, including the independent cross-component QA reviewer in addition to the catalog below. These are planning/development support instructions, not permission to run every role or resume application code. Architecture and acceptance decisions remain proposals for owner review. Use a small active team within the concurrency cap.
 
 | Role | Responsibility | Scope/permission contract |
 | --- | --- | --- |
@@ -54,7 +56,7 @@ Write a task contract before each lane: objective, owned files, API contract, te
 - Keep: reusable primitives, PostgreSQL 18 target, API/dashboard/offline verifier, independent checkpoint design, meaningful tests, project instructions/skills and truthful evidence.
 - Add to the plan: first use case, appsec ownership, source-capture contract, external checkpoint custody, correction semantics, performance budget and recovery acceptance tests.
 - Defer: hosted billing/signup, SSO platform, multiple DBs, Kubernetes, multi-region consensus, many SDKs/framework plugins, extensive analytics and marketplace publication. A narrow MCP adapter stays optional after core checks.
-- Remove from future instructions/claims: stale implementation permission, “without approval gates” wording conflicting with owner's planning requirement, unrelated GrantSupport/Gemini restrictions, presentation deliverables, newly released-major upgrades by default, fabricated performance and “DB administrators cannot change anything.”
+- Remove from future claims/scope: unrelated GrantSupport/Gemini restrictions, presentation deliverables, newly released-major upgrades by default, fabricated performance and “DB administrators cannot change anything.” Stale implementation authorization and conflicting approval-gate wording have now been corrected in AGENTS.md and role instructions.
 - Preserve unfinished source for inspection until the owner chooses a recovery strategy. Do not delete or commit all draft code merely to make the tree look clean. Current broken integration is not an accepted baseline.
 
 ## Development MCP/plugin needs

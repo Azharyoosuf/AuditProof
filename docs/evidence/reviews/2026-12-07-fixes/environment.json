@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Kolkata",
+  "base": "6e08b559e4ad9857554a11f53845401287b8b191",
+  "go": "1.26.0 darwin/arm64 cached",
+  "postgres": "18.6 Debian cached postgres:18",
+  "node": "v26.13.1",
+  "browser": "Chrome/158.0.8127.108 installed, CDPpipe, private temporary profile",
+  "services": "approved one isolated PostgreSQL fixture + temporary local HTTP/TLS servers; removed/closed",
+  "external_cloud_calls": false,
+  "downloads_global_installs": false,
+  "commits_pushes": false,
+  "model_effort_token_measurements": "not observed/not claimed"
+}

@@ -1,0 +1,21 @@
+{
+  "check": "postgres-integration-go126",
+  "image_id": "sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280",
+  "status": "pass",
+  "postgres_version": "postgres (PostgreSQL) 18.6 (Debian 18.6-1.pgdg13+2)",
+  "exit_code": 0,
+  "elapsed_seconds": 6.16,
+  "command": [
+    "go1.26.0",
+    "test",
+    "-race",
+    "-count=1",
+    "-v",
+    "-run",
+    "^TestPostgresIntegration$",
+    "./internal/ledger"
+  ],
+  "log": "postgres-integration.txt",
+  "fixture_removed": true,
+  "preexisting_container_ids_preserved": true
+}

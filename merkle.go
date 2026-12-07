@@ -220,7 +220,7 @@ func inclusionProofFromDigests(digests []string, targetIndex int) ([]ProofStep, 
 
 func largestPowerOf2LessThan(n int) int {
 	k := 1
-	for k<<1 < n {
+	for k <= (n-1)/2 {
 		k <<= 1
 	}
 	return k

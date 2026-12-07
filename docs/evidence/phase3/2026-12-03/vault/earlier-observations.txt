@@ -1,0 +1,6 @@
+Retained failure/observation summaries (conversation/tool observations; original full stdout not saved):
+1. Adapter agent initially lacked cached pgx in task module cache; hydrated from existing file-only shared module download cache, then focused checks passed.
+2. Root initial un-escalated Go vault test compiled but httptest listener panicked: bind localhost operation not permitted. Owner had approved temporary HTTP/TLS fixtures; escalated rerun passed. Adapter agent independently reported the same sandbox restriction and successful authorized rerun.
+3. Root go mod tidy with GOPROXY=off failed because testify v1.11.1 dependency-test modules were absent. File-only existing download cache hydration of testify/go-spew/yaml/difflib succeeded; no global installation. The official AWS pinned modules had earlier been downloaded to a temporary task cache with sum.golang.org checksum verification.
+4. First complete local checks all passed. Independent reviewer then found redundant bytes.Clone before the artifact length guard; removed it so Prepare validates size before snapshot. First-check logs retained in attempt1; final checks rerun for changed source.
+No actual AWS IAM/Object Lock enforcement, credentials, profiles or resources were exercised. No database fixture started; DB parent tests explicitly skip.

@@ -1,0 +1,40 @@
+# Phase3.5 integrated failure/recovery contract
+
+2026-12-04. Owner authorized3.5 and separately approved one cached PostgreSQL18 container with its own temporary volume, temporary localhost HTTP/TLS servers, deliberate kill/restart of only these test processes/container, and final removal of the fixture/volume. No downloads/global installs, unrelated databases/containers, AWS writes/cloud changes, real customer data/keys, commits or pushes. Root manages fixture lifecycle; test/review agents do not start or restart services.
+
+## Plan: verified foundations and gaps
+
+Already observed3.4: realPG role/capability isolation, cross-process claim contention, leases/fences/release/idle recovery/accounting, injected callback/SQL failures, frozen artifacts, protected journal CAS, HTTP freshness/history/tenant/CSRF, and retained/offline export. Existing trust/receipt tests cover authentic forks, stale/future checkpoints, rotation/revocation and historical recovery. Do not duplicate all of these tests or call them proof of killed-process/storage recovery.
+
+Missing3.5 demonstrations: actual killed worker at durable handoff boundaries; process replacement and real lease-expiry observation; PostgreSQL container crash/restart with persistent isolated data; custody/signer outages and recovery through API/worker together; observed trust rollback/fork/truncation/key-context rejection in the integrated path. Root uses the existing PostgreSQL/signer/manifest/worker code, changes production only when a new meaningful regression identifies a defect. Root cryptographic formats/schema1–4/module versions remain unchanged unless a separately documented correctness fix is necessary.
+
+## Execute: bounded independent lanes
+
+- Recovery-process lane owns only internal/integration/recovery_support_test.go and recovery_process_test.go. Provide reusable isolated fixture and TEST-ONLY durable file custody (not a runtime adapter or WORM), realPG app/reader/publisher roles, signer public result journal and protected accepted journal. Child worker reads no signing key; parent creates only synthetic signing material. SIGKILL children after bounded ready signals, then reconcile exact frozen bytes/references with a fresh process. No unbounded waits; clean child processes/databases/roles/files.
+- Integrated-fault lane owns only internal/integration/recovery_faults_test.go and uses the shared fixture after interface freeze. Tests custody/signer availability, authentic stale-to-fresh idle renewal, real history tamper/rollback and key/policy context, honest API refusal/status/export and restoration. No direct runtime-source edits; report defects to root.
+- Root owns this contract, fixture/container restart coordination, any production fixes and their tests, full gates, evidence and final integration. Independent reviewer reads plans/source/results without editing or executing services/cloud/DB calls. One writer per file; no recursive agents.
+
+Shared fixture API for test lanes: newRecoveryFixture(t), newRecoveryFixtureAt(t,issued time.Time) -> *recoveryFixture with Ctx, Tenant, Root, Admin, App, Reader, Publisher, Journal, Source, Custody, Policy, Provider, Server, Private(synthetic parent-only), Until, GenesisStateSHA, AdminURL/private login URLs. Methods Append(t,id), Sign(t,event), Worker(owner), Counts(t)(events,pending,completions int64), Reconnect(t). Custody stores exact bytes/version metadata durably under fixture directory, supports test-only availability switch and write counts; public methods Publish/Verify implement existing interfaces. Each fixture has a unique database/logins and cleanup reconnects through a fresh control connection, so it survives the approved DB restart. A same-account/host test does not establish independently administered custody.
+
+## Tests and expected outcomes
+
+| Case | Failure and acceptance |
+| --- | --- |
+| REC35-P1 | Kill worker before first upload: committed event/task remain pending; replacement claims after expiry and publishes once. |
+| REC35-P2 | Kill after a durable synthetic custody write but before acknowledgment/readback: retained bytes persist, accepted pointer/SQL remain old; replacement reuses frozen artifact identity/version refs and completes without divergent receipts or duplicate decrement. |
+| REC35-P3 | Kill after readback/before accepted CAS: original artifact bytes reused; no false completion or pointer promotion. |
+| REC35-P4 | Kill after protected CAS/before SQL acknowledgment: pointer survives, pending remains; fresh process reconciles exact refs and decrements once. Observe actual database-clock lease expiry for at least one case; other cases may fast-forward only fixture lease expiry with admin SQL and must label that mechanism explicitly. |
+| REC35-P5 | Kill after SQL commit/before client response: event/completion/accounting remain committed; retry reports pending/no new source rather than generating conflicting or duplicate evidence. |
+| REC35-D1 | Root kills/restarts only the dedicated PG container with fsync/synchronous_commit/full_page_writes declared and volume preserved. Committed events/tasks/signer public result survive; unavailable operations fail closed; fresh pools/processes recover and publish original head. Not a host power-loss or backup/restore proof. |
+| REC35-F1 | Custody read/write outage: no new accepted trust/SQL completion; API append/export refuse required unavailable trust, status never claims verification valid; recovery drains original pending work and preserves receipts. |
+| REC35-F2 | Missing signer result: no signing fallback, pending preserved, owned lease released; restored frozen result completes. Stale accepted state blocks writes/export; authentic idle renewal restores freshness without changing event count. |
+| REC35-F3 | Privileged fixture-only tamper/self-consistent rewrite/truncation/DB rollback below retained state: API and worker reject before new accepted history/publication; restore exact captured fixture state only and verify healthy behavior. Never present privileged tamper injection as allowed production mutation. |
+| REC35-F4 | Policy/key/tenant/ref substitution and observed pointer rollback/fork: no false live/retained status, unauthorized append or export. Process-local floors require successful confirmation. A restarted verifier without independently protected latest floor cannot prove latest state: demonstrate/document that assumption, do not invent protection from genesis alone. |
+
+Use a bounded oracle comparing event IDs/content/sequence/head, signed state/checkpoint/receipt SHA, artifact versions, pending/completion counts and accepted pointer before/after each boundary. No success solely from exit0/HTTP200. Child stdout/markers exclude passwords/private keys; credential config private0600 within0700fixture. No real AWS credentials enter test subprocesses.
+
+## Verify / stop condition
+
+Focused tests first; preserve failures, fix and retest. Root executes the controlled DB-restart harness separately with explicit environment handshake (never arbitrary shell commands supplied to product code). Then full gofmt/vet/race-p1/build/module/Node/tooling/template gates against the current source, applicable realPG tests and read-only independent review. Standalone helper skips and restart-only tests without their explicit harness are reported, not fabricated as a full-suite pass. Remove only owned container/volume after final tests/retests and verify unrelated containers preserved.
+
+3.5 acceptance covers these bounded same-account/process/local-storage scenarios only. Integration file custody is synthetic and cannot prove AWS retention; prior AWS adapter evidence remains separate. No real publisher-executable/AWS/deployed signer mount/browser/load/complete backup restoration or independent custody claim. Deferred3.3security cases and R5/R6/phase6/release gates remain open; a process/container kill is not a host power-loss/storage-controller durability guarantee. Maintain Codex Evidence Pack with ownership, source, actual commands/results/skips, recovery assumptions and cleanup.

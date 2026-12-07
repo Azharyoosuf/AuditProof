@@ -1,0 +1,14 @@
+=== RUN   TestPostgresIntegration
+=== RUN   TestPostgresIntegration/concurrent_process_safe_append
+=== RUN   TestPostgresIntegration/idempotent_retry_and_conflicting_payload
+=== RUN   TestPostgresIntegration/tenant_scope_and_pagination
+=== RUN   TestPostgresIntegration/database_credentials_cannot_mutate_history
+=== RUN   TestPostgresIntegration/tampered_existing_chain_blocks_append
+--- PASS: TestPostgresIntegration (0.15s)
+    --- PASS: TestPostgresIntegration/concurrent_process_safe_append (0.07s)
+    --- PASS: TestPostgresIntegration/idempotent_retry_and_conflicting_payload (0.00s)
+    --- PASS: TestPostgresIntegration/tenant_scope_and_pagination (0.00s)
+    --- PASS: TestPostgresIntegration/database_credentials_cannot_mutate_history (0.00s)
+    --- PASS: TestPostgresIntegration/tampered_existing_chain_blocks_append (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/ledger	1.630s

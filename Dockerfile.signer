@@ -1,0 +1,21 @@
+# Dedicated operator signer image; no API executable or HTTP listener.
+# Same supported Go series as the existing project; no automatic major upgrade.
+FROM golang:1.26-bookworm AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY *.go ./
+COPY cmd/auditproof-signer/*.go ./cmd/auditproof-signer/
+COPY internal/ledger/*.go ./internal/ledger/
+COPY internal/finance/*.go ./internal/finance/
+COPY internal/receipts/*.go ./internal/receipts/
+COPY internal/truststate/*.go ./internal/truststate/
+COPY internal/signer/*.go ./internal/signer/
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /auditproof-signer ./cmd/auditproof-signer
+RUN mkdir -p /runtime/journal /runtime/policy /runtime/keys && chmod 0700 /runtime/journal /runtime/keys
+
+FROM gcr.io/distroless/static-debian12:nonroot
+COPY --from=build /auditproof-signer /auditproof-signer
+COPY --from=build --chown=10001:10001 /runtime /state
+USER 10001:10001
+ENTRYPOINT ["/auditproof-signer"]

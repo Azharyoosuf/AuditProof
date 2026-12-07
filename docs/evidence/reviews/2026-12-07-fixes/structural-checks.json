@@ -1,0 +1,14 @@
+{
+  "checked_documents": [
+    "AGENTS.md",
+    "docs/PROJECT_STATE.md",
+    "docs/BUILD_EVIDENCE.md",
+    "docs/verification/bug-regressions.md",
+    "docs/evidence/reviews/2026-12-07-fixes/README.md",
+    "docs/evidence/reviews/2026-12-07-pre41/README.md"
+  ],
+  "missing_local_links": [],
+  "format_clean": true,
+  "final_checks_all_exit0": true,
+  "fixture_removed": true
+}

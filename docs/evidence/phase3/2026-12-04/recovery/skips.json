@@ -1,0 +1,11 @@
+{
+  "full_suite_skips": [
+    "--- SKIP: TestSignerCommandWorker (0.00s)",
+    "--- SKIP: TestRecoveryProcessChild (0.00s)",
+    "--- SKIP: TestPublicationDatabaseRestart (0.00s)",
+    "--- SKIP: TestAppendProcessWorker (0.00s)",
+    "--- SKIP: TestPublicationQueueChild (0.00s)"
+  ],
+  "restart_test": "explicit separate coordinator run; intentionally skipped in uncoordinated suite",
+  "child_helpers": "parent tests executed actual subprocesses"
+}

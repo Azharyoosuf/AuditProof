@@ -1,0 +1,36 @@
+=== RUN   TestRecoveryFaultF1CustodyOutages
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+--- FAIL: TestRecoveryFaultF1CustodyOutages (0.00s)
+=== RUN   TestRecoveryFaultF2SignerMissingAndIdleRenewal
+=== RUN   TestRecoveryFaultF2SignerMissingAndIdleRenewal/missing-public-result
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+=== RUN   TestRecoveryFaultF2SignerMissingAndIdleRenewal/authentic-stale-to-fresh-idle
+    recovery_faults_test.go:235: connect approved disposable PostgreSQL fixture
+--- FAIL: TestRecoveryFaultF2SignerMissingAndIdleRenewal (0.00s)
+    --- FAIL: TestRecoveryFaultF2SignerMissingAndIdleRenewal/missing-public-result (0.00s)
+    --- FAIL: TestRecoveryFaultF2SignerMissingAndIdleRenewal/authentic-stale-to-fresh-idle (0.00s)
+=== RUN   TestRecoveryFaultF3PrivilegedHistoryDamage
+=== RUN   TestRecoveryFaultF3PrivilegedHistoryDamage/semantic-tamper
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+=== RUN   TestRecoveryFaultF3PrivilegedHistoryDamage/self-consistent-rewrite
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+=== RUN   TestRecoveryFaultF3PrivilegedHistoryDamage/head-truncation
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+=== RUN   TestRecoveryFaultF3PrivilegedHistoryDamage/database-snapshot-rollback
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+--- FAIL: TestRecoveryFaultF3PrivilegedHistoryDamage (0.00s)
+    --- FAIL: TestRecoveryFaultF3PrivilegedHistoryDamage/semantic-tamper (0.00s)
+    --- FAIL: TestRecoveryFaultF3PrivilegedHistoryDamage/self-consistent-rewrite (0.00s)
+    --- FAIL: TestRecoveryFaultF3PrivilegedHistoryDamage/head-truncation (0.00s)
+    --- FAIL: TestRecoveryFaultF3PrivilegedHistoryDamage/database-snapshot-rollback (0.00s)
+=== RUN   TestRecoveryFaultF4ContextAndObservedPointer
+=== RUN   TestRecoveryFaultF4ContextAndObservedPointer/policy-context-and-reference-substitution
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+=== RUN   TestRecoveryFaultF4ContextAndObservedPointer/confirmed-rollback-fork-and-restart-limit
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+--- FAIL: TestRecoveryFaultF4ContextAndObservedPointer (0.00s)
+    --- FAIL: TestRecoveryFaultF4ContextAndObservedPointer/policy-context-and-reference-substitution (0.00s)
+    --- FAIL: TestRecoveryFaultF4ContextAndObservedPointer/confirmed-rollback-fork-and-restart-limit (0.00s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	0.469s
+FAIL

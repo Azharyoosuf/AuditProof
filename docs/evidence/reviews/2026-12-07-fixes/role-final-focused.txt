@@ -1,0 +1,46 @@
+=== RUN   TestPostgresRoleReachabilityGuards
+=== RUN   TestPostgresRoleReachabilityGuards/current_SUPERUSER
+=== RUN   TestPostgresRoleReachabilityGuards/current_CREATEROLE
+=== RUN   TestPostgresRoleReachabilityGuards/current_CREATEDB
+=== RUN   TestPostgresRoleReachabilityGuards/current_REPLICATION
+=== RUN   TestPostgresRoleReachabilityGuards/current_BYPASSRLS
+=== RUN   TestPostgresRoleReachabilityGuards/SUPERUSER_direct
+=== RUN   TestPostgresRoleReachabilityGuards/CREATEROLE_direct
+=== RUN   TestPostgresRoleReachabilityGuards/CREATEDB_direct
+=== RUN   TestPostgresRoleReachabilityGuards/REPLICATION_direct
+=== RUN   TestPostgresRoleReachabilityGuards/BYPASSRLS_direct
+=== RUN   TestPostgresRoleReachabilityGuards/table_update_direct
+=== RUN   TestPostgresRoleReachabilityGuards/column_update_direct
+=== RUN   TestPostgresRoleReachabilityGuards/SUPERUSER_transitive
+=== RUN   TestPostgresRoleReachabilityGuards/CREATEROLE_transitive
+=== RUN   TestPostgresRoleReachabilityGuards/CREATEDB_transitive
+=== RUN   TestPostgresRoleReachabilityGuards/REPLICATION_transitive
+=== RUN   TestPostgresRoleReachabilityGuards/BYPASSRLS_transitive
+=== RUN   TestPostgresRoleReachabilityGuards/table_update_transitive
+=== RUN   TestPostgresRoleReachabilityGuards/column_update_transitive
+=== RUN   TestPostgresRoleReachabilityGuards/inherited_administrative_capability
+=== RUN   TestPostgresRoleReachabilityGuards/set_only_signer_write_function
+--- PASS: TestPostgresRoleReachabilityGuards (0.46s)
+    --- PASS: TestPostgresRoleReachabilityGuards/current_SUPERUSER (0.02s)
+    --- PASS: TestPostgresRoleReachabilityGuards/current_CREATEROLE (0.02s)
+    --- PASS: TestPostgresRoleReachabilityGuards/current_CREATEDB (0.02s)
+    --- PASS: TestPostgresRoleReachabilityGuards/current_REPLICATION (0.02s)
+    --- PASS: TestPostgresRoleReachabilityGuards/current_BYPASSRLS (0.02s)
+    --- PASS: TestPostgresRoleReachabilityGuards/SUPERUSER_direct (0.02s)
+    --- PASS: TestPostgresRoleReachabilityGuards/CREATEROLE_direct (0.02s)
+    --- PASS: TestPostgresRoleReachabilityGuards/CREATEDB_direct (0.02s)
+    --- PASS: TestPostgresRoleReachabilityGuards/REPLICATION_direct (0.02s)
+    --- PASS: TestPostgresRoleReachabilityGuards/BYPASSRLS_direct (0.02s)
+    --- PASS: TestPostgresRoleReachabilityGuards/table_update_direct (0.02s)
+    --- PASS: TestPostgresRoleReachabilityGuards/column_update_direct (0.02s)
+    --- PASS: TestPostgresRoleReachabilityGuards/SUPERUSER_transitive (0.02s)
+    --- PASS: TestPostgresRoleReachabilityGuards/CREATEROLE_transitive (0.02s)
+    --- PASS: TestPostgresRoleReachabilityGuards/CREATEDB_transitive (0.02s)
+    --- PASS: TestPostgresRoleReachabilityGuards/REPLICATION_transitive (0.02s)
+    --- PASS: TestPostgresRoleReachabilityGuards/BYPASSRLS_transitive (0.02s)
+    --- PASS: TestPostgresRoleReachabilityGuards/table_update_transitive (0.02s)
+    --- PASS: TestPostgresRoleReachabilityGuards/column_update_transitive (0.02s)
+    --- PASS: TestPostgresRoleReachabilityGuards/inherited_administrative_capability (0.01s)
+    --- PASS: TestPostgresRoleReachabilityGuards/set_only_signer_write_function (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/ledger	0.841s

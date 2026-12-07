@@ -1,0 +1,9 @@
+file://[WORKSPACE]/.local/pre41-fixes/browser.mjs:41
+ const evaluated=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true},session);if(evaluated.exceptionDetails)throw new Error(JSON.stringify(evaluated.exceptionDetails));
+                                                                                                                                              ^
+
+Error: {"exceptionId":2,"text":"Uncaught (in promise) Error: browser wait: login+recent101","lineNumber":2,"columnNumber":113,"scriptId":"3","stackTrace":{"callFrames":[{"functionName":"wait","scriptId":"3","url":"","lineNumber":1,"columnNumber":112}]},"exception":{"type":"object","subtype":"error","className":"Error","description":"Error: browser wait: login+recent101\n    at wait (<anonymous>:2:113)\n    at async <anonymous>:8:2","objectId":"6973012441317737055.2.2"}}
+    at file://[WORKSPACE]/.local/pre41-fixes/browser.mjs:41:143
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v26.13.1

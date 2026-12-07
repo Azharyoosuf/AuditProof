@@ -1,0 +1,9 @@
+{
+  ".codex/config.toml": "d7678151c327f7ead1eda6801cf95ba400fe714d48aa852091d48719094dab06",
+  ".agents/INTEGRATIONS.md": "2dc1a577e5f1145f7ab1eb3416c4e4af7751533a776b9d3d3a8bda54b91c4e3d",
+  "scripts/codex_finish_check.py": "0cc02c646c7ba1e93806b7e60a6306890ec3b56336ad4bac06ab388106b749e8",
+  "scripts/test_codex_finish_check.py": "a657a968206e4aec26576a8e8a0839bc6dd476406764b832faf56c3592a393e7",
+  "Makefile": "12941c115ab4ec6c013b09f45e84597f83bc368cf54dcbd211a405e4e9386b9d",
+  ".github/workflows/ci.yml": "32684fa7ac09421899d908c2dca0d302c8cf7db74392c4d997df1a9cc03c849f",
+  "docs/DEVELOPMENT_TOOLING.md": "4326af900dd81e14ee5e96ccbb1e5beb54bc2707d5315521ca17aa12ce4a27f3"
+}

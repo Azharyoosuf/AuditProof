@@ -1,0 +1,4 @@
+Source: UI author pre41_application_review reports actual prior tool output; no standalone raw UI attempt logs were saved. These are attributed summaries, not reconstructed raw logs.
+Baseline complete Node invocation:11tests/5pass/6fail; request body rounded9007199254740993 to9007199254740992, recent displayed100..96 instead of205..201, problem title fell back. Earlier unbounded test-wait invocation interrupted3fail/1cancel; test wait bounded before complete baseline.
+First implementation run11tests/10pass/1fail because logout fake returned401 rather than actual204; corrected fixture yielded11/11pass; more coverage13/13pass.
+Stale-status failing-before command: node --test --test-name-pattern="older status success" web/app_test.mjs;1test/0pass/1fail, undefined vs true after olderstatus success overwrote newerfailure. Status request guard passed14/14, reverse ordering added ->15/15. Root independently captured final15/15 and actualChrome/PG checks separately.

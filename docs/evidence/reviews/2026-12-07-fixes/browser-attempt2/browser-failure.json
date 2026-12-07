@@ -1,0 +1,38 @@
+{
+  "exception": {
+    "exceptionId": 2,
+    "text": "Uncaught (in promise) Error: browser wait: login+recent101",
+    "lineNumber": 2,
+    "columnNumber": 113,
+    "scriptId": "3",
+    "stackTrace": {
+      "callFrames": [
+        {
+          "functionName": "wait",
+          "scriptId": "3",
+          "url": "",
+          "lineNumber": 1,
+          "columnNumber": 112
+        }
+      ]
+    },
+    "exception": {
+      "type": "object",
+      "subtype": "error",
+      "className": "Error",
+      "description": "Error: browser wait: login+recent101\n    at wait (<anonymous>:2:113)\n    at async <anonymous>:8:2",
+      "objectId": "6465104393676486849.2.2"
+    }
+  },
+  "diagnostic": "{\"loginError\":\"\",\"count\":\"—\",\"recent\":\"Your audit history starts hereRecorded events appear here after your first append.\",\"session\":\"Not connected\"}",
+  "exceptions": [
+    "TypeError: Cannot set properties of null (setting 'disabled')\n    at busy (http://127.0.0.1:51391/app.js:263:19)\n    at HTMLFormElement.<anonymous> (http://127.0.0.1:51391/app.js:272:9)\n    at <anonymous>:7:66"
+  ],
+  "responses": [
+    {
+      "path": "/api/session",
+      "status": 401
+    }
+  ],
+  "submitted": []
+}

@@ -1,0 +1,6 @@
+{
+  "bin/auditproof": "b4b04629156cbe3a920f6efb9f7e7312ff15711b5baed92d654dd631d1dc3961",
+  "bin/auditproof-signer": "470aa775dc4d4f59b14f1fd676b6c9972f532e6470a8d43fe463d52afaf917f7",
+  "bin/auditproof-vault": "65ce9cada778bd0c7357a33b75e108ca7333f58ad9e4496617c5b6622c385afa",
+  "bin/auditproof-publisher": "cf4a5c107feeda70c4cfa69184328cd2ca90e458ae5c278723879dbf3a05aafc"
+}

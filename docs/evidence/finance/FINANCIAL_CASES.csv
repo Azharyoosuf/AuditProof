@@ -1,0 +1,21 @@
+case,invoice_amounts_inr,payment_amounts_inr,relationship,expected_status,expected_due_paise,expected_applied_paise,expected_variance_paise,expected_extra
+FIN-C01,100.00,100.00,unique explicit reference,exact,10000,10000,0,one applied payment
+FIN-C02,100.00,40.00,unique explicit reference,partial,10000,4000,6000,remaining amount visible
+FIN-C03,100.00,40.00|60.00,two unique payment IDs same invoice,exact,10000,10000,0,two applied payments
+FIN-C04,100.00,120.00,unique explicit reference,overpaid,10000,12000,-2000,no automatic accounting adjustment
+FIN-C05,100.00,,no payment,unpaid,10000,0,10000,no guessed payment
+FIN-C06,,25.00,unknown invoice reference,unmatched,0,0,0,2500 paise unmatched and no invoice balance
+FIN-C07,0.30,0.10|0.20,two unique payment IDs same invoice,exact,30,30,0,no floating point tolerance
+FIN-C08,100.00|100.00,100.00,duplicate invoice key,ambiguous,,,,two invoice rows and payment quarantined
+FIN-C09,100.00,100.00|100.00,duplicate payment ID,unpaid,10000,0,10000,both payment rows quarantined even if identical
+FIN-C10,100.00,100.00,payment date equals exclusive cutoff,unpaid,10000,0,10000,10000 paise excluded
+FIN-C11,100.00,100.00,payment before invoice date and before cutoff,exact,10000,10000,0,pre_invoice_payment flag requires review
+FIN-C12,100.00,100.00,payment has empty invoice reference,unpaid,10000,0,10000,10000 paise unallocated
+FIN-C13,1.001,,unsupported amount precision,rejected,,,,whole import cannot finalize
+FIN-C14,100.00,100.00,same import ID and bytes retried,replay,,,,original import identity no new event or publication job
+FIN-C15,100.00,100.00,same import ID changed source bytes,conflict,,,,409 no new accepted import
+FIN-C16,100.00,100.00,invoice outside selected date window,out_of_scope,0,0,0,both rows classified and no in-scope application
+FIN-C17,999999999999.99,,maximum supported invoice,unpaid,99999999999999,0,99999999999999,exact boundary accepted
+FIN-C18,1000000000000.00,,amount exceeds maximum,rejected,,,,whole import cannot finalize
+FIN-C19,100.00,100.00,same source bytes type parser new request ID,replay,,,,original import identity no second dataset
+FIN-C20,100.00,100.00|100.00,one duplicate payment ID member after cutoff,unpaid,10000,0,10000,duplicate group quarantined before cutoff filtering

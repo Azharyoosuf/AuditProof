@@ -1,0 +1,8 @@
+[
+  "--- SKIP: TestSignerCommandWorker (0.00s)",
+  "--- SKIP: TestSignerPostgres (0.00s)",
+  "--- SKIP: TestFinancePostgres (0.00s)",
+  "--- SKIP: TestAppendProcessWorker (0.00s)",
+  "--- SKIP: TestPostgresSeparateProcesses (0.00s)",
+  "--- SKIP: TestPostgresIntegration (0.00s)"
+]

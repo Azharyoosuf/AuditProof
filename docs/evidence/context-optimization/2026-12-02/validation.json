@@ -1,0 +1,40 @@
+{
+  "protected_preexisting_files_unchanged": 112,
+  "role_toml_parse_and_identity_preserved": 12,
+  "cli_version": "codex-cli 0.171.0-alpha.13.2",
+  "strict_startup_validation": {
+    "exit_code": 0,
+    "result_keys": [
+      "appServerVersion",
+      "configRequirements"
+    ],
+    "server_started": false,
+    "warnings": [
+      "WARNING: proceeding, even though we could not create PATH aliases: Operation not permitted (os error 1)"
+    ]
+  },
+  "review": {
+    "agent": "context_safeguard_review",
+    "initial_attempt": "usage limit",
+    "retry_after_user_continue": "no blockers reported",
+    "scope": "read-only safeguard comparison, no runtime testing"
+  },
+  "initial_metrics_script_error": "KeyError for unchanged PLANNING_TRACK reference not stored in instruction snapshot; corrected lookup and checked original measured size11149",
+  "product_tests": "not rerun: protected source and tests unchanged; no runtime-pass claim",
+  "settings": "project config byte-identical; no model/sandbox/MCP/concurrency changes",
+  "status": "PASS for documented structural/preservation checks; no new product/runtime acceptance",
+  "protected_files_after_evidence_append": {
+    "exact_hash_matches": 110,
+    "append_only_original_prefix_preserved": [
+      "docs/evidence/ACTIVITY_LOG.md",
+      "docs/evidence/VALIDATION.md"
+    ]
+  },
+  "local_markdown_targets_checked": 85,
+  "whitespace_exit_code": 0,
+  "permission_review": {
+    "initial_rejected_action": "temporary deletion of INTEGRATIONS.md",
+    "resolution": "No deletion; approved in-place edits preserving inventory and exact prior snapshot",
+    "blocked_work_remaining": false
+  }
+}

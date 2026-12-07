@@ -1,0 +1,7 @@
+{
+  "deploy/aws-vault.template.json": "5fa64d292b6bdafeb0d764fb1d085a943d01a524ad0083f34880454f589c5af1",
+  "go.mod": "ae4793b337270c726c05cfbc918ab63c445dde68ad291bc70004b557a5c9155c",
+  "go.sum": "9ee27559b7c56db1d6c886fa42fad1af8261c7fe9a70ffd613b03dfb3f4fd3e0",
+  "scripts/test_vault_template.py": "24e2cba2faa8a31d531a8d513d713c400f85c6b4fc712f76d226d851757c8b36",
+  "sdk-auth-check.go.txt": "c43d57397521b7ae32746597298c71a36aa73b931d2ec14d3e1dd366aa309633"
+}

@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/emilkowalski/skills",
+  "revision": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+  "source_path": "skills/emil-design-eng",
+  "installed_on": "2026-12-02",
+  "license": "MIT",
+  "method": "OpenAI skill-installer helper, explicit project destination, download only",
+  "files": {
+    "LICENSE": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
+    "SKILL.md": "cdbfe467e6c9a4940c3a19e795cecf1ba659378d7412e06c245c6ae49da47da6"
+  },
+  "limits": "No upstream scripts/hooks run. Sibling skills referenced by guidance are not automatically installed; inspect/install only if later needed. Repository rules and task authorization take precedence."
+}

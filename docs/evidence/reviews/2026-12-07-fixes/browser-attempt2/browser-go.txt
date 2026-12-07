@@ -1,0 +1,6 @@
+=== RUN   TestDashboardBrowser
+    dashboard_browser_test.go:59: browser workflows must commit exactly one new event: count 101 error <nil>
+--- FAIL: TestDashboardBrowser (17.91s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	18.083s
+FAIL

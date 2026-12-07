@@ -1,0 +1,26 @@
+{
+  "environment": {
+    "GOTOOLCHAIN": "local",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOCACHE": "isolated task temporary cache",
+    "AUDITPROOF_TEST_DATABASE_URL": "private disposable admin URL, not retained"
+  },
+  "compiler": "cached Go 1.26.0 darwin/arm64",
+  "commands": [
+    "go test -race -count=1 -v -run ^(TestPostgresIntegration|TestFinancePostgres|TestPostgresSeparateProcesses)$ ./internal/ledger",
+    "go test -race -count=1 -v ./...",
+    "go build ./...",
+    "go vet ./...",
+    "go mod verify",
+    "node --test web/helpers_test.mjs",
+    "gofmt -l <all identified Go source files>",
+    "git diff --check"
+  ],
+  "fixture": [
+    "cached image inspect; docker run --pull=never --memory=768m --publish 127.0.0.1::5432 --tmpfs /var/lib/postgresql:rw,size=512m; password supplied only through subprocess environment",
+    "pg_isready; observed postgres --version",
+    "No database reset required; all closure checks passed on attempt1",
+    "after final checks: verify task label, remove only owned container, verify absence and preexisting IDs retained"
+  ]
+}

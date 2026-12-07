@@ -1,18 +1,28 @@
 # Lifecycle evidence
 
-The following are the organizer's exact eight stages. A source file existing does not establish successful delivery. Activity/validation IDs refer to the adjacent registers.
+The following are the organizer's eight stages, rechecked against the linked submission form on 2026-12-01. They are distinct from our seven delivery phases and seven-step engineering workflow. A source file existing does not establish successful delivery. See [guidance crosswalk](GUIDANCE_CROSSWALK.md); activity/validation IDs refer to the adjacent registers.
 
 | Stage | Actual work | Status and outstanding evidence |
 | --- | --- | --- |
-| Understand | Read original sources; traced integrity behavior; independent calculations; researched real alternatives | Initial analysis performed. Customer demand, representative workload and first integration remain unvalidated. |
-| Plan | Discussed architecture, database, frontend and trust separation | Draft, not approved. Owner required planning before code; version/tool inventory and security gates still need agreement. |
-| Build | Orchestrator and three specialists added primitives, storage, API/CLI, UI and packaging | Partial, started prematurely; paused. Last whole-product build failed. |
-| Test | Original-library race/vet/coverage, differential checks and later partial package/database checks | Mixed results; see VALIDATION.md. Browser, full appsec and fresh integrated checks remain. |
-| Review | Initial source review and governance audit; independent runtime review assigned | Partial. Runtime review interrupted; no completed external security review. |
+| Understand | Read original sources; traced integrity behaviour; independent calculations; vendor and primary forum research, including skeptical feedback and direct adjacent repositories | Technical/category relevance supported; no representative demand study, external pilot, willingness-to-pay or measured customer workload established. Community research is discovery evidence, not product-market fit. |
+| Plan | Architecture, seven delivery phases, FR/NFR contracts, workload/acceptance definitions, report/vault boundaries and Phase 1 review | Phase 1 baseline completed with later-phase specifics/gates recorded; numerical objectives remain unmeasured and no external storage deployment approved. |
+| Build | Existing extracted primitives plus Codex-assisted draft storage/API/CLI/UI/packaging; partial checked append and CLI formatting | Partial. Current source compiles on installed Go 1.27.4/cached 1.26.0; earlier premature implementation/failure remains history. Not product completion. |
+| Test | Original-library checks plus actual Phase 1 build/vet/race/helper and separately approved real PostgreSQL baseline | Executed baseline checks pass with initial DB skips preserved; five existing DB cases passed later. Checked-append/outbox, browser/appsec/restore/soak/NFR gates remain open. Raw logs retained. |
+| Review | Governance/source reviews and actual read-only Phase 1 UI/API/contract reviews; root addendum consistency follow-up | Partial. Authorship/independence limits explicit; no completed external security audit or final release review. |
 | Document | Agent/skill/integration drafts, threat model, roadmap and evidence pack | Files exist. Designs/proposals must not be presented as proven implementation. |
-| Ship | CLI/container/Compose drafts | Not shipped. Need working release or approved live URL, reproducible setup, public repo and license decision. |
-| Automate | CI draft and reusable skills | Hosted CI not executed; no scheduled task configured. Need demonstrated repeatable automation on real commits. |
+| Ship | CLI/container/Compose drafts | Not shipped. Need tested runnable artifact or approved live URL, setup/public access and source-rights/provenance review. Commercial licensing deferred. |
+| Automate | Makefile/local checks, reusable skills and CI draft | Local checks executed and logged; hosted CI/remote review/scheduled tasks not demonstrated. Draft configuration is not hosted execution. |
 
 Stage overlap is recorded honestly. Premature coding is not relabeled as an approved plan. Draft CI is not executed automation.
 
 Intended demonstrable outcome: run Auditproof, append an authorized event, inspect it in the dashboard, publish an independent checkpoint, export committed evidence and verify offline. Show denied unauthorized writes and detection of changed committed history, with limits and appsec evidence.
+
+2026-12-02 Phase2 update: storage/model/concurrency foundations now pass the [completion gate](phase2/2026-12-02/completion/README.md): canonical finance vectors, atomic financial/event/publication writes, checked references/replays, restricted permissions and true subprocess/death rollback. Final cachedGo1.26.0/PG18.6 checks pass with independent internal source review; failures are preserved. This supersedes earlier table gaps for checked-append/outbox/storage only. The product and lifecycle remain incomplete: financial computation/ingestion/access/UI/reports, signing/vault, restore/browser/appsec/load and runnable-release acceptance are later gates.
+
+2026-12-02 Phase3.1/3.2 update: [full trust/signer local-reference gates](phase3/2026-12-02/trust-signer/README.md) pass canonicalvectors/authenticnegative/keylifecycle/CAS/realPG/standalonebinary/syntheticUID checks and independent internal source review. No independentretention, publisher/APIadoption, deployedkeymounts or complete release claim. Raw failures/intermediatepasses/sources and cleanup are retained; lifecycle remains incomplete.
+
+2026-12-04 Phase3.4: requirements/interfaces/failureacceptance preceded implementation; review-found idle-recovery/capability/floor/export issues corrected and tested. Actual schema4/realPG/worker/protectedjournal/retainedHTTP/offlineCLI and finalrace/build/helper gates pass within [bounded evidence](phase3/2026-12-04/publication/README.md). Same-accountindependentcustody, actualpublisherAWScomposition/deployment/keymount/browser/load/restore/externalreview/release remain unproven. No broad lifecycle completion inferred.
+
+2026-12-04 Phase3.5: requirements/interfaces/failureacceptance recorded in PHASE3_RECOVERY_CONTRACT before test implementation; disjoint test lanes and root restart coordination executed against separately approved disposable fixtures. Focused process/fault/restart tests and full regression gates pass after preserved test-oracle/harness corrections. Separate internal readonly review no blocker; fixture+volume removed with preexisting resources preserved. Bounded3.5 accepted,3.3 deferred/Phase6/R1–R6 overall release gates open; next plannedPhase4 not started. See recovery evidence for exact source and limitations.
+
+2026-12-07 fivefindingfixincrement: explicitownerfixauthorization; pre-code PLAN defines contracts/ownership/negativeacceptance. SeparateUI/DBauthors and rootcore/integration; meaningfulbeforefailures, focusedchecks, freshreadonlyreview, actualChrome/API/PGworkflow and finalfullregressions. Review-discoveredstatusrace corrected with negativeorderingtests. RootmaintainsBUG001–005 and cleanup/evidence; scopedfindingsclosed afterfinalpass, independentcustody/overallR1–R6/deployment/restore/Phase4work remainopen. No release/push/automaticphase4implementation.

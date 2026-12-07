@@ -2,6 +2,10 @@
 
 Status: documentation only, 2026-11-30. No full appsec validation performed. This adds a distinct workstream alongside cryptographic integrity; it does not authorize code, installations or services.
 
+2026-12-01 requirement: [RELIABILITY_ACCEPTANCE.md](RELIABILITY_ACCEPTANCE.md) defines six mandatory integrated-release gates. Independent security verification includes both offline evidence verification under separately supplied trust and an independent appsec/crypto review; internal agent review must not be represented as external certification. Licensing implementation remains deferred under the owner's later instruction.
+
+The owner-approved [layered build plan](LAYERED_BUILD_PLAN.md) makes security an acceptance requirement at every layer. Its security section explicitly covers encryption in transit, database/storage and backup encryption, potential payload encryption, key separation/rotation/recovery, privacy and offline licensing. Hashing and signatures do not encrypt audit data. These requirements are in scope; they have not all been implemented or validated. Map each applicable requirement to its layer, owner, test and observed result before accepting that layer.
+
 Use stable OWASP ASVS 5.0.0 as the requirements catalog, with applicable Level 2 requirements and documented stronger controls for signer/trust storage. Map exact versioned requirement IDs and exclusions before implementation review. This is a proposed verification target, not certification. [Official ASVS](https://asvs.owasp.org/), checked 2026-11-30.
 
 | Area | Required outcome | Release evidence |

@@ -1,0 +1,532 @@
+=== RUN   TestGoldenVectors
+=== RUN   TestGoldenVectors/delimiter/pipe_boundary_shift
+=== RUN   TestGoldenVectors/delimiter/empty_trailing_vs_split
+=== RUN   TestGoldenVectors/delimiter/leading_empty_vs_trailing_empty
+=== RUN   TestGoldenVectors/timestamp/ist_nanos_to_utc_micros
+=== RUN   TestGoldenVectors/timestamp/sub_microsecond_truncation_zero_pad
+=== RUN   TestGoldenVectors/transition/valid_v1_to_v2_upgrade
+=== RUN   TestGoldenVectors/transition/reject_v2_to_v1_downgrade
+=== RUN   TestGoldenVectors/rfc6962/three_leaves_distinct_from_duplicated_four
+=== RUN   TestGoldenVectors/rfc6962/five_leaves_distinct_from_duplicated_six
+--- PASS: TestGoldenVectors (0.00s)
+    --- PASS: TestGoldenVectors/delimiter/pipe_boundary_shift (0.00s)
+    --- PASS: TestGoldenVectors/delimiter/empty_trailing_vs_split (0.00s)
+    --- PASS: TestGoldenVectors/delimiter/leading_empty_vs_trailing_empty (0.00s)
+    --- PASS: TestGoldenVectors/timestamp/ist_nanos_to_utc_micros (0.00s)
+    --- PASS: TestGoldenVectors/timestamp/sub_microsecond_truncation_zero_pad (0.00s)
+    --- PASS: TestGoldenVectors/transition/valid_v1_to_v2_upgrade (0.00s)
+    --- PASS: TestGoldenVectors/transition/reject_v2_to_v1_downgrade (0.00s)
+    --- PASS: TestGoldenVectors/rfc6962/three_leaves_distinct_from_duplicated_four (0.00s)
+    --- PASS: TestGoldenVectors/rfc6962/five_leaves_distinct_from_duplicated_six (0.00s)
+=== RUN   TestNormalizeAndFormatTimestampUTC
+--- PASS: TestNormalizeAndFormatTimestampUTC (0.00s)
+=== RUN   TestComputeHashV2DelimiterAndDomainSeparation
+--- PASS: TestComputeHashV2DelimiterAndDomainSeparation (0.00s)
+=== RUN   TestVerifyChainTamperDetection
+=== RUN   TestVerifyChainTamperDetection/field_mutation
+=== RUN   TestVerifyChainTamperDetection/pk_id_swap
+=== RUN   TestVerifyChainTamperDetection/deleted_middle_row
+=== RUN   TestVerifyChainTamperDetection/inserted_row
+=== RUN   TestVerifyChainTamperDetection/missing_legacy_verifier
+=== RUN   TestVerifyChainTamperDetection/v2_to_v1_downgrade_rejected
+--- PASS: TestVerifyChainTamperDetection (0.00s)
+    --- PASS: TestVerifyChainTamperDetection/field_mutation (0.00s)
+    --- PASS: TestVerifyChainTamperDetection/pk_id_swap (0.00s)
+    --- PASS: TestVerifyChainTamperDetection/deleted_middle_row (0.00s)
+    --- PASS: TestVerifyChainTamperDetection/inserted_row (0.00s)
+    --- PASS: TestVerifyChainTamperDetection/missing_legacy_verifier (0.00s)
+    --- PASS: TestVerifyChainTamperDetection/v2_to_v1_downgrade_rejected (0.00s)
+=== RUN   TestRFC6962MerkleTreeAndInclusionProofs
+--- PASS: TestRFC6962MerkleTreeAndInclusionProofs (0.00s)
+=== RUN   TestEpochComputationAndVerification
+--- PASS: TestEpochComputationAndVerification (0.00s)
+=== RUN   TestCheckpointSignAndVerifyChainWithCheckpoint
+--- PASS: TestCheckpointSignAndVerifyChainWithCheckpoint (0.01s)
+=== RUN   TestSQLGuards
+--- PASS: TestSQLGuards (0.00s)
+=== RUN   TestCheckpointRejectsSignedInconsistentCommitment
+=== RUN   TestCheckpointRejectsSignedInconsistentCommitment/wrong_domain
+=== RUN   TestCheckpointRejectsSignedInconsistentCommitment/wrong_tenant
+=== RUN   TestCheckpointRejectsSignedInconsistentCommitment/wrong_key_id
+=== RUN   TestCheckpointRejectsSignedInconsistentCommitment/wrong_root
+=== RUN   TestCheckpointRejectsSignedInconsistentCommitment/rollback_sequence
+=== RUN   TestCheckpointRejectsSignedInconsistentCommitment/stale
+=== RUN   TestCheckpointRejectsSignedInconsistentCommitment/future
+=== RUN   TestCheckpointRejectsSignedInconsistentCommitment/zero_time
+--- PASS: TestCheckpointRejectsSignedInconsistentCommitment (0.01s)
+    --- PASS: TestCheckpointRejectsSignedInconsistentCommitment/wrong_domain (0.00s)
+    --- PASS: TestCheckpointRejectsSignedInconsistentCommitment/wrong_tenant (0.00s)
+    --- PASS: TestCheckpointRejectsSignedInconsistentCommitment/wrong_key_id (0.00s)
+    --- PASS: TestCheckpointRejectsSignedInconsistentCommitment/wrong_root (0.00s)
+    --- PASS: TestCheckpointRejectsSignedInconsistentCommitment/rollback_sequence (0.00s)
+    --- PASS: TestCheckpointRejectsSignedInconsistentCommitment/stale (0.00s)
+    --- PASS: TestCheckpointRejectsSignedInconsistentCommitment/future (0.00s)
+    --- PASS: TestCheckpointRejectsSignedInconsistentCommitment/zero_time (0.00s)
+=== RUN   TestCheckpointRootBindsOnlyItsCommittedPrefix
+--- PASS: TestCheckpointRootBindsOnlyItsCommittedPrefix (0.00s)
+=== RUN   TestCheckpointEmptyPrefixRequiresEmptyRoot
+--- PASS: TestCheckpointEmptyPrefixRequiresEmptyRoot (0.00s)
+=== RUN   TestCheckpointPolicyFailsClosed
+--- PASS: TestCheckpointPolicyFailsClosed (0.00s)
+=== RUN   TestEpochRejectsInvalidCalendarAndContext
+--- PASS: TestEpochRejectsInvalidCalendarAndContext (0.00s)
+=== RUN   TestProofAtBindsPathToPosition
+--- PASS: TestProofAtBindsPathToPosition (0.36s)
+=== RUN   TestAdvisoryLockTupleDoesNotAliasDelimiters
+--- PASS: TestAdvisoryLockTupleDoesNotAliasDelimiters (0.00s)
+=== RUN   TestSchemaQualifiedGuardAndBodyEscaping
+--- PASS: TestSchemaQualifiedGuardAndBodyEscaping (0.00s)
+=== RUN   FuzzMalformedCheckpointSignature
+=== RUN   FuzzMalformedCheckpointSignature/seed#0
+=== RUN   FuzzMalformedCheckpointSignature/seed#1
+=== RUN   FuzzMalformedCheckpointSignature/seed#2
+=== RUN   FuzzMalformedCheckpointSignature/seed#3
+--- PASS: FuzzMalformedCheckpointSignature (0.00s)
+    --- PASS: FuzzMalformedCheckpointSignature/seed#0 (0.00s)
+    --- PASS: FuzzMalformedCheckpointSignature/seed#1 (0.00s)
+    --- PASS: FuzzMalformedCheckpointSignature/seed#2 (0.00s)
+    --- PASS: FuzzMalformedCheckpointSignature/seed#3 (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof	1.817s
+?   	github.com/azharyoosuf/auditproof/cmd/auditproof	[no test files]
+?   	github.com/azharyoosuf/auditproof/internal/evidence	[no test files]
+=== RUN   TestLiteralVectors
+=== RUN   TestLiteralVectors/source
+=== RUN   TestLiteralVectors/run
+=== RUN   TestLiteralVectors/review
+--- PASS: TestLiteralVectors (0.01s)
+    --- PASS: TestLiteralVectors/source (0.00s)
+    --- PASS: TestLiteralVectors/run (0.00s)
+    --- PASS: TestLiteralVectors/review (0.00s)
+=== RUN   TestStrictDecode
+=== RUN   TestStrictDecode/duplicate
+=== RUN   TestStrictDecode/case_folded_key
+=== RUN   TestStrictDecode/integer_exponent
+=== RUN   TestStrictDecode/alternative_escaping
+=== RUN   TestStrictDecode/leading_whitespace
+=== RUN   TestStrictDecode/trailing_data
+=== RUN   TestStrictDecode/unknown
+=== RUN   TestStrictDecode/missing_empty_key
+=== RUN   TestStrictDecode/invalid_UTF8
+=== RUN   TestStrictDecode/surrogate
+=== RUN   TestStrictDecode/oversize
+=== RUN   TestStrictDecode/trailing_whitespace
+--- PASS: TestStrictDecode (0.01s)
+    --- PASS: TestStrictDecode/duplicate (0.00s)
+    --- PASS: TestStrictDecode/case_folded_key (0.00s)
+    --- PASS: TestStrictDecode/integer_exponent (0.00s)
+    --- PASS: TestStrictDecode/alternative_escaping (0.00s)
+    --- PASS: TestStrictDecode/leading_whitespace (0.00s)
+    --- PASS: TestStrictDecode/trailing_data (0.00s)
+    --- PASS: TestStrictDecode/unknown (0.00s)
+    --- PASS: TestStrictDecode/missing_empty_key (0.00s)
+    --- PASS: TestStrictDecode/invalid_UTF8 (0.00s)
+    --- PASS: TestStrictDecode/surrogate (0.00s)
+    --- PASS: TestStrictDecode/oversize (0.00s)
+    --- PASS: TestStrictDecode/trailing_whitespace (0.00s)
+=== RUN   TestSourceValidation
+=== RUN   TestSourceValidation/format
+=== RUN   TestSourceValidation/tenant
+=== RUN   TestSourceValidation/uppercase_UUID
+=== RUN   TestSourceValidation/digest
+=== RUN   TestSourceValidation/parser
+=== RUN   TestSourceValidation/ordinal
+=== RUN   TestSourceValidation/ID_grammar
+=== RUN   TestSourceValidation/ID_bound
+=== RUN   TestSourceValidation/principal
+=== RUN   TestSourceValidation/zero_UUID
+=== RUN   TestSourceValidation/invoice_payment_ID
+=== RUN   TestSourceValidation/mismatched_paise
+=== RUN   TestSourceValidation/row_count
+--- PASS: TestSourceValidation (0.02s)
+    --- PASS: TestSourceValidation/format (0.00s)
+    --- PASS: TestSourceValidation/tenant (0.00s)
+    --- PASS: TestSourceValidation/uppercase_UUID (0.00s)
+    --- PASS: TestSourceValidation/digest (0.00s)
+    --- PASS: TestSourceValidation/parser (0.00s)
+    --- PASS: TestSourceValidation/ordinal (0.00s)
+    --- PASS: TestSourceValidation/ID_grammar (0.00s)
+    --- PASS: TestSourceValidation/ID_bound (0.00s)
+    --- PASS: TestSourceValidation/principal (0.00s)
+    --- PASS: TestSourceValidation/zero_UUID (0.00s)
+    --- PASS: TestSourceValidation/invoice_payment_ID (0.00s)
+    --- PASS: TestSourceValidation/mismatched_paise (0.00s)
+    --- PASS: TestSourceValidation/row_count (0.00s)
+=== RUN   TestRunValidation
+=== RUN   TestRunValidation/rules
+=== RUN   TestRunValidation/ordinal
+=== RUN   TestRunValidation/negative_zero
+=== RUN   TestRunValidation/window
+=== RUN   TestRunValidation/row_cap
+=== RUN   TestRunValidation/order
+=== RUN   TestRunValidation/duplicate_flags
+=== RUN   TestRunValidation/overflow
+=== RUN   TestRunValidation/flags
+=== RUN   TestRunValidation/variance
+=== RUN   TestRunValidation/noncanonical_paise
+=== RUN   TestRunValidation/payment_null
+=== RUN   TestRunValidation/cutoff
+=== RUN   TestRunValidation/same_sources
+=== RUN   TestRunValidation/null_invoice
+=== RUN   TestRunValidation/status
+=== RUN   TestRunValidation/payment_due
+=== RUN   TestRunValidation/excluded_applied
+--- PASS: TestRunValidation (0.00s)
+    --- PASS: TestRunValidation/rules (0.00s)
+    --- PASS: TestRunValidation/ordinal (0.00s)
+    --- PASS: TestRunValidation/negative_zero (0.00s)
+    --- PASS: TestRunValidation/window (0.00s)
+    --- PASS: TestRunValidation/row_cap (0.00s)
+    --- PASS: TestRunValidation/order (0.00s)
+    --- PASS: TestRunValidation/duplicate_flags (0.00s)
+    --- PASS: TestRunValidation/overflow (0.00s)
+    --- PASS: TestRunValidation/flags (0.00s)
+    --- PASS: TestRunValidation/variance (0.00s)
+    --- PASS: TestRunValidation/noncanonical_paise (0.00s)
+    --- PASS: TestRunValidation/payment_null (0.00s)
+    --- PASS: TestRunValidation/cutoff (0.00s)
+    --- PASS: TestRunValidation/same_sources (0.00s)
+    --- PASS: TestRunValidation/null_invoice (0.00s)
+    --- PASS: TestRunValidation/status (0.00s)
+    --- PASS: TestRunValidation/payment_due (0.00s)
+    --- PASS: TestRunValidation/excluded_applied (0.00s)
+=== RUN   TestReviewValidation
+=== RUN   TestReviewValidation/previous
+=== RUN   TestReviewValidation/target
+=== RUN   TestReviewValidation/note_decision
+=== RUN   TestReviewValidation/disposition_ref
+=== RUN   TestReviewValidation/kind
+=== RUN   TestReviewValidation/reason_cap
+=== RUN   TestReviewValidation/reason_control
+=== RUN   TestReviewValidation/reason_empty
+--- PASS: TestReviewValidation (0.00s)
+    --- PASS: TestReviewValidation/previous (0.00s)
+    --- PASS: TestReviewValidation/target (0.00s)
+    --- PASS: TestReviewValidation/note_decision (0.00s)
+    --- PASS: TestReviewValidation/disposition_ref (0.00s)
+    --- PASS: TestReviewValidation/kind (0.00s)
+    --- PASS: TestReviewValidation/reason_cap (0.00s)
+    --- PASS: TestReviewValidation/reason_control (0.00s)
+    --- PASS: TestReviewValidation/reason_empty (0.00s)
+=== RUN   TestCanonicalArraysAndEscaping
+--- PASS: TestCanonicalArraysAndEscaping (0.00s)
+=== RUN   TestRunRowAndAggregateBounds
+--- PASS: TestRunRowAndAggregateBounds (0.03s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/finance	1.446s
+=== RUN   TestAppendBackpressureIsRetryableAndSanitized
+--- PASS: TestAppendBackpressureIsRetryableAndSanitized (0.01s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/httpapi	1.371s
+=== RUN   TestCompleteEventCompatibilityVectors
+=== RUN   TestCompleteEventCompatibilityVectors/integer
+=== RUN   TestCompleteEventCompatibilityVectors/integer/evt-001/time
+=== RUN   TestCompleteEventCompatibilityVectors/integer/evt-001/tenant
+=== RUN   TestCompleteEventCompatibilityVectors/integer/evt-001/sequence
+=== RUN   TestCompleteEventCompatibilityVectors/integer/evt-001/actor
+=== RUN   TestCompleteEventCompatibilityVectors/integer/evt-001/data
+=== RUN   TestCompleteEventCompatibilityVectors/integer/evt-001/hash
+=== RUN   TestCompleteEventCompatibilityVectors/integer/evt-001/id
+=== RUN   TestCompleteEventCompatibilityVectors/integer/evt-001/action
+=== RUN   TestCompleteEventCompatibilityVectors/integer/evt-001/resource
+=== RUN   TestCompleteEventCompatibilityVectors/decimal
+=== RUN   TestCompleteEventCompatibilityVectors/decimal/evt-001/tenant
+=== RUN   TestCompleteEventCompatibilityVectors/decimal/evt-001/data
+=== RUN   TestCompleteEventCompatibilityVectors/decimal/evt-001/hash
+=== RUN   TestCompleteEventCompatibilityVectors/decimal/evt-001/sequence
+=== RUN   TestCompleteEventCompatibilityVectors/decimal/evt-001/id
+=== RUN   TestCompleteEventCompatibilityVectors/decimal/evt-001/actor
+=== RUN   TestCompleteEventCompatibilityVectors/decimal/evt-001/action
+=== RUN   TestCompleteEventCompatibilityVectors/decimal/evt-001/resource
+=== RUN   TestCompleteEventCompatibilityVectors/decimal/evt-001/time
+=== RUN   TestCompleteEventCompatibilityVectors/exponent
+=== RUN   TestCompleteEventCompatibilityVectors/exponent/evt-001/actor
+=== RUN   TestCompleteEventCompatibilityVectors/exponent/evt-001/action
+=== RUN   TestCompleteEventCompatibilityVectors/exponent/evt-001/resource
+=== RUN   TestCompleteEventCompatibilityVectors/exponent/evt-001/time
+=== RUN   TestCompleteEventCompatibilityVectors/exponent/evt-001/data
+=== RUN   TestCompleteEventCompatibilityVectors/exponent/evt-001/hash
+=== RUN   TestCompleteEventCompatibilityVectors/exponent/evt-001/tenant
+=== RUN   TestCompleteEventCompatibilityVectors/exponent/evt-001/sequence
+=== RUN   TestCompleteEventCompatibilityVectors/exponent/evt-001/id
+=== RUN   TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor
+=== RUN   TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-001/sequence
+=== RUN   TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-001/action
+=== RUN   TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-001/resource
+=== RUN   TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-001/tenant
+=== RUN   TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-001/id
+=== RUN   TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-001/actor
+=== RUN   TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-001/time
+=== RUN   TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-001/data
+=== RUN   TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-001/hash
+=== RUN   TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-002/action
+=== RUN   TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-002/resource
+=== RUN   TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-002/time
+=== RUN   TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-002/data
+=== RUN   TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-002/tenant
+=== RUN   TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-002/id
+=== RUN   TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-002/actor
+=== RUN   TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-002/hash
+=== RUN   TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-002/sequence
+--- PASS: TestCompleteEventCompatibilityVectors (0.00s)
+    --- PASS: TestCompleteEventCompatibilityVectors/integer (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/integer/evt-001/time (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/integer/evt-001/tenant (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/integer/evt-001/sequence (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/integer/evt-001/actor (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/integer/evt-001/data (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/integer/evt-001/hash (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/integer/evt-001/id (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/integer/evt-001/action (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/integer/evt-001/resource (0.00s)
+    --- PASS: TestCompleteEventCompatibilityVectors/decimal (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/decimal/evt-001/tenant (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/decimal/evt-001/data (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/decimal/evt-001/hash (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/decimal/evt-001/sequence (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/decimal/evt-001/id (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/decimal/evt-001/actor (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/decimal/evt-001/action (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/decimal/evt-001/resource (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/decimal/evt-001/time (0.00s)
+    --- PASS: TestCompleteEventCompatibilityVectors/exponent (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/exponent/evt-001/actor (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/exponent/evt-001/action (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/exponent/evt-001/resource (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/exponent/evt-001/time (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/exponent/evt-001/data (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/exponent/evt-001/hash (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/exponent/evt-001/tenant (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/exponent/evt-001/sequence (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/exponent/evt-001/id (0.00s)
+    --- PASS: TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-001/sequence (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-001/action (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-001/resource (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-001/tenant (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-001/id (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-001/actor (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-001/time (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-001/data (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-001/hash (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-002/action (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-002/resource (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-002/time (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-002/data (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-002/tenant (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-002/id (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-002/actor (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-002/hash (0.00s)
+        --- PASS: TestCompleteEventCompatibilityVectors/unicode_escaping_and_predecessor/evt-002/sequence (0.00s)
+=== RUN   TestFinanceRequiresCheckedHistory
+--- PASS: TestFinanceRequiresCheckedHistory (0.00s)
+=== RUN   TestFinancePostgres
+    finance_store_test.go:35: finance PostgreSQL verification requires explicit disposable AUDITPROOF_TEST_DATABASE_URL
+--- SKIP: TestFinancePostgres (0.00s)
+=== RUN   TestGenericAppendReservesFinanceNamespace
+--- PASS: TestGenericAppendReservesFinanceNamespace (0.00s)
+=== RUN   TestAppendProcessWorker
+    process_test.go:113: worker is run only as an explicitly spawned restricted child
+--- SKIP: TestAppendProcessWorker (0.00s)
+=== RUN   TestPostgresSeparateProcesses
+    process_test.go:178: requires explicitly approved disposable PostgreSQL admin fixture
+--- SKIP: TestPostgresSeparateProcesses (0.00s)
+=== RUN   TestValidateInput
+=== RUN   TestValidateInput/duplicate
+=== RUN   TestValidateInput/nested_duplicate
+=== RUN   TestValidateInput/trailing
+=== RUN   TestValidateInput/array
+=== RUN   TestValidateInput/null
+=== RUN   TestValidateInput/bad_json
+=== RUN   TestValidateInput/too_deep
+--- PASS: TestValidateInput (0.00s)
+    --- PASS: TestValidateInput/duplicate (0.00s)
+    --- PASS: TestValidateInput/nested_duplicate (0.00s)
+    --- PASS: TestValidateInput/trailing (0.00s)
+    --- PASS: TestValidateInput/array (0.00s)
+    --- PASS: TestValidateInput/null (0.00s)
+    --- PASS: TestValidateInput/bad_json (0.00s)
+    --- PASS: TestValidateInput/too_deep (0.00s)
+=== RUN   TestVerifyEventsBindsEveryField
+=== RUN   TestVerifyEventsBindsEveryField/actor
+=== RUN   TestVerifyEventsBindsEveryField/action
+=== RUN   TestVerifyEventsBindsEveryField/resource
+=== RUN   TestVerifyEventsBindsEveryField/time
+=== RUN   TestVerifyEventsBindsEveryField/data
+=== RUN   TestVerifyEventsBindsEveryField/tenant
+=== RUN   TestVerifyEventsBindsEveryField/sequence
+=== RUN   TestVerifyEventsBindsEveryField/id
+--- PASS: TestVerifyEventsBindsEveryField (0.00s)
+    --- PASS: TestVerifyEventsBindsEveryField/actor (0.00s)
+    --- PASS: TestVerifyEventsBindsEveryField/action (0.00s)
+    --- PASS: TestVerifyEventsBindsEveryField/resource (0.00s)
+    --- PASS: TestVerifyEventsBindsEveryField/time (0.00s)
+    --- PASS: TestVerifyEventsBindsEveryField/data (0.00s)
+    --- PASS: TestVerifyEventsBindsEveryField/tenant (0.00s)
+    --- PASS: TestVerifyEventsBindsEveryField/sequence (0.00s)
+    --- PASS: TestVerifyEventsBindsEveryField/id (0.00s)
+=== RUN   TestAppendCheckedRequiresHistoryCheck
+--- PASS: TestAppendCheckedRequiresHistoryCheck (0.00s)
+=== RUN   TestPostgresIntegration
+    store_test.go:99: PostgreSQL integration not run: set AUDITPROOF_TEST_DATABASE_URL to a disposable admin database URL
+--- SKIP: TestPostgresIntegration (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/ledger	1.395s
+=== RUN   TestIndependentLiteralVectors
+=== RUN   TestIndependentLiteralVectors/genesis
+=== RUN   TestIndependentLiteralVectors/head1
+--- PASS: TestIndependentLiteralVectors (0.01s)
+    --- PASS: TestIndependentLiteralVectors/genesis (0.01s)
+    --- PASS: TestIndependentLiteralVectors/head1 (0.00s)
+=== RUN   TestBootstrapAndAdvance
+--- PASS: TestBootstrapAndAdvance (0.01s)
+=== RUN   TestAuthenticInvalidReceipts
+=== RUN   TestAuthenticInvalidReceipts/ID
+=== RUN   TestAuthenticInvalidReceipts/count
+=== RUN   TestAuthenticInvalidReceipts/missing_predecessor
+=== RUN   TestAuthenticInvalidReceipts/format
+=== RUN   TestAuthenticInvalidReceipts/tenant
+=== RUN   TestAuthenticInvalidReceipts/domain
+=== RUN   TestAuthenticInvalidReceipts/key
+=== RUN   TestAuthenticInvalidReceipts/head
+=== RUN   TestAuthenticInvalidReceipts/predecessor
+=== RUN   TestAuthenticInvalidReceipts/negative
+=== RUN   TestAuthenticInvalidReceipts/genesis-count
+=== RUN   TestAuthenticInvalidReceipts/genesis-ID
+=== RUN   TestAuthenticInvalidReceipts/genesis-head
+=== RUN   TestAuthenticInvalidReceipts/genesis-predecessor
+--- PASS: TestAuthenticInvalidReceipts (0.01s)
+    --- PASS: TestAuthenticInvalidReceipts/ID (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/count (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/missing_predecessor (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/format (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/tenant (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/domain (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/key (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/head (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/predecessor (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/negative (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/genesis-count (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/genesis-ID (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/genesis-head (0.00s)
+    --- PASS: TestAuthenticInvalidReceipts/genesis-predecessor (0.00s)
+=== RUN   TestHistoryAndCursorFailures
+=== RUN   TestHistoryAndCursorFailures/missing
+=== RUN   TestHistoryAndCursorFailures/truncated
+=== RUN   TestHistoryAndCursorFailures/missing_prefix
+=== RUN   TestHistoryAndCursorFailures/cursor-negative
+=== RUN   TestHistoryAndCursorFailures/cursor-overflow
+=== RUN   TestHistoryAndCursorFailures/cursor-key
+=== RUN   TestHistoryAndCursorFailures/cursor-digest
+=== RUN   TestHistoryAndCursorFailures/cursor-uppercase_digest
+=== RUN   TestHistoryAndCursorFailures/cursor-head
+=== RUN   TestHistoryAndCursorFailures/cursor-different_head
+=== RUN   TestHistoryAndCursorFailures/cursor-format
+=== RUN   TestHistoryAndCursorFailures/cursor-tenant
+=== RUN   TestHistoryAndCursorFailures/cursor-domain
+--- PASS: TestHistoryAndCursorFailures (0.01s)
+    --- PASS: TestHistoryAndCursorFailures/missing (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/truncated (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/missing_prefix (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-negative (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-overflow (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-key (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-digest (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-uppercase_digest (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-head (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-different_head (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-format (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-tenant (0.00s)
+    --- PASS: TestHistoryAndCursorFailures/cursor-domain (0.00s)
+=== RUN   TestStrictWireAndBounds
+=== RUN   TestStrictWireAndBounds/missing_key
+=== RUN   TestStrictWireAndBounds/exponent
+=== RUN   TestStrictWireAndBounds/UTF8
+=== RUN   TestStrictWireAndBounds/alternate_escaping
+=== RUN   TestStrictWireAndBounds/trailing_document
+=== RUN   TestStrictWireAndBounds/duplicate
+=== RUN   TestStrictWireAndBounds/case_folding
+=== RUN   TestStrictWireAndBounds/surrogate
+=== RUN   TestStrictWireAndBounds/oversize
+=== RUN   TestStrictWireAndBounds/leading
+=== RUN   TestStrictWireAndBounds/trailing_whitespace
+=== RUN   TestStrictWireAndBounds/unknown
+=== RUN   TestStrictWireAndBounds/tenant_oversized
+=== RUN   TestStrictWireAndBounds/event_control
+=== RUN   TestStrictWireAndBounds/head_long
+=== RUN   TestStrictWireAndBounds/event_empty
+=== RUN   TestStrictWireAndBounds/event_blank
+=== RUN   TestStrictWireAndBounds/event_oversized
+=== RUN   TestStrictWireAndBounds/key_invalid_UTF8
+=== RUN   TestStrictWireAndBounds/head_short
+=== RUN   TestStrictWireAndBounds/head_wrong_prefix
+=== RUN   TestStrictWireAndBounds/tenant_control
+=== RUN   TestStrictWireAndBounds/key_empty
+=== RUN   TestStrictWireAndBounds/key_oversized
+=== RUN   TestStrictWireAndBounds/head_padded
+=== RUN   TestStrictWireAndBounds/hex_predecessor_uppercase
+=== RUN   TestStrictWireAndBounds/tenant_empty
+--- PASS: TestStrictWireAndBounds (0.01s)
+    --- PASS: TestStrictWireAndBounds/missing_key (0.00s)
+    --- PASS: TestStrictWireAndBounds/exponent (0.00s)
+    --- PASS: TestStrictWireAndBounds/UTF8 (0.00s)
+    --- PASS: TestStrictWireAndBounds/alternate_escaping (0.00s)
+    --- PASS: TestStrictWireAndBounds/trailing_document (0.00s)
+    --- PASS: TestStrictWireAndBounds/duplicate (0.00s)
+    --- PASS: TestStrictWireAndBounds/case_folding (0.00s)
+    --- PASS: TestStrictWireAndBounds/surrogate (0.00s)
+    --- PASS: TestStrictWireAndBounds/oversize (0.00s)
+    --- PASS: TestStrictWireAndBounds/leading (0.00s)
+    --- PASS: TestStrictWireAndBounds/trailing_whitespace (0.00s)
+    --- PASS: TestStrictWireAndBounds/unknown (0.00s)
+    --- PASS: TestStrictWireAndBounds/tenant_oversized (0.00s)
+    --- PASS: TestStrictWireAndBounds/event_control (0.00s)
+    --- PASS: TestStrictWireAndBounds/head_long (0.00s)
+    --- PASS: TestStrictWireAndBounds/event_empty (0.00s)
+    --- PASS: TestStrictWireAndBounds/event_blank (0.00s)
+    --- PASS: TestStrictWireAndBounds/event_oversized (0.00s)
+    --- PASS: TestStrictWireAndBounds/key_invalid_UTF8 (0.00s)
+    --- PASS: TestStrictWireAndBounds/head_short (0.00s)
+    --- PASS: TestStrictWireAndBounds/head_wrong_prefix (0.00s)
+    --- PASS: TestStrictWireAndBounds/tenant_control (0.00s)
+    --- PASS: TestStrictWireAndBounds/key_empty (0.00s)
+    --- PASS: TestStrictWireAndBounds/key_oversized (0.00s)
+    --- PASS: TestStrictWireAndBounds/head_padded (0.00s)
+    --- PASS: TestStrictWireAndBounds/hex_predecessor_uppercase (0.00s)
+    --- PASS: TestStrictWireAndBounds/tenant_empty (0.00s)
+=== RUN   TestCanonicalBase64AndExplicitPolicy
+=== RUN   TestCanonicalBase64AndExplicitPolicy/key
+=== RUN   TestCanonicalBase64AndExplicitPolicy/domain
+=== RUN   TestCanonicalBase64AndExplicitPolicy/tenant
+--- PASS: TestCanonicalBase64AndExplicitPolicy (0.00s)
+    --- PASS: TestCanonicalBase64AndExplicitPolicy/key (0.00s)
+    --- PASS: TestCanonicalBase64AndExplicitPolicy/domain (0.00s)
+    --- PASS: TestCanonicalBase64AndExplicitPolicy/tenant (0.00s)
+=== RUN   TestAcceptedPrefixCannotBeSelfConsistentlyRewritten
+--- PASS: TestAcceptedPrefixCannotBeSelfConsistentlyRewritten (0.00s)
+=== RUN   TestReplayStillValidatesHistoryAndTrustedKey
+--- PASS: TestReplayStillValidatesHistoryAndTrustedKey (0.00s)
+=== RUN   TestOversizedBase64RejectedDirectly
+--- PASS: TestOversizedBase64RejectedDirectly (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/receipts	1.408s
+=== RUN   TestMigrationRegistryRejectsDriftAndGaps
+=== RUN   TestMigrationRegistryRejectsDriftAndGaps/checksum
+=== RUN   TestMigrationRegistryRejectsDriftAndGaps/gap
+=== RUN   TestMigrationRegistryRejectsDriftAndGaps/duplicate
+=== RUN   TestMigrationRegistryRejectsDriftAndGaps/newer
+--- PASS: TestMigrationRegistryRejectsDriftAndGaps (0.00s)
+    --- PASS: TestMigrationRegistryRejectsDriftAndGaps/checksum (0.00s)
+    --- PASS: TestMigrationRegistryRejectsDriftAndGaps/gap (0.00s)
+    --- PASS: TestMigrationRegistryRejectsDriftAndGaps/duplicate (0.00s)
+    --- PASS: TestMigrationRegistryRejectsDriftAndGaps/newer (0.00s)
+=== RUN   TestLegacyWrapperRemovalIsNarrow
+--- PASS: TestLegacyWrapperRemovalIsNarrow (0.00s)
+=== RUN   TestApplyRejectsMissingConnection
+--- PASS: TestApplyRejectsMissingConnection (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/migrations	1.362s
+=== RUN   TestPublicAssetBoundary
+--- PASS: TestPublicAssetBoundary (0.01s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/web	1.360s

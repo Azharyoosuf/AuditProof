@@ -1,0 +1,6 @@
+=== RUN   TestPublicationDatabaseRestart
+2026/12/04 19:07:24 ERROR request failed error="begin append: conn closed"
+    recovery_restart_test.go:105: REC35-D1: PostgreSQL SIGKILL/restart; durability settings on; committed event and pending publication preserved; unavailable append refused; original frozen result published
+--- PASS: TestPublicationDatabaseRestart (1.43s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	2.882s

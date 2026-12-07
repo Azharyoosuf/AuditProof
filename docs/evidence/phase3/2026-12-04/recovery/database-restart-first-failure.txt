@@ -1,0 +1,7 @@
+=== RUN   TestPublicationDatabaseRestart
+    recovery_restart_test.go:75: unavailable database append status: 400
+    recovery_support_test.go:94: fresh cleanup control connection failed
+--- FAIL: TestPublicationDatabaseRestart (0.58s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	0.779s
+FAIL

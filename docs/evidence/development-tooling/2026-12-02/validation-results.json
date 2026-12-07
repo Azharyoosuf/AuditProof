@@ -1,0 +1,32 @@
+{
+  "hook-tests": {
+    "exit_code": 0,
+    "command": [
+      "make",
+      "tooling-test"
+    ]
+  },
+  "working-tree-check": {
+    "exit_code": 0,
+    "command": [
+      "make",
+      "finish-check"
+    ]
+  },
+  "strict_schema_override": {
+    "exit_code": 0,
+    "warning": "PATH alias creation not permitted; validation still exits0",
+    "server_started": false
+  },
+  "explicit_mcp_override": {
+    "exit_code": 0,
+    "server_names": [
+      "openaiDeveloperDocs"
+    ]
+  },
+  "current_default_mcp_discovery": {
+    "exit_code": 0,
+    "server_names": [],
+    "project_trust": "no explicit project trust record; automatic project-layer activation not established"
+  }
+}

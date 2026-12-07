@@ -1,0 +1,23 @@
+{
+  "time_utc": "2026-12-03T08:19:20.822498+00:00",
+  "same_account": true,
+  "resources_modified": false,
+  "retention_extended": false,
+  "authentication": "sequential_temporary_role_sessions_then_concurrent_checks",
+  "process_intervals_overlap": true,
+  "temporary_session_files_removed": true,
+  "results": [
+    {
+      "name": "publisher_preflight",
+      "exit_code": 0,
+      "status": "configuration_preflight_verified_not_custody",
+      "passed": true
+    },
+    {
+      "name": "verifier_pinned_read",
+      "exit_code": 0,
+      "status": "version_retention_verified_not_latest_or_anchored",
+      "passed": true
+    }
+  ]
+}

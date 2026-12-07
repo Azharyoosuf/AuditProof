@@ -1,0 +1,59 @@
+{
+  "image_id": "sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280",
+  "checks": {
+    "before-isolation": {
+      "exit_code": 1,
+      "elapsed_seconds": 6.739,
+      "log": "before-isolation.txt",
+      "skips": []
+    },
+    "checked-postgres": {
+      "exit_code": 0,
+      "elapsed_seconds": 4.919,
+      "log": "checked-postgres.txt",
+      "skips": []
+    },
+    "race": {
+      "exit_code": 0,
+      "elapsed_seconds": 2.958,
+      "log": "race.txt",
+      "skips": []
+    },
+    "build": {
+      "exit_code": 0,
+      "elapsed_seconds": 3.61,
+      "log": "build.txt",
+      "skips": []
+    },
+    "vet": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.842,
+      "log": "vet.txt",
+      "skips": []
+    },
+    "module-verify": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.195,
+      "log": "module-verify.txt",
+      "skips": []
+    },
+    "frontend": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.161,
+      "log": "frontend.txt",
+      "skips": []
+    }
+  },
+  "scope": "One approved cached-image disposable PostgreSQL 18 fixture; only task-owned resource cleanup",
+  "postgres_version": "postgres (PostgreSQL) 18.6 (Debian 18.6-1.pgdg13+2)",
+  "old_behavior_reproduced": true,
+  "fixed_database_pass": true,
+  "all_package_pass": true,
+  "build_pass": true,
+  "vet_pass": true,
+  "module_verify_pass": true,
+  "frontend_helpers_pass": true,
+  "fixture_remove_exit": 0,
+  "fixture_removed": true,
+  "preexisting_container_ids_preserved": true
+}

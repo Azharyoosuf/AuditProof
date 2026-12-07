@@ -1,0 +1,13 @@
+{
+  "method": "actual loadEvents function executed with synthetic API pagination, no browser",
+  "ledgerCount": 101,
+  "loadedCount": 100,
+  "displayedRecentSequences": [
+    100,
+    99,
+    98,
+    97,
+    96
+  ],
+  "newestLedgerEventDisplayed": false
+}

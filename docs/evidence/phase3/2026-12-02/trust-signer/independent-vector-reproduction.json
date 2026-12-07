@@ -1,0 +1,14 @@
+{
+  "independent_python_openssl_files": {
+    "keyring.json": true,
+    "checkpoint1.json": true,
+    "checkpoint2.json": true,
+    "checkpoint1.signing.hex": true,
+    "checkpoint2.signing.hex": true,
+    "state1.json": true,
+    "state2.json": true,
+    "vectors.json": true
+  },
+  "public_synthetic_key_only": true,
+  "production_go_helpers_used_for_expected_values": false
+}

@@ -1,0 +1,11 @@
+{
+  "previous_snapshot": "docs/evidence/phase3/2026-12-02/trust-signer/source-hashes.json",
+  "previous_file_count": 78,
+  "unchanged_count": 74,
+  "changed": [
+    ".github/workflows/ci.yml",
+    "Makefile",
+    "go.mod",
+    "go.sum"
+  ]
+}

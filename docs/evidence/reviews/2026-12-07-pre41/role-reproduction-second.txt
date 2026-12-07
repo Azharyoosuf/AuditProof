@@ -1,0 +1,18 @@
+{
+  "auditproof_app": {
+    "constructor_accepted": true,
+    "constructor_error": "",
+    "effective_superuser_after_set": true,
+    "initial_superuser": false,
+    "set_privileged_role_succeeded": true,
+    "truncate_history_succeeded": false
+  },
+  "auditproof_reader": {
+    "constructor_accepted": true,
+    "constructor_error": "",
+    "effective_superuser_after_set": true,
+    "initial_superuser": false,
+    "set_privileged_role_succeeded": true,
+    "truncate_history_succeeded": false
+  }
+}

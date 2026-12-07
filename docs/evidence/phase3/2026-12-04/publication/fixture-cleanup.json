@@ -1,0 +1,10 @@
+{
+  "time_utc": "2026-12-04T13:04:25.684325+00:00",
+  "fixture_label_verified": true,
+  "remove_exit_code": 0,
+  "fixture_absent": true,
+  "preexisting_container_count": 9,
+  "preexisting_containers_preserved": true,
+  "image_downloads": false,
+  "global_installs": false
+}

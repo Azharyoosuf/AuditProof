@@ -1,0 +1,18 @@
+[
+  {
+    "action": "s3:DeleteObjectVersion",
+    "decision": "allowed",
+    "missing_context": [],
+    "organizations": {
+      "AllowedByOrganizations": true
+    }
+  },
+  {
+    "action": "s3:PutObjectRetention",
+    "decision": "allowed",
+    "missing_context": [],
+    "organizations": {
+      "AllowedByOrganizations": true
+    }
+  }
+]

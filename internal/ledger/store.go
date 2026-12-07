@@ -25,6 +25,7 @@ var (
 	ErrConflict     = errors.New("event id already exists")
 	ErrIntegrity    = errors.New("stored audit chain is inconsistent")
 	ErrInvalidInput = errors.New("invalid audit event")
+	ErrBackpressure = errors.New("audit publication backlog is at capacity")
 )
 
 const MaxDataBytes = 65536
@@ -67,6 +68,12 @@ type Store struct{ pool *pgxpool.Pool }
 // New refuses privileged connections so a web-service misconfiguration cannot
 // silently turn an append-only integration into a table-owner connection.
 func New(ctx context.Context, databaseURL string) (*Store, error) {
+	return newStore(ctx, databaseURL, false)
+}
+
+// Only the dedicated publisher constructor may opt into operational queue
+// capabilities; it applies its own stricter role/identity/function allowlist.
+func newStore(ctx context.Context, databaseURL string, allowPublisher bool) (*Store, error) {
 	config, err := pgxpool.ParseConfig(databaseURL)
 	if err != nil {
 		return nil, fmt.Errorf("parse database configuration: %w", err)
@@ -80,19 +87,39 @@ func New(ctx context.Context, databaseURL string) (*Store, error) {
 		return nil, fmt.Errorf("open database pool: %w", err)
 	}
 	var privileged bool
-	err = pool.QueryRow(ctx, `SELECT r.rolsuper OR
-        pg_has_role(current_user, 'auditproof_owner', 'MEMBER') OR
-        has_table_privilege(current_user, 'auditproof.events', 'UPDATE') OR
-        has_table_privilege(current_user, 'auditproof.events', 'DELETE') OR
-        has_table_privilege(current_user, 'auditproof.events', 'TRUNCATE')
-        FROM pg_roles r WHERE r.rolname = current_user`).Scan(&privileged)
+	var controlledAppend bool
+	if err := pool.QueryRow(ctx, `SELECT to_regprocedure('auditproof.append_event_v1(text,bigint,text,text,text,text,timestamptz,text,text,text)') IS NOT NULL`).Scan(&controlledAppend); err != nil || !controlledAppend {
+		pool.Close()
+		return nil, errors.New("auditproof requires the controlled-append migration; apply migrations with separate administrator credentials")
+	}
+	// Effective ACLs alone miss NOINHERIT roles the login can activate with
+	// SET ROLE. PostgreSQL evaluates both transitive reachability graphs here.
+	err = pool.QueryRow(ctx, `SELECT (NOT $1 AND (current_user<>session_user OR session_user::text<>$2::text)) OR EXISTS (
+ SELECT 1 FROM pg_roles r WHERE
+ (pg_has_role(current_user,r.oid,'USAGE') OR pg_has_role(current_user,r.oid,'SET')) AND (
+ r.rolsuper OR r.rolcreaterole OR r.rolcreatedb OR r.rolreplication OR r.rolbypassrls OR
+        pg_has_role(r.oid, 'auditproof_owner', 'MEMBER') OR
+ (NOT $1 AND (coalesce(pg_has_role(r.oid,to_regrole('auditproof_publisher'),'MEMBER'),false)
+ OR EXISTS(SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+ WHERE n.nspname='auditproof' AND p.proname IN ('claim_publication_v1','renew_publication_v1','check_publication_completion_v1','record_publication_v1','release_publication_v1')
+ AND has_function_privilege(r.oid,p.oid,'EXECUTE')))) OR
+ (coalesce(pg_has_role(r.oid,to_regrole('auditproof_publisher'),'MEMBER'),false)
+ AND (pg_has_role(r.oid,'auditproof_app','MEMBER') OR pg_has_role(r.oid,'auditproof_reader','MEMBER'))) OR EXISTS (
+          SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+          WHERE n.nspname='auditproof' AND c.relkind IN ('r','p')
+          AND c.relname IN ('events','publication_tasks','publication_work','publication_admission',
+            'finance_workspaces','finance_sources','finance_source_rows','finance_runs',
+            'finance_results','finance_reviews','finance_commands','publication_tenants','publication_completions')
+          AND (has_table_privilege(r.oid,c.oid,'INSERT,UPDATE,DELETE,TRUNCATE')
+            OR has_any_column_privilege(r.oid,c.oid,'INSERT,UPDATE'))
+        )))`, allowPublisher, config.ConnConfig.User).Scan(&privileged)
 	if err != nil {
 		pool.Close()
 		return nil, fmt.Errorf("check database role (apply migrations with separate credentials first): %w", err)
 	}
 	if privileged {
 		pool.Close()
-		return nil, errors.New("auditproof refuses database superuser, owner, or event mutation privileges; use an auditproof_app or auditproof_reader login")
+		return nil, errors.New("auditproof refuses database superuser, owner, direct accepted-state writes, or publication-worker capabilities; use a restricted auditproof_app or auditproof_reader login")
 	}
 	return &Store{pool: pool}, nil
 }
@@ -105,9 +132,26 @@ func (s *Store) Ping(ctx context.Context) error { return s.pool.Ping(ctx) }
 // the tenant-scoped idempotency key: retrying an identical event returns it;
 // reusing the ID with different content returns ErrConflict.
 //
-// This verifies internal consistency. Independent checkpoint verification must
-// also be performed by the higher-level service to detect a rebuilt history.
+// This verifies internal consistency only. Service callers requiring an external
+// trust anchor must use AppendChecked instead.
 func (s *Store) Append(ctx context.Context, tenantID string, in Input) (Event, error) {
+	return s.append(ctx, tenantID, in, nil)
+}
+
+// AppendChecked validates the existing history with check while holding the
+// tenant's transaction lock, before either inserting or returning an idempotent
+// retry. The callback receives an isolated snapshot; its changes are discarded.
+// It must validate independently trusted checkpoint state and must not perform
+// writes, call back into this tenant's store, or outlive the call.
+// A failed check rolls back the transaction and preserves the original error.
+func (s *Store) AppendChecked(ctx context.Context, tenantID string, in Input, check func([]Event) error) (Event, error) {
+	if check == nil {
+		return Event{}, fmt.Errorf("%w: history check is required", ErrInvalidInput)
+	}
+	return s.append(ctx, tenantID, in, check)
+}
+
+func (s *Store) append(ctx context.Context, tenantID string, in Input, check func([]Event) error) (Event, error) {
 	in, err := ValidateInput(tenantID, in)
 	if err != nil {
 		return Event{}, err
@@ -126,6 +170,19 @@ func (s *Store) Append(ctx context.Context, tenantID string, in Input) (Event, e
 	}
 	if err := VerifyEvents(tenantID, events); err != nil {
 		return Event{}, err
+	}
+	if check != nil {
+		// Isolate both the Event structs and their mutable JSON byte slices.
+		// The verified snapshot below remains authoritative for retry comparison
+		// and predecessor selection even if a callback accidentally changes its copy.
+		snapshot := make([]Event, len(events))
+		for i, event := range events {
+			snapshot[i] = event
+			snapshot[i].Data = bytes.Clone(event.Data)
+		}
+		if err := check(snapshot); err != nil {
+			return Event{}, fmt.Errorf("check trusted history: %w", err)
+		}
 	}
 	for _, event := range events {
 		if event.ID == in.ID {
@@ -150,16 +207,25 @@ func (s *Store) Append(ctx context.Context, tenantID string, in Input) (Event, e
 	}
 	event := Event{TenantID: tenantID, Sequence: sequence, ID: in.ID, Actor: in.Actor, Action: in.Action, Resource: in.Resource, OccurredAt: auditproof.NormalizeTimestampUTC(time.Now()), Data: in.Data}
 	event.HashChain = auditproof.ComputeHashV2(Domain(tenantID), previous, event.Record().Fields...)
-	_, err = tx.Exec(ctx, `INSERT INTO auditproof.events
-        (tenant_id, sequence, event_id, actor, action, resource, occurred_at, data, hash_chain)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`, event.TenantID, event.Sequence, event.ID,
-		event.Actor, event.Action, event.Resource, event.OccurredAt, string(event.Data), event.HashChain)
+	// The controlled function rechecks the predecessor under the same tenant
+	// lock and atomically creates durable publication work with this event.
+	_, err = tx.Exec(ctx, `SELECT auditproof.append_event_v1($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+		event.TenantID, event.Sequence, event.ID, event.Actor, event.Action, event.Resource,
+		event.OccurredAt, string(event.Data), event.HashChain, previous)
 	if err != nil {
 		var pgerr *pgconn.PgError
 		if errors.As(err, &pgerr) && pgerr.Code == "23505" {
 			return Event{}, ErrConflict
 		}
-		return Event{}, fmt.Errorf("insert event: %w", err)
+		if errors.As(err, &pgerr) {
+			switch pgerr.Code {
+			case "AP001":
+				return Event{}, fmt.Errorf("%w: append predecessor changed", ErrIntegrity)
+			case "AP002":
+				return Event{}, ErrBackpressure
+			}
+		}
+		return Event{}, fmt.Errorf("append event and publication work: %w", err)
 	}
 	if err = tx.Commit(ctx); err != nil {
 		return Event{}, fmt.Errorf("commit event: %w", err)
@@ -277,6 +343,9 @@ func ValidateInput(tenantID string, in Input) (Input, error) {
 	}
 	if !validText(in.ID, 128) || !validText(in.Actor, 512) || !validText(in.Action, 256) || !validText(in.Resource, 1024) {
 		return Input{}, fmt.Errorf("%w: id, actor, action and resource are required and must be bounded UTF-8 strings without control characters", ErrInvalidInput)
+	}
+	if strings.HasPrefix(in.ID, "finance:") || in.Action == "finance.source.accepted" || in.Action == "finance.run.accepted" || in.Action == "finance.review.accepted" {
+		return Input{}, fmt.Errorf("%w: reserved finance event namespace", ErrInvalidInput)
 	}
 	if len(in.Data) == 0 {
 		in.Data = json.RawMessage(`{}`)

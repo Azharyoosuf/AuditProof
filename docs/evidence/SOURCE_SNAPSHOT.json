@@ -1,16 +1,16 @@
 {
-  "recorded_on": "2026-11-30",
+  "recorded_on": "2026-12-01",
   "timezone": "Asia/Kolkata",
-  "scope": "Source/configuration files inspected after implementation pause; excludes docs/runtime/secrets",
+  "scope": "Phase 1 current source/configuration inventory; excludes docs/runtime/secrets",
   "provenance": "Local SHA-256 inventory; not a signed build attestation or proof of test completion",
   "current_files": [
     {
       "path": ".agents/INTEGRATIONS.md",
-      "sha256": "9f52c2aa062e594e367ca7abbc72bca1aa7064835f79713c33d468764d2d4f68"
+      "sha256": "6c704063aecb1b667d5c7aae08e9610592abe7293755383249c3c8bda09712e7"
     },
     {
       "path": ".agents/ROLE_PERMISSIONS.md",
-      "sha256": "45080133f601d5d13f81e92ba1e0845a1cdff2fc5f001bf4f6116f80b86a3d8a"
+      "sha256": "67b0e5587135ab28402daf17e8da98d813a2608c1a690d0ee271d1afb313dd4f"
     },
     {
       "path": ".agents/skills/audit-console-qa/SKILL.md",
@@ -33,24 +33,52 @@
       "sha256": "15633ebb7e713e524508064211a4f2c2249b89683d82d0d2d421ce6e642720ff"
     },
     {
+      "path": ".codex/agents/application-security-reviewer.toml",
+      "sha256": "8b378324907b9db00b894797067bfb98d4a1d459810df5c77fd04ad14a811f5c"
+    },
+    {
+      "path": ".codex/agents/backend-api-engineer.toml",
+      "sha256": "aae0a2c069e2bcb07ccaa61678818af145c8b7d243e2b3e9ffa25816a1fe9f8b"
+    },
+    {
       "path": ".codex/agents/crypto-reviewer.toml",
-      "sha256": "c82f6db63bb17100563648f86736682018d9d1470dc37d3a8dd5492afcf14072"
+      "sha256": "58bc17b5f297625a701ddb39a76fd6cfd0e3c83b756e471b7de0954e2fe41fa4"
     },
     {
       "path": ".codex/agents/frontend-engineer.toml",
-      "sha256": "b2670b9a6634be30358e2aefb8ea24da21073a10ad0efe2707252463d1540e7c"
+      "sha256": "d1136081889b309350590e2842a0ea05b96a65015cef2af1e93bcfbe774a2ec9"
+    },
+    {
+      "path": ".codex/agents/implementation-fix-engineer.toml",
+      "sha256": "de5a5f37bf8f2a3ba0d154632ef043c61ee9beffa54f073ab9a659a806d4c2a9"
     },
     {
       "path": ".codex/agents/orchestrator.toml",
-      "sha256": "feeea3713b0ea447040c013f8ca1e0b94c6a1d9a028a660ea3ae4890713a90d9"
+      "sha256": "dff67e2740d62d3e694343cfbf781b9fe48d4dfb79f744e62ff3d79ced5fd75d"
+    },
+    {
+      "path": ".codex/agents/planner.toml",
+      "sha256": "2368d5f0682eae0dc8358f0f090a20cebc6c0ac134087d996de43685d4290c29"
     },
     {
       "path": ".codex/agents/postgres-engineer.toml",
-      "sha256": "2ddbb62975ac8ebe9c4745f4ce494fd7125ebdc0568894d51dfcfbf30a88bf81"
+      "sha256": "2710a245be95dcdba2f4c1b30753787f09115034cad03ec3cf1346ff69ab68d8"
     },
     {
       "path": ".codex/agents/qa-security-reviewer.toml",
-      "sha256": "91139fab5adec299954e2976277a386c77ac1225c22d69369fa2fd7dc631a390"
+      "sha256": "9bb02cd0a67866a924763f2f5e1474a6b91344ed2e916c8289d5ac5f6932c7be"
+    },
+    {
+      "path": ".codex/agents/release-reliability-reviewer.toml",
+      "sha256": "cf486653829270352649c3131f3beaea8a1932775b915a40247c9223d54e9026"
+    },
+    {
+      "path": ".codex/agents/researcher.toml",
+      "sha256": "4a0ffc375223b2ac553808d4bcea339a0c8dfa39d63e578440ae83431e4024b1"
+    },
+    {
+      "path": ".codex/agents/test-engineer.toml",
+      "sha256": "790b02a3492eae8bdaa4d41b7e28a03efb41f89d7171dd71eef17f36c372f748"
     },
     {
       "path": ".codex/config.toml",
@@ -70,7 +98,7 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "ce0266fbb22166762b5c18072b85d2b6fccfb5005c472eae558d5ab219e72693"
+      "sha256": "9c34bcd22de290727d973ead76cbabe00fcd5d759d474b4aaefdf287c96e1cce"
     },
     {
       "path": "Dockerfile",
@@ -98,7 +126,7 @@
     },
     {
       "path": "cmd/auditproof/main.go",
-      "sha256": "b3b309caabafdd9c70e49c3ec83d1cb9530b4ea23a115df4ef81937023d6f256"
+      "sha256": "1e7228420d44e60884760536d9dfd6c61f71b4304464b95e2690502bf00e8250"
     },
     {
       "path": "compose.yaml",
@@ -134,7 +162,7 @@
     },
     {
       "path": "internal/ledger/store.go",
-      "sha256": "a3416d457e07fe825f8270ffcbe7b9357551e0eb52b937c514eafa03a3f89b47"
+      "sha256": "13241fe83ba660b40b8090116d0d4e3e2473822f4f6209898999d55e9ad11a04"
     },
     {
       "path": "internal/ledger/store_test.go",
@@ -231,5 +259,19 @@
       "sha256": "ed8411a366ed075d6f33bf02c8f97c245d11e59c26ed9e57c478a62dd354d2bb"
     }
   ],
-  "note": "Refreshed after .gitignore policy update; application implementation remains paused."
+  "note": "Phase 1 baseline: partial checked-append change from prior start, CLI gofmt only this run; base 6e08b55 plus working tree. Original input hashes preserved; runtime results live in phase1/2026-12-01. Not a release attestation.",
+  "subsequent_phase_snapshots": [
+    {
+      "phase": "3.5",
+      "date": "2026-12-04",
+      "path": "phase3/2026-12-04/recovery/source-hashes.json",
+      "scope": "original Phase1 snapshot preserved; current tests/production/config and selected phase docs; no release attestation"
+    },
+    {
+      "phase": "pre4.1-five-finding-fixes",
+      "date": "2026-12-07",
+      "path": "reviews/2026-12-07-fixes/source-hashes.json",
+      "scope": "final tested production/test source + selected docs; historical snapshots preserved, not releaseattestation"
+    }
+  ]
 }

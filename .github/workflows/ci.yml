@@ -25,4 +25,4 @@ jobs:
         with:
           node-version: "22"
       - run: make check
-      - run: make test frontend-test build
+      - run: make test frontend-test tooling-test vault-template-test build signer-build vault-build publisher-build

@@ -3,3 +3,18 @@
 [agents]
 enabled = true
 max_concurrent_threads_per_session = 3
+
+# Public documentation only; no repository/database credentials or uploads.
+[mcp_servers.openaiDeveloperDocs]
+url = "https://developers.openai.com/mcp"
+enabled_tools = ["search_openai_docs", "fetch_openai_doc"]
+startup_timeout_sec = 10
+tool_timeout_sec = 20
+
+# Definition must be reviewed/trusted with /hooks before automatic execution.
+[[hooks.Stop]]
+[[hooks.Stop.hooks]]
+type = "command"
+command = 'python3 "$(git rev-parse --show-toplevel)/scripts/codex_finish_check.py"'
+timeout = 20
+statusMessage = "Checking changed Go formatting and whitespace"

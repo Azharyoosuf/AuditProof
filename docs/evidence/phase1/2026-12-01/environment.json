@@ -1,0 +1,23 @@
+{
+  "recorded_on": "2026-12-01",
+  "timezone": "Asia/Kolkata",
+  "os": "Darwin",
+  "os_version": "27.2.1",
+  "architecture": "arm64",
+  "installed_go": "go1.27.4",
+  "cached_target_go": "go1.26.0",
+  "node": "v26.13.1",
+  "postgres": "postgres (PostgreSQL) 18.6 (Debian 18.6-1.pgdg13+2)",
+  "test_database": "dedicated disposable; random loopback port; temporary data; credentials not retained",
+  "fetch_policy": {
+    "GOTOOLCHAIN": "local",
+    "GOPROXY": "off",
+    "GOSUMDB": "off"
+  },
+  "cache_policy": "temporary build cache; integration uses temporary module cache copied from existing modules",
+  "service_authorization": "explicit owner approval for existing OrbStack and one cached PostgreSQL 18 fixture",
+  "fixture_removed": true,
+  "preexisting_container_ids_preserved": true,
+  "runtime_left_running": "OrbStack; not stopped to avoid disrupting pre-existing resources",
+  "reference_performance_profile": "NOT RUN; no B1 hardware/resource/performance claims"
+}

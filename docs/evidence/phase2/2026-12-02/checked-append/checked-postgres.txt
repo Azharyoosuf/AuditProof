@@ -1,0 +1,26 @@
+=== RUN   TestPostgresIntegration
+=== RUN   TestPostgresIntegration/concurrent_process_safe_append
+=== RUN   TestPostgresIntegration/idempotent_retry_and_conflicting_payload
+=== RUN   TestPostgresIntegration/tenant_scope_and_pagination
+=== RUN   TestPostgresIntegration/database_credentials_cannot_mutate_history
+=== RUN   TestPostgresIntegration/checked_rejection_preserves_history_for_new_and_retry
+=== RUN   TestPostgresIntegration/checked_retry_snapshot_isolates_fields_and_data_bytes
+=== RUN   TestPostgresIntegration/checked_retry_snapshot_isolates_fields_and_data_bytes/event_fields
+=== RUN   TestPostgresIntegration/checked_retry_snapshot_isolates_fields_and_data_bytes/data_backing_bytes
+=== RUN   TestPostgresIntegration/checked_append_cancelled_while_waiting_for_tenant_lock
+=== RUN   TestPostgresIntegration/checked_append_uses_original_predecessor_and_normalized_time
+=== RUN   TestPostgresIntegration/tampered_existing_chain_blocks_append
+--- PASS: TestPostgresIntegration (0.39s)
+    --- PASS: TestPostgresIntegration/concurrent_process_safe_append (0.07s)
+    --- PASS: TestPostgresIntegration/idempotent_retry_and_conflicting_payload (0.00s)
+    --- PASS: TestPostgresIntegration/tenant_scope_and_pagination (0.00s)
+    --- PASS: TestPostgresIntegration/database_credentials_cannot_mutate_history (0.00s)
+    --- PASS: TestPostgresIntegration/checked_rejection_preserves_history_for_new_and_retry (0.00s)
+    --- PASS: TestPostgresIntegration/checked_retry_snapshot_isolates_fields_and_data_bytes (0.00s)
+        --- PASS: TestPostgresIntegration/checked_retry_snapshot_isolates_fields_and_data_bytes/event_fields (0.00s)
+        --- PASS: TestPostgresIntegration/checked_retry_snapshot_isolates_fields_and_data_bytes/data_backing_bytes (0.00s)
+    --- PASS: TestPostgresIntegration/checked_append_cancelled_while_waiting_for_tenant_lock (0.20s)
+    --- PASS: TestPostgresIntegration/checked_append_uses_original_predecessor_and_normalized_time (0.01s)
+    --- PASS: TestPostgresIntegration/tampered_existing_chain_blocks_append (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/ledger	4.532s

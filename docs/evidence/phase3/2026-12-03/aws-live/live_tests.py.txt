@@ -1,0 +1,132 @@
+import pathlib,json,subprocess,os,sys,hashlib,base64,datetime,re,configparser
+ROOT=pathlib.Path(__file__).resolve().parent
+PLAN=json.loads((ROOT/'plan.json').read_text())
+STACK=json.loads((ROOT/'stack-status.json').read_text())['Stacks'][0]
+assert STACK['StackStatus']=='CREATE_COMPLETE'
+OUT={v['OutputKey']:v['OutputValue'] for v in STACK['Outputs']}
+assert OUT['Bucket']==PLAN['bucket'] and OUT['OwnerAccount']==PLAN['account'] and OUT['Region']==PLAN['region'] and OUT['Prefix']==PLAN['prefix']
+assert OUT['KMSKeyARN'].startswith('arn:aws:kms:'+PLAN['region']+':'+PLAN['account']+':key/')
+for k in ['publisher','verifier']:assert OUT[k.title()+'RoleARN']=='arn:aws:iam::'+PLAN['account']+':role/'+PLAN['roles'][k]
+ENV=dict(os.environ,AWS_CONFIG_FILE=str(ROOT/'config'),AWS_SHARED_CREDENTIALS_FILE=str(ROOT/'empty-credentials'),AWS_MAX_ATTEMPTS='1',AWS_PAGER='',AWS_STS_REGIONAL_ENDPOINTS='regional')
+BODY=pathlib.Path('internal/receipts/testdata/genesis.json').resolve()
+SHA=hashlib.sha256(BODY.read_bytes()).hexdigest()
+B64=base64.b64encode(bytes.fromhex(SHA)).decode()
+statepath=ROOT/'test-state.json'
+if statepath.exists():STATE=json.loads(statepath.read_text())
+else:
+ now=datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+ STATE={'sha256':SHA,'until':(now+datetime.timedelta(days=2)).isoformat().replace('+00:00','Z'),'shorter':(now+datetime.timedelta(hours=36)).isoformat().replace('+00:00','Z'),'too_short':(now+datetime.timedelta(hours=12)).isoformat().replace('+00:00','Z')};statepath.write_text(json.dumps(STATE,indent=2)+'\n')
+COMMON=['--region',PLAN['region'],'--owner',PLAN['account'],'--bucket',PLAN['bucket'],'--prefix',PLAN['prefix'],'--kms-key',OUT['KMSKeyARN'],'--publisher-role',PLAN['roles']['publisher'],'--verifier-role',PLAN['roles']['verifier'],'--tenant','tenant-a']
+def record(name,p):
+ item={'name':name,'time':datetime.datetime.now(datetime.timezone.utc).isoformat(),'exit_code':p.returncode,'stdout':p.stdout,'stderr':p.stderr}
+ with (ROOT/'live-results.jsonl').open('a') as f:f.write(json.dumps(item)+'\n')
+ return item
+def invoke(name,args,env=ENV):
+ p=subprocess.run(args,env=env,text=True,capture_output=True,timeout=45);record(name,p);return p
+def vault(name,mode,profile,args=[]):return invoke(name,['bin/auditproof-vault',mode]+COMMON+['--profile',profile]+args)
+def must(p):
+ if p.returncode:print('FAILED; details in private live-results.jsonl');sys.exit(1)
+ return p
+
+def service(name,profile,service,args,admin=False):
+ endpoint='https://'+('s3' if service=='s3api' else service)+'.'+PLAN['region']+'.amazonaws.com'
+ command=['aws','--profile',PLAN['admin_profile'] if admin else profile,'--region',PLAN['region'],'--endpoint-url',endpoint,'--no-cli-pager','--cli-connect-timeout','5','--cli-read-timeout','20',service]+args
+ return invoke(name,command,os.environ.copy() if admin else ENV)
+
+def preflight():
+ for role in ['publisher','verifier']:
+  must(vault(role+'-preflight','preflight',role,['--as',role]));print(role+' actual adapter preflight: PASS',flush=True)
+
+def publish():
+ p=must(vault('publish-synthetic','put','publisher',['--artifact',str(BODY),'--kind','receipt','--expected-sha',SHA,'--retain-until',STATE['until'],'--confirm-upload']))
+ ref=json.loads(p.stdout);assert ref['sha256']==SHA and ref['bucket']==PLAN['bucket'] and ref['retain_until']>=STATE['until']
+ (ROOT/'reference.json').write_text(p.stdout);print('Actual adapter synthetic publish/exact-version retention readback: PASS',flush=True)
+ replay=must(vault('repeat-identical','put','publisher',['--artifact',str(BODY),'--kind','receipt','--expected-sha',SHA,'--retain-until',STATE['until'],'--confirm-upload']))
+ assert json.loads(replay.stdout)['version_id']==ref['version_id'];print('Idempotent application retry same pinned version: PASS',flush=True)
+ verify()
+
+def verify():
+ p=must(vault('verifier-pinned-read','verify','verifier',['--reference',str(ROOT/'reference.json'),'--expected-sha',SHA,'--retain-until',STATE['until']]))
+ assert json.loads(p.stdout)['status']=='version_retention_verified_not_latest_or_anchored';print('Separate role exact-version verifier: PASS',flush=True)
+
+def conflicts():
+ obj=json.loads(BODY.read_text());signature=base64.urlsafe_b64decode(obj['signature']+'==');signature=bytes([signature[0]^1])+signature[1:];obj['signature']=base64.urlsafe_b64encode(signature).decode().rstrip('=')
+ changed=json.dumps(obj,separators=(',',':'),ensure_ascii=False).encode();path=ROOT/'tampered-signature.json';path.write_bytes(changed)
+ # Deliberately invalid authentication, canonical shape: transport must not replace
+ # already retained bytes. This is not an accepted/trust-verified receipt.
+ p=vault('changed-bytes-conflict','put','publisher',['--artifact',str(path),'--kind','receipt','--expected-sha',hashlib.sha256(changed).hexdigest(),'--retain-until',STATE['until'],'--confirm-upload'])
+ assert p.returncode!=0 and 'conflict' in p.stderr
+ print('Actual adapter changed-bytes same-identity conflict: PASS',flush=True)
+ p=vault('publisher-cannot-act-as-verifier','verify','publisher',['--reference',str(ROOT/'reference.json'),'--expected-sha',SHA,'--retain-until',STATE['until']])
+ assert p.returncode!=0 and 'unverified' in p.stderr
+ print('Publisher credentials rejected by verifier boundary: PASS',flush=True)
+ verify()
+
+def verifier_only():
+ cfg=configparser.ConfigParser(interpolation=None);cfg.read(ROOT/'config');cfg.remove_section('profile publisher');cfg.remove_section('profile pub-source')
+ path=ROOT/'verifier-only-config'
+ with path.open('w') as f:cfg.write(f)
+ path.chmod(0o600)
+ env=dict(ENV,AWS_CONFIG_FILE=str(path))
+ p=must(invoke('verifier-without-publisher-profiles',['bin/auditproof-vault','verify']+COMMON+['--profile','verifier','--reference',str(ROOT/'reference.json'),'--expected-sha',SHA,'--retain-until',STATE['until']],env))
+ assert json.loads(p.stdout)['status']=='version_retention_verified_not_latest_or_anchored'
+ print('Verifier succeeds with publisher profiles absent: PASS (same operator/account, not independent custody)',flush=True)
+
+def negatives():
+ ref=json.loads((ROOT/'reference.json').read_text());key=ref['key'];version=ref['version_id']
+ base=['--bucket',PLAN['bucket'],'--expected-bucket-owner',PLAN['account']]
+ put=['put-object']+base+['--key',PLAN['prefix']+'/v1/negative-test.json','--body',str(BODY),'--content-type','application/json','--if-none-match','*','--server-side-encryption','aws:kms','--ssekms-key-id',OUT['KMSKeyARN'],'--object-lock-mode','COMPLIANCE','--object-lock-retain-until-date',STATE['until'],'--checksum-algorithm','SHA256','--checksum-sha256',B64]
+ def altered(options,changes={},remove=[]):
+  result=list(options)
+  for opt in remove:
+   i=result.index(opt);del result[i:i+2]
+  for opt,value in changes.items():result[result.index(opt)+1]=value
+  return result
+ def denied(name,args,profile='publisher',admin=False,expected='AccessDenied'):
+  p=service(name,profile,'s3api',args,admin)
+  if p.returncode==0 or ('('+expected+')' not in p.stderr):
+   print('UNEXPECTED RESULT '+name+'; STOP; inspect private output and synthetic inventory',flush=True);sys.exit(1)
+  print(name+': expected '+expected,flush=True)
+ denied('raw-repeat-conditional',altered(put,{'--key':key}),expected='PreconditionFailed')
+ denied('missing-condition',altered(put,remove=['--if-none-match']))
+ denied('missing-encryption-headers',altered(put,remove=['--server-side-encryption','--ssekms-key-id']))
+ denied('nonexistent-kms-key-rejected',altered(put,{'--ssekms-key-id':'arn:aws:kms:'+PLAN['region']+':'+PLAN['account']+':key/00000000-0000-0000-0000-000000000000'}),expected='KMS.NotFoundException')
+ denied('unpinned-key-id-header',altered(put,{'--key':key,'--ssekms-key-id':OUT['KMSKeyARN'].split('/')[-1]}))
+ denied('governance-mode',altered(put,{'--object-lock-mode':'GOVERNANCE'}))
+ denied('too-short-retention',altered(put,{'--object-lock-retain-until-date':STATE['too_short']}))
+ denied('publisher-outside-prefix',altered(put,{'--key':'outside-test-prefix/negative-test.json'}))
+ denied('verifier-upload',put,profile='verifier')
+ delete=['delete-object']+base+['--key',key]
+ denied('publisher-unversioned-delete',delete)
+ denied('publisher-version-delete',delete+['--version-id',version])
+ denied('verifier-version-delete',delete+['--version-id',version],profile='verifier')
+ denied('admin-protected-version-delete',delete+['--version-id',version],admin=True)
+ shorten=['put-object-retention']+base+['--key',key,'--version-id',version,'--retention',json.dumps({'Mode':'COMPLIANCE','RetainUntilDate':STATE['shorter']})]
+ denied('publisher-retention-shortening',shorten)
+ denied('verifier-retention-mutation',shorten,profile='verifier')
+ denied('admin-protected-retention-shortening',shorten,admin=True)
+ # Failed trust calls return only AssumedRoleUser via --query, never credentials.
+ p=service('wrong-external-id','pub-source','sts',['assume-role','--role-arn',OUT['PublisherRoleARN'],'--role-session-name','auditproof-wrong-context','--external-id','invalid-synthetic-context','--query','AssumedRoleUser.Arn'])
+ assert p.returncode!=0 and '(AccessDenied)' in p.stderr
+ print('wrong-external-id: expected AccessDenied',flush=True)
+ p=service('wrong-source-role','verify-source','sts',['assume-role','--role-arn',OUT['PublisherRoleARN'],'--role-session-name','auditproof-wrong-source','--external-id',PLAN['external_ids']['publisher'],'--query','AssumedRoleUser.Arn'])
+ assert p.returncode!=0 and '(AccessDenied)' in p.stderr
+ print('wrong-source-role: expected AccessDenied',flush=True)
+ verify()
+
+def cli_read():
+ ref=json.loads((ROOT/'reference.json').read_text());base=['--bucket',PLAN['bucket'],'--key',ref['key'],'--version-id',ref['version_id'],'--expected-bucket-owner',PLAN['account']]
+ target=ROOT/'independent-cli-read.json'
+ p=must(service('independent-cli-pinned-get','verifier','s3api',['get-object']+base+['--checksum-mode','ENABLED',str(target)]));v=json.loads(p.stdout)
+ assert target.read_bytes()==BODY.read_bytes() and hashlib.sha256(target.read_bytes()).hexdigest()==SHA
+ assert v['VersionId']==ref['version_id'] and v['ChecksumSHA256']==B64 and v['ServerSideEncryption']=='aws:kms' and v['SSEKMSKeyId']==OUT['KMSKeyARN'] and not v.get('BucketKeyEnabled',False)
+ p=must(service('independent-cli-pinned-retention','verifier','s3api',['get-object-retention']+base));v=json.loads(p.stdout)['Retention'];assert v['Mode']=='COMPLIANCE' and datetime.datetime.fromisoformat(v['RetainUntilDate'].replace('Z','+00:00'))==datetime.datetime.fromisoformat(STATE['until'].replace('Z','+00:00'))
+ print('Independent CLI exact bytes/SHA/checksum/version/KMS/COMPLIANCE expiry: PASS',flush=True)
+
+def inventory():
+ p=must(service('admin-synthetic-version-inventory','', 's3api',['list-object-versions','--bucket',PLAN['bucket'],'--expected-bucket-owner',PLAN['account']],True))
+ v=json.loads(p.stdout);(ROOT/'versions.json').write_text(p.stdout)
+ assert len(v.get('Versions',[]))==1 and not v.get('DeleteMarkers',[])
+ ref=json.loads((ROOT/'reference.json').read_text());assert v['Versions'][0]['VersionId']==ref['version_id'] and v['Versions'][0]['Key']==ref['key']
+ print('Final dedicated bucket inventory: exactly one original version, no delete markers',flush=True)
+if __name__=='__main__':{'preflight':preflight,'publish':publish,'verify':verify,'negatives':negatives,'conflicts':conflicts,'verifier-only':verifier_only,'inventory':inventory,'cli-read':cli_read}[sys.argv[1]]()

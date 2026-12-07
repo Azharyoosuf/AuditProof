@@ -1,0 +1,5 @@
+[
+  "--- SKIP: TestSignerCommandWorker (0.00s)",
+  "--- SKIP: TestAppendProcessWorker (0.00s)",
+  "--- SKIP: TestPublicationQueueChild (0.00s)"
+]

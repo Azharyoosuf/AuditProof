@@ -3,8 +3,10 @@ import { eventMatches, integrityState, parseEventData, readableError, shortHash 
 const $ = id => document.getElementById(id);
 const views = ['overview', 'events', 'verify', 'security'];
 const labels = { overview: 'Overview', events: 'Event ledger', verify: 'Verify & export', security: 'Security model' };
-const state = { session: null, status: null, events: [], nextAfter: 0, hasMore: false, checkedAt: null, generation: 0 };
+const state = { session: null, status: null, events: [], recentEvents: [], recentUnavailable: false, nextAfter: 0, hasMore: false, checkedAt: null, generation: 0 };
 let notificationTimer;
+let recentRequest = 0;
+let statusRequest = 0;
 
 function notify(message, tone = 'good') {
   clearTimeout(notificationTimer);
@@ -89,6 +91,8 @@ function clearSession() {
   state.session = null;
   state.status = null;
   state.events = [];
+  state.recentEvents = [];
+  state.recentUnavailable = false;
   state.nextAfter = 0;
   state.hasMore = false;
   state.checkedAt = null;
@@ -99,6 +103,7 @@ function clearSession() {
   if ($('event-dialog').open) $('event-dialog').close();
   renderStatus();
   renderEvents();
+  renderRecent();
   route();
 }
 
@@ -173,8 +178,11 @@ function renderEvents() {
   if (!filtered.length) empty($('events-body'), state.events.length ? 'No matching events' : 'No events loaded', state.events.length ? 'Try a different filter.' : 'Append an event or refresh the connection.', true);
   $('events-count').textContent = filtered.length + ' shown / ' + state.events.length + ' loaded';
   $('load-more').hidden = !state.hasMore;
+}
+
+function renderRecent() {
   $('recent-events').replaceChildren();
-  for (const event of state.events.slice(-5).reverse()) {
+  for (const event of state.recentEvents.slice().reverse()) {
     const row = node('div', undefined, 'recent-event');
     row.append(node('span', '◇', 'event-icon'));
     const text = node('div');
@@ -184,7 +192,33 @@ function renderEvents() {
     row.append(text, time);
     $('recent-events').append(row);
   }
-  if (!state.events.length) empty($('recent-events'), 'Your audit history starts here', 'Recorded events appear here after your first append.');
+  if (state.recentUnavailable) empty($('recent-events'), 'Recent events unavailable', 'Refresh to try again.');
+  else if (!state.recentEvents.length) empty($('recent-events'), 'Your audit history starts here', 'Recorded events appear here after your first append.');
+}
+
+async function loadRecent() {
+  const generation = state.generation;
+  const request = ++recentRequest;
+  const current = () => generation === state.generation && request === recentRequest;
+  try {
+    const status = await loadStatus();
+    if (!current() || !status) return;
+    if (!Number.isSafeInteger(status?.record_count) || status.record_count < 0) throw new Error('Recent events are unavailable.');
+    // Fetch the newest five at the observed count without draining older pages.
+    const after = Math.max(0, status.record_count - 5);
+    const result = await api('/api/events?after=' + after + '&limit=5');
+    if (!current()) return;
+    state.recentEvents = result.events || [];
+    state.recentUnavailable = false;
+    renderRecent();
+  } catch (error) {
+    if (current()) {
+      state.recentEvents = [];
+      state.recentUnavailable = true;
+      renderRecent();
+    }
+    throw error;
+  }
 }
 
 async function loadEvents(reset = true) {
@@ -201,14 +235,17 @@ async function loadEvents(reset = true) {
 
 async function loadStatus(verify = false) {
   const generation = state.generation;
+  const request = ++statusRequest;
+  const current = () => generation === state.generation && request === statusRequest;
   try {
     const status = await api(verify ? '/api/verify' : '/api/status');
-    if (generation !== state.generation) return;
+    if (!current()) return;
     state.status = status;
     state.checkedAt = new Date().toISOString();
     renderStatus();
+    return status;
   } catch (error) {
-    if (generation === state.generation) {
+    if (current()) {
       state.status = { unavailable: true, error_message: error.message };
       state.checkedAt = null;
       renderStatus();
@@ -218,7 +255,7 @@ async function loadStatus(verify = false) {
 }
 
 async function refresh() {
-  const results = await Promise.allSettled([loadStatus(), loadEvents()]);
+  const results = await Promise.allSettled([loadRecent(), loadEvents()]);
   for (const result of results) if (result.status === 'rejected') notify(result.reason.message, 'danger');
 }
 
@@ -281,14 +318,16 @@ $('append-form').addEventListener('submit', async event => {
       const fields = new FormData(event.currentTarget);
       const payload = {
         actor: String(fields.get('actor')).trim(), action: String(fields.get('action')).trim(),
-        resource: String(fields.get('resource')).trim(), data: parseEventData(String(fields.get('data'))),
+        resource: String(fields.get('resource')).trim(),
       };
+      const data = parseEventData(String(fields.get('data')));
       const id = String(fields.get('id')).trim();
       if (id) payload.id = id;
-      const recorded = await api('/api/events', { method: 'POST', body: JSON.stringify(payload) });
+      const body = JSON.stringify(payload).slice(0, -1) + ',"data":' + data + '}';
+      const recorded = await api('/api/events', { method: 'POST', body });
       $('append-dialog').close();
       $('append-form').reset();
-      notify('Event #' + recorded.sequence + ' appended. It will be anchored by the next signer checkpoint.');
+      notify('Event #' + recorded.sequence + ' committed. Publication and retention are verified separately.');
       await refresh();
     } catch (error) { $('append-error').textContent = error.message; }
   });
@@ -306,7 +345,7 @@ $('export').addEventListener('click', event => busy(event.currentTarget, async (
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    notify('Evidence downloaded. Verify it with your independently trusted public key.');
+    notify('Evidence downloaded. Verify it with your independently trusted verification keys.');
   } catch (error) { notify(error.message, 'danger'); }
 }));
 
@@ -314,6 +353,7 @@ window.addEventListener('hashchange', route);
 route();
 renderStatus();
 renderEvents();
+renderRecent();
 try {
   const session = await api('/api/session');
   applySession(session);

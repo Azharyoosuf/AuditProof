@@ -1,0 +1,24 @@
+import pathlib,json,subprocess,os,threading,time,datetime,concurrent.futures
+root=pathlib.Path('[WORKSPACE]');private=root/'.local/aws-vault-live'
+p=json.loads((private/'plan.json').read_text());state=json.loads((private/'test-state.json').read_text());ref=json.loads((private/'reference.json').read_text())
+assert datetime.datetime.fromisoformat(state['until'].replace('Z','+00:00'))>datetime.datetime.now(datetime.timezone.utc)
+common=['--region',p['region'],'--owner',p['account'],'--bucket',p['bucket'],'--prefix',p['prefix'],'--kms-key',ref['kms_key_arn'],'--publisher-role',p['roles']['publisher'],'--verifier-role',p['roles']['verifier'],'--tenant','tenant-a']
+env=dict(os.environ,AWS_CONFIG_FILE=str(private/'config'),AWS_SHARED_CREDENTIALS_FILE=str(private/'empty-credentials'),AWS_MAX_ATTEMPTS='1',AWS_PAGER='',AWS_STS_REGIONAL_ENDPOINTS='regional')
+tasks=[('publisher_preflight',['preflight']+common+['--profile','publisher','--as','publisher'],'configuration_preflight_verified_not_custody'),('verifier_pinned_read',['verify']+common+['--profile','verifier','--reference',str(private/'reference.json'),'--expected-sha',state['sha256'],'--retain-until',state['until']],'version_retention_verified_not_latest_or_anchored')]
+barrier=threading.Barrier(2)
+def check(task):
+ name,args,expected=task;barrier.wait();start=time.monotonic()
+ try:
+  proc=subprocess.run([str(root/'bin/auditproof-vault')]+args,cwd=root,env=env,text=True,capture_output=True,timeout=45);end=time.monotonic()
+  try:status=json.loads(proc.stdout).get('status')
+  except (json.JSONDecodeError,AttributeError):status=None
+  return dict(name=name,start=start,end=end,exit_code=proc.returncode,status=status,passed=proc.returncode==0 and status==expected,stdout=proc.stdout,stderr=proc.stderr)
+ except subprocess.TimeoutExpired:
+  return dict(name=name,start=start,end=time.monotonic(),exit_code=None,status=None,passed=False,stdout='',stderr='process_timeout')
+with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:results=list(executor.map(check,tasks))
+overlap=min(x['end'] for x in results)>max(x['start'] for x in results)
+full=dict(time_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),same_account=True,resources_modified=False,retention_extended=False,process_intervals_overlap=overlap,results=results)
+(private/'parallel-role-results.json').write_text(json.dumps(full,indent=2)+'\n')
+public=dict(time_utc=full['time_utc'],same_account=True,resources_modified=False,retention_extended=False,process_intervals_overlap=overlap,results=[{k:r[k] for k in ['name','exit_code','status','passed']} for r in results])
+(private/'parallel-role-summary.json').write_text(json.dumps(public,indent=2)+'\n');print(json.dumps(public,indent=2))
+raise SystemExit(0 if overlap and all(x['passed'] for x in results) else 1)

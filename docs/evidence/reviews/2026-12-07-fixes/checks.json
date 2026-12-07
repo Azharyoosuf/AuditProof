@@ -1,0 +1,126 @@
+{
+  "database_fixture": "approved disposable PostgreSQL18.6",
+  "real_aws_tests_run": false,
+  "results": [
+    {
+      "check": "vet",
+      "command": [
+        "[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/bin/go",
+        "vet",
+        "./..."
+      ],
+      "exit_code": 0,
+      "log": "vet.txt"
+    },
+    {
+      "check": "race-postgres",
+      "command": [
+        "[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/bin/go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-count=1",
+        "-v",
+        "./..."
+      ],
+      "exit_code": 0,
+      "log": "race-postgres.txt"
+    },
+    {
+      "check": "build",
+      "command": [
+        "[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/bin/go",
+        "build",
+        "./..."
+      ],
+      "exit_code": 0,
+      "log": "build.txt"
+    },
+    {
+      "check": "modules",
+      "command": [
+        "[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/bin/go",
+        "mod",
+        "verify"
+      ],
+      "exit_code": 0,
+      "log": "modules.txt"
+    },
+    {
+      "check": "frontend",
+      "command": [
+        "make",
+        "frontend-test"
+      ],
+      "exit_code": 0,
+      "log": "frontend.txt"
+    },
+    {
+      "check": "hook",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_codex_finish_check.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "hook.txt"
+    },
+    {
+      "check": "template",
+      "command": [
+        "python3",
+        "scripts/test_vault_template.py"
+      ],
+      "exit_code": 0,
+      "log": "template.txt"
+    },
+    {
+      "check": "finish",
+      "command": [
+        "python3",
+        "scripts/codex_finish_check.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "finish.txt"
+    },
+    {
+      "check": "binaries",
+      "command": [
+        "make",
+        "build",
+        "signer-build",
+        "vault-build",
+        "publisher-build"
+      ],
+      "exit_code": 0,
+      "log": "binaries.txt"
+    },
+    {
+      "check": "publisher-help",
+      "command": [
+        "bin/auditproof-publisher",
+        "help"
+      ],
+      "exit_code": 0,
+      "log": "publisher-help.txt"
+    },
+    {
+      "check": "format",
+      "command": [
+        "gofmt",
+        "-l",
+        "project Go sources"
+      ],
+      "exit_code": 0,
+      "log": "format.txt"
+    }
+  ]
+}

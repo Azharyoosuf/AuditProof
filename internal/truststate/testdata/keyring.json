@@ -1,0 +1,1 @@
+{"format":"auditproof-keyring-v1","domain":"auditproof-events-v1:tenant-a","tenant_id":"tenant-a","keys":[{"id":"synthetic-rfc8032-test1","public_key":"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo","status":"active","first_sequence":0,"last_sequence":0}]}

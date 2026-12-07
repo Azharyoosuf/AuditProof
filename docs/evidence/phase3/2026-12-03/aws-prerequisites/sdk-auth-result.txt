@@ -1,0 +1,3 @@
+Command: cached Go1.26.0 go run /private/tmp/auditproof-sdk-auth-check.go; task module/build cache, GOPROXY=off GOSUMDB=off GOTOOLCHAIN=local. Authorized network escalation. Exit0.
+Observed stdout: Pinned Go SDK profile authentication: PASS; expected assumed-role name verified; no resources changed
+Only LoadDefaultConfig(auditproof-dev, ap-southeast-2) and STS GetCallerIdentity called; identity/account/session/credentials not printed. No effective IAM permissions or resource/retention enforcement established.

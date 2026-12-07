@@ -1,0 +1,5 @@
+test -z "$(gofmt -l $(go list -f '{{.Dir}}' ./...))"
+go vet ./...
+go mod verify
+all modules verified
+go: writing stat cache: mkdir <home>/go/pkg/mod/cache/download/github.com/azharyoosuf/auditproof: operation not permitted

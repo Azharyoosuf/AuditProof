@@ -2,7 +2,7 @@
 
 Owner-supplied repository: `git@github.com:Azharyoosuf/AuditProof.git`.
 
-Owner instruction: the agent may create local commits; the owner performs pushes. No push, remote commit API, PR publication, release publication or public deployment is authorized by permission to commit locally. The current workspace has no .git directory. The connected GitHub lookup returned 404, so repository metadata/visibility remain unverified; this does not prove the owner-supplied repository is absent. No remote settings were changed.
+Owner instruction: the agent may create local commits; the owner performs every push. Agent pushes and remote branch writes, including API/connector workarounds, are prohibited. No push, remote commit API, PR publication, release publication or public deployment is authorized by permission to commit locally. The owner has initialized local Git and created initial commit 6e08b55. The connected GitHub lookup returned 404, so repository metadata/visibility remain unverified; this does not prove the owner-supplied repository is absent. No remote settings were changed.
 
 ## Files intended for version control
 

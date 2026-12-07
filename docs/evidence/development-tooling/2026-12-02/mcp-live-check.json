@@ -1,0 +1,25 @@
+{
+  "endpoint": "https://developers.openai.com/mcp",
+  "protocol": "2025-03-26",
+  "server": {
+    "name": "openai-docs-mcp",
+    "version": "1.0.0"
+  },
+  "discovered_tools": [
+    "search_openai_docs",
+    "list_openai_docs",
+    "fetch_openai_doc",
+    "list_api_endpoints",
+    "get_openapi_spec"
+  ],
+  "allowlisted_tools": [
+    "search_openai_docs",
+    "fetch_openai_doc"
+  ],
+  "search_verified": true,
+  "fetch_verified": true,
+  "search_response_bytes": 4852,
+  "fetch_response_bytes": 1488,
+  "data_sent": "public documentation question and official public URL only; no source/credentials/customer data",
+  "session_headers_retained": false
+}

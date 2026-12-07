@@ -1,0 +1,78 @@
+{
+  "checks": {
+    "receipt-race": {
+      "exit_code": 0,
+      "elapsed_seconds": 7.066,
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "-count=1",
+        "-cover",
+        "-v",
+        "./internal/receipts"
+      ],
+      "skips": []
+    },
+    "race": {
+      "exit_code": 0,
+      "elapsed_seconds": 3.05,
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "-count=1",
+        "-v",
+        "./..."
+      ],
+      "skips": [
+        "--- SKIP: TestFinancePostgres (0.00s)",
+        "--- SKIP: TestAppendProcessWorker (0.00s)",
+        "--- SKIP: TestPostgresSeparateProcesses (0.00s)",
+        "--- SKIP: TestPostgresIntegration (0.00s)"
+      ]
+    },
+    "build": {
+      "exit_code": 0,
+      "elapsed_seconds": 3.646,
+      "command": [
+        "go",
+        "build",
+        "./..."
+      ],
+      "skips": []
+    },
+    "vet": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.89,
+      "command": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "skips": []
+    },
+    "module-verify": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.191,
+      "command": [
+        "go",
+        "mod",
+        "verify"
+      ],
+      "skips": []
+    },
+    "frontend": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.161,
+      "command": [
+        "node",
+        "--test",
+        "web/helpers_test.mjs"
+      ],
+      "skips": []
+    }
+  },
+  "database": "not configured; no service started; DB cases expected to skip",
+  "compiler": "cached Go1.26.0; module fetching disabled"
+}

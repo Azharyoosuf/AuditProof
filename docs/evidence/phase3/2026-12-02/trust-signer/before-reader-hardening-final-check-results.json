@@ -1,0 +1,105 @@
+{
+  "fixture": "same approved fixture retained across attempts",
+  "package_isolation": "-p 1 serializes packages whose tests intentionally change cluster-wide roles; within-test writers/processes remain concurrent",
+  "checks": {
+    "signer-binary-final": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.077,
+      "command": [
+        "go",
+        "build",
+        "-o",
+        "[HOST_TEMP]/auditproof-phase3-trust-signer-bwe7i7ov/auditproof-signer",
+        "./cmd/auditproof-signer"
+      ],
+      "skips": []
+    },
+    "postgres-final": {
+      "exit_code": 0,
+      "elapsed_seconds": 9.057,
+      "command": [
+        "go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-count=1",
+        "-v",
+        "-run",
+        "^(TestPostgresIntegration|TestFinancePostgres|TestPostgresSeparateProcesses|TestSignerPostgres)$",
+        "./internal/ledger",
+        "./cmd/auditproof-signer"
+      ],
+      "skips": []
+    },
+    "race-final": {
+      "exit_code": 0,
+      "elapsed_seconds": 21.986,
+      "command": [
+        "go",
+        "test",
+        "-p",
+        "1",
+        "-race",
+        "-count=1",
+        "-v",
+        "./..."
+      ],
+      "skips": [
+        "--- SKIP: TestSignerCommandWorker (0.00s)",
+        "--- SKIP: TestAppendProcessWorker (0.00s)"
+      ]
+    },
+    "build-final": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.302,
+      "command": [
+        "go",
+        "build",
+        "./..."
+      ],
+      "skips": []
+    },
+    "vet-final": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.116,
+      "command": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "skips": []
+    },
+    "modules-final": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.132,
+      "command": [
+        "go",
+        "mod",
+        "verify"
+      ],
+      "skips": []
+    },
+    "frontend-final": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.159,
+      "command": [
+        "node",
+        "--test",
+        "web/helpers_test.mjs"
+      ],
+      "skips": []
+    },
+    "tooling-final": {
+      "exit_code": 0,
+      "elapsed_seconds": 1.201,
+      "command": [
+        "make",
+        "tooling-test",
+        "finish-check"
+      ],
+      "skips": []
+    }
+  },
+  "temporary_fixture_admin_removed": true
+}

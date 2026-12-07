@@ -1,10 +1,10 @@
-.PHONY: test check build frontend-test integration
+.PHONY: test check build frontend-test integration tooling-test finish-check signer-build vault-build vault-template-test publisher-build
 
 test:
-	go test -race -count=1 ./...
+	go test -p 1 -race -count=1 ./...
 
 frontend-test:
-	node --test web/helpers_test.mjs
+	node --test web/helpers_test.mjs web/app_test.mjs
 
 check:
 	test -z "$$(gofmt -l $$(go list -f '{{.Dir}}' ./...))"
@@ -17,3 +17,21 @@ build:
 integration:
 	test -n "$$AUDITPROOF_TEST_DATABASE_URL"
 	go test -race -count=1 -v ./internal/ledger
+
+tooling-test:
+	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_codex_finish_check.py -v
+
+finish-check:
+	python3 scripts/codex_finish_check.py --check
+
+signer-build:
+	go build -trimpath -o bin/auditproof-signer ./cmd/auditproof-signer
+
+vault-build:
+	go build -trimpath -o bin/auditproof-vault ./cmd/auditproof-vault
+
+vault-template-test:
+	PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_vault_template.py
+
+publisher-build:
+	go build -trimpath -o bin/auditproof-publisher ./cmd/auditproof-publisher

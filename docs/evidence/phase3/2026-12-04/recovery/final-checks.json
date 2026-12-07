@@ -1,0 +1,29 @@
+[
+  {
+    "check": "final-vet",
+    "command": [
+      "[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/bin/go",
+      "vet",
+      "./..."
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "final-build",
+    "command": [
+      "[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/bin/go",
+      "build",
+      "./..."
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "final-finish",
+    "command": [
+      "python3",
+      "scripts/codex_finish_check.py",
+      "--check"
+    ],
+    "exit_code": 0
+  }
+]

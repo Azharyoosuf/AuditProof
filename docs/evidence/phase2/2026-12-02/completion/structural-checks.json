@@ -1,0 +1,18 @@
+{
+  "protected_bytes_unchanged": {
+    "chain.go": true,
+    "checkpoint.go": true,
+    "merkle.go": true,
+    "epoch.go": true,
+    "migrations/001_audit_log.sql": true,
+    "migrations/002_publication_append.sql": true,
+    "go.mod": true,
+    "go.sum": true
+  },
+  "gofmt_remaining": [],
+  "git_diff_check_exit": 0,
+  "independent_python_literal_digest_checks": "3 document SHA + 3 request SHA passed; not financial matching",
+  "source_original_digest": "PASS",
+  "source_file_count": 39,
+  "git_base": "6e08b559e4ad9857554a11f53845401287b8b191"
+}

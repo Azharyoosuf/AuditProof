@@ -1,0 +1,46 @@
+import pathlib,json,subprocess,os,datetime,hashlib,sys
+ROOT=pathlib.Path(__file__).resolve().parent
+PLAN=json.loads((ROOT/'plan.json').read_text())
+def aws(service,args):
+ region='us-east-1' if service=='iam' else PLAN['region']
+ endpoint='https://iam.amazonaws.com' if service=='iam' else 'https://'+('s3' if service=='s3api' else service)+'.'+region+'.amazonaws.com'
+ command=['aws','--profile',PLAN['admin_profile'],'--region',region,'--endpoint-url',endpoint,'--no-cli-pager','--cli-connect-timeout','5','--cli-read-timeout','20',service]+args
+ p=subprocess.run(command,text=True,capture_output=True,timeout=35,env=dict(os.environ,AWS_MAX_ATTEMPTS='1'))
+ record={'time':datetime.datetime.now(datetime.timezone.utc).isoformat(),'service':service,'args':args,'exit_code':p.returncode,'stdout':p.stdout,'stderr':p.stderr}
+ with (ROOT/'operations.jsonl').open('a') as f:f.write(json.dumps(record)+'\n')
+ if p.returncode: print(service+' '+args[0]+': failed; details private in operations.jsonl');sys.exit(1)
+ return json.loads(p.stdout) if p.stdout.strip() else {}
+def bootstrap():
+ for src,target in [('pub-source','publisher'),('verify-source','verifier')]:
+  name=PLAN['roles'][src];targetarn='arn:aws:iam::'+PLAN['account']+':role/'+PLAN['roles'][target]
+  trust={'Version':'2012-10-17','Statement':[{'Effect':'Allow','Principal':{'AWS':PLAN['admin_arn']},'Action':'sts:AssumeRole'}]}
+  policy={'Version':'2012-10-17','Statement':[{'Effect':'Allow','Action':'sts:AssumeRole','Resource':targetarn}]}
+  aws('iam',['create-role','--role-name',name,'--assume-role-policy-document',json.dumps(trust),'--description','Auditproof synthetic retention test source; no customer data','--max-session-duration','3600','--tags','Key=Project,Value=Auditproof','Key=Purpose,Value=SyntheticVaultTest','Key=Fixture,Value='+PLAN['tag']])
+  aws('iam',['put-role-policy','--role-name',name,'--policy-name','OnlyTestTarget','--policy-document',json.dumps(policy)])
+  managed=aws('iam',['list-attached-role-policies','--role-name',name]);assert managed['AttachedPolicies']==[]
+  inline=aws('iam',['list-role-policies','--role-name',name]);assert inline['PolicyNames']==['OnlyTestTarget']
+  print('Dedicated source role created and constrained: '+src,flush=True)
+def changeset():
+ assert hashlib.sha256(pathlib.Path('deploy/aws-vault.template.json').read_bytes()).hexdigest()==PLAN['template_sha256']
+ v=aws('cloudformation',['create-change-set','--stack-name',PLAN['tag'],'--change-set-name','initial','--change-set-type','CREATE','--template-body','file://deploy/aws-vault.template.json','--parameters','file://'+str(ROOT/'parameters.json'),'--capabilities','CAPABILITY_NAMED_IAM','--on-stack-failure','DO_NOTHING','--tags','Key=Project,Value=Auditproof','Key=Purpose,Value=SyntheticVaultTest','--description','Authorized synthetic two-day retention test; same-account fixture only'])
+ (ROOT/'change-set-created.json').write_text(json.dumps(v,indent=2)+'\n');print('New fixture change set created; not executed',flush=True)
+def inspect():
+ v=aws('cloudformation',['describe-change-set','--stack-name',PLAN['tag'],'--change-set-name','initial']);(ROOT/'change-set-inspected.json').write_text(json.dumps(v,indent=2)+'\n')
+ print('Change set status: '+v['Status'])
+ if v['Status']=='CREATE_COMPLETE':
+  template=json.loads(pathlib.Path('deploy/aws-vault.template.json').read_text());expected={k:r['Type'] for k,r in template['Resources'].items()}
+  got={x['ResourceChange']['LogicalResourceId']:x['ResourceChange']['ResourceType'] for x in v['Changes']}
+  assert got==expected and all(x['ResourceChange']['Action']=='Add' for x in v['Changes'])
+  assert not v.get('RoleARN') and v['ExecutionStatus']=='AVAILABLE'
+  print('Exact seven-resource CREATE-only change set verified; no existing role modifications')
+ else: print(v.get('StatusReason',''))
+def execute():
+ inspect();v=json.loads((ROOT/'change-set-inspected.json').read_text());assert v['Status']=='CREATE_COMPLETE'
+ aws('cloudformation',['execute-change-set','--stack-name',PLAN['tag'],'--change-set-name','initial']);print('Executing only reviewed new fixture stack',flush=True)
+def status():
+ v=aws('cloudformation',['describe-stacks','--stack-name',PLAN['tag']]);(ROOT/'stack-status.json').write_text(json.dumps(v,indent=2)+'\n');print('Stack status: '+v['Stacks'][0]['StackStatus'])
+ if v['Stacks'][0]['StackStatus'] in ['CREATE_FAILED','ROLLBACK_FAILED','ROLLBACK_COMPLETE']:
+  e=aws('cloudformation',['describe-stack-events','--stack-name',PLAN['tag']]);(ROOT/'stack-events.json').write_text(json.dumps(e,indent=2)+'\n')
+  for x in e['StackEvents']:
+   if x.get('ResourceStatus','').endswith('FAILED'): print(x['LogicalResourceId']+': '+x.get('ResourceStatusReason',''))
+if __name__=='__main__': {'bootstrap':bootstrap,'changeset':changeset,'inspect':inspect,'execute':execute,'status':status}[sys.argv[1]]()

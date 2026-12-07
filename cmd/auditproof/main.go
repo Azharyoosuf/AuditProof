@@ -23,6 +23,7 @@ import (
 	"github.com/azharyoosuf/auditproof/internal/evidence"
 	"github.com/azharyoosuf/auditproof/internal/httpapi"
 	"github.com/azharyoosuf/auditproof/internal/ledger"
+	"github.com/azharyoosuf/auditproof/internal/publication"
 	"github.com/azharyoosuf/auditproof/migrations"
 	"github.com/azharyoosuf/auditproof/web"
 	"github.com/jackc/pgx/v5"
@@ -36,7 +37,7 @@ func main() {
 }
 func run(args []string) error {
 	if len(args) == 0 {
-		return errors.New("usage: auditproof <serve|migrate|init|checkpoint|verify> [flags]")
+		return errors.New("usage: auditproof <serve|migrate|init|checkpoint|verify|verify-retained> [flags]")
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -51,6 +52,8 @@ func run(args []string) error {
 		return checkpoint(ctx, args[1:])
 	case "verify":
 		return verify(args[1:])
+	case "verify-retained":
+		return verifyRetained(args[1:])
 	default:
 		return fmt.Errorf("unknown command %q", args[0])
 	}
@@ -134,7 +137,9 @@ func initialize(args []string) error {
 	if e != nil {
 		return e
 	}
-	if e = os.MkdirAll(filepath.Dir(*credentialsPath), 0700); e != nil { return e }
+	if e = os.MkdirAll(filepath.Dir(*credentialsPath), 0700); e != nil {
+		return e
+	}
 	if e = writeNew(*credentialsPath, creds, 0600); e != nil {
 		return e
 	}
@@ -161,7 +166,7 @@ func migrate(ctx context.Context, args []string) error {
 		return e
 	}
 	defer conn.Close(context.Background())
-	_, e = conn.Exec(ctx, migrations.SQL)
+	e = migrations.Apply(ctx, conn)
 	if e != nil {
 		return e
 	}
@@ -174,14 +179,30 @@ func serve(ctx context.Context, args []string) error {
 	addr := f.String("addr", "127.0.0.1:8080", "listen address")
 	origin := f.String("origin", "http://127.0.0.1:8080", "exact browser origin; HTTPS required outside loopback")
 	config := f.String("config", ".local/config", "public key and credential policy directory")
-	anchors := f.String("checkpoints", ".local/checkpoints", "read-only independent checkpoints")
+	anchors := f.String("checkpoints", ".local/checkpoints", "legacy read-only checkpoint reference")
+	retainedConfig := f.String("retained-config", "", "operator retained trust configuration; no legacy fallback")
 	maxAge := f.Duration("max-checkpoint-age", 24*time.Hour, "maximum trusted checkpoint age")
 	if e := f.Parse(args); e != nil {
 		return e
 	}
-	pub, e := loadKey(filepath.Join(*config, "public.key"), ed25519.PublicKeySize)
-	if e != nil {
-		return e
+	var pub ed25519.PublicKey
+	var retained httpapi.RetainedTrust
+	var e error
+	if *retainedConfig != "" {
+		cfg, err := publication.LoadConfig(*retainedConfig)
+		if err != nil {
+			return err
+		}
+		providers, err := publication.NewProviders(ctx, cfg)
+		if err != nil {
+			return err
+		}
+		retained = providers
+	} else {
+		pub, e = loadKey(filepath.Join(*config, "public.key"), ed25519.PublicKeySize)
+		if e != nil {
+			return e
+		}
 	}
 	credentials, e := httpapi.LoadCredentials(filepath.Join(*config, "auth.json"))
 	if e != nil {
@@ -196,7 +217,7 @@ func serve(ctx context.Context, args []string) error {
 		return e
 	}
 	defer store.Close()
-	handler, e := httpapi.New(httpapi.Config{Store: store, Credentials: credentials, PublicKey: pub, Checkpoints: evidence.Directory{Path: *anchors}, Origin: *origin, MaxCheckpointAge: *maxAge, Static: web.Handler()})
+	handler, e := httpapi.New(httpapi.Config{Store: store, Retained: retained, Credentials: credentials, PublicKey: pub, Checkpoints: evidence.Directory{Path: *anchors}, Origin: *origin, MaxCheckpointAge: *maxAge, Static: web.Handler()})
 	if e != nil {
 		return e
 	}

@@ -1,0 +1,10 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import vm from 'node:vm';
+const source=readFileSync('web/public/app.js','utf8');
+const loadEvents=source.slice(source.indexOf('async function loadEvents('),source.indexOf('async function loadStatus('));
+const events=Array.from({length:101},(_,i)=>({sequence:i+1,id:'fixture-'+(i+1)}));
+const state={generation:0,events:[],nextAfter:0,hasMore:false};
+const ctx=vm.createContext({state,encodeURIComponent,renderEvents(){},api:async path=>{const q=new URL(path,'http://localhost').searchParams;const list=events.filter(e=>e.sequence>Number(q.get('after'))).slice(0,Number(q.get('limit')));return {events:list,next_after:list.at(-1).sequence};}});
+await vm.runInContext(loadEvents+';loadEvents(true)',ctx);
+const report={method:'actual loadEvents function executed with synthetic API pagination, no browser',ledgerCount:101,loadedCount:state.events.length,displayedRecentSequences:Array.from(state.events.slice(-5).reverse(),e=>e.sequence),newestLedgerEventDisplayed:state.events.some(e=>e.sequence===101)};
+writeFileSync('.local/pre41-review/recent-reproduction.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));

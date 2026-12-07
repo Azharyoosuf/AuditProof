@@ -1,0 +1,7 @@
+{
+  "approved_fixture_removed": true,
+  "all_preexisting_containers_preserved": true,
+  "preexisting_container_count": 9,
+  "temporary_data": "tmpfs discarded with fixture",
+  "aws_operations": false
+}

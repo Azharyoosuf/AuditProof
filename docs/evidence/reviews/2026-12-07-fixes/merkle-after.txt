@@ -1,0 +1,9 @@
+=== RUN   TestProofAtBindsPathToPosition
+--- PASS: TestProofAtBindsPathToPosition (0.38s)
+=== RUN   TestMerkleExtremeTreeSizes
+--- PASS: TestMerkleExtremeTreeSizes (1.02s)
+=== RUN   TestMerkleExtremeTreeSizesChild
+    merkle_limits_test.go:32: bounded parent subprocess helper
+--- SKIP: TestMerkleExtremeTreeSizesChild (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof	2.749s

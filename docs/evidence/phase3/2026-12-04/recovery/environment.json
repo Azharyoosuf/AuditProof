@@ -1,0 +1,13 @@
+{
+  "client_date": "2026-12-04",
+  "timezone": "Asia/Kolkata",
+  "go": "1.26.0 darwin/arm64",
+  "postgres": "18.6 Debian cached postgres:18",
+  "node": "v26.13.1",
+  "git_base": "6e08b559e4ad9857554a11f53845401287b8b191",
+  "fixture": "approved isolated container/dedicated named volume; removed",
+  "module_network": "GOPROXY=off GOSUMDB=off; cached verified modules",
+  "aws_operations": false,
+  "commit_or_push": false,
+  "model_effort_token_measurements": "not observed"
+}

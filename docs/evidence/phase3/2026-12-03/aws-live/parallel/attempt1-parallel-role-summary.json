@@ -1,0 +1,21 @@
+{
+  "time_utc": "2026-12-03T08:17:03.831122+00:00",
+  "same_account": true,
+  "resources_modified": false,
+  "retention_extended": false,
+  "process_intervals_overlap": true,
+  "results": [
+    {
+      "name": "publisher_preflight",
+      "exit_code": 0,
+      "status": "configuration_preflight_verified_not_custody",
+      "passed": true
+    },
+    {
+      "name": "verifier_pinned_read",
+      "exit_code": 1,
+      "status": null,
+      "passed": false
+    }
+  ]
+}

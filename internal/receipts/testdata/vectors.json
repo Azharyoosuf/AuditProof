@@ -1,0 +1,14 @@
+{
+  "public_key_hex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+  "seed_provenance": "RFC8032 section 7.1 TEST 1, public synthetic test key only",
+  "vectors": {
+    "genesis": {
+      "sha256": "c3f3d4574a4b6596b07272c462da1ef05b597599df93a7dd838b2ec673b4ebfc",
+      "signature_hex": "751e99caec7b56e9246dc2d152ae8f373177d2fe74503260b280fe18a15b3af601975ebb951ccda3b74f447a87a6689959a1fda4ed780267da112c5f5b43da0b"
+    },
+    "head1": {
+      "sha256": "ece489c6a873b3d02d8f7eb1980cee462f4b870924fa5c8074245a502cf268f8",
+      "signature_hex": "1f437a6ba8071774dd19b533fa14faf993aa3953e261af424299af246245812a2672bbea240eb676761bb26345cea2ccdc54fd929659a177280a9315908ed900"
+    }
+  }
+}

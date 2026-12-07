@@ -1,0 +1,14 @@
+{
+  "upstream": "https://github.com/emilkowalski/skills",
+  "revision": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+  "source_path": "skills/break-ui",
+  "installed_on": "2026-12-02",
+  "license": "MIT",
+  "method": "OpenAI skill-installer helper, explicit project destination, download only",
+  "files": {
+    "CATALOG.md": "80522dcc81039bf317bce5adcb7b499e9d9da3c98952abb4dfb34ba6c1c32360",
+    "LICENSE": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
+    "SKILL.md": "fb126d176f3b6bf7dfe71f2ae6620ab3dd81e6282c672a1801720055addfce18"
+  },
+  "limits": "No upstream scripts/hooks run. Sibling skills referenced by guidance are not automatically installed; inspect/install only if later needed. Repository rules and task authorization take precedence."
+}

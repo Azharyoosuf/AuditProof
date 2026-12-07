@@ -1,0 +1,39 @@
+=== RUN   TestMerkleExtremeTreeSizes
+    merkle_limits_test.go:26: extreme tree sizes must terminate and reject invalid proofs: exit status 2
+        panic: test timed out after 4s
+        	running tests:
+        		TestMerkleExtremeTreeSizesChild (4s)
+        
+        goroutine 17 [running]:
+        testing.(*M).startAlarm.func1()
+        	[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/src/testing/testing.go:2802 +0x2c4
+        created by time.goFunc
+        	[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/src/time/sleep.go:215 +0x38
+        
+        goroutine 1 [chan receive]:
+        testing.(*T).Run(0x779a81080008, {0x100a7695c?, 0x779a80ff7b18?}, 0x100c4b9b8)
+        	[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/src/testing/testing.go:2109 +0x3bc
+        testing.runTests.func1(0x779a81080008)
+        	[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/src/testing/testing.go:2585 +0x38
+        testing.tRunner(0x779a81080008, 0x779a80ff7c48)
+        	[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/src/testing/testing.go:2036 +0xc4
+        testing.runTests({0x100a77764, 0x21}, {0x100a77764, 0x21}, 0x779a80f3a030, {0x100c77340, 0x12, 0x12}, {0x80808080804b0672?, 0x100a70b14?, ...})
+        	[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/src/testing/testing.go:2583 +0x3f0
+        testing.(*M).Run(0x779a80fc2140)
+        	[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/src/testing/testing.go:2443 +0x578
+        main.main()
+        	_testmain.go:82 +0x80
+        
+        goroutine 7 [runnable]:
+        github.com/azharyoosuf/auditproof.largestPowerOf2LessThan(...)
+        	[WORKSPACE]/merkle.go:223
+        github.com/azharyoosuf/auditproof.TestMerkleExtremeTreeSizesChild(0x779a81080248)
+        	[WORKSPACE]/merkle_limits_test.go:40 +0xc0
+        testing.tRunner(0x779a81080248, 0x100c4b9b8)
+        	[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/src/testing/testing.go:2036 +0xc4
+        created by testing.(*T).Run in goroutine 1
+        	[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/src/testing/testing.go:2101 +0x3a8
+--- FAIL: TestMerkleExtremeTreeSizes (4.01s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof	4.404s
+FAIL

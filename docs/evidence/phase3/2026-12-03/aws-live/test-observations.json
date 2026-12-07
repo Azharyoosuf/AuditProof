@@ -1,0 +1,268 @@
+[
+  {
+    "name": "publisher-preflight",
+    "time_utc": "2026-12-03T07:50:41.801997+00:00",
+    "exit_code": 0,
+    "aws_error_code": null,
+    "application_error_code": null
+  },
+  {
+    "name": "verifier-preflight",
+    "time_utc": "2026-12-03T07:50:45.129065+00:00",
+    "exit_code": 0,
+    "aws_error_code": null,
+    "application_error_code": null
+  },
+  {
+    "name": "publish-synthetic",
+    "time_utc": "2026-12-03T07:51:28.854119+00:00",
+    "exit_code": 0,
+    "aws_error_code": null,
+    "application_error_code": null
+  },
+  {
+    "name": "repeat-identical",
+    "time_utc": "2026-12-03T07:51:34.777943+00:00",
+    "exit_code": 0,
+    "aws_error_code": null,
+    "application_error_code": null
+  },
+  {
+    "name": "verifier-pinned-read",
+    "time_utc": "2026-12-03T07:51:39.569764+00:00",
+    "exit_code": 0,
+    "aws_error_code": null,
+    "application_error_code": null
+  },
+  {
+    "name": "changed-bytes-conflict",
+    "time_utc": "2026-12-03T07:54:10.035767+00:00",
+    "exit_code": 1,
+    "aws_error_code": null,
+    "application_error_code": "conflict"
+  },
+  {
+    "name": "publisher-cannot-act-as-verifier",
+    "time_utc": "2026-12-03T07:54:12.384591+00:00",
+    "exit_code": 1,
+    "aws_error_code": null,
+    "application_error_code": "unverified"
+  },
+  {
+    "name": "verifier-pinned-read",
+    "time_utc": "2026-12-03T07:54:17.583820+00:00",
+    "exit_code": 0,
+    "aws_error_code": null,
+    "application_error_code": null
+  },
+  {
+    "name": "raw-repeat-conditional",
+    "time_utc": "2026-12-03T07:54:53.110349+00:00",
+    "exit_code": 254,
+    "aws_error_code": "PreconditionFailed",
+    "application_error_code": null
+  },
+  {
+    "name": "missing-condition",
+    "time_utc": "2026-12-03T07:54:57.137772+00:00",
+    "exit_code": 254,
+    "aws_error_code": "AccessDenied",
+    "application_error_code": null
+  },
+  {
+    "name": "missing-encryption-headers",
+    "time_utc": "2026-12-03T07:54:58.539468+00:00",
+    "exit_code": 254,
+    "aws_error_code": "AccessDenied",
+    "application_error_code": null
+  },
+  {
+    "name": "wrong-kms-key",
+    "time_utc": "2026-12-03T07:54:59.970192+00:00",
+    "exit_code": 254,
+    "aws_error_code": "KMS.NotFoundException",
+    "application_error_code": null
+  },
+  {
+    "name": "admin-synthetic-version-inventory",
+    "time_utc": "2026-12-03T07:55:32.673463+00:00",
+    "exit_code": 0,
+    "aws_error_code": null,
+    "application_error_code": null
+  },
+  {
+    "name": "verifier-pinned-read",
+    "time_utc": "2026-12-03T07:55:32.970129+00:00",
+    "exit_code": 0,
+    "aws_error_code": null,
+    "application_error_code": null
+  },
+  {
+    "name": "raw-repeat-conditional",
+    "time_utc": "2026-12-03T07:57:01.312180+00:00",
+    "exit_code": 254,
+    "aws_error_code": "PreconditionFailed",
+    "application_error_code": null
+  },
+  {
+    "name": "missing-condition",
+    "time_utc": "2026-12-03T07:57:02.646236+00:00",
+    "exit_code": 254,
+    "aws_error_code": "AccessDenied",
+    "application_error_code": null
+  },
+  {
+    "name": "missing-encryption-headers",
+    "time_utc": "2026-12-03T07:57:03.997254+00:00",
+    "exit_code": 254,
+    "aws_error_code": "AccessDenied",
+    "application_error_code": null
+  },
+  {
+    "name": "nonexistent-kms-key-rejected",
+    "time_utc": "2026-12-03T07:57:05.411505+00:00",
+    "exit_code": 254,
+    "aws_error_code": "KMS.NotFoundException",
+    "application_error_code": null
+  },
+  {
+    "name": "governance-mode",
+    "time_utc": "2026-12-03T07:57:06.384493+00:00",
+    "exit_code": 254,
+    "aws_error_code": "AccessDenied",
+    "application_error_code": null
+  },
+  {
+    "name": "too-short-retention",
+    "time_utc": "2026-12-03T07:57:07.781178+00:00",
+    "exit_code": 254,
+    "aws_error_code": "AccessDenied",
+    "application_error_code": null
+  },
+  {
+    "name": "publisher-outside-prefix",
+    "time_utc": "2026-12-03T07:57:09.201030+00:00",
+    "exit_code": 254,
+    "aws_error_code": "AccessDenied",
+    "application_error_code": null
+  },
+  {
+    "name": "verifier-upload",
+    "time_utc": "2026-12-03T07:57:13.301543+00:00",
+    "exit_code": 254,
+    "aws_error_code": "AccessDenied",
+    "application_error_code": null
+  },
+  {
+    "name": "publisher-unversioned-delete",
+    "time_utc": "2026-12-03T07:57:14.220393+00:00",
+    "exit_code": 254,
+    "aws_error_code": "AccessDenied",
+    "application_error_code": null
+  },
+  {
+    "name": "publisher-version-delete",
+    "time_utc": "2026-12-03T07:57:15.266715+00:00",
+    "exit_code": 254,
+    "aws_error_code": "AccessDenied",
+    "application_error_code": null
+  },
+  {
+    "name": "verifier-version-delete",
+    "time_utc": "2026-12-03T07:57:16.191208+00:00",
+    "exit_code": 254,
+    "aws_error_code": "AccessDenied",
+    "application_error_code": null
+  },
+  {
+    "name": "admin-protected-version-delete",
+    "time_utc": "2026-12-03T07:57:17.012254+00:00",
+    "exit_code": 254,
+    "aws_error_code": "AccessDenied",
+    "application_error_code": null
+  },
+  {
+    "name": "publisher-retention-shortening",
+    "time_utc": "2026-12-03T07:57:18.354570+00:00",
+    "exit_code": 254,
+    "aws_error_code": "AccessDenied",
+    "application_error_code": null
+  },
+  {
+    "name": "verifier-retention-mutation",
+    "time_utc": "2026-12-03T07:57:19.644327+00:00",
+    "exit_code": 254,
+    "aws_error_code": "AccessDenied",
+    "application_error_code": null
+  },
+  {
+    "name": "admin-protected-retention-shortening",
+    "time_utc": "2026-12-03T07:57:20.716478+00:00",
+    "exit_code": 254,
+    "aws_error_code": "AccessDenied",
+    "application_error_code": null
+  },
+  {
+    "name": "wrong-external-id",
+    "time_utc": "2026-12-03T07:57:22.288262+00:00",
+    "exit_code": 254,
+    "aws_error_code": "AccessDenied",
+    "application_error_code": null
+  },
+  {
+    "name": "wrong-source-role",
+    "time_utc": "2026-12-03T07:57:23.868301+00:00",
+    "exit_code": 254,
+    "aws_error_code": "AccessDenied",
+    "application_error_code": null
+  },
+  {
+    "name": "verifier-pinned-read",
+    "time_utc": "2026-12-03T07:57:27.974324+00:00",
+    "exit_code": 0,
+    "aws_error_code": null,
+    "application_error_code": null
+  },
+  {
+    "name": "independent-cli-pinned-get",
+    "time_utc": "2026-12-03T07:58:24.795138+00:00",
+    "exit_code": 0,
+    "aws_error_code": null,
+    "application_error_code": null
+  },
+  {
+    "name": "verifier-without-publisher-profiles",
+    "time_utc": "2026-12-03T07:58:26.102294+00:00",
+    "exit_code": 0,
+    "aws_error_code": null,
+    "application_error_code": null
+  },
+  {
+    "name": "independent-cli-pinned-retention",
+    "time_utc": "2026-12-03T07:58:26.158973+00:00",
+    "exit_code": 0,
+    "aws_error_code": null,
+    "application_error_code": null
+  },
+  {
+    "name": "unpinned-key-id-header",
+    "time_utc": "2026-12-03T07:58:50.587395+00:00",
+    "exit_code": 254,
+    "aws_error_code": "PreconditionFailed",
+    "application_error_code": null
+  },
+  {
+    "name": "admin-synthetic-version-inventory",
+    "time_utc": "2026-12-03T07:59:36.118597+00:00",
+    "exit_code": 0,
+    "aws_error_code": null,
+    "application_error_code": null
+  },
+  {
+    "name": "verifier-pinned-read",
+    "time_utc": "2026-12-03T07:59:38.875354+00:00",
+    "exit_code": 0,
+    "aws_error_code": null,
+    "application_error_code": null
+  }
+]

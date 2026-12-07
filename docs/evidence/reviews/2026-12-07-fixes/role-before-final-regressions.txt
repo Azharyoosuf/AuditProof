@@ -1,0 +1,101 @@
+=== RUN   TestPostgresRoleReachabilityGuards
+=== RUN   TestPostgresRoleReachabilityGuards/current_SUPERUSER
+=== RUN   TestPostgresRoleReachabilityGuards/current_CREATEROLE
+    role_guard_test.go:122: runtime accepted unsafe role 0
+    role_guard_test.go:122: runtime accepted unsafe role 1
+=== RUN   TestPostgresRoleReachabilityGuards/current_CREATEDB
+    role_guard_test.go:122: runtime accepted unsafe role 0
+    role_guard_test.go:122: runtime accepted unsafe role 1
+=== RUN   TestPostgresRoleReachabilityGuards/current_REPLICATION
+    role_guard_test.go:122: runtime accepted unsafe role 0
+    role_guard_test.go:122: runtime accepted unsafe role 1
+=== RUN   TestPostgresRoleReachabilityGuards/current_BYPASSRLS
+    role_guard_test.go:122: runtime accepted unsafe role 0
+    role_guard_test.go:122: runtime accepted unsafe role 1
+=== RUN   TestPostgresRoleReachabilityGuards/SUPERUSER_direct
+    role_guard_test.go:154: runtime accepted unsafe role 0
+    role_guard_test.go:154: runtime accepted unsafe role 1
+    role_guard_test.go:154: signer accepted unsafe reader
+=== RUN   TestPostgresRoleReachabilityGuards/CREATEROLE_direct
+    role_guard_test.go:154: runtime accepted unsafe role 0
+    role_guard_test.go:154: runtime accepted unsafe role 1
+    role_guard_test.go:154: signer accepted unsafe reader
+=== RUN   TestPostgresRoleReachabilityGuards/CREATEDB_direct
+    role_guard_test.go:154: runtime accepted unsafe role 0
+    role_guard_test.go:154: runtime accepted unsafe role 1
+    role_guard_test.go:154: signer accepted unsafe reader
+=== RUN   TestPostgresRoleReachabilityGuards/REPLICATION_direct
+    role_guard_test.go:154: runtime accepted unsafe role 0
+    role_guard_test.go:154: runtime accepted unsafe role 1
+    role_guard_test.go:154: signer accepted unsafe reader
+=== RUN   TestPostgresRoleReachabilityGuards/BYPASSRLS_direct
+    role_guard_test.go:154: runtime accepted unsafe role 0
+    role_guard_test.go:154: runtime accepted unsafe role 1
+    role_guard_test.go:154: signer accepted unsafe reader
+=== RUN   TestPostgresRoleReachabilityGuards/table_update_direct
+    role_guard_test.go:154: runtime accepted unsafe role 0
+    role_guard_test.go:154: runtime accepted unsafe role 1
+    role_guard_test.go:154: signer accepted unsafe reader
+=== RUN   TestPostgresRoleReachabilityGuards/column_update_direct
+    role_guard_test.go:154: runtime accepted unsafe role 0
+    role_guard_test.go:154: runtime accepted unsafe role 1
+    role_guard_test.go:154: signer accepted unsafe reader
+=== RUN   TestPostgresRoleReachabilityGuards/SUPERUSER_transitive
+    role_guard_test.go:154: runtime accepted unsafe role 0
+    role_guard_test.go:154: runtime accepted unsafe role 1
+    role_guard_test.go:154: signer accepted unsafe reader
+=== RUN   TestPostgresRoleReachabilityGuards/CREATEROLE_transitive
+    role_guard_test.go:154: runtime accepted unsafe role 0
+    role_guard_test.go:154: runtime accepted unsafe role 1
+    role_guard_test.go:154: signer accepted unsafe reader
+=== RUN   TestPostgresRoleReachabilityGuards/CREATEDB_transitive
+    role_guard_test.go:154: runtime accepted unsafe role 0
+    role_guard_test.go:154: runtime accepted unsafe role 1
+    role_guard_test.go:154: signer accepted unsafe reader
+=== RUN   TestPostgresRoleReachabilityGuards/REPLICATION_transitive
+    role_guard_test.go:154: runtime accepted unsafe role 0
+    role_guard_test.go:154: runtime accepted unsafe role 1
+    role_guard_test.go:154: signer accepted unsafe reader
+=== RUN   TestPostgresRoleReachabilityGuards/BYPASSRLS_transitive
+    role_guard_test.go:154: runtime accepted unsafe role 0
+    role_guard_test.go:154: runtime accepted unsafe role 1
+    role_guard_test.go:154: signer accepted unsafe reader
+=== RUN   TestPostgresRoleReachabilityGuards/table_update_transitive
+    role_guard_test.go:154: runtime accepted unsafe role 0
+    role_guard_test.go:154: runtime accepted unsafe role 1
+    role_guard_test.go:154: signer accepted unsafe reader
+=== RUN   TestPostgresRoleReachabilityGuards/column_update_transitive
+    role_guard_test.go:154: runtime accepted unsafe role 0
+    role_guard_test.go:154: runtime accepted unsafe role 1
+    role_guard_test.go:154: signer accepted unsafe reader
+=== RUN   TestPostgresRoleReachabilityGuards/inherited_administrative_capability
+    role_guard_test.go:173: runtime accepted unsafe role 0
+    role_guard_test.go:173: runtime accepted unsafe role 1
+    role_guard_test.go:173: signer accepted unsafe reader
+=== RUN   TestPostgresRoleReachabilityGuards/set_only_signer_write_function
+    role_guard_test.go:186: signer accepted SET-only accepted-write function capability
+--- FAIL: TestPostgresRoleReachabilityGuards (0.56s)
+    --- PASS: TestPostgresRoleReachabilityGuards/current_SUPERUSER (0.02s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/current_CREATEROLE (0.02s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/current_CREATEDB (0.02s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/current_REPLICATION (0.02s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/current_BYPASSRLS (0.02s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/SUPERUSER_direct (0.02s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/CREATEROLE_direct (0.02s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/CREATEDB_direct (0.02s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/REPLICATION_direct (0.02s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/BYPASSRLS_direct (0.02s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/table_update_direct (0.02s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/column_update_direct (0.02s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/SUPERUSER_transitive (0.02s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/CREATEROLE_transitive (0.02s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/CREATEDB_transitive (0.01s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/REPLICATION_transitive (0.02s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/BYPASSRLS_transitive (0.02s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/table_update_transitive (0.01s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/column_update_transitive (0.01s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/inherited_administrative_capability (0.01s)
+    --- FAIL: TestPostgresRoleReachabilityGuards/set_only_signer_write_function (0.00s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/ledger	0.942s
+FAIL

@@ -1,0 +1,59 @@
+diff --git a/cmd/auditproof/main.go b/cmd/auditproof/main.go
+index fae5df0..d939111 100644
+--- a/cmd/auditproof/main.go
++++ b/cmd/auditproof/main.go
+@@ -134,7 +134,9 @@ func initialize(args []string) error {
+ 	if e != nil {
+ 		return e
+ 	}
+-	if e = os.MkdirAll(filepath.Dir(*credentialsPath), 0700); e != nil { return e }
++	if e = os.MkdirAll(filepath.Dir(*credentialsPath), 0700); e != nil {
++		return e
++	}
+ 	if e = writeNew(*credentialsPath, creds, 0600); e != nil {
+ 		return e
+ 	}
+diff --git a/internal/ledger/store.go b/internal/ledger/store.go
+index 2a77480..59cc311 100644
+--- a/internal/ledger/store.go
++++ b/internal/ledger/store.go
+@@ -105,9 +105,25 @@ func (s *Store) Ping(ctx context.Context) error { return s.pool.Ping(ctx) }
+ // the tenant-scoped idempotency key: retrying an identical event returns it;
+ // reusing the ID with different content returns ErrConflict.
+ //
+-// This verifies internal consistency. Independent checkpoint verification must
+-// also be performed by the higher-level service to detect a rebuilt history.
++// This verifies internal consistency only. Service callers requiring an external
++// trust anchor must use AppendChecked instead.
+ func (s *Store) Append(ctx context.Context, tenantID string, in Input) (Event, error) {
++	return s.append(ctx, tenantID, in, nil)
++}
++
++// AppendChecked validates the existing history with check while holding the
++// tenant's transaction lock, before either inserting or returning an idempotent
++// retry. The callback must validate independently trusted checkpoint state and
++// must not mutate events, perform writes or call back into this tenant's store.
++// A failed check rolls back the transaction and preserves the original error.
++func (s *Store) AppendChecked(ctx context.Context, tenantID string, in Input, check func([]Event) error) (Event, error) {
++	if check == nil {
++		return Event{}, fmt.Errorf("%w: history check is required", ErrInvalidInput)
++	}
++	return s.append(ctx, tenantID, in, check)
++}
++
++func (s *Store) append(ctx context.Context, tenantID string, in Input, check func([]Event) error) (Event, error) {
+ 	in, err := ValidateInput(tenantID, in)
+ 	if err != nil {
+ 		return Event{}, err
+@@ -127,6 +143,11 @@ func (s *Store) Append(ctx context.Context, tenantID string, in Input) (Event, e
+ 	if err := VerifyEvents(tenantID, events); err != nil {
+ 		return Event{}, err
+ 	}
++	if check != nil {
++		if err := check(events); err != nil {
++			return Event{}, fmt.Errorf("check trusted history: %w", err)
++		}
++	}
+ 	for _, event := range events {
+ 		if event.ID == in.ID {
+ 			if event.Actor != in.Actor || event.Action != in.Action || event.Resource != in.Resource || !bytes.Equal(event.Data, in.Data) {

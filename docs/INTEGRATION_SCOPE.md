@@ -1,6 +1,10 @@
 # Integration and delivery scope — proposal
 
-Status: proposed 2026-11-30; not permission to resume coding. Owner target is December 30, subject to workshop deadline confirmation. Last full build failed; optional adapters must not displace a functioning secure core.
+Status: direction finalized 2026-11-30, detailed contracts pending; not permission to resume coding. Updated target is December 28 with December 29 contingency, subject to actual workshop deadline confirmation. Last full build failed; optional adapters must not displace a functioning secure core. See [latest reporting/vault decisions](DECISIONS_AND_OPEN_ITEMS.md).
+
+Owner decision: annual license with yearly renewal; customer operates the service/database and retains all audit data and keys. No vendor access or mandatory runtime telemetry/activation is part of the product. Follow [LAYERED_BUILD_PLAN.md](LAYERED_BUILD_PLAN.md) for the approved build order and remaining license-delivery, entitlement and expiry decisions. Offline signed licensing is a proposal, not an implemented feature. Public-repository source rights and commercial terms must be reconciled before release.
+
+Superseding instruction: commercial licensing implementation and terms are deferred until after evaluation, not required for December. Source-license/provenance review remains necessary for publication. [IMPLEMENTATION_DEFAULTS.md](IMPLEMENTATION_DEFAULTS.md) supplies the latest proposed first integration, access, report, ingestion, vault and frontend/backend choices. No GrantSupport modification, external storage setup or deployment is authorized by the recommendations.
 
 | Surface | User/purpose | Proposed priority |
 | --- | --- | --- |

@@ -1,0 +1,30 @@
+=== RUN   TestPostgresIntegration
+=== RUN   TestPostgresIntegration/concurrent_process_safe_append
+=== RUN   TestPostgresIntegration/idempotent_retry_and_conflicting_payload
+=== RUN   TestPostgresIntegration/tenant_scope_and_pagination
+=== RUN   TestPostgresIntegration/database_credentials_cannot_mutate_history
+=== RUN   TestPostgresIntegration/checked_rejection_preserves_history_for_new_and_retry
+=== RUN   TestPostgresIntegration/checked_retry_snapshot_isolates_fields_and_data_bytes
+=== RUN   TestPostgresIntegration/checked_retry_snapshot_isolates_fields_and_data_bytes/data_backing_bytes
+    store_test.go:308: callback altered idempotent retry: calls=1 event={TenantID: Sequence:0 ID: Actor: Action: Resource: OccurredAt:0001-01-01 00:00:00 +0000 UTC Data:[] HashChain:} error=event id already exists
+=== RUN   TestPostgresIntegration/checked_retry_snapshot_isolates_fields_and_data_bytes/event_fields
+    store_test.go:308: callback altered idempotent retry: calls=1 event={TenantID: Sequence:0 ID: Actor: Action: Resource: OccurredAt:0001-01-01 00:00:00 +0000 UTC Data:[] HashChain:} error=event id already exists
+=== RUN   TestPostgresIntegration/checked_append_cancelled_while_waiting_for_tenant_lock
+=== RUN   TestPostgresIntegration/checked_append_uses_original_predecessor_and_normalized_time
+    store_test.go:368: callback changed next sequence: got=124 want=24
+=== RUN   TestPostgresIntegration/tampered_existing_chain_blocks_append
+--- FAIL: TestPostgresIntegration (0.38s)
+    --- PASS: TestPostgresIntegration/concurrent_process_safe_append (0.06s)
+    --- PASS: TestPostgresIntegration/idempotent_retry_and_conflicting_payload (0.00s)
+    --- PASS: TestPostgresIntegration/tenant_scope_and_pagination (0.00s)
+    --- PASS: TestPostgresIntegration/database_credentials_cannot_mutate_history (0.00s)
+    --- PASS: TestPostgresIntegration/checked_rejection_preserves_history_for_new_and_retry (0.00s)
+    --- FAIL: TestPostgresIntegration/checked_retry_snapshot_isolates_fields_and_data_bytes (0.00s)
+        --- FAIL: TestPostgresIntegration/checked_retry_snapshot_isolates_fields_and_data_bytes/data_backing_bytes (0.00s)
+        --- FAIL: TestPostgresIntegration/checked_retry_snapshot_isolates_fields_and_data_bytes/event_fields (0.00s)
+    --- PASS: TestPostgresIntegration/checked_append_cancelled_while_waiting_for_tenant_lock (0.20s)
+    --- FAIL: TestPostgresIntegration/checked_append_uses_original_predecessor_and_normalized_time (0.01s)
+    --- PASS: TestPostgresIntegration/tampered_existing_chain_blocks_append (0.00s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/ledger	0.917s
+FAIL

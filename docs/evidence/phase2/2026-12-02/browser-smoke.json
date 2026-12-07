@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-02",
+  "browser_version": "Google Chrome 158.0.8127.89",
+  "fixture": "isolated synthetic file containing one JavaScript DOM update",
+  "normal_sandbox": {
+    "exit_code": -6,
+    "script_executed": false
+  },
+  "approved_escalated_invocation": {
+    "exit_code": 0,
+    "script_executed": true,
+    "warnings": "nonfatal macOS display-link/allocator messages"
+  },
+  "limits": "No AuditProof app, API, browser screenshot, accessibility, security or workflow check; no HTTP/database service; Playwright not installed"
+}

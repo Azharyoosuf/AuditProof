@@ -1,0 +1,112 @@
+=== RUN   TestFinancePostgres
+=== RUN   TestFinancePostgres/old_review_retry_after_head_advances_returns_original
+=== RUN   TestFinancePostgres/regenerated_resource_uuid_keeps_original_command_result
+=== RUN   TestFinancePostgres/finance_lock_wait_cancellation_preserves_state_and_retry
+=== RUN   TestFinancePostgres/mixed_generic_and_finance_writers_share_one_chain
+=== RUN   TestFinancePostgres/cross_tenant_finance_dependencies_are_denied
+=== RUN   TestFinancePostgres/runtime_refuses_finance_write_misconfiguration
+=== RUN   TestFinancePostgres/source_projection_rewrite_blocks_dependent_acceptance
+=== RUN   TestFinancePostgres/manifest_rewrite_blocks_read_retry_and_dependency
+=== RUN   TestFinancePostgres/command_redirect_does_not_return_other_resource
+=== RUN   TestFinancePostgres/result_projection_rewrite_blocks_review
+=== RUN   TestFinancePostgres/omitted_review_cannot_regress_head
+=== RUN   TestFinancePostgres/relocated_review_cannot_hide_accepted_head
+=== RUN   TestFinancePostgres/event_payload_rewrite_is_detected_on_read
+--- PASS: TestFinancePostgres (0.55s)
+    --- PASS: TestFinancePostgres/old_review_retry_after_head_advances_returns_original (0.01s)
+    --- PASS: TestFinancePostgres/regenerated_resource_uuid_keeps_original_command_result (0.03s)
+    --- PASS: TestFinancePostgres/finance_lock_wait_cancellation_preserves_state_and_retry (0.02s)
+    --- PASS: TestFinancePostgres/mixed_generic_and_finance_writers_share_one_chain (0.06s)
+    --- PASS: TestFinancePostgres/cross_tenant_finance_dependencies_are_denied (0.01s)
+    --- PASS: TestFinancePostgres/runtime_refuses_finance_write_misconfiguration (0.05s)
+    --- PASS: TestFinancePostgres/source_projection_rewrite_blocks_dependent_acceptance (0.01s)
+    --- PASS: TestFinancePostgres/manifest_rewrite_blocks_read_retry_and_dependency (0.01s)
+    --- PASS: TestFinancePostgres/command_redirect_does_not_return_other_resource (0.01s)
+    --- PASS: TestFinancePostgres/result_projection_rewrite_blocks_review (0.01s)
+    --- PASS: TestFinancePostgres/omitted_review_cannot_regress_head (0.01s)
+    --- PASS: TestFinancePostgres/relocated_review_cannot_hide_accepted_head (0.01s)
+    --- PASS: TestFinancePostgres/event_payload_rewrite_is_detected_on_read (0.00s)
+=== RUN   TestPostgresSeparateProcesses
+=== RUN   TestPostgresSeparateProcesses/four_processes_contiguous_chain_and_shared_id
+=== RUN   TestPostgresSeparateProcesses/killed_process_rolls_back_uncommitted_event_and_job
+--- PASS: TestPostgresSeparateProcesses (1.22s)
+    --- PASS: TestPostgresSeparateProcesses/four_processes_contiguous_chain_and_shared_id (1.07s)
+    --- PASS: TestPostgresSeparateProcesses/killed_process_rolls_back_uncommitted_event_and_job (0.08s)
+=== RUN   TestPostgresIntegration
+=== RUN   TestPostgresIntegration/concurrent_process_safe_append
+=== RUN   TestPostgresIntegration/idempotent_retry_and_conflicting_payload
+=== RUN   TestPostgresIntegration/tenant_scope_and_pagination
+=== RUN   TestPostgresIntegration/database_credentials_cannot_mutate_history
+=== RUN   TestPostgresIntegration/checked_rejection_preserves_history_for_new_and_retry
+=== RUN   TestPostgresIntegration/checked_retry_snapshot_isolates_fields_and_data_bytes
+=== RUN   TestPostgresIntegration/checked_retry_snapshot_isolates_fields_and_data_bytes/event_fields
+=== RUN   TestPostgresIntegration/checked_retry_snapshot_isolates_fields_and_data_bytes/data_backing_bytes
+=== RUN   TestPostgresIntegration/checked_append_cancelled_while_waiting_for_tenant_lock
+=== RUN   TestPostgresIntegration/checked_append_uses_original_predecessor_and_normalized_time
+=== RUN   TestPostgresIntegration/publication_tasks_and_accounting_match_accepted_events
+=== RUN   TestPostgresIntegration/identical_retry_at_capacity_creates_no_publication_work
+=== RUN   TestPostgresIntegration/global_capacity_is_atomic_for_same_and_cross_tenant_writers
+=== RUN   TestPostgresIntegration/global_capacity_is_atomic_for_same_and_cross_tenant_writers/cross_tenant_false
+=== RUN   TestPostgresIntegration/global_capacity_is_atomic_for_same_and_cross_tenant_writers/cross_tenant_true
+=== RUN   TestPostgresIntegration/work_insert_failure_rolls_back_event_task_and_admission
+=== RUN   TestPostgresIntegration/caller_transaction_rollback_leaves_no_event_or_work
+=== RUN   TestPostgresIntegration/controlled_writes_and_repeated_migration_preserve_permissions
+=== RUN   TestPostgresIntegration/runtime_refuses_individually_granted_insert_privilege
+=== RUN   TestPostgresIntegration/task_guards_reject_privileged_mutation_without_disabling
+=== RUN   TestPostgresIntegration/sql_tenant_lock_key_matches_go_byte_framing
+=== RUN   TestPostgresIntegration/migration_refuses_reader_membership_in_writer
+=== RUN   TestPostgresIntegration/migration_refuses_reader_membership_in_writer/transitive_false
+=== RUN   TestPostgresIntegration/migration_refuses_reader_membership_in_writer/transitive_true
+=== RUN   TestPostgresIntegration/controlled_function_rejects_null_and_wrong_predecessor
+=== RUN   TestPostgresIntegration/migration_registry_refuses_checksum_newer_version_and_gap
+=== RUN   TestPostgresIntegration/migration_registry_refuses_checksum_newer_version_and_gap/checksum
+=== RUN   TestPostgresIntegration/migration_registry_refuses_checksum_newer_version_and_gap/newer
+=== RUN   TestPostgresIntegration/migration_registry_refuses_checksum_newer_version_and_gap/gap
+=== RUN   TestPostgresIntegration/late_migration_failure_rolls_back_fresh_schema
+=== RUN   TestPostgresIntegration/legacy_schema_and_populated_upgrade_are_refused_without_data_loss
+=== RUN   TestPostgresIntegration/legacy_schema_and_populated_upgrade_are_refused_without_data_loss/registered_false
+=== RUN   TestPostgresIntegration/legacy_schema_and_populated_upgrade_are_refused_without_data_loss/registered_true
+=== RUN   TestPostgresIntegration/tampered_existing_chain_blocks_append
+--- PASS: TestPostgresIntegration (0.65s)
+    --- PASS: TestPostgresIntegration/concurrent_process_safe_append (0.06s)
+    --- PASS: TestPostgresIntegration/idempotent_retry_and_conflicting_payload (0.00s)
+    --- PASS: TestPostgresIntegration/tenant_scope_and_pagination (0.00s)
+    --- PASS: TestPostgresIntegration/database_credentials_cannot_mutate_history (0.00s)
+    --- PASS: TestPostgresIntegration/checked_rejection_preserves_history_for_new_and_retry (0.00s)
+    --- PASS: TestPostgresIntegration/checked_retry_snapshot_isolates_fields_and_data_bytes (0.00s)
+        --- PASS: TestPostgresIntegration/checked_retry_snapshot_isolates_fields_and_data_bytes/event_fields (0.00s)
+        --- PASS: TestPostgresIntegration/checked_retry_snapshot_isolates_fields_and_data_bytes/data_backing_bytes (0.00s)
+    --- PASS: TestPostgresIntegration/checked_append_cancelled_while_waiting_for_tenant_lock (0.21s)
+    --- PASS: TestPostgresIntegration/checked_append_uses_original_predecessor_and_normalized_time (0.01s)
+    --- PASS: TestPostgresIntegration/publication_tasks_and_accounting_match_accepted_events (0.00s)
+    --- PASS: TestPostgresIntegration/identical_retry_at_capacity_creates_no_publication_work (0.02s)
+    --- PASS: TestPostgresIntegration/global_capacity_is_atomic_for_same_and_cross_tenant_writers (0.07s)
+        --- PASS: TestPostgresIntegration/global_capacity_is_atomic_for_same_and_cross_tenant_writers/cross_tenant_false (0.05s)
+        --- PASS: TestPostgresIntegration/global_capacity_is_atomic_for_same_and_cross_tenant_writers/cross_tenant_true (0.03s)
+    --- PASS: TestPostgresIntegration/work_insert_failure_rolls_back_event_task_and_admission (0.01s)
+    --- PASS: TestPostgresIntegration/caller_transaction_rollback_leaves_no_event_or_work (0.00s)
+    --- PASS: TestPostgresIntegration/controlled_writes_and_repeated_migration_preserve_permissions (0.01s)
+    --- PASS: TestPostgresIntegration/runtime_refuses_individually_granted_insert_privilege (0.02s)
+    --- PASS: TestPostgresIntegration/task_guards_reject_privileged_mutation_without_disabling (0.00s)
+    --- PASS: TestPostgresIntegration/sql_tenant_lock_key_matches_go_byte_framing (0.00s)
+    --- PASS: TestPostgresIntegration/migration_refuses_reader_membership_in_writer (0.01s)
+        --- PASS: TestPostgresIntegration/migration_refuses_reader_membership_in_writer/transitive_false (0.00s)
+        --- PASS: TestPostgresIntegration/migration_refuses_reader_membership_in_writer/transitive_true (0.00s)
+    --- PASS: TestPostgresIntegration/controlled_function_rejects_null_and_wrong_predecessor (0.00s)
+    --- PASS: TestPostgresIntegration/migration_registry_refuses_checksum_newer_version_and_gap (0.01s)
+        --- PASS: TestPostgresIntegration/migration_registry_refuses_checksum_newer_version_and_gap/checksum (0.00s)
+        --- PASS: TestPostgresIntegration/migration_registry_refuses_checksum_newer_version_and_gap/newer (0.00s)
+        --- PASS: TestPostgresIntegration/migration_registry_refuses_checksum_newer_version_and_gap/gap (0.00s)
+    --- PASS: TestPostgresIntegration/late_migration_failure_rolls_back_fresh_schema (0.06s)
+    --- PASS: TestPostgresIntegration/legacy_schema_and_populated_upgrade_are_refused_without_data_loss (0.05s)
+        --- PASS: TestPostgresIntegration/legacy_schema_and_populated_upgrade_are_refused_without_data_loss/registered_false (0.02s)
+        --- PASS: TestPostgresIntegration/legacy_schema_and_populated_upgrade_are_refused_without_data_loss/registered_true (0.02s)
+    --- PASS: TestPostgresIntegration/tampered_existing_chain_blocks_append (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/ledger	4.042s
+=== RUN   TestSignerPostgres
+    main_test.go:109: apply migration 001: ERROR: duplicate key value violates unique constraint "pg_authid_rolname_index" (SQLSTATE 23505)
+--- FAIL: TestSignerPostgres (0.06s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/cmd/auditproof-signer	0.680s
+FAIL

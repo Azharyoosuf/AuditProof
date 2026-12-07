@@ -1,5 +1,7 @@
 # `auditproof`
 
+The root cryptographic package remains reusable and standard-library-only. The standalone Go/PostgreSQL application adds database and AWS adapters. Its retained publication/API path is described in [publication operations](docs/PUBLICATION_OPERATIONS.md); current implementation status and verification limits are in [project state](docs/PROJECT_STATE.md).
+
 `auditproof` is a zero-dependency Go (`1.25.0+`) cryptographic package using **100% Go standard library imports only**. It implements tamper-evident hash chains, strict RFC 6962 Merkle trees, sealed monthly epoch verification, Ed25519 external checkpoints, and PostgreSQL immutability guard DDL generators.
 
 ## Design Highlights

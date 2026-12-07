@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "iam_roles": 4,
+    "s3_buckets": 1,
+    "kms_keys": 1,
+    "cloudformation_stacks": 1,
+    "retained_synthetic_versions": 1,
+    "delete_markers": 0
+  },
+  "region": "ap-southeast-2",
+  "cloudformation_status": "CREATE_COMPLETE",
+  "expected_stack_resources": 7,
+  "min_default_max_test_retention_days": [
+    1,
+    2,
+    3
+  ],
+  "explicit_uploaded_retention_days": 2,
+  "synthetic_payload": "internal/receipts/testdata/genesis.json",
+  "sha256": "c3f3d4574a4b6596b07272c462da1ef05b597599df93a7dd838b2ec673b4ebfc",
+  "version_id_sha256": "1c671d50f5ec323775c76be4fd340ddca1199d1bcc6ce5d37e5e1708413d9e45",
+  "retain_until_utc": "2026-12-05T07:50:38Z",
+  "independent_custody": false,
+  "private_inventory": ".local/aws-vault-live/resource-inventory.json",
+  "cleanup_scheduled": false,
+  "deletion_or_key_disable_performed": false
+}

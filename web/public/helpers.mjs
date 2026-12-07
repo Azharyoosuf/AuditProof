@@ -16,7 +16,8 @@ export function parseEventData(value) {
   if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
     throw new Error('Event data must be a JSON object.');
   }
-  return parsed;
+  // Preserve number lexemes and duplicate keys for the server's strict validator.
+  return value;
 }
 
 export function integrityState(status) {
@@ -24,6 +25,9 @@ export function integrityState(status) {
   if (status.unavailable) return { label: 'Verification unavailable', tone: 'warning', summary: status.error_message || 'The server could not complete verification. No current integrity result is available.' };
   if (status.verification?.valid === false || status.checkpoint_status === 'invalid') {
     return { label: 'Verification failed', tone: 'danger', summary: status.verification?.error_message || 'The ledger does not match the trusted commitment.' };
+  }
+  if (status.checkpoint_status === 'retained' && status.verification?.valid === true) {
+    return { label: 'Retention verified', tone: 'good', summary: 'The signed commitment matches verified retained storage. Newer entries may be pending publication. Independent custody is not verified.' };
   }
   if (status.checkpoint_status === 'verified' && status.verification?.valid === true) {
     return { label: 'Checkpoint verified', tone: 'good', summary: 'The committed history matches the trusted signed checkpoint. Newer entries may be unanchored.' };
@@ -35,5 +39,6 @@ export function integrityState(status) {
 }
 
 export function readableError(body, fallback) {
-  return body?.detail || body?.error?.message || (typeof body?.error === 'string' ? body.error : '') || body?.message || fallback;
+  return [body?.detail, body?.title, body?.error?.message, body?.error, body?.message]
+    .find(value => typeof value === 'string' && value.trim()) || fallback;
 }

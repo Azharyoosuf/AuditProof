@@ -1,0 +1,1 @@
+go: writing stat cache: mkdir <home>/go/pkg/mod/cache/download/github.com/azharyoosuf/auditproof: operation not permitted

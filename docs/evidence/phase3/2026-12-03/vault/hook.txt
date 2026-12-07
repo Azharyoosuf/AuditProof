@@ -1,0 +1,15 @@
+test_clean_and_formatted_untracked_files_pass_without_writes (test_codex_finish_check.FinishCheckTests.test_clean_and_formatted_untracked_files_pass_without_writes) ... ok
+test_command_output_and_lazy_fetch_are_bounded (test_codex_finish_check.FinishCheckTests.test_command_output_and_lazy_fetch_are_bounded) ... ok
+test_executable_filter_refused_before_it_can_run (test_codex_finish_check.FinishCheckTests.test_executable_filter_refused_before_it_can_run) ... ok
+test_missing_formatter_timeout_and_repeat_do_not_claim_success (test_codex_finish_check.FinishCheckTests.test_missing_formatter_timeout_and_repeat_do_not_claim_success) ... ok
+test_staged_and_unstaged_go_changes_are_checked (test_codex_finish_check.FinishCheckTests.test_staged_and_unstaged_go_changes_are_checked) ... ok
+test_subdirectory_hook_and_json_protocol (test_codex_finish_check.FinishCheckTests.test_subdirectory_hook_and_json_protocol) ... ok
+test_symlink_escape_and_size_limit_fail_safely (test_codex_finish_check.FinishCheckTests.test_symlink_escape_and_size_limit_fail_safely) ... ok
+test_tracked_go_file_type_change_to_symlink_is_not_missed (test_codex_finish_check.FinishCheckTests.test_tracked_go_file_type_change_to_symlink_is_not_missed) ... ok
+test_tracked_whitespace_failure_and_ignored_files (test_codex_finish_check.FinishCheckTests.test_tracked_whitespace_failure_and_ignored_files) ... ok
+test_untracked_unformatted_file_blocks_without_formatting_it (test_codex_finish_check.FinishCheckTests.test_untracked_unformatted_file_blocks_without_formatting_it) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.142s
+
+OK

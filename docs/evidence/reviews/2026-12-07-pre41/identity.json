@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Kolkata",
+  "base": "6e08b559e4ad9857554a11f53845401287b8b191",
+  "target": "current staged/unstaged/untracked working tree through3.5, not HEAD only",
+  "review_only_product_files_unchanged": true,
+  "fingerprinted_files": 117,
+  "go": "cached1.26.0 darwin/arm64",
+  "postgres": "cached18.6 Debian",
+  "services": "only separately approved disposable PostgreSQL and temporary localhost test servers",
+  "deslop_skill": "not installed in discovered available skill paths/catalog; not run",
+  "review_skill": "installed review-fix-verify",
+  "reviewers": [
+    "pre41_integrity_review",
+    "pre41_database_review",
+    "pre41_application_review"
+  ],
+  "reviewer_execution": "read-only source review; root executed fresh checks and reproductions",
+  "model_effort_token_measurements": "not claimed",
+  "aws_operations": false,
+  "commit_push": false
+}

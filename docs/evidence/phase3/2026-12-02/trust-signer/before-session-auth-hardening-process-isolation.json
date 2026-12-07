@@ -1,0 +1,10 @@
+{
+  "cross_compiled_signer": "linux/arm64 CGO0 cachedGo1.26",
+  "same_approved_fixture": true,
+  "signer_uid_10001_can_sign": true,
+  "signed_genesis_matches_independent_literal_digest": "c3f3d4574a4b6596b07272c462da1ef05b597599df93a7dd838b2ec673b4ebfc",
+  "api_uid_65532_cannot_use_private_file": true,
+  "refusal_error_sanitized": true,
+  "keys": "public RFC8032 synthetic fixture only; temporary host key file removed",
+  "scope": "actual signer executable under distinct UIDs; not an API service/container mount or host-admin isolation test; no image build/pull"
+}

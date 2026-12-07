@@ -1,0 +1,42 @@
+[
+  {
+    "check": "historical-genesis",
+    "command": [
+      "bin/auditproof",
+      "verify-retained",
+      "--bundle",
+      ".local/phase34/offline-smoke/bundle.json",
+      "--tenant",
+      "tenant-a",
+      "--keyring",
+      ".local/phase34/offline-smoke/keyring.json",
+      "--policy-sha",
+      "d8250ca5b2abe45be5dbf3a0f29721f18778f3a7e9a5e84516c7633a4614a3b1",
+      "--min-sequence",
+      "1"
+    ],
+    "exit_code": 0,
+    "stdout": "Verified 0 historical retained events. Latest state, live freshness, independent custody and uncaptured events are not established.\n",
+    "stderr": ""
+  },
+  {
+    "check": "minimum-cycle-rejection",
+    "command": [
+      "bin/auditproof",
+      "verify-retained",
+      "--bundle",
+      ".local/phase34/offline-smoke/bundle.json",
+      "--tenant",
+      "tenant-a",
+      "--keyring",
+      ".local/phase34/offline-smoke/keyring.json",
+      "--policy-sha",
+      "d8250ca5b2abe45be5dbf3a0f29721f18778f3a7e9a5e84516c7633a4614a3b1",
+      "--min-sequence",
+      "2"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "2026/12/04 18:33:35 ERROR auditproof stopped error=\"historical retained evidence verification failed\"\n"
+  }
+]

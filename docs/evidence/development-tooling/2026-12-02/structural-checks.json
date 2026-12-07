@@ -1,0 +1,14 @@
+{
+  "prior_application_source_hashes_match": 48,
+  "agent_configuration_unchanged": true,
+  "mcp_allowlist": [
+    "search_openai_docs",
+    "fetch_openai_doc"
+  ],
+  "single_inline_Stop_hook": true,
+  "duplicate_hooks_json": false,
+  "git_diff_check_exit": 0,
+  "checked_document_links": 70,
+  "runtime_tests": "not rerun; tooling tests/schema/probes only",
+  "automatic_activation": "pending local project trust, exact hook review and reload"
+}

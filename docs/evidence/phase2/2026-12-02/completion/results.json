@@ -1,0 +1,111 @@
+{
+  "image_id": "sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280",
+  "checks": {
+    "completion-postgres-1": {
+      "exit_code": 1,
+      "elapsed_seconds": 8.942,
+      "log": "completion-postgres-1.txt",
+      "skips": []
+    },
+    "completion-postgres-2": {
+      "exit_code": 1,
+      "elapsed_seconds": 3.244,
+      "log": "completion-postgres-2.txt",
+      "skips": []
+    },
+    "completion-postgres-3": {
+      "exit_code": 1,
+      "elapsed_seconds": 2.67,
+      "log": "completion-postgres-3.txt",
+      "skips": []
+    },
+    "completion-postgres-4": {
+      "exit_code": 0,
+      "elapsed_seconds": 3.814,
+      "log": "completion-postgres-4.txt",
+      "skips": []
+    },
+    "race-4": {
+      "exit_code": 0,
+      "elapsed_seconds": 5.075,
+      "log": "race-4.txt",
+      "skips": [
+        "--- SKIP: TestAppendProcessWorker (0.00s)"
+      ]
+    },
+    "build-4": {
+      "exit_code": 0,
+      "elapsed_seconds": 4.065,
+      "log": "build-4.txt",
+      "skips": []
+    },
+    "vet-4": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.927,
+      "log": "vet-4.txt",
+      "skips": []
+    },
+    "module-verify-4": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.213,
+      "log": "module-verify-4.txt",
+      "skips": []
+    },
+    "frontend-4": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.182,
+      "log": "frontend-4.txt",
+      "skips": []
+    },
+    "completion-postgres-5": {
+      "exit_code": 0,
+      "elapsed_seconds": 4.432,
+      "log": "completion-postgres-5.txt",
+      "skips": []
+    },
+    "race-5": {
+      "exit_code": 0,
+      "elapsed_seconds": 3.812,
+      "log": "race-5.txt",
+      "skips": [
+        "--- SKIP: TestAppendProcessWorker (0.00s)"
+      ]
+    },
+    "build-5": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.676,
+      "log": "build-5.txt",
+      "skips": []
+    },
+    "vet-5": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.151,
+      "log": "vet-5.txt",
+      "skips": []
+    },
+    "module-verify-5": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.134,
+      "log": "module-verify-5.txt",
+      "skips": []
+    },
+    "frontend-5": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.159,
+      "log": "frontend-5.txt",
+      "skips": []
+    }
+  },
+  "scope": "One approved cached-image disposable PostgreSQL 18 fixture; only task-owned resource cleanup",
+  "postgres_version": "postgres (PostgreSQL) 18.6 (Debian 18.6-1.pgdg13+2)",
+  "attempt": 5,
+  "database_pass": true,
+  "all_package_pass": true,
+  "build_pass": true,
+  "vet_pass": true,
+  "module_verify_pass": true,
+  "frontend_helpers_pass": true,
+  "fixture_remove_exit": 0,
+  "fixture_removed": true,
+  "preexisting_container_ids_preserved": true
+}

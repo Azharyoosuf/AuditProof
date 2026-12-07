@@ -1,3 +1,5 @@
+# Legacy reference only: this is not the schema4/retained-trust installer.
+# See docs/PUBLICATION_OPERATIONS.md before deploying the current application.
 name: auditproof
 services:
   postgres:

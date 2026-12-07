@@ -1,0 +1,8 @@
+{
+  "narrow_copy_inputs_compile": true,
+  "go_files_and_modules_only": true,
+  "file_count": 34,
+  "image_build_or_pull": false,
+  "dockerfile_journal_keys_mode": "0700",
+  "note": "Validates source COPY completeness, not Docker image build/runtime deployment"
+}

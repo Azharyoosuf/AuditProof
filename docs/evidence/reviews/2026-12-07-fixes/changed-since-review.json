@@ -1,0 +1,18 @@
+{
+  "baseline": "../2026-12-07-pre41/source-hashes.json",
+  "changed_preexisting_source_files": [
+    "internal/ledger/reader.go",
+    "internal/ledger/store.go",
+    "merkle.go",
+    "web/helpers_test.mjs",
+    "web/public/app.js",
+    "web/public/helpers.mjs"
+  ],
+  "new_source_files": [
+    "merkle_limits_test.go",
+    "internal/ledger/role_guard_test.go",
+    "internal/integration/dashboard_browser_test.go",
+    "web/app_test.mjs"
+  ],
+  "other_changes": "Makefile test wiring, AGENTS bugrecord pointer, evidence/docs; earlier repro artifact extension rename preserves contents"
+}

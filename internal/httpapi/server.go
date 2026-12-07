@@ -21,6 +21,7 @@ import (
 	proof "github.com/azharyoosuf/auditproof"
 	"github.com/azharyoosuf/auditproof/internal/evidence"
 	"github.com/azharyoosuf/auditproof/internal/ledger"
+	"github.com/azharyoosuf/auditproof/internal/publication"
 )
 
 type Store interface {
@@ -31,6 +32,7 @@ type Store interface {
 	Ping(context.Context) error
 }
 type Config struct {
+	Retained         RetainedTrust
 	Store            Store
 	Credentials      []Credential
 	PublicKey        ed25519.PublicKey
@@ -46,14 +48,17 @@ type Server struct {
 	secure bool
 }
 type status struct {
-	TenantID         string            `json:"tenant_id"`
-	RecordCount      int               `json:"record_count"`
-	HeadHash         string            `json:"head_hash"`
-	Checkpoint       *proof.Checkpoint `json:"checkpoint"`
-	Verification     verification      `json:"verification"`
-	CheckpointStatus string            `json:"checkpoint_status"`
-	UnanchoredCount  int64             `json:"unanchored_count"`
-	Mode             string            `json:"mode"`
+	IndependentCustodyVerified bool              `json:"independent_custody_verified"`
+	TrustMode                  string            `json:"trust_mode"`
+	CustodyStatus              string            `json:"custody_status"`
+	TenantID                   string            `json:"tenant_id"`
+	RecordCount                int               `json:"record_count"`
+	HeadHash                   string            `json:"head_hash"`
+	Checkpoint                 *proof.Checkpoint `json:"checkpoint"`
+	Verification               verification      `json:"verification"`
+	CheckpointStatus           string            `json:"checkpoint_status"`
+	UnanchoredCount            int64             `json:"unanchored_count"`
+	Mode                       string            `json:"mode"`
 }
 type verification struct {
 	Valid         bool   `json:"valid"`
@@ -69,10 +74,15 @@ func New(cfg Config) (*Server, error) {
 	if u.Scheme == "http" && u.Hostname() != "localhost" && u.Hostname() != "127.0.0.1" && u.Hostname() != "::1" {
 		return nil, errors.New("non-loopback origins require HTTPS")
 	}
-	if cfg.Store == nil || len(cfg.Credentials) == 0 || len(cfg.PublicKey) != ed25519.PublicKeySize || cfg.Checkpoints.Path == "" || cfg.Static == nil {
+	if cfg.Store == nil || len(cfg.Credentials) == 0 || cfg.Static == nil || (cfg.Retained == nil && (len(cfg.PublicKey) != ed25519.PublicKeySize || cfg.Checkpoints.Path == "")) {
 		return nil, errors.New("missing required server configuration")
 	}
-	if cfg.MaxCheckpointAge <= 0 {
+	if cfg.Retained != nil {
+		if _, ok := cfg.Store.(boundedRecords); !ok {
+			return nil, errors.New("retained mode requires bounded complete history snapshots")
+		}
+	}
+	if cfg.Retained == nil && cfg.MaxCheckpointAge <= 0 {
 		return nil, errors.New("positive checkpoint age required")
 	}
 	s := &Server{cfg: cfg, secure: u.Scheme == "https", mux: http.NewServeMux(), auth: auth{credentials: cfg.Credentials, sessions: map[[32]byte]session{}, attempts: map[string]attempt{}}}
@@ -242,7 +252,10 @@ func (s *Server) events(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) snapshot(ctx context.Context, tenant string) (status, []ledger.Event, error) {
-	st := status{TenantID: tenant, Mode: "postgresql", CheckpointStatus: "missing"}
+	if s.cfg.Retained != nil {
+		return s.retainedSnapshot(ctx, tenant)
+	}
+	st := status{TenantID: tenant, Mode: "postgresql", CheckpointStatus: "missing", TrustMode: "legacy_checkpoint", CustodyStatus: "local_reference_not_independent"}
 	// Read the independently published anchor first. Reading records afterwards prevents
 	// a newly published checkpoint from outrunning the database snapshot we verify.
 	cp, cpErr := s.cfg.Checkpoints.Latest(tenant)
@@ -310,19 +323,38 @@ func (s *Server) append(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	cp, err := s.cfg.Checkpoints.Latest(who.TenantID)
+	var validationErr error
+	in, validationErr = ledger.ValidateInput(who.TenantID, in)
+	if validationErr != nil {
+		problem(w, 400, "invalid_event")
+		return
+	}
+	var check func([]ledger.Event) error
+	var err error
+	if s.cfg.Retained != nil {
+		check, err = s.retainedCheck(r.Context(), who.TenantID, in)
+	} else {
+		var cp proof.Checkpoint
+		cp, err = s.cfg.Checkpoints.Latest(who.TenantID)
+		check = func(events []ledger.Event) error {
+			if evidence.Verify(who.TenantID, events, cp, s.cfg.PublicKey, s.cfg.MaxCheckpointAge, time.Now().UTC()) != nil {
+				return fmt.Errorf("%w: trusted checkpoint mismatch", ledger.ErrIntegrity)
+			}
+			return nil
+		}
+	}
 	if err != nil {
 		problem(w, 409, "trusted_history_required")
 		return
 	}
-	event, err := s.cfg.Store.AppendChecked(r.Context(), who.TenantID, in, func(events []ledger.Event) error {
-		if err := evidence.Verify(who.TenantID, events, cp, s.cfg.PublicKey, s.cfg.MaxCheckpointAge, time.Now().UTC()); err != nil {
-			return fmt.Errorf("%w: trusted checkpoint mismatch", ledger.ErrIntegrity)
-		}
-		return nil
-	})
+	event, err := s.cfg.Store.AppendChecked(r.Context(), who.TenantID, in, check)
 	if err != nil {
-		if errors.Is(err, ledger.ErrConflict) {
+		if errors.Is(err, ledger.ErrSnapshotLimit) {
+			problem(w, http.StatusServiceUnavailable, "history_snapshot_limit")
+		} else if errors.Is(err, ledger.ErrBackpressure) {
+			w.Header().Set("Retry-After", "5")
+			problem(w, http.StatusServiceUnavailable, "publication_backlog_full")
+		} else if errors.Is(err, ledger.ErrConflict) {
 			problem(w, 409, "event_conflict")
 		} else if errors.Is(err, ledger.ErrInvalidInput) {
 			problem(w, 400, "invalid_event")
@@ -349,6 +381,23 @@ func (s *Server) export(w http.ResponseWriter, r *http.Request) {
 		problem(w, 409, "trusted_history_required")
 		return
 	}
+	if s.cfg.Retained != nil {
+		bundle, e := s.retainedBundle(r.Context(), who.TenantID, events)
+		if e != nil {
+			problem(w, 409, "trusted_history_required")
+			return
+		}
+		encoded, e := publication.EncodeBundle(bundle)
+		if e != nil {
+			problem(w, 503, "export_snapshot_limit")
+			return
+		}
+		w.Header().Set("Content-Disposition", `attachment; filename="auditproof-retained-evidence.json"`)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(200)
+		_, _ = w.Write(encoded)
+		return
+	}
 	// Export only the committed prefix; recently appended entries remain visible in the UI.
 	events = events[:int(st.Checkpoint.RecordCount)]
 	if events == nil {
@@ -360,6 +409,24 @@ func (s *Server) export(w http.ResponseWriter, r *http.Request) {
 func (s *Server) verifyBundle(w http.ResponseWriter, r *http.Request) {
 	who, ok := s.who(w, r, true)
 	if !ok {
+		return
+	}
+	if s.cfg.Retained != nil {
+		var b publication.Bundle
+		if decode(w, r, &b, publication.MaxBundleBytes) != nil {
+			problem(w, 400, "invalid_bundle")
+			return
+		}
+		ring, e := s.cfg.Retained.Keyring(who.TenantID)
+		if e != nil {
+			problem(w, 503, "trusted_policy_unavailable")
+			return
+		}
+		if publication.VerifyBundle(b, who.TenantID, ring, 0) != nil {
+			writeJSON(w, 200, verification{ErrorMessage: "Historical retained evidence is invalid"})
+			return
+		}
+		writeJSON(w, 200, verification{Valid: true, VerifiedCount: len(b.Events)})
 		return
 	}
 	var b evidence.Bundle
