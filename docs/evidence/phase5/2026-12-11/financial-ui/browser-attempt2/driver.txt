@@ -1,0 +1,12 @@
+file://[WORKSPACE]/scripts/verify_financial_ui_browser.mjs:30
+  if (result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails));
+                                     ^
+
+Error: {"exceptionId":1,"text":"Uncaught","lineNumber":0,"columnNumber":226,"scriptId":"13","stackTrace":{"callFrames":[{"functionName":"","scriptId":"13","url":"","lineNumber":0,"columnNumber":232},{"functionName":"","scriptId":"13","url":"","lineNumber":0,"columnNumber":302}]},"exception":{"type":"object","subtype":"error","className":"Error","description":"Error: Invisible control\n    at <anonymous>:1:233\n    at <anonymous>:1:303","objectId":"1951840917790179795.2.2"}}
+    at evaluate (file://[WORKSPACE]/scripts/verify_financial_ui_browser.mjs:30:38)
+    at async click (file://[WORKSPACE]/scripts/verify_financial_ui_browser.mjs:41:17)
+    at async select (file://[WORKSPACE]/scripts/verify_financial_ui_browser.mjs:53:3)
+    at async upload (file://[WORKSPACE]/scripts/verify_financial_ui_browser.mjs:67:3)
+    at async file://[WORKSPACE]/scripts/verify_financial_ui_browser.mjs:114:3
+
+Node.js v26.14.0

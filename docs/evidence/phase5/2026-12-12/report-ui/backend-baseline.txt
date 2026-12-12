@@ -1,0 +1,12 @@
+=== RUN   TestFinancialExportHTTPPostgresOfflineCLI
+    financial_export_test.go:83: source-built auditproof-signer SHA256=ef0a402adc7f5335464664894c3bfd58e8f2f2bc3828b37e785cfd3a4dc568b4
+    financial_export_test.go:275: source-built auditproof SHA256=0c36cf936bc2aa34ad6c9922d11fda46e87dbc0a9c6bc50772ef0439e0273e73
+    financial_export_test.go:358: Real HTTP imports/run/reviews/approval -> actual signer/local publication -> JSON/CSV -> source-built offline CLI; local test custody, no latest/live/independent-custody/source-truth claim
+--- PASS: TestFinancialExportHTTPPostgresOfflineCLI (4.89s)
+=== RUN   TestReportScheduleHTTPPersistenceAndAuthority
+--- PASS: TestReportScheduleHTTPPersistenceAndAuthority (1.29s)
+=== RUN   TestReportSnapshotsHTTPAndOfflineCLI
+    report_snapshots_test.go:351: Real PG/HTTP report issuance, frozen original, fresh-input amendment, retained JSON/CSV, source-built verify-report and local-HTTP opt-in worker; in-process signing helper/test custody, not independent deployment or approval
+--- PASS: TestReportSnapshotsHTTPAndOfflineCLI (3.31s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	11.117s

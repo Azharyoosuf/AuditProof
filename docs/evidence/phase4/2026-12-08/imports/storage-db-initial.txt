@@ -1,0 +1,28 @@
+=== RUN   TestImportRequiresCheckedHistory
+--- PASS: TestImportRequiresCheckedHistory (0.00s)
+=== RUN   TestImportPostgres
+=== RUN   TestImportPostgres/restricted_roles
+=== RUN   TestImportPostgres/preview_ownership_stable_upload_and_acceptance
+=== RUN   TestImportPostgres/invalid_expiry_quotas_and_cancellation
+=== RUN   TestImportPostgres/concurrent_finalize
+=== RUN   TestImportPostgres/draft_and_finalized_candidate_tamper
+=== RUN   TestImportPostgres/global_admission_and_byte_budgets
+--- PASS: TestImportPostgres (3.03s)
+    --- PASS: TestImportPostgres/restricted_roles (0.00s)
+    --- PASS: TestImportPostgres/preview_ownership_stable_upload_and_acceptance (0.04s)
+    --- PASS: TestImportPostgres/invalid_expiry_quotas_and_cancellation (0.08s)
+    --- PASS: TestImportPostgres/concurrent_finalize (0.03s)
+    --- PASS: TestImportPostgres/draft_and_finalized_candidate_tamper (0.01s)
+    --- PASS: TestImportPostgres/global_admission_and_byte_budgets (2.72s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/ledger	4.506s
+=== RUN   TestImportMigrationFreshAndUpgradePostgres
+=== RUN   TestImportMigrationFreshAndUpgradePostgres/upgrade=false
+=== RUN   TestImportMigrationFreshAndUpgradePostgres/upgrade=true
+    apply_test.go:106: ERROR: relation "auditproof.schema_migrations" does not exist (SQLSTATE 42P01)
+--- FAIL: TestImportMigrationFreshAndUpgradePostgres (0.25s)
+    --- PASS: TestImportMigrationFreshAndUpgradePostgres/upgrade=false (0.08s)
+    --- FAIL: TestImportMigrationFreshAndUpgradePostgres/upgrade=true (0.14s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/migrations	0.657s
+FAIL

@@ -1,0 +1,5 @@
+{
+  "command": "make compatibility-test with AUDITPROOF_TEST_DATABASE_URL unset",
+  "exit_code": 2,
+  "expected": "nonzero before executing database tests"
+}

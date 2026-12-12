@@ -1,0 +1,20 @@
+# Phase4.5 workflow test lane
+
+2026-12-09. Owner-authorized4.5; root separately obtained approval for isolated cachedPG18/localtest processes. Root owned fixture lifecycle. This lane authored only financial_acceptance_test.go and financial_acceptance_helpers_test.go and did not start/restart services or edit production. Existing dirty4.1–4.4 work preserved. Source identity: workflow-source-hashes.json.
+
+Expected results established before implementation: literal14invoice/17payment fixture rows, every classification/flags/paise matched to expected_invoices.csv/expected_payments.csv; aggregate100030due/46030applied/54000net/56000positive/2000overpayment;17requiredreviewtargets(10invoice/7payment). All17makerproposals plus17checker needs_information dispositions andapproval produce38accepted events,38completions andcheckpointcycle39. No result arithmetic changes during review.
+
+Executed:
+
+- Cached offline compilation `python3 .local/phase44/go_check.py test ./internal/integration -run '^$'`: PASS after test-authoring corrections. This is compilation, not behavioral validation.
+- `python3 .local/phase45/run_storage.py workflow-focused-initial.txt test -p 1 -race -count=1 -v ./internal/integration -run '^TestFinancialAcceptanceLiteralWorkflow$'`: PASS first realPG attempt. Test19.99s/package21.455s; execution duration is not a performance/NFR measurement. No tests skipped. Root-approved private fixtureURL supplied only by wrapper; not printed.
+
+Observed: literal31row service pipeline, seventeen-target approval retaining17unresolved, exact originalrun bytes, financialJSON/CSV67rows(header+summary+31results+34reviews), independentfinancialVerify expectedcycle39, actualsource-built auditproof verify-financial offline command with noDB/privatekey environment accepts100030/46030/54000/approved17exceptions17unresolved and rejects externalfloor40. Synthetic signatures in this particular test use in-process integrationSign helper; actual signer process coverage remains the separate4.4 integration, not this lane.
+
+Seven actors (combinedmaker,purepreparer,reviewer,auditor,machine,legacy,foreign) probe all financial resource families: stage/preview/finalize,dataset,runcreate/view,proposal/note/disposition,approval,JSON/CSV export. Expected403 distinguishes missing scope,404 owner/tenant resource absence,409 authenticated changed-principal/content binding; acceptedretries return200. Authorized staging can create private drafts but no audit events. Central negative-response guard rejects literalcustomerIDs/totals/rawCSV leakage. Matrix and clienttenant/principal/rows/rules/approved overrides leave exactly38accepted events unchanged.
+
+Foreign workspace uses separately signed foreign-tenant genesis/public policy but the same application database containing only A accepted resources. The test proves B cannot read or target existingA records and cannot createB accepted history through those probes; it does not exercise a second populatedB workflow or independent custody.
+
+Two independently constructed handlers sharing policy/DB race distinct requestIDs against one expectedreviewhead: exactlyone201 andone409, one newnote/event/publication only; final39events/39completions and currentapprovalfalse, historicalapproval retry200. Valid cookie replay works; missing/wrongCSRF on all5financial mutation families denies403. Live role downgrade removes run/proposal permission beforeacceptedretry; credentialrotation rejectsoldbearer+oldcookie, newtoken replays200; revocation denies maker/checker retries401. None adds accepted events.
+
+Test-authoring failures: initial incremental compile had missing helper definitions, then a missing providers field and unused imports; all corrected within assigned tests before firstDB run. No product defect or production fix discovered by this lane; no failing-before runtime regression fabricated. Root owns final full-suite/browser/restart/source-hash acceptance and resource cleanup. No GUI/UAT, actual8hsessionwait, deployedTLS/mount, productionload/backuprestore/providerindependence/R1–R6 release claim.

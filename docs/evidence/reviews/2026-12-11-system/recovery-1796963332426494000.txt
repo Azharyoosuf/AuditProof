@@ -1,0 +1,6 @@
+=== RUN   TestSystemReportRecovery
+    system_recovery_test.go:297: fresh bounded worker recovery: exit status 1 2026/12/11 09:58:59 ERROR auditproof stopped error="unsafe worker token path"
+--- FAIL: TestSystemReportRecovery (6.00s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	6.445s
+FAIL

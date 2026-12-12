@@ -1,10 +1,10 @@
-.PHONY: test check build frontend-test integration tooling-test finish-check signer-build vault-build vault-template-test publisher-build
+.PHONY: test check build frontend-test integration compatibility-test tooling-test finish-check signer-build vault-build vault-template-test publisher-build
 
 test:
 	go test -p 1 -race -count=1 ./...
 
 frontend-test:
-	node --test web/helpers_test.mjs web/app_test.mjs
+	node --test web/helpers_test.mjs web/app_test.mjs web/finance_test.mjs web/reports_test.mjs
 
 check:
 	test -z "$$(gofmt -l $$(go list -f '{{.Dir}}' ./...))"
@@ -18,7 +18,14 @@ integration:
 	test -n "$$AUDITPROOF_TEST_DATABASE_URL"
 	go test -race -count=1 -v ./internal/ledger
 
+compatibility-test:
+	test -n "$$AUDITPROOF_TEST_DATABASE_URL"
+	go test -p 1 -race -count=1 -v -run '^Test(ComponentInteractionPipeline|FinancialInteractionStoragePublication|ImportHTTPPostgresAcceptancePublication|ReconciliationHTTPPostgresReviewApproval|FinancialExportHTTPPostgresOfflineCLI|FinancialAcceptanceLiteralWorkflow|ReportScheduleHTTPPersistenceAndAuthority|ReportSnapshotsHTTPAndOfflineCLI|AccessPolicyRealPostgres|PublicationPostgresPipeline)$$' ./internal/integration
+	go test -p 1 -race -count=1 ./internal/vault
+	$(MAKE) frontend-test
+
 tooling-test:
+	PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_signer_build_context.py
 	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_codex_finish_check.py -v
 
 finish-check:

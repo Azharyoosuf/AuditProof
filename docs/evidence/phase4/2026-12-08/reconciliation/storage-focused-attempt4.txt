@@ -1,0 +1,10 @@
+=== RUN   TestReconciliationRequiresCheck
+--- PASS: TestReconciliationRequiresCheck (0.00s)
+=== RUN   TestReconciliationReservedApproval
+--- PASS: TestReconciliationReservedApproval (0.00s)
+=== RUN   TestReconciliationPostgres
+    reconciliation_store_test.go:122: invalid audit event
+--- FAIL: TestReconciliationPostgres (0.29s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/ledger	0.745s
+FAIL

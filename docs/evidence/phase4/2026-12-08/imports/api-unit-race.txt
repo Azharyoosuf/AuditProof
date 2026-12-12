@@ -1,0 +1,43 @@
+Offline cached Go1.26; test -race -count=1 -v ./internal/httpapi -run TestImportHTTP
+=== RUN   TestImportHTTPMultipartStrictAndBounded
+=== RUN   TestImportHTTPMultipartStrictAndBounded/valid
+=== RUN   TestImportHTTPMultipartStrictAndBounded/missing
+=== RUN   TestImportHTTPMultipartStrictAndBounded/duplicate
+=== RUN   TestImportHTTPMultipartStrictAndBounded/unknown
+=== RUN   TestImportHTTPMultipartStrictAndBounded/metadata_limit
+=== RUN   TestImportHTTPMultipartStrictAndBounded/unknown_kind
+=== RUN   TestImportHTTPMultipartStrictAndBounded/file_limit
+=== RUN   TestImportHTTPMultipartStrictAndBounded/filename_limit
+=== RUN   TestImportHTTPMultipartStrictAndBounded/encoded_file
+=== RUN   TestImportHTTPMultipartStrictAndBounded/quoted_printable_file
+--- PASS: TestImportHTTPMultipartStrictAndBounded (0.10s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/valid (0.03s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/missing (0.01s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/duplicate (0.01s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/unknown (0.01s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/metadata_limit (0.01s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/unknown_kind (0.01s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/file_limit (0.02s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/filename_limit (0.01s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/encoded_file (0.01s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/quoted_printable_file (0.01s)
+=== RUN   TestImportHTTPFinalizeStrictJSON
+--- PASS: TestImportHTTPFinalizeStrictJSON (0.07s)
+=== RUN   TestImportHTTPNamedScopesAndCookieCSRF
+--- PASS: TestImportHTTPNamedScopesAndCookieCSRF (0.01s)
+=== RUN   TestImportHTTPErrorsSanitizedAndTrustRequired
+--- PASS: TestImportHTTPErrorsSanitizedAndTrustRequired (0.07s)
+=== RUN   TestImportHTTPPolicyRecheckedInsideTransaction
+--- PASS: TestImportHTTPPolicyRecheckedInsideTransaction (0.01s)
+=== RUN   TestImportHTTPMultipartTruncationAndBodyLimit
+=== RUN   TestImportHTTPMultipartTruncationAndBodyLimit/truncated
+=== RUN   TestImportHTTPMultipartTruncationAndBodyLimit/oversized_epilogue_known
+=== RUN   TestImportHTTPMultipartTruncationAndBodyLimit/oversized_epilogue_unknown
+--- PASS: TestImportHTTPMultipartTruncationAndBodyLimit (0.02s)
+    --- PASS: TestImportHTTPMultipartTruncationAndBodyLimit/truncated (0.01s)
+    --- PASS: TestImportHTTPMultipartTruncationAndBodyLimit/oversized_epilogue_known (0.01s)
+    --- PASS: TestImportHTTPMultipartTruncationAndBodyLimit/oversized_epilogue_unknown (0.01s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/httpapi	1.692s
+
+Exit: 0

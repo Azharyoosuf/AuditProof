@@ -70,6 +70,18 @@ func (s *Store) AcceptFinanceChecked(ctx context.Context, tenant string, in Fina
 	if _, err = tx.Exec(ctx, `SELECT pg_advisory_xact_lock($1)`, auditproof.AdvisoryLockKey("auditproof.events", tenant)); err != nil {
 		return FinanceResult{}, err
 	}
+	result, err := s.acceptFinanceInTx(ctx, tx, tenant, in, d, check)
+	if err != nil {
+		return FinanceResult{}, err
+	}
+	if err = tx.Commit(ctx); err != nil {
+		return FinanceResult{}, fmt.Errorf("commit finance acceptance: %w", err)
+	}
+	return result, nil
+}
+
+// Caller owns the tenant lock and commits the transaction.
+func (s *Store) acceptFinanceInTx(ctx context.Context, tx pgx.Tx, tenant string, in FinanceInput, d finance.Document, check func([]Event) error) (FinanceResult, error) {
 	events, err := readEvents(ctx, tx, tenant, 0, 0)
 	if err != nil {
 		return FinanceResult{}, err
@@ -150,11 +162,9 @@ func (s *Store) AcceptFinanceChecked(ctx context.Context, tenant string, in Fina
 		}
 	}
 	result.Event = verified[storedSeq-1]
-	if err = tx.Commit(ctx); err != nil {
-		return FinanceResult{}, fmt.Errorf("commit finance acceptance: %w", err)
-	}
 	return result, nil
 }
+
 func financeError(err error) error {
 	var pe *pgconn.PgError
 	if errors.As(err, &pe) {
@@ -175,6 +185,21 @@ func financeError(err error) error {
 // FinanceRecord reads canonical/original bytes in tenant scope and verifies the
 // document's digest and event binding. It does not assert independent custody.
 func (s *Store) FinanceRecord(ctx context.Context, tenant, kind, id string) (FinanceInput, error) {
+	return s.financeRecord(ctx, tenant, kind, id, nil)
+}
+
+func (s *Store) FinanceRecordChecked(ctx context.Context, tenant, kind, id string, check func([]Event) error) (FinanceInput, error) {
+	if check == nil {
+		return FinanceInput{}, ErrInvalidInput
+	}
+	in, err := s.financeRecord(ctx, tenant, kind, id, check)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return FinanceInput{}, ErrImportNotFound
+	}
+	return in, err
+}
+
+func (s *Store) financeRecord(ctx context.Context, tenant, kind, id string, check func([]Event) error) (FinanceInput, error) {
 	if err := ValidateTenant(tenant); err != nil {
 		return FinanceInput{}, err
 	}
@@ -192,6 +217,16 @@ func (s *Store) FinanceRecord(ctx context.Context, tenant, kind, id string) (Fin
 	}
 	if err = VerifyEvents(tenant, events); err != nil {
 		return FinanceInput{}, err
+	}
+	if check != nil {
+		snapshot := make([]Event, len(events))
+		for i, e := range events {
+			snapshot[i] = e
+			snapshot[i].Data = bytes.Clone(e.Data)
+		}
+		if err = check(snapshot); err != nil {
+			return FinanceInput{}, fmt.Errorf("check trusted history: %w", err)
+		}
 	}
 	in, _, _, err := verifyFinanceRecord(ctx, tx, tenant, kind, id, events)
 	if err != nil {

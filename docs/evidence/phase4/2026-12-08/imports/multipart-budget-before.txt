@@ -1,0 +1,11 @@
+=== RUN   TestImportHTTPMultipartTruncationAndBodyLimit
+=== RUN   TestImportHTTPMultipartTruncationAndBodyLimit/oversized_epilogue_known
+    imports_test.go:333: status=201 want=413 storage calls=1
+=== RUN   TestImportHTTPMultipartTruncationAndBodyLimit/oversized_epilogue_unknown
+    imports_test.go:333: status=201 want=413 storage calls=1
+--- FAIL: TestImportHTTPMultipartTruncationAndBodyLimit (0.04s)
+    --- FAIL: TestImportHTTPMultipartTruncationAndBodyLimit/oversized_epilogue_known (0.02s)
+    --- FAIL: TestImportHTTPMultipartTruncationAndBodyLimit/oversized_epilogue_unknown (0.01s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/httpapi	0.414s
+FAIL

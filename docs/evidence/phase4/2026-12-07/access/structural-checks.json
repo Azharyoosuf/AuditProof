@@ -1,0 +1,15 @@
+{
+  "documents": [
+    "docs/evidence/phase4/2026-12-07/access/README.md",
+    "docs/ACCESS_OPERATIONS.md",
+    "docs/PHASE4_ACCESS_CONTRACT.md",
+    "docs/PROJECT_STATE.md",
+    "docs/BUILD_EVIDENCE.md",
+    "docs/verification/bug-regressions.md"
+  ],
+  "missing_local_links": [],
+  "format_clean": true,
+  "all_final_checks_exit0": true,
+  "linux_crossbuild_exit0": true,
+  "fixture_removed": true
+}

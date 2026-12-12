@@ -1,0 +1,127 @@
+[
+  {
+    "path": "checkpoint.go",
+    "matches_HEAD": true,
+    "sha256": "cc1f52171012e8903214835127e4bded0dc30749882bf9999e68ac0644695bf3"
+  },
+  {
+    "path": "sql_guards.go",
+    "matches_HEAD": true,
+    "sha256": "4c1e97b2612f50c8c9f25d92dfe6f641503570f380014c7672b4c4779b587468"
+  },
+  {
+    "path": "chain.go",
+    "matches_HEAD": true,
+    "sha256": "067f421ee48f8ac78e207f5fcbf853f980d38c3b21331a6b382d3f8390bd9910"
+  },
+  {
+    "path": "merkle.go",
+    "matches_HEAD": true,
+    "sha256": "34dd4f39197e7bad71f0dda597afc3c36288d69e90dba48fa041c5ce2ebe4303"
+  },
+  {
+    "path": "merkle_limits_test.go",
+    "matches_HEAD": true,
+    "sha256": "4d76af4929b4f7d480f3a2afa7f2fbb93dfd898b7a52ef3cea7af0474153a3f7"
+  },
+  {
+    "path": "epoch.go",
+    "matches_HEAD": true,
+    "sha256": "a774c87c328171127e9c275caa4b3d424a0ab87a737e1b59d66598e622021782"
+  },
+  {
+    "path": "hardening_test.go",
+    "matches_HEAD": true,
+    "sha256": "7346a3b4cc60a23f8486aa716640982647bdf97b85bb80a6662511070c173b8e"
+  },
+  {
+    "path": "auditproof_test.go",
+    "matches_HEAD": true,
+    "sha256": "4283646047055ac5e1386a65a7c391d76818357d33d8b68fbcd7d7e0fb4840d3"
+  },
+  {
+    "path": "go.mod",
+    "matches_HEAD": true,
+    "sha256": "ae4793b337270c726c05cfbc918ab63c445dde68ad291bc70004b557a5c9155c"
+  },
+  {
+    "path": "go.sum",
+    "matches_HEAD": true,
+    "sha256": "9ee27559b7c56db1d6c886fa42fad1af8261c7fe9a70ffd613b03dfb3f4fd3e0"
+  },
+  {
+    "path": "migrations/002_publication_append.sql",
+    "matches_HEAD": true,
+    "sha256": "0d6f80f1904207f6444d60e63aae9d4359c290d64f8198dea8c5974ae8bb758f"
+  },
+  {
+    "path": "migrations/004_publication_worker.sql",
+    "matches_HEAD": true,
+    "sha256": "34c1fe77b6f8cf4f88f31f367f09d171a2cd4627a13b368cebb03cf88f23f8c2"
+  },
+  {
+    "path": "migrations/001_audit_log.sql",
+    "matches_HEAD": true,
+    "sha256": "0a4237bf803a55a332aa41b33bf80f0b8157739607c21b3d1663e516c85711d3"
+  },
+  {
+    "path": "migrations/003_finance.sql",
+    "matches_HEAD": true,
+    "sha256": "972f1c0ccd4894f9d9355141fc0341d5778cd992ba3b352d130f329eb3095aaa"
+  },
+  {
+    "path": "internal/finance/manifest.go",
+    "matches_HEAD": true,
+    "sha256": "ff788605f12303e548d7824ed679bc4c330db1b44fe7b73af26f9dfd562be269"
+  },
+  {
+    "path": "migrations/005_import_staging.sql",
+    "matches_previous_phase": true,
+    "sha256": "82d414141ccada3858cfd86a5e7fe8cc7548e26c317f64bf7b60e5b9cb18ef72"
+  },
+  {
+    "path": "migrations/006_finance_approval.sql",
+    "matches_previous_phase": true,
+    "sha256": "c31001b8c750919304839bc43d8e4c83f13dad87841fc3f090a805f840ac3922"
+  },
+  {
+    "path": "internal/finance/review_scope_test.go",
+    "matches_previous_phase": true,
+    "sha256": "d4c5b93827da0c7b171ffab2859bcfd450e0e012d72b8e1e72c4911a06126943"
+  },
+  {
+    "path": "internal/finance/approval.go",
+    "matches_previous_phase": true,
+    "sha256": "3807231b6e720bcc296ecf7b500239915b46d001ce1ef04ebdc225cd3f2dec69"
+  },
+  {
+    "path": "internal/finance/review_scope.go",
+    "matches_previous_phase": true,
+    "sha256": "134aae61f3cbcc31479120634144e1485b58a2b37b4c8f18e8d25c2f25b7b0ee"
+  },
+  {
+    "path": "internal/finance/reconcile_test.go",
+    "matches_previous_phase": true,
+    "sha256": "6e0f1ffcd2b0a4421754fcdb5a4da5a2085f2265fb3f2ddfaade938aea6975cd"
+  },
+  {
+    "path": "internal/finance/approval_test.go",
+    "matches_previous_phase": true,
+    "sha256": "e36f99d898562b3318cd59aac0934d5e3b7d652a38e5b965841f98024365a985"
+  },
+  {
+    "path": "internal/finance/reconcile.go",
+    "matches_previous_phase": true,
+    "sha256": "dad787bee91a95d7eeea777c2b8a50a9aaca09e21680ec1fa6230b9766caccf3"
+  },
+  {
+    "path": "internal/finance/import.go",
+    "matches_phase42": true,
+    "sha256": "9b773122787fbd9efa75e316c3e953f3776afd8ea38bfb8468f92cd743c3ae3c"
+  },
+  {
+    "path": "internal/finance/import_test.go",
+    "matches_phase42": true,
+    "sha256": "37bb64ecc475c49ff40a97aefe55f5fd2bb7d3fac3f017f9c169ba05046c080a"
+  }
+]

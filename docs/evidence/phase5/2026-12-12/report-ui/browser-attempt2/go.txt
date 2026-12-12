@@ -1,0 +1,6 @@
+=== RUN   TestReportUIBrowser
+    report_ui_browser_test.go:64: in-process synthetic signature/worker publication <nil>
+--- FAIL: TestReportUIBrowser (0.64s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	0.883s
+FAIL

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-11",
+  "scope": "Saved final evidence/source/docs validation; not additional runtime or release certification",
+  "source_inventory_files": 198,
+  "source_and_preserved_and_coordinator_hashes_match": true,
+  "final_checks_passed": 12,
+  "strict_browser_steps": 105,
+  "strict_browser_command_or_runtime_errors": 0,
+  "other_browser_cases_passed": 4,
+  "layout_combinations_passed": 12,
+  "recovery_exit_and_owned_volume_and_truncation_checks_passed": true,
+  "reviewed_document_links_checked": 36,
+  "missing_links": [],
+  "private_fixture_password_absent_from_public_docs": true,
+  "owned_fixture_volume_removed_preexisting_preserved": true,
+  "gofmt_and_diff_whitespace_clean": true,
+  "actual_full_suite_skip_entries": 17
+}

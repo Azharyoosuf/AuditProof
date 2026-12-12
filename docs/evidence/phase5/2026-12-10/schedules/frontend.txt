@@ -1,0 +1,25 @@
+node --test web/helpers_test.mjs web/app_test.mjs
+✔ actual append handler preserves raw JSON data and safely encodes metadata (26.277041ms)
+✔ actual refresh loads newest five independently of ledger pagination and after append (10.884416ms)
+✔ recent fetch failure and status failure clear old recent data (11.027709ms)
+✔ logout prevents an in-flight recent response from restoring tenant data (6.164ms)
+✔ an older refresh cannot replace a newer recent page (6.005ms)
+✔ empty and short histories use one bounded recent request (0.551417ms)
+✔ older status success cannot re-green a newer verification failure (2.812459ms)
+✔ older status error cannot replace a newer verification result (2.807792ms)
+✔ named session scopes control actions and refresh updates grants or clears revoked identity (7.254959ms)
+✔ missing or stale checkpoints never display a verified state (0.28575ms)
+✔ verification failure overrides an otherwise verified checkpoint label (0.038291ms)
+✔ event data accepts only JSON objects (0.096334ms)
+✔ event filters inspect selected fields without treating payload as markup (0.067ms)
+✔ API errors support problem details and ordinary errors (0.043167ms)
+✔ commitment placeholders never imply a hash exists (0.057042ms)
+✔ retained status reports storage verification without claiming independent custody (0.024791ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126.578958

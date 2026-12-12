@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import * as helpers from './public/helpers.mjs';
 
-const source = await readFile(new URL('./public/app.js', import.meta.url), 'utf8');
+const source = await readFile(process.env.AUDITPROOF_APP_TEST_SOURCE || new URL('./public/app.js', import.meta.url), 'utf8');
 const event = sequence => ({ sequence, id: `event-${sequence}`, actor: 'actor', action: `action-${sequence}`, resource: 'resource', data: {}, occurred_at: '2026-12-04T00:00:00Z', hash_chain: 'hash' });
 const response = (body, status = 200) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
 
@@ -30,16 +30,29 @@ async function harness() {
     return elements.get(id);
   };
   const requests = [];
-  const app = { count: 205, failRecent: false, failStatus: false, pendingRecent: null, pendingStatus: null, verifyResponse: response({ title: 'verification unavailable' }, 503) };
+  const financeSuspensions = [];
+  const reportLifecycle = { sessions: [], suspensions: [] };
+  const app = { count: 205, failRecent: false, failStatus: false, pendingRecent: null, pendingStatus: null, verifyResponse: response({ title: 'verification unavailable' }, 503), session: null };
   const context = vm.createContext({
     helpers, Headers, Date, URL, console,
+    createFinanceConsole: config => {
+      app.financeConfig = config;
+      return { sessionChanged() {}, clear() {}, suspend(message) { financeSuspensions.push(message); } };
+    },
+    createReportsConsole: config => {
+      app.reportConfig = config;
+      return { sessionChanged(session) { reportLifecycle.sessions.push(session); }, clear() {}, suspend(message) { reportLifecycle.suspensions.push(message); } };
+    },
     setTimeout: () => 0, clearTimeout() {},
     location: { hash: '' }, window: { addEventListener() {} },
     document: { getElementById: get, querySelectorAll: () => [], createElement: () => new Element() },
     FormData: class { constructor(form) { this.fields = form.fields; } get(name) { return this.fields[name] ?? ''; } },
     fetch: async (path, options) => {
       requests.push({ path, options });
-      if (path === '/api/session') return options.method === 'DELETE' ? response(null, 204) : response({ title: 'unauthorized' }, 401);
+      if (path === '/api/session') {
+        if (app.sessionFailure && !options.method) return response({ title: 'session service unavailable' }, 503);
+        return options.method === 'DELETE' ? response(null, 204) : app.session ? response(app.session) : response({ title: 'unauthorized' }, 401);
+      }
       if (path === '/api/status') return app.pendingStatus || (app.failStatus ? response({ title: 'database unavailable' }, 503) : response({ record_count: app.count }));
       if (path === '/api/verify') return app.verifyResponse;
       if (options.method === 'POST') return response({ sequence: ++app.count }, 201);
@@ -52,9 +65,9 @@ async function harness() {
       return response({ events, next_after: events.at(-1)?.sequence ?? after });
     },
   });
-  const script = source.replace(/^import .*;\n/, 'const { eventMatches, integrityState, parseEventData, readableError, shortHash } = helpers;\n');
-  await vm.runInContext(`(async () => { ${script}\n globalThis.appState = state; })()`, context);
-  return { app, get, requests, state: context.appState, click: id => get(id).listeners.get('click')({ currentTarget: get(id) }) };
+  const script = 'const { eventMatches, integrityState, parseEventData, readableError, shortHash } = helpers;\n' + source.replace(/^import .*;\n/gm, '');
+  await vm.runInContext(`(async () => { ${script}\n globalThis.appState = state; globalThis.appApi = api; })()`, context);
+  return { app, get, requests, financeSuspensions, reportLifecycle, state: context.appState, api: context.appApi, FormData: context.FormData, click: id => get(id).listeners.get('click')({ currentTarget: get(id) }) };
 }
 
 test('actual append handler preserves raw JSON data and safely encodes metadata', async () => {
@@ -167,4 +180,83 @@ test('older status error cannot replace a newer verification result', async () =
   await refresh;
   assert.equal(h.state.status.verification.valid, true);
   assert.equal(h.get('integrity-title').textContent, 'Checkpoint verified');
+});
+
+test('named session scopes control actions and refresh updates grants or clears revoked identity', async () => {
+  const h = await harness();
+  h.app.session = { tenant_id: 'tenant', principal_id: 'alice', kind: 'human', roles: ['preparer'], scopes: ['events:read', 'finance:import'], csrf_token: 'synthetic' };
+  h.get('token').value = 'synthetic-login';
+  await h.get('login-form').listeners.get('submit')({ preventDefault() {}, submitter: new Element() });
+  assert.equal(h.get('tenant-label').textContent, 'tenant / alice / preparer');
+  assert.equal(h.get('open-append').hidden, true);
+  assert.equal(h.get('export').hidden, true);
+  h.app.session = { ...h.app.session, roles: ['auditor'], scopes: ['events:read', 'evidence:export'] };
+  await h.click('refresh');
+  assert.equal(h.get('tenant-label').textContent, 'tenant / alice / auditor');
+  assert.equal(h.get('export').hidden, false);
+  assert.equal(h.get('open-append').hidden, true);
+  h.app.session = null;
+  await h.click('refresh');
+  assert.equal(h.state.session, null);
+  assert.equal(h.get('tenant-label').textContent, 'Not connected');
+  assert.equal(h.get('export').hidden, true);
+});
+
+test('an old-session unauthorized response cannot clear a replacement session', async () => {
+  const h = await harness();
+  const login = async principal => {
+    h.app.session = { tenant_id: 'tenant', principal_id: principal, kind: 'human', roles: ['auditor'], scopes: ['events:read'], csrf_token: 'synthetic-' + principal };
+    h.get('token').value = 'synthetic-' + principal;
+    await h.get('login-form').listeners.get('submit')({ preventDefault() {}, submitter: new Element() });
+  };
+  await login('alice');
+  let release;
+  h.app.pendingStatus = new Promise(resolve => { release = resolve; });
+  const before = h.requests.filter(request => request.path === '/api/status').length;
+  const oldRefresh = h.click('refresh');
+  for (let i = 0; i < 30 && h.requests.filter(request => request.path === '/api/status').length === before; i++) await new Promise(resolve => setImmediate(resolve));
+  assert.ok(h.requests.filter(request => request.path === '/api/status').length > before);
+  await h.click('logout');
+  h.app.pendingStatus = null;
+  await login('bob');
+  release(response({ title: 'expired session' }, 401));
+  await oldRefresh;
+  assert.equal(h.state.session?.principal_id, 'bob');
+  assert.equal(h.get('tenant-label').textContent, 'tenant / bob / auditor');
+});
+
+test('shared API preserves native multipart boundaries and sends the session CSRF token', async () => {
+  const h = await harness();
+  h.state.session = { csrf_token: 'synthetic-csrf' };
+  const body = new h.FormData({ fields: {} });
+  await h.api('/api/finance/imports', { method: 'POST', body });
+  const request = h.requests.at(-1);
+  assert.equal(request.options.body, body);
+  assert.equal(request.options.headers.has('Content-Type'), false);
+  assert.equal(request.options.headers.get('X-CSRF-Token'), 'synthetic-csrf');
+  await h.api('/api/finance/runs', { method: 'POST', body: '{}' });
+  assert.equal(h.requests.at(-1).options.headers.get('Content-Type'), 'application/json');
+});
+
+test('failed financial authorization refresh surfaces its specific error before a command', async () => {
+  const h = await harness();
+  h.app.sessionFailure = true;
+  const before = h.requests.filter(request => request.options.method === 'POST').length;
+  await assert.rejects(h.app.financeConfig.refreshSession(), /session service unavailable/);
+  assert.equal(h.financeSuspensions.at(-1), 'session service unavailable');
+  assert.equal(h.reportLifecycle.suspensions.at(-1), 'session service unavailable');
+  assert.equal(h.requests.filter(request => request.options.method === 'POST').length, before);
+});
+
+test('report controller receives refreshed scopes and logout clearing through the application lifecycle', async () => {
+  const h = await harness();
+  h.app.session = { tenant_id: 'tenant', principal_id: 'reviewer', kind: 'human', roles: ['reviewer'], scopes: ['finance:view', 'finance:report', 'finance:export'], csrf_token: 'synthetic-reports' };
+  h.get('token').value = 'synthetic-reports';
+  await h.get('login-form').listeners.get('submit')({ preventDefault() {}, submitter: new Element() });
+  assert.ok(h.reportLifecycle.sessions.at(-1).scopes.includes('finance:report'));
+  h.app.session = { ...h.app.session, roles: ['preparer'], scopes: ['finance:view'] };
+  await h.click('refresh');
+  assert.deepEqual([...h.reportLifecycle.sessions.at(-1).scopes], ['finance:view']);
+  await h.click('logout');
+  assert.equal(h.reportLifecycle.sessions.at(-1), null);
 });

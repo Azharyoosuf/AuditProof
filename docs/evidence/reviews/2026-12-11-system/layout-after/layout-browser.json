@@ -1,0 +1,32 @@
+{
+  "version": "Chrome/158.0.8127.109",
+  "result": [
+    {
+      "requested": 390,
+      "width": 390,
+      "scroll": 390,
+      "screen": 390
+    },
+    {
+      "requested": 768,
+      "width": 768,
+      "scroll": 768,
+      "screen": 768
+    },
+    {
+      "requested": 1440,
+      "width": 1440,
+      "scroll": 1440,
+      "screen": 1440
+    }
+  ],
+  "logout": true,
+  "consoleRuntimeExceptions": [],
+  "apiResponses": [
+    {
+      "path": "/api/session",
+      "status": 404
+    }
+  ],
+  "submittedEventBodies": []
+}

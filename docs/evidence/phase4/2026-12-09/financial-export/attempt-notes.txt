@@ -1,0 +1,9 @@
+Preservedattempts andsourceversions:
+- storage-focused-initial.txt sandboxloopbackrefusal; authorizedescalation focusedpasses attempt2/final, no productionbugreported.
+- verifierinitial unusedtestimport compileattempt corrected; verifier-unit-initial.txt isfirstpassingrun, notfabricated failinglog. Initialsignedtests/vet/fuzz30execs retained; reviewfixes laterseparatelogs.
+- verifier-review-before.txt confirmed missingCSVcohort metadata and plain/escaped/nestedrawJSONduplicate acceptance; verifier-review-final.txt/vet/fuzz10063passafterfix. ValidstaticCLIfixturebytesunchanged.
+- integration-financial-first.txt loopbackrefusal; first-local.txt unsafe policydircorrectlyrefused; second-local.txt missing required explicitreviewfields; testfixture corrected, notruntimeguards. Third-local.txt passeswithinprocesssigninghelper.
+- Finalintegration-financial-actual-signer.txt replaces helperwithactualsource-built signerprocess plusactualsource-built offlineCLI andpendingrun/approval checks; finalfullrootrace rerunsfrozenversion. Earlierbinaryhashes remainhistorical inlane report.
+- Initialunsavedintegrationcompile usednonexistent test helper; correctedtoexistinghelper, notusedasacceptance. Public .txt copies preserveoriginalagent .log content (globallyignored .log filesarenot publicationartifacts); lanecommands truthfullyrecordoriginalfilenames.
+- Browser usesactualChrome/embeddedHTTP/PG/downloadBlob; Gooperator inprocessintegrationSign andrealworkerpublisheachacceptedcommand. NoactualsignerCLI/OSsave-dialog/GUI claim frombrowser; separateintegrationcoversrealprocess.
+- RootfirstfocusedCLI/APIchecks passedbeforefinalreviewfixes; finalfullgate supersedes them. No testsweakening, oldformat/migration edits, networkdownloads/AWS/globalinstall/existingDB mutation/commit/push. PrivatefixtureURL remainsignored; publicartifacts scannedforfixturecredential beforecompletion.

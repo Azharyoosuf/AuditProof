@@ -1,0 +1,240 @@
+[
+  {
+    "case": "public",
+    "inner": 390,
+    "scroll": 390,
+    "visual": 390,
+    "scale": 1,
+    "elements": [
+      {
+        "sel": ".shell",
+        "w": 390,
+        "x": 0,
+        "scroll": 390,
+        "min": "0px",
+        "max": "none",
+        "overflow": "visible",
+        "display": "grid"
+      },
+      {
+        "sel": ".sidebar",
+        "w": 390,
+        "x": 0,
+        "scroll": 390,
+        "min": "auto",
+        "max": "none",
+        "overflow": "visible",
+        "display": "block"
+      },
+      {
+        "sel": ".sidebar nav",
+        "w": 344,
+        "x": 23,
+        "scroll": 604,
+        "min": "0px",
+        "max": "none",
+        "overflow": "auto",
+        "display": "flex"
+      },
+      {
+        "sel": ".workspace",
+        "w": 390,
+        "x": 0,
+        "scroll": 390,
+        "min": "0px",
+        "max": "none",
+        "overflow": "visible",
+        "display": "block"
+      },
+      {
+        "sel": ".topbar",
+        "w": 390,
+        "x": 0,
+        "scroll": 390,
+        "min": "0px",
+        "max": "none",
+        "overflow": "visible",
+        "display": "flex"
+      },
+      {
+        "sel": "main",
+        "w": 390,
+        "x": 0,
+        "scroll": 390,
+        "min": "0px",
+        "max": "1580px",
+        "overflow": "visible",
+        "display": "block"
+      },
+      {
+        "sel": "#view-events",
+        "w": 0,
+        "x": 0,
+        "scroll": 0,
+        "min": "0px",
+        "max": "none",
+        "overflow": "visible",
+        "display": "none"
+      },
+      {
+        "sel": "#view-events .panel",
+        "w": 0,
+        "x": 0,
+        "scroll": 0,
+        "min": "0px",
+        "max": "none",
+        "overflow": "visible",
+        "display": "block"
+      },
+      {
+        "sel": ".table-scroll",
+        "w": 0,
+        "x": 0,
+        "scroll": 0,
+        "min": "0px",
+        "max": "none",
+        "overflow": "auto",
+        "display": "block"
+      },
+      {
+        "sel": "table",
+        "w": 0,
+        "x": 0,
+        "scroll": 0,
+        "min": "720px",
+        "max": "none",
+        "overflow": "visible",
+        "display": "table"
+      },
+      {
+        "sel": "dialog",
+        "w": 0,
+        "x": 0,
+        "scroll": 0,
+        "min": "0px",
+        "max": "none",
+        "overflow": "auto",
+        "display": "none"
+      }
+    ]
+  },
+  {
+    "case": "events",
+    "inner": 740,
+    "scroll": 740,
+    "visual": 390,
+    "scale": 1,
+    "elements": [
+      {
+        "sel": ".shell",
+        "w": 390,
+        "x": 0,
+        "scroll": 390,
+        "min": "0px",
+        "max": "none",
+        "overflow": "visible",
+        "display": "grid"
+      },
+      {
+        "sel": ".sidebar",
+        "w": 390,
+        "x": 0,
+        "scroll": 390,
+        "min": "auto",
+        "max": "none",
+        "overflow": "visible",
+        "display": "block"
+      },
+      {
+        "sel": ".sidebar nav",
+        "w": 344,
+        "x": 23,
+        "scroll": 604,
+        "min": "0px",
+        "max": "none",
+        "overflow": "auto",
+        "display": "flex"
+      },
+      {
+        "sel": ".workspace",
+        "w": 390,
+        "x": 0,
+        "scroll": 390,
+        "min": "0px",
+        "max": "none",
+        "overflow": "visible",
+        "display": "block"
+      },
+      {
+        "sel": ".topbar",
+        "w": 390,
+        "x": 0,
+        "scroll": 390,
+        "min": "0px",
+        "max": "none",
+        "overflow": "visible",
+        "display": "flex"
+      },
+      {
+        "sel": "main",
+        "w": 390,
+        "x": 0,
+        "scroll": 390,
+        "min": "0px",
+        "max": "1580px",
+        "overflow": "visible",
+        "display": "block"
+      },
+      {
+        "sel": "#view-events",
+        "w": 344,
+        "x": 23,
+        "scroll": 344,
+        "min": "0px",
+        "max": "none",
+        "overflow": "visible",
+        "display": "block"
+      },
+      {
+        "sel": "#view-events .panel",
+        "w": 344,
+        "x": 23,
+        "scroll": 342,
+        "min": "0px",
+        "max": "none",
+        "overflow": "visible",
+        "display": "block"
+      },
+      {
+        "sel": ".table-scroll",
+        "w": 300,
+        "x": 45,
+        "scroll": 720,
+        "min": "0px",
+        "max": "none",
+        "overflow": "auto",
+        "display": "block"
+      },
+      {
+        "sel": "table",
+        "w": 720,
+        "x": 45,
+        "scroll": 720,
+        "min": "720px",
+        "max": "none",
+        "overflow": "visible",
+        "display": "table"
+      },
+      {
+        "sel": "dialog",
+        "w": 0,
+        "x": 0,
+        "scroll": 0,
+        "min": "0px",
+        "max": "none",
+        "overflow": "auto",
+        "display": "none"
+      }
+    ]
+  }
+]

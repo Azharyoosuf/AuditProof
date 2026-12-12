@@ -1,0 +1,34 @@
+=== RUN   TestFinanceExportRequiresCheckedHistory
+--- PASS: TestFinanceExportRequiresCheckedHistory (0.00s)
+=== RUN   TestFinanceExportPostgres
+=== RUN   TestFinanceExportPostgres/unapproved_retained_run_and_original_bytes
+=== RUN   TestFinanceExportPostgres/selected_pending_review_or_approval_refuses_old_prefix
+=== RUN   TestFinanceExportPostgres/approved_snapshot_covers_all_metadata
+=== RUN   TestFinanceExportPostgres/unrelated_review_and_approval_metadata_cannot_be_omitted
+=== RUN   TestFinanceExportPostgres/unrelated_tail_does_not_silently_extend_retained_prefix
+=== RUN   TestFinanceExportPostgres/selected_tail_cannot_export_misleading_old_approval
+=== RUN   TestFinanceExportPostgres/unknown_tenant_and_run
+=== RUN   TestFinanceExportPostgres/pre_and_post_authority_refusal_returns_no_data
+=== RUN   TestFinanceExportPostgres/callback_snapshot_isolation
+=== RUN   TestFinanceExportPostgres/cancellation
+=== RUN   TestFinanceExportPostgres/concurrent_append_keeps_repeatable_snapshot_without_writer_lock
+=== RUN   TestFinanceExportPostgres/normalized_source_projection_tamper
+=== RUN   TestFinanceExportPostgres/rewritten_original_and_untrusted_digest_are_not_evidence
+=== RUN   TestFinanceExportPostgres/missing_approval_parent_fails_closed
+--- PASS: TestFinanceExportPostgres (0.63s)
+    --- PASS: TestFinanceExportPostgres/unapproved_retained_run_and_original_bytes (0.02s)
+    --- PASS: TestFinanceExportPostgres/selected_pending_review_or_approval_refuses_old_prefix (0.03s)
+    --- PASS: TestFinanceExportPostgres/approved_snapshot_covers_all_metadata (0.01s)
+    --- PASS: TestFinanceExportPostgres/unrelated_review_and_approval_metadata_cannot_be_omitted (0.01s)
+    --- PASS: TestFinanceExportPostgres/unrelated_tail_does_not_silently_extend_retained_prefix (0.01s)
+    --- PASS: TestFinanceExportPostgres/selected_tail_cannot_export_misleading_old_approval (0.01s)
+    --- PASS: TestFinanceExportPostgres/unknown_tenant_and_run (0.00s)
+    --- PASS: TestFinanceExportPostgres/pre_and_post_authority_refusal_returns_no_data (0.01s)
+    --- PASS: TestFinanceExportPostgres/callback_snapshot_isolation (0.01s)
+    --- PASS: TestFinanceExportPostgres/cancellation (0.00s)
+    --- PASS: TestFinanceExportPostgres/concurrent_append_keeps_repeatable_snapshot_without_writer_lock (0.01s)
+    --- PASS: TestFinanceExportPostgres/normalized_source_projection_tamper (0.00s)
+    --- PASS: TestFinanceExportPostgres/rewritten_original_and_untrusted_digest_are_not_evidence (0.00s)
+    --- PASS: TestFinanceExportPostgres/missing_approval_parent_fails_closed (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/ledger	2.109s

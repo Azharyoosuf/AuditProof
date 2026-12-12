@@ -1,0 +1,6 @@
+=== RUN   TestFinancialUIBrowser
+    financial_ui_browser_test.go:34: unsafe policy directory
+--- FAIL: TestFinancialUIBrowser (0.28s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	0.760s
+FAIL

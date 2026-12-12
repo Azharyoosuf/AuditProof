@@ -1,0 +1,19 @@
+{
+  "full_suite_skips": [
+    "TestMerkleExtremeTreeSizesChild (0.00s)",
+    "TestSignerCommandWorker (0.00s)",
+    "TestWriteSyntheticFixture (0.00s)",
+    "TestAccessBrowser (0.00s)",
+    "TestDashboardBrowser (0.00s)",
+    "TestFinancialExportBrowser (0.00s)",
+    "TestFinancialCommandChild (0.00s)",
+    "TestFinancialDatabaseRestart (0.00s)",
+    "TestImportBrowser (0.00s)",
+    "TestReconciliationBrowser (0.00s)",
+    "TestRecoveryProcessChild (0.00s)",
+    "TestPublicationDatabaseRestart (0.00s)",
+    "TestAppendProcessWorker (0.00s)",
+    "TestPublicationQueueChild (0.00s)"
+  ],
+  "interpretation": "six standaloneprocesshelpers parent-exercised; optionalpublicfixturegenerator skipped; financialDBrestart and financialexportbrowser ranseparately; legacygenericDBrestart/priorfourbrowserharnessesnotrerun"
+}

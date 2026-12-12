@@ -35,6 +35,7 @@ type Config struct {
 	Retained         RetainedTrust
 	Store            Store
 	Credentials      []Credential
+	PolicySource     PolicySource
 	PublicKey        ed25519.PublicKey
 	Checkpoints      evidence.Directory
 	Origin           string
@@ -74,8 +75,26 @@ func New(cfg Config) (*Server, error) {
 	if u.Scheme == "http" && u.Hostname() != "localhost" && u.Hostname() != "127.0.0.1" && u.Hostname() != "::1" {
 		return nil, errors.New("non-loopback origins require HTTPS")
 	}
-	if cfg.Store == nil || len(cfg.Credentials) == 0 || cfg.Static == nil || (cfg.Retained == nil && (len(cfg.PublicKey) != ed25519.PublicKeySize || cfg.Checkpoints.Path == "")) {
+	if cfg.Store == nil || (len(cfg.Credentials) == 0 && cfg.PolicySource == nil) || (len(cfg.Credentials) > 0 && cfg.PolicySource != nil) || cfg.Static == nil || (cfg.Retained == nil && (len(cfg.PublicKey) != ed25519.PublicKeySize || cfg.Checkpoints.Path == "")) {
 		return nil, errors.New("missing required server configuration")
+	}
+	credentials := cfg.Credentials
+	if cfg.PolicySource != nil {
+		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+		defer cancel()
+		var err error
+		credentials, err = cfg.PolicySource.Credentials(ctx)
+		if err != nil {
+			return nil, errors.New("credential policy unavailable")
+		}
+	}
+	if err := ValidateCredentials(credentials); err != nil {
+		return nil, errors.New("invalid credential policy")
+	}
+	credentials = append([]Credential(nil), credentials...)
+	for i := range credentials {
+		credentials[i].Roles = append([]string(nil), credentials[i].Roles...)
+		credentials[i].Scopes = append([]string(nil), credentials[i].Scopes...)
 	}
 	if cfg.Retained != nil {
 		if _, ok := cfg.Store.(boundedRecords); !ok {
@@ -85,7 +104,7 @@ func New(cfg Config) (*Server, error) {
 	if cfg.Retained == nil && cfg.MaxCheckpointAge <= 0 {
 		return nil, errors.New("positive checkpoint age required")
 	}
-	s := &Server{cfg: cfg, secure: u.Scheme == "https", mux: http.NewServeMux(), auth: auth{credentials: cfg.Credentials, sessions: map[[32]byte]session{}, attempts: map[string]attempt{}}}
+	s := &Server{cfg: cfg, secure: u.Scheme == "https", mux: http.NewServeMux(), auth: auth{credentials: credentials, source: cfg.PolicySource, sessions: map[[32]byte]session{}, attempts: map[string]attempt{}}}
 	s.mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
 		ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
 		defer cancel()
@@ -104,6 +123,24 @@ func New(cfg Config) (*Server, error) {
 	s.mux.HandleFunc("GET /api/verify", s.inspect)
 	s.mux.HandleFunc("GET /api/export", s.export)
 	s.mux.HandleFunc("POST /api/verify-bundle", s.verifyBundle)
+	s.mux.HandleFunc("POST /api/finance/imports", s.stageImport)
+	s.mux.HandleFunc("GET /api/finance/imports/{id}", s.previewImport)
+	s.mux.HandleFunc("POST /api/finance/imports/{id}/finalize", s.finalizeImport)
+	s.mux.HandleFunc("GET /api/finance/datasets/{id}", s.financeDataset)
+	s.mux.HandleFunc("POST /api/finance/runs", s.createRun)
+	s.mux.HandleFunc("GET /api/finance/runs/{id}", s.readRun)
+	s.mux.HandleFunc("POST /api/finance/runs/{id}/reviews", s.reviewRun)
+	s.mux.HandleFunc("POST /api/finance/runs/{id}/approvals", s.approveRun)
+	s.mux.HandleFunc("GET /api/finance/runs/{id}/export", s.financialExport)
+	s.mux.HandleFunc("GET /api/finance/schedules", s.reportSchedules)
+	s.mux.HandleFunc("POST /api/finance/schedules", s.createReportSchedule)
+	s.mux.HandleFunc("GET /api/finance/schedules/{id}/captures", s.reportCaptures)
+	s.mux.HandleFunc("POST /api/finance/schedules/{id}/capture", s.captureReportPeriods)
+	s.mux.HandleFunc("POST /api/finance/reports", s.createReportSnapshot)
+	s.mux.HandleFunc("POST /api/finance/reports/issue-due", s.issueDueReports)
+	s.mux.HandleFunc("GET /api/finance/reports/{id}", s.readReportSnapshot)
+	s.mux.HandleFunc("GET /api/finance/captures/{id}/reports", s.listReportSnapshots)
+	s.mux.HandleFunc("GET /api/finance/reports/{id}/export", s.reportSnapshotExport)
 	s.mux.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) { problem(w, 404, "route_not_found") })
 	s.mux.Handle("/", cfg.Static)
 	return s, nil
@@ -152,9 +189,17 @@ func (s *Server) login(w http.ResponseWriter, r *http.Request) {
 		problem(w, 400, "invalid_request")
 		return
 	}
-	who, ok := s.auth.authenticate(in.Token)
+	who, ok, err := s.auth.authenticate(r.Context(), in.Token)
+	if err != nil {
+		problem(w, 503, "credential_policy_unavailable")
+		return
+	}
 	if !ok {
 		problem(w, 401, "invalid_credentials")
+		return
+	}
+	if who.Kind == KindMachine {
+		problem(w, 403, "browser_login_forbidden")
 		return
 	}
 	token, err := s.auth.newSession(who)
@@ -162,47 +207,114 @@ func (s *Server) login(w http.ResponseWriter, r *http.Request) {
 		problem(w, 503, "session_unavailable")
 		return
 	}
+	who, ok, err = s.auth.getSession(r.Context(), token)
+	if err != nil || !ok {
+		s.auth.mu.Lock()
+		delete(s.auth.sessions, sha256.Sum256([]byte(token)))
+		s.auth.mu.Unlock()
+		if err != nil {
+			problem(w, 503, "credential_policy_unavailable")
+		} else {
+			problem(w, 401, "invalid_credentials")
+		}
+		return
+	}
 	http.SetCookie(w, &http.Cookie{Name: "auditproof_session", Value: token, Path: "/", HttpOnly: true, Secure: s.secure, SameSite: http.SameSiteStrictMode, MaxAge: 8 * 3600})
-	who, _ = s.auth.getSession(token)
 	writeJSON(w, 200, who)
 }
 
-func (s *Server) who(w http.ResponseWriter, r *http.Request, mutate bool) (identity, bool) {
+type authenticationFailure struct {
+	code int
+	name string
+}
+
+func (e *authenticationFailure) Error() string { return e.name }
+
+func (s *Server) resolveIdentity(r *http.Request, mutate bool) (identity, *authenticationFailure) {
+	fail := func(code int, name string) (identity, *authenticationFailure) {
+		return identity{}, &authenticationFailure{code, name}
+	}
 	if h := r.Header.Get("Authorization"); h != "" {
 		if !strings.HasPrefix(h, "Bearer ") {
-			problem(w, 401, "unauthorized")
-			return identity{}, false
+			return fail(401, "unauthorized")
 		}
-		who, ok := s.auth.authenticate(strings.TrimPrefix(h, "Bearer "))
+		who, ok, err := s.auth.authenticate(r.Context(), strings.TrimPrefix(h, "Bearer "))
+		if err != nil {
+			return fail(503, "credential_policy_unavailable")
+		}
 		if !ok {
-			problem(w, 401, "unauthorized")
+			return fail(401, "unauthorized")
 		}
-		return who, ok
+		return who, nil
 	}
 	c, err := r.Cookie("auditproof_session")
 	if err != nil {
-		problem(w, 401, "unauthorized")
-		return identity{}, false
+		return fail(401, "unauthorized")
 	}
-	who, ok := s.auth.getSession(c.Value)
+	who, ok, err := s.auth.getSession(r.Context(), c.Value)
+	if err != nil {
+		return fail(503, "credential_policy_unavailable")
+	}
 	if !ok {
-		problem(w, 401, "session_expired")
-		return who, false
+		return fail(401, "session_expired")
 	}
 	if mutate && subtle.ConstantTimeCompare([]byte(r.Header.Get("X-CSRF-Token")), []byte(who.CSRF)) != 1 {
-		problem(w, 403, "csrf_invalid")
-		return who, false
+		return fail(403, "csrf_invalid")
+	}
+	return who, nil
+}
+func (s *Server) who(w http.ResponseWriter, r *http.Request, mutate bool) (identity, bool) {
+	who, err := s.resolveIdentity(r, mutate)
+	if err != nil {
+		problem(w, err.code, err.name)
+		return identity{}, false
 	}
 	return who, true
 }
 func (s *Server) sessionInfo(w http.ResponseWriter, r *http.Request) {
 	who, ok := s.who(w, r, false)
 	if ok {
+		if who.Kind == KindMachine {
+			problem(w, 403, "browser_login_forbidden")
+			return
+		}
 		writeJSON(w, 200, who)
 	}
 }
+
+func (s *Server) authorize(w http.ResponseWriter, r *http.Request, scope string, mutate bool) (identity, bool) {
+	who, ok := s.who(w, r, mutate)
+	if !ok {
+		return identity{}, false
+	}
+	if !who.HasScope(scope) {
+		problem(w, 403, "insufficient_scope")
+		return identity{}, false
+	}
+	return who, true
+}
+
+// AuthorizeNamed is the service boundary for future financial handlers. The
+// returned principal and tenant come from current operator policy, not input.
+func (s *Server) AuthorizeNamed(w http.ResponseWriter, r *http.Request, scope string, mutate bool) (Identity, bool) {
+	who, ok := s.authorize(w, r, scope, mutate)
+	if !ok {
+		return Identity{}, false
+	}
+	if who.RequireNamedScope(scope) != nil {
+		problem(w, 403, "named_identity_required")
+		return Identity{}, false
+	}
+	return who, true
+}
+
 func (s *Server) logout(w http.ResponseWriter, r *http.Request) {
-	if _, ok := s.who(w, r, true); !ok {
+	who, ok := s.who(w, r, true)
+	if !ok {
+		return
+	}
+	if who.Kind == KindMachine {
+		problem(w, 403, "browser_login_forbidden")
 		return
 	}
 	if c, e := r.Cookie("auditproof_session"); e == nil {
@@ -215,7 +327,7 @@ func (s *Server) logout(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) events(w http.ResponseWriter, r *http.Request) {
-	who, ok := s.who(w, r, false)
+	who, ok := s.authorize(w, r, ScopeEventsRead, false)
 	if !ok {
 		return
 	}
@@ -290,7 +402,7 @@ func (s *Server) snapshot(ctx context.Context, tenant string) (status, []ledger.
 	return st, events, nil
 }
 func (s *Server) inspect(w http.ResponseWriter, r *http.Request) {
-	who, ok := s.who(w, r, false)
+	who, ok := s.authorize(w, r, ScopeEventsRead, false)
 	if !ok {
 		return
 	}
@@ -302,12 +414,8 @@ func (s *Server) inspect(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, 200, st)
 }
 func (s *Server) append(w http.ResponseWriter, r *http.Request) {
-	who, ok := s.who(w, r, true)
+	who, ok := s.authorize(w, r, ScopeEventsAppend, true)
 	if !ok {
-		return
-	}
-	if who.Role != "writer" {
-		problem(w, 403, "read_only_credential")
 		return
 	}
 	var in ledger.Input
@@ -368,7 +476,7 @@ func (s *Server) append(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, 201, event)
 }
 func (s *Server) export(w http.ResponseWriter, r *http.Request) {
-	who, ok := s.who(w, r, false)
+	who, ok := s.authorize(w, r, ScopeEvidenceExport, false)
 	if !ok {
 		return
 	}
@@ -407,7 +515,7 @@ func (s *Server) export(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, 200, evidence.Bundle{Format: evidence.Format, TenantID: who.TenantID, Events: events, Checkpoint: *st.Checkpoint})
 }
 func (s *Server) verifyBundle(w http.ResponseWriter, r *http.Request) {
-	who, ok := s.who(w, r, true)
+	who, ok := s.authorize(w, r, ScopeEventsRead, true)
 	if !ok {
 		return
 	}

@@ -1,0 +1,7 @@
+=== RUN   TestFinancialDatabaseRestart
+    financial_restart_test.go:175: reconnect admin
+    recovery_support_test.go:94: fresh cleanup control connection failed
+--- FAIL: TestFinancialDatabaseRestart (2.35s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	2.496s
+FAIL

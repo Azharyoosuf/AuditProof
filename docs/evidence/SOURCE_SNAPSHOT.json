@@ -272,6 +272,72 @@
       "date": "2026-12-07",
       "path": "reviews/2026-12-07-fixes/source-hashes.json",
       "scope": "final tested production/test source + selected docs; historical snapshots preserved, not releaseattestation"
+    },
+    {
+      "phase": "4.1",
+      "date": "2026-12-07",
+      "path": "phase4/2026-12-07/access/source-hashes.json",
+      "scope": "namedaccess final local testedsource, not release attestation; prior snapshots preserved"
+    },
+    {
+      "phase": "through4.1-interaction-checkpoint",
+      "date": "2026-12-07",
+      "path": "integration/2026-12-07/source-hashes.json",
+      "scope": "final tested source identity, production unchanged from4.1; not releaseattestation"
+    },
+    {
+      "phase": "4.2-csv-import",
+      "date": "2026-12-08",
+      "path": "phase4/2026-12-08/imports/source-hashes.json",
+      "scope": "final tested material source including preserved earlier dirty work; unsigned local identity, not release attestation"
+    },
+    {
+      "phase": "4.3-reconciliation-review",
+      "date": "2026-12-08",
+      "path": "phase4/2026-12-08/reconciliation/source-hashes.json",
+      "scope": "finaltested materialsource; oldSQL1\u20135/rootcryptov2/manifestbytes preserved; unsignedlocalidentity, not releaseattestation"
+    },
+    {
+      "phase": "4.4-financial-export-recomputation",
+      "date": "2026-12-09",
+      "path": "phase4/2026-12-09/financial-export/source-hashes.json",
+      "scope": "finaltestedmaterialsource+publicsyntheticfixture; oldcryptography/formats/SQL1\u20136/modules preserved; unsignedlocalidentity,notreleaseattestation"
+    },
+    {
+      "phase": "4.5-financial-backend-acceptance",
+      "date": "2026-12-09",
+      "path": "phase4/2026-12-09/financial-acceptance/source-hashes.json",
+      "scope": "finaltestedtest-onlyacceptance/helper+Makegate; production/crypto/formats/SQL1\u20136/modules unchanged; unsignedlocalidentity,notreleaseattestation"
+    },
+    {
+      "phase": "5.1-calendar-durable-captures",
+      "date": "2026-12-10",
+      "path": "phase5/2026-12-10/schedules/source-hashes.json",
+      "scope": "final tested calendar/ledger/SQL007/HTTP/CLI/shared registry and tests; selected prior cryptography/formats/SQL1\u20136/modules preserved; unsigned local identity"
+    },
+    {
+      "phase": "5.2-immutable-report-snapshots",
+      "date": "2026-12-10",
+      "path": "phase5/2026-12-10/reports/source-hashes.json",
+      "scope": "finaltested reports/evidence/ledger/SQL008/API/CLI/shared integration/tests; selected prior crypto/formats/SQL1\u20137/deps preserved; unsigned local identity"
+    },
+    {
+      "phase": "system-review-through5.2",
+      "date": "2026-12-11",
+      "path": "reviews/2026-12-11-system/source-hashes.json",
+      "scope": "198source/config/test/instruction metadata, currentdirtytree; previous40inventoriedsource/corebytespreserved; unsignedlocalidentity"
+    },
+    {
+      "phase": "5.3-financial-ui",
+      "date": "2026-12-11",
+      "path": "phase5/2026-12-11/financial-ui/source-hashes.json",
+      "scope": "220 source/config/test/instruction hashes; existing backend/schema/primitive bytes preserved; unsigned dirty-tree identity"
+    },
+    {
+      "phase": "5.4-report-ui",
+      "date": "2026-12-12",
+      "path": "phase5/2026-12-12/report-ui/source-hashes.json",
+      "scope": "225 source/config/test/instruction hashes; existing backend/schema/primitive and5.3finance bytes preserved; unsigned dirty-tree identity"
     }
   ]
 }

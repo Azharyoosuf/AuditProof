@@ -12,7 +12,7 @@ import (
 )
 
 // LatestVersion is the newest schema version understood by this binary.
-const LatestVersion = 4
+const LatestVersion = 8
 
 // This lock is separate from the length-prefixed, SHA-derived tenant locks.
 const migrationLockKey int64 = 0x415550524f4f4602
@@ -28,7 +28,7 @@ type appliedMigration struct {
 }
 
 func knownMigrations() []migration {
-	return []migration{{1, SQL}, {2, publicationSQL}, {3, financeSQL}, {4, publicationWorkerSQL}}
+	return []migration{{1, SQL}, {2, publicationSQL}, {3, financeSQL}, {4, publicationWorkerSQL}, {5, importStagingSQL}, {6, financeApprovalSQL}, {7, reportSchedulesSQL}, {8, reportSnapshotsSQL}}
 }
 
 func checksum(source string) string {

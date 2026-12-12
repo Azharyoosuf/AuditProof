@@ -1,0 +1,9 @@
+python3 .local/phase42/go_check.py test -run ^$ -fuzz ^FuzzReconcileExactConservation$ -fuzztime=5s -parallel=2 ./internal/finance
+fuzz: elapsed: 0s, gathering baseline coverage: 0/2 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 2/2 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 54062 (18014/sec), new interesting: 34 (total: 36)
+fuzz: elapsed: 5s, execs: 90820 (17859/sec), new interesting: 35 (total: 37)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/finance	5.390s
+
+Exit: 0

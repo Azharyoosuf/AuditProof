@@ -1,37 +1,83 @@
 package httpapi
 
 import (
+	"context"
 	"crypto/rand"
 	"crypto/sha256"
 	"crypto/subtle"
 	"encoding/base64"
 	"encoding/hex"
-	"encoding/json"
 	"errors"
-	"os"
 	"sync"
 	"time"
 )
 
-type Credential struct {
-	TenantID  string `json:"tenant_id"`
-	Role      string `json:"role"`
-	TokenHash string `json:"token_hash"`
-}
-type AuthFile struct {
-	Credentials []Credential `json:"credentials"`
-}
 type identity struct {
-	TenantID string `json:"tenant_id"`
-	Role     string `json:"role"`
-	CSRF     string `json:"csrf_token"`
+	TenantID       string   `json:"tenant_id"`
+	PrincipalID    string   `json:"principal_id,omitempty"`
+	Kind           string   `json:"kind,omitempty"`
+	Roles          []string `json:"roles,omitempty"`
+	Scopes         []string `json:"scopes"`
+	Role           string   `json:"role,omitempty"`
+	CSRF           string   `json:"csrf_token,omitempty"`
+	credentialHash string
 }
+type Identity = identity
+
+func (i identity) HasScope(scope string) bool {
+	for _, s := range i.Scopes {
+		if s == scope {
+			return true
+		}
+	}
+	return false
+}
+func (i identity) RequireNamedScope(scope string) error {
+	if i.PrincipalID == "" || (i.Kind != KindHuman && i.Kind != KindMachine) || !i.HasScope(scope) {
+		return errors.New("permission denied")
+	}
+	return nil
+}
+func credentialIdentity(c Credential) identity {
+	i := identity{TenantID: c.TenantID, PrincipalID: c.PrincipalID, Kind: c.Kind, Role: c.Role, Roles: append([]string(nil), c.Roles...), Scopes: []string{}, credentialHash: c.TokenHash}
+	add := func(scopes ...string) {
+		for _, s := range scopes {
+			if !i.HasScope(s) {
+				i.Scopes = append(i.Scopes, s)
+			}
+		}
+	}
+	if c.PrincipalID == "" {
+		add(ScopeEventsRead, ScopeEvidenceExport)
+		if c.Role == "writer" {
+			add(ScopeEventsAppend)
+		}
+	} else if c.Kind == KindMachine {
+		add(c.Scopes...)
+	} else {
+		add(ScopeEventsRead, ScopeFinanceView)
+		for _, r := range c.Roles {
+			switch r {
+			case "preparer":
+				add(ScopeFinanceImport, ScopeFinanceRun, ScopeFinancePropose)
+			case "reviewer":
+				add(ScopeFinancePropose, ScopeFinanceReview, ScopeFinanceApprove, ScopeFinanceExport, ScopeEvidenceExport, ScopeFinanceSchedule, ScopeFinanceReport)
+			case "auditor":
+				add(ScopeFinanceExport, ScopeEvidenceExport)
+			}
+		}
+	}
+	return i
+}
+
 type session struct {
 	Who     identity
 	Expires time.Time
 }
 type auth struct {
 	credentials []Credential
+	source      PolicySource
+	now         func() time.Time
 	mu          sync.Mutex
 	sessions    map[[32]byte]session
 	attempts    map[string]attempt
@@ -50,41 +96,72 @@ func RandomToken() (string, error) {
 }
 func TokenHash(s string) string { h := sha256.Sum256([]byte(s)); return hex.EncodeToString(h[:]) }
 
-func LoadCredentials(path string) ([]Credential, error) {
-	b, err := os.ReadFile(path)
-	if err != nil {
-		return nil, err
+func (a *auth) clock() time.Time {
+	if a.now != nil {
+		return a.now()
 	}
-	var f AuthFile
-	if err = json.Unmarshal(b, &f); err != nil {
-		return nil, err
-	}
-	if len(f.Credentials) == 0 {
-		return nil, errors.New("no configured credentials")
-	}
-	for _, c := range f.Credentials {
-		h, e := hex.DecodeString(c.TokenHash)
-		if e != nil || len(h) != 32 || c.TenantID == "" || (c.Role != "reader" && c.Role != "writer") {
-			return nil, errors.New("invalid credential policy")
-		}
-	}
-	return f.Credentials, nil
+	return time.Now()
 }
-
-func (a *auth) authenticate(token string) (identity, bool) {
-	h := TokenHash(token)
-	var who identity
-	found := false
-	for _, c := range a.credentials {
-		if subtle.ConstantTimeCompare([]byte(h), []byte(c.TokenHash)) == 1 {
-			who = identity{TenantID: c.TenantID, Role: c.Role}
-			found = true
+func (a *auth) policy(ctx context.Context) ([]Credential, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	cs := a.credentials
+	if a.source != nil {
+		var err error
+		cs, err = a.source.Credentials(ctx)
+		if err != nil {
+			return nil, err
 		}
 	}
-	return who, found
+	if err := ValidateCredentials(cs); err != nil {
+		return nil, err
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	return cs, nil
+}
+func (a *auth) authenticate(ctx context.Context, token string) (identity, bool, error) {
+	cs, err := a.policy(ctx)
+	if err != nil {
+		return identity{}, false, err
+	}
+	if len(token) == 0 || len(token) > 4096 {
+		return identity{}, false, nil
+	}
+	h := TokenHash(token)
+	for _, c := range cs {
+		if subtle.ConstantTimeCompare([]byte(h), []byte(c.TokenHash)) == 1 && !c.Revoked {
+			return credentialIdentity(c), true, nil
+		}
+	}
+	return identity{}, false, nil
+}
+func (a *auth) current(ctx context.Context, who identity) (identity, bool, error) {
+	cs, err := a.policy(ctx)
+	if err != nil {
+		return identity{}, false, err
+	}
+	for _, c := range cs {
+		if c.TokenHash == who.credentialHash && !c.Revoked && c.TenantID == who.TenantID && c.PrincipalID == who.PrincipalID && c.Kind == who.Kind {
+			return credentialIdentity(c), true, nil
+		}
+	}
+	return identity{}, false, nil
 }
 
 func (a *auth) newSession(who identity) (string, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+	current, ok, err := a.current(ctx, who)
+	if err != nil {
+		return "", err
+	}
+	if !ok || current.Kind == KindMachine {
+		return "", errors.New("session identity unavailable")
+	}
+	who = current
 	token, err := RandomToken()
 	if err != nil {
 		return "", err
@@ -95,7 +172,7 @@ func (a *auth) newSession(who identity) (string, error) {
 	}
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	now := time.Now()
+	now := a.clock()
 	for k, s := range a.sessions {
 		if !now.Before(s.Expires) {
 			delete(a.sessions, k)
@@ -104,28 +181,46 @@ func (a *auth) newSession(who identity) (string, error) {
 	if len(a.sessions) >= 1000 {
 		return "", errors.New("session capacity reached")
 	}
+	if a.sessions == nil {
+		a.sessions = map[[32]byte]session{}
+	}
 	a.sessions[sha256.Sum256([]byte(token))] = session{Who: who, Expires: now.Add(8 * time.Hour)}
 	return token, nil
 }
 
-func (a *auth) getSession(token string) (identity, bool) {
-	a.mu.Lock()
-	defer a.mu.Unlock()
-	k := sha256.Sum256([]byte(token))
-	s, ok := a.sessions[k]
-	if !ok || !time.Now().Before(s.Expires) {
-		delete(a.sessions, k)
-		return identity{}, false
+func (a *auth) getSession(ctx context.Context, token string) (identity, bool, error) {
+	if len(token) == 0 || len(token) > 4096 {
+		return identity{}, false, nil
 	}
-	return s.Who, true
+	k := sha256.Sum256([]byte(token))
+	a.mu.Lock()
+	s, ok := a.sessions[k]
+	if !ok || !a.clock().Before(s.Expires) {
+		delete(a.sessions, k)
+		a.mu.Unlock()
+		return identity{}, false, nil
+	}
+	a.mu.Unlock()
+	who, ok, err := a.current(ctx, s.Who)
+	if err != nil {
+		return identity{}, false, err
+	}
+	if !ok {
+		a.mu.Lock()
+		delete(a.sessions, k)
+		a.mu.Unlock()
+		return identity{}, false, nil
+	}
+	who.CSRF = s.Who.CSRF
+	return who, true, nil
 }
 
 func (a *auth) allowLogin(ip string) bool {
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	now := time.Now()
+	now := a.clock()
 	for k, v := range a.attempts {
-		if now.After(v.Until) {
+		if !now.Before(v.Until) {
 			delete(a.attempts, k)
 		}
 	}
@@ -140,6 +235,9 @@ func (a *auth) allowLogin(ip string) bool {
 		v.Until = now.Add(time.Minute)
 	}
 	v.Count++
+	if a.attempts == nil {
+		a.attempts = map[string]attempt{}
+	}
 	a.attempts[ip] = v
 	return true
 }

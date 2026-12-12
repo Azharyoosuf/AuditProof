@@ -1,0 +1,8 @@
+=== RUN   TestFinanceExportRequiresCheckedHistory
+--- PASS: TestFinanceExportRequiresCheckedHistory (0.00s)
+=== RUN   TestFinanceExportPostgres
+    finance_export_test.go:36: connect approved fixture
+--- FAIL: TestFinanceExportPostgres (0.00s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/ledger	0.435s
+FAIL

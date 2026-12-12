@@ -1,0 +1,4 @@
+=== RUN   TestReportScheduleHTTPPersistenceAndAuthority
+--- PASS: TestReportScheduleHTTPPersistenceAndAuthority (1.31s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	2.890s

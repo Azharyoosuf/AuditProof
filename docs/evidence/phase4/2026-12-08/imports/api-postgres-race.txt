@@ -1,0 +1,9 @@
+Offline cached Go1.26; test -p 1 -race -count=1 -v ./internal/integration -run ^TestImportHTTPPostgresAcceptancePublication$
+=== RUN   TestImportHTTPPostgresAcceptancePublication
+    imports_test.go:32: unsafe policy directory
+--- FAIL: TestImportHTTPPostgresAcceptancePublication (0.27s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	0.503s
+FAIL
+
+Exit: 1

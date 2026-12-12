@@ -1,0 +1,5 @@
+{
+  "command": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -o <ignored fixture binary> ./cmd/auditproof",
+  "exit_code": 0,
+  "scope": "compile target only, not Linux runtime/mount validation"
+}

@@ -1,0 +1,104 @@
+{"ready":true,"browser":"Chrome/158.0.8127.109"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":true}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":"viewport changed"}
+{"ok":true,"result":true}
+{"ok":false,"error":"{\"exceptionId\":1,\"text\":\"Uncaught\",\"lineNumber\":0,\"columnNumber\":72,\"scriptId\":\"33\",\"stackTrace\":{\"callFrames\":[{\"functionName\":\"\",\"scriptId\":\"33\",\"url\":\"\",\"lineNumber\":0,\"columnNumber\":78},{\"functionName\":\"\",\"scriptId\":\"33\",\"url\":\"\",\"lineNumber\":0,\"columnNumber\":143}]},\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"Error\",\"description\":\"Error: Real signed-in mobile viewport bounded\\n    at <anonymous>:1:79\\n    at <anonymous>:1:144\",\"objectId\":\"6672341518369905631.2.2\"}}"}
+{"ok":true,"result":"events-mobile.png"}
+{"ok":true,"result":"viewport changed"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":"network changed"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"offline-desktop.png"}
+{"ok":true,"result":"network changed"}
+{"ok":true,"result":"publication requested"}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":"reader-security.png"}
+{"ok":true,"result":"key sent"}
+{"ok":true,"result":{"tag":"BUTTON","name":"Sign out"}}

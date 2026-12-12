@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-11",
+  "timezone": "Asia/Kolkata",
+  "go": "go version go1.26.0 darwin/arm64",
+  "node": "v26.14.0",
+  "chrome": "Chrome/158.0.8127.109 observed viaCDP",
+  "postgres": "cached18.6 (Debian18.6-1.pgdg13+2)",
+  "fixture": "one owner-approved PG18container/isolatedvolume/2CPU768MiB/randomlocalhost; actual same-volume restart + isolated clean database restores",
+  "new_cloud_operations_or_downloads_or_global_installs": false,
+  "external_vulnerability_scanner_run": false,
+  "available_optional_scanners": [],
+  "actual_docker_image_build_run": false,
+  "signer_source_closure_target": "Linux CGO_ENABLED0; installed toolchain/native architecture",
+  "browser": "real installedChrome/isolatedprofiles/localCDP/localservers only",
+  "review": "independent internal agents, not external certification",
+  "scanner_discovery": "command -v on current PATH; not an exhaustive installation audit"
+}

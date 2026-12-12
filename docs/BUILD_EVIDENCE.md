@@ -62,6 +62,8 @@ Owner's deferred security-validation decision and resumption criteria: [tracking
 | [AWS live same-account tests](evidence/phase3/2026-12-03/aws-live/README.md) | Dedicated fixture deployed; real SDK/CLI/version/retention/retry/conflict/denial tests and final inventory; failed expectations preserved, independent custody pending |
 | [Phase3.4 publication/API](evidence/phase3/2026-12-04/publication/README.md) | Schema4 queue/fences/idle recovery, protected manifest, retained API/export/CLIs; realPG/fullrace and scoped source review pass, synthetic integration custody and deployment limits explicit |
 | [Phase3.5 recovery](evidence/phase3/2026-12-04/recovery/README.md) | Five actual worker SIGKILL boundaries, realPG crash/restart, outage/tamper/fork/rollback, full gates and internal review; synthetic custody/fresh-floor/independent security limits explicit |
+| [Phase4.1 named access](evidence/phase4/2026-12-07/access/README.md) | Named roles/machine scopes, live cookie/bearer policy updates, protected local CLI; realPG/Chrome/fullrace and separate internal review, business/production limits explicit |
+| [Cross-component interactions through4.1](evidence/integration/2026-12-07/README.md) | Current-source signer/offlineCLI, policy/PG/publication/export, internalfinance storage, bothrealbrowsermodes and fullgates; finite coverage and deferred deployment/UAT boundaries explicit |
 | [Development tooling](evidence/development-tooling/2026-12-02/README.md) | Project docs MCP live probes, Stop-hook tests/schema validation; project/hook trust and reload still required for automatic activation |
 | [Pre-4.1 review](evidence/reviews/2026-12-07-pre41/README.md) | Five findings despite passing regressions; original reproductions and limits preserved |
 | [Five-finding fixes](evidence/reviews/2026-12-07-fixes/README.md) | Scoped corrections, failing-before regressions, real PostgreSQL and Chrome verification; final outcomes and limitations recorded |
@@ -74,3 +76,30 @@ Every substantive update records contributor, request/decision, files or real co
 The project began with extracted library code, not an empty repository. Owner initial commit6e08b55 and supplied origin git@github.com:Azharyoosuf/AuditProof.git were observed; no agent commit/push/release/deployment/submission is claimed. Earlier GitHub404 was only a historical lookup failure, not current visibility proof. Historical PostgreSQL19/18.7 task-resource cleanup and subsequent preserved PG18cache use remain in activity evidence. Existing evidence describes its own source/version, not a future release.
 
 Organizer requirements versus general OpenAI guidance are mapped in [guidance crosswalk](evidence/GUIDANCE_CROSSWALK.md) and [submission checklist](evidence/SUBMISSION.md). Historical project/competition decisions and previous index text are retained in [pre-cleanup snapshot](evidence/context-optimization/2026-12-02/instructions-before.json). Changing navigation does not waive eligibility, Evidence Pack or runnable-release requirements.
+
+
+[Phase4.2 CSV import evidence](evidence/phase4/2026-12-08/imports/README.md): pre-code contract, parser/storage/API/auth/trust/transaction acceptance, actualChromeFormData/realPG/signing/export, failing-before/passing-after multipart fixes, separate internal readonly review, final commands/source identities/skips/attempts and scopedcleanup. Next4.3; no fullFIN/importGUI/independentcustody/release claim.
+
+
+[Phase4.3 reconciliation/review evidence](evidence/phase4/2026-12-08/reconciliation/README.md): pre-codecontract, deterministicliteralfixtures, standaloneapprovalvector, restrictedPG/migration6 and currentauthority/makerchecker/CAS/retry/atomicity/tamper cases, actualChrome/API/signing/export, failing-before/passing-after guards, independentreadonlyreview, finalcommands/source/skips/cleanup. Scoped4.3 accepted; fullfinancialexport/recompute/GUI/FINrelease remain latergates.
+
+
+[Phase4.4 financialexport/recomputation evidence](evidence/phase4/2026-12-09/financial-export/README.md): pre-code proofscope/limits; readonlyPGsnapshot; canonical/semanticnegativeproofs; actualsource-built signer+offlineCLI; browserJSON/CSVattachments; before/afterCSVcohort/rawJSONfixes; separateinternalreview; finalcommands/source/skips/cleanup. Historicalselected-run only, notlatest/livecustody or separatelyissuedfinancialreport. Next4.5.
+
+
+[Phase4.5 financialbackend acceptance](evidence/phase4/2026-12-09/financial-acceptance/README.md): pre-codefailurematrix; eightrealHTTP-handlerprocesskills/twoprocessraces;31literalrows/17reviewtargets/role-tenant-policy-CAS; PostgreSQLfinancialcrash/restart+frozenpublication; authenticrowloss/reorder/unrelatedapprovalproofgaps; actualofflineCLI/browser; separateinternalreview; finalsource/commands/skips/ownedvolume cleanup. BackendPhase4gate acceptedwithinscope, next5.1; noGUI/fullrestore/providerindependence/R1–R6/release claim.
+
+
+[Phase5.1 schedule evidence](evidence/phase5/2026-12-10/schedules/README.md): pre-code contract; civil calendar, immutable series/capture/event/publication, actual DB-time latest-source selection, named HTTP/worker access, migration7, focused PG/race and final command manifest. BUG-014 failing-before/passing-after and independent review retained. No report issuance, GUI, independent custody or release claim.
+
+
+[Phase5.2 immutable-report evidence](evidence/phase5/2026-12-10/reports/README.md): pre-code contract, model/proof/CSV, schema8 atomic issuance/amendments, role/tenant/CSRF and actual retained HTTP→source-built offline CLI/worker integration, BUG-015/016 reproduced/fixed, independent source/oracle follow-up, final11checks/source/skips and fixture/diagnostic/cache cleanup. Reports remain unapproved; no GUI/independent custody/release claim.
+
+
+[Pre5.3 system-wide review](evidence/reviews/2026-12-11-system/README.md),2026-12-11:32-group coverage map, actual user/browser/API/CLI journeys, PG crash/clean database restore/old-trust/truncated archive cases, independent reviews, BUG017–019 before/after/oracles, final12gates/source/skips/cleanup and owner repeat guide. Scoped implemented-functionality review, not release/independent-custody/security certification.5.3 remains on hold.
+
+
+[Phase5.3 financial workflow screens](evidence/phase5/2026-12-11/financial-ui/README.md),2026-12-11: pre-code contract; actual embedded import/reconciliation/exception/review/approval UI; seven BUG020–026 fixes with regression mapping; separate final correctness/appsec review; realChrome/PG lost-response retry/exactmoney/makerchecker/auditor workflow and sixviewport checks; final11gates/source/18skip dispositions/cleanup. Owner resumed5.3, superseding earlier hold. Next5.4; native control keyboard, full accessibility/cross-browser, independent custody/deployment/load/fullrelease remain open. No commit/push.
+
+
+[Phase5.4 reports/history/status/evidence UI](evidence/phase5/2026-12-12/report-ui/README.md),2026-12-12: ownerstart+separatefixtureapproval, pre-codecontract, bounded embedded report UI, malformed-success retry and permission-refresh fixes, independent appsec/correctness review, actualChrome-PG-fourrawexport-bytechecks-sourcebuiltCLI acceptance,13finalgates/44frontend/sourcehashes/19skipdispositions/cleanup. Prior financial and layout browser regressions rerun; native controls/OS save/accessibility/crossbrowser remain5.5. Independentcustody/deployment/load/fullrelease remain open. No commit/push.

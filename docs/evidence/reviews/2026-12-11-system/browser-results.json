@@ -1,0 +1,22 @@
+[
+  {
+    "case": "access",
+    "go_exit": 0,
+    "browser_exit": 0
+  },
+  {
+    "case": "imports",
+    "go_exit": 0,
+    "browser_exit": 0
+  },
+  {
+    "case": "reconciliation",
+    "go_exit": 0,
+    "browser_exit": 0
+  },
+  {
+    "case": "financial-export",
+    "go_exit": 0,
+    "browser_exit": 0
+  }
+]

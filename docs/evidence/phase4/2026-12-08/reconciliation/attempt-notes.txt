@@ -1,0 +1,9 @@
+Historical attempts preserved:
+- storage-focused-initial.txt: test mistakenly called nonexistent NormalizeInput; corrected to existing ValidateInput, implementationnotchanged.
+- storage-focused-attempt2.txt: sandboxloopbackconnect refusal; scoped authorized escalation used, credentialnotprinted.
+- storage-focused-attempt3/4.txt: validcomputedrun failed existingSQLnon-null original-byte contract because newadapter suppliednil; corrected Run/Review to explicit []byte{}, oldSQLunchanged.
+- storage-focused-attempt5.txt / storage-focused-final.txt: pass after fix; finalfocusedlog also schema5upgrade/collisionchecks. Laterhelper/identity/column/rollback/requestbinding additions are executed by rootclosure/fullsuite, not attributed to oldfocusedsource.
+- request-binding-before.txt: deliberate removalofRun/Approval eventIDguards accepts rewrittenrunregistryalias; expected regressionfails. Exact frozen source restored in finally; storage-final-closure.txt thenpasses allnewstoragecases.
+- api-unit-race.txt and api-postgres-race.txt passedfirstfocusedtestlane runs; no API productfailure fabricated.
+- browser-initial retains earlier actualChrome pass before finalrequestbinding hardening; root reran browser on finalsource and saved currentbrowserlogs separately. No screenshots alone used as behaviorproof.
+- No old migrations/formats/validation weakened to makefixturespass. No downloads/globalinstalls/AWS/existingDB mutations/commit/push. Private disposableDBURL remainsignored .local/phase43; publicartifacts scanned beforeclosure.

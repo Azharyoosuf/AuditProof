@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Kolkata",
+  "go": "cachedgo1.26.0 darwin/arm64",
+  "postgresql": "cached18.6 Debian18.6-1.pgdg13+2",
+  "chrome": "Chrome/158.0.8127.109",
+  "fixture": "ownerapprovedPGcontainer+labellednamedvolume/randomlocalhost; dynamicport refreshedonrestart",
+  "durability_settings": [
+    "fsync=on",
+    "synchronous_commit=on",
+    "full_page_writes=on"
+  ],
+  "scope": "ownedprocessSIGKILL/containerSIGKILLsamevolume, notpowerloss/backuprestore",
+  "network": "cachedmodules GOPROXY=off GOSUMDB=off; noAWS/downloads",
+  "signing": "newliteral/restart/browser useinprocesssyntheticfixturehelper+realworker; actualsource-builtsignerCLI rerun inexistingcompat/fullpipeline",
+  "verifier": "actualsource-builtofflineCLI withpublictrustedpolicy/noDBcredential",
+  "commit_or_push": false
+}

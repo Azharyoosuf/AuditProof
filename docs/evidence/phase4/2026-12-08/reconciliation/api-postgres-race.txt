@@ -1,0 +1,5 @@
+=== RUN   TestReconciliationHTTPPostgresReviewApproval
+    reconciliation_test.go:261: Real scoped HTTP import->run->immutable proposal/disposition/independent approval->note invalidation/retry/replacement->actual signer/local publisher->retained export/offline verification; unresolved differences visible, synthetic custody only
+--- PASS: TestReconciliationHTTPPostgresReviewApproval (3.80s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	6.084s

@@ -109,7 +109,7 @@ func newStore(ctx context.Context, databaseURL string, allowPublisher bool) (*St
           WHERE n.nspname='auditproof' AND c.relkind IN ('r','p')
           AND c.relname IN ('events','publication_tasks','publication_work','publication_admission',
             'finance_workspaces','finance_sources','finance_source_rows','finance_runs',
-            'finance_results','finance_reviews','finance_commands','publication_tenants','publication_completions')
+            'finance_results','finance_reviews','finance_commands','finance_approvals','finance_approval_commands','report_schedules','report_captures','report_snapshots','report_commands','import_stages','publication_tenants','publication_completions')
           AND (has_table_privilege(r.oid,c.oid,'INSERT,UPDATE,DELETE,TRUNCATE')
             OR has_any_column_privilege(r.oid,c.oid,'INSERT,UPDATE'))
         )))`, allowPublisher, config.ConnConfig.User).Scan(&privileged)
@@ -344,8 +344,8 @@ func ValidateInput(tenantID string, in Input) (Input, error) {
 	if !validText(in.ID, 128) || !validText(in.Actor, 512) || !validText(in.Action, 256) || !validText(in.Resource, 1024) {
 		return Input{}, fmt.Errorf("%w: id, actor, action and resource are required and must be bounded UTF-8 strings without control characters", ErrInvalidInput)
 	}
-	if strings.HasPrefix(in.ID, "finance:") || in.Action == "finance.source.accepted" || in.Action == "finance.run.accepted" || in.Action == "finance.review.accepted" {
-		return Input{}, fmt.Errorf("%w: reserved finance event namespace", ErrInvalidInput)
+	if strings.HasPrefix(in.ID, "report-version:") || in.Action == "report.snapshot.issued" || strings.HasPrefix(in.ID, "report:") || in.Action == "report.schedule.created" || in.Action == "report.period.captured" || strings.HasPrefix(in.ID, "finance:") || in.Action == "finance.source.accepted" || in.Action == "finance.run.accepted" || in.Action == "finance.review.accepted" || in.Action == "finance.approval.accepted" {
+		return Input{}, fmt.Errorf("%w: reserved domain event namespace", ErrInvalidInput)
 	}
 	if len(in.Data) == 0 {
 		in.Data = json.RawMessage(`{}`)

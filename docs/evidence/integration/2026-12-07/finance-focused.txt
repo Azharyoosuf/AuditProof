@@ -1,0 +1,5 @@
+=== RUN   TestFinancialInteractionStoragePublication
+    finance_interaction_test.go:316: MX3 internal service/storage: named policy -> canonical sources/run/review -> exact projections/events/tasks -> frozen synthetic signer result -> local retained publication/export/offline verification; computation, source truth, maker/checker, public finance routes and independent custody unclaimed
+--- PASS: TestFinancialInteractionStoragePublication (1.06s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	2.470s

@@ -1,0 +1,131 @@
+file://[WORKSPACE]/scripts/verify_report_ui_browser.mjs:39
+  throw new Error(`Timed out: ${label}; DOM: ${await evaluate('document.body.innerText')}`);
+        ^
+
+Error: Timed out: capture history; DOM: Skip to content
+a
+p
+auditproof
+INTEGRITY CONSOLE
+
+WORKSPACE
+
+◫
+Overview
+≡
+Event ledger
+↥
+Imports
+⇄
+Reconciliation
+▤
+Reports
+◇
+Verify & export
+⌑
+Security model
+PostgreSQL + Go
+
+Evidence you can verify.
+History you can inspect.
+
+Sign out
+Workspace / Reports
+SELF-HOSTED
+synthetic-pipeline / report-ui-reviewer / reviewer
+AP
+FROZEN FINANCIAL HISTORY
+Reports
+
+Register immutable schedules, capture closed periods, and issue historical report versions.
+
+Each schedule is an independent immutable series; registering another does not retire older series. Periods are half-open [from, to), with an exclusive payment cutoff. No background worker or polling starts here.
+
+Capture history loaded. Copy a known capture ID to inspect report versions.
+Ledger publication status
+
+Publication status not checked.
+
+Refresh publication status
+
+Commitment and downloads do not establish report approval, source truth, latest state, or independent custody.
+
+Register an independent series
+Period kind
+Week · Monday to Monday
+30 day · explicit anchor
+Calendar year · January 1
+IANA timezone · empty means UTC
+Anchor · required for 30 day series
+First inclusive date · aligned with period
+
+The first exclusive close must be in the future. Server assigns identity and times. Unchanged retries retain the registration request ID.
+
+Register immutable schedule
+Schedule and capture history
+Load schedule history
+Known schedule ID
+Load capture history
+Maximum closed periods to capture · 1–10
+Advance capture once
+
+Ticks advance bounded work and cannot replay an earlier batch. If the outcome is unknown, inspect durable history before deliberately advancing again.
+
+Immutable schedules
+
+1 shown / 1 total
+
+Schedule ID	Kind	Timezone	Anchor	First from	Registered at
+01a2684f-8fd9-70ba-b0fa-fa1ef7b00db1	year	UTC	None	2000-01-01	2000-01-01T00:00:00Z
+Frozen captures
+
+0 shown / 0 total
+
+Capture ID	Period [from, to)	Nominal close	Captured at	Missing inputs	Watermark	Invoice source / digest	Payment source / digest
+No rows.
+Capture report history
+Known capture ID
+Load report history
+
+Known IDs remain usable beyond the visible history slice. Report ancestry is bounded to 20 versions.
+
+Issuance
+Initial · original frozen capture
+Amend · fresh inputs, same period
+Expected predecessor manifest SHA256 · amendment only
+Amendment reason
+
+Load a capture history or report before issuing. Amendments append a version against the exact predecessor; they never replace historical versions. Initial reason is empty.
+
+Issue immutable report version
+Load a historical report
+Known report ID
+Load report detail
+Maximum unreported captures to issue · 1–10
+Issue due reports once
+
+Issue-due only creates initial versions. It does not automatically amend. On an ambiguous tick, inspect history before advancing again.
+
+Retained historical evidence
+
+Report versions remain unapproved and not assessed independently of reconciliation run approval. Pending publication can make evidence unavailable. Downloading is not independent verification.
+
+Known report ID for export
+Report evidence format
+JSON · offline evidence
+CSV · derived spreadsheet view
+Download report evidence
+Known reconciliation run ID
+Run evidence format
+JSON · offline evidence
+CSV · derived spreadsheet view
+Download run evidence
+
+No source or run catalog is available. JSON preserves the original response bytes. Verify JSON offline against independently pinned public trust, expected tenant/report or run ID, and checkpoint floor. CSV is not proof. Evidence describes the selected historical version, not latest state or live custody.
+
+Auditproof / Verifiable history
+Tenant synthetic-pipeline
+    at until (file://[WORKSPACE]/scripts/verify_report_ui_browser.mjs:39:9)
+    at async file://[WORKSPACE]/scripts/verify_report_ui_browser.mjs:132:2
+
+Node.js v26.14.0

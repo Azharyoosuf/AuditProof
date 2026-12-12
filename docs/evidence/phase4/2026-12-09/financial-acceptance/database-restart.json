@@ -1,0 +1,9 @@
+{
+  "command": "go test -p 1 -race -count=1 -run ^TestFinancialDatabaseRestart$ -v ./internal/integration",
+  "exit_code": 0,
+  "fixture": "approved PostgreSQL18 cached image; same named volume; refreshed verified localhost endpoint",
+  "failure_injection": "docker kill --signal KILL; observed unavailable financial API; docker start; internal pg_isready + host TCP readiness; endpoint-only refresh",
+  "same_labelled_volume_verified": true,
+  "aws_operations": false,
+  "localhost_endpoint_refreshed": true
+}

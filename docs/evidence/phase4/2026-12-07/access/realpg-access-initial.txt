@@ -1,0 +1,11 @@
+=== RUN   TestAccessPolicyRealPostgres
+=== RUN   TestAccessPolicyRealPostgres/matrix/preparer
+=== NAME  TestAccessPolicyRealPostgres
+    access_test.go:144: status=200 want=400 body={"valid":false,"error_message":"Historical retained evidence is invalid","verified_count":0}
+=== NAME  TestAccessPolicyRealPostgres/matrix/preparer
+    testing.go:1913: test executed panic(nil) or runtime.Goexit: subtest may have called FailNow on a parent test
+--- FAIL: TestAccessPolicyRealPostgres (0.34s)
+    --- FAIL: TestAccessPolicyRealPostgres/matrix/preparer (0.04s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	0.752s
+FAIL

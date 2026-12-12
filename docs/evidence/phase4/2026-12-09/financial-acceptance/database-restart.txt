@@ -1,0 +1,5 @@
+=== RUN   TestFinancialDatabaseRestart
+    financial_restart_test.go:261: F45-D1: isolatedPG SIGKILL/samevolume restart preserved exactfinancialstate/draft/frozenapproval; uncommittedrun rolledback/outage503; newAPI retries no duplicate; frozenpublication+offlinefinancialverification recovered; rolledbackrun retryacceptedonce
+--- PASS: TestFinancialDatabaseRestart (3.39s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	4.836s

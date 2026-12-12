@@ -1,0 +1,11 @@
+# github.com/azharyoosuf/auditproof/internal/integration_test [github.com/azharyoosuf/auditproof/internal/integration.test]
+internal/integration/financial_acceptance_test.go:8:2: "net/http" imported and not used
+internal/integration/financial_acceptance_test.go:13:2: "reflect" imported and not used
+internal/integration/financial_acceptance_test.go:22:2: "github.com/azharyoosuf/auditproof/internal/ledger" imported and not used
+internal/integration/financial_acceptance_test.go:46:2: undefined: fin45RoleMatrix
+internal/integration/financial_acceptance_test.go:50:7: undefined: httpapiConfigForFin45
+internal/integration/financial_acceptance_test.go:50:42: undefined: httpapi
+internal/integration/financial_acceptance_test.go:52:22: undefined: httpapi
+internal/integration/financial_acceptance_test.go:57:2: undefined: fin45CurrentPolicyAndCSRF
+FAIL	github.com/azharyoosuf/auditproof/internal/integration [build failed]
+FAIL

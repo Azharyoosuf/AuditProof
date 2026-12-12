@@ -1,0 +1,37 @@
+=== RUN   TestFinancialCommandProcessRecovery
+=== RUN   TestFinancialCommandProcessRecovery/finalize/precommit
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+=== RUN   TestFinancialCommandProcessRecovery/finalize/postcommit
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+=== RUN   TestFinancialCommandProcessRecovery/run/precommit
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+=== RUN   TestFinancialCommandProcessRecovery/run/postcommit
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+=== RUN   TestFinancialCommandProcessRecovery/review/precommit
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+=== RUN   TestFinancialCommandProcessRecovery/review/postcommit
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+=== RUN   TestFinancialCommandProcessRecovery/approval/precommit
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+=== RUN   TestFinancialCommandProcessRecovery/approval/postcommit
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+--- FAIL: TestFinancialCommandProcessRecovery (0.00s)
+    --- FAIL: TestFinancialCommandProcessRecovery/finalize/precommit (0.00s)
+    --- FAIL: TestFinancialCommandProcessRecovery/finalize/postcommit (0.00s)
+    --- FAIL: TestFinancialCommandProcessRecovery/run/precommit (0.00s)
+    --- FAIL: TestFinancialCommandProcessRecovery/run/postcommit (0.00s)
+    --- FAIL: TestFinancialCommandProcessRecovery/review/precommit (0.00s)
+    --- FAIL: TestFinancialCommandProcessRecovery/review/postcommit (0.00s)
+    --- FAIL: TestFinancialCommandProcessRecovery/approval/precommit (0.00s)
+    --- FAIL: TestFinancialCommandProcessRecovery/approval/postcommit (0.00s)
+=== RUN   TestFinancialCommandCrossProcessRetry
+=== RUN   TestFinancialCommandCrossProcessRetry/finalize
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+=== RUN   TestFinancialCommandCrossProcessRetry/run
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+--- FAIL: TestFinancialCommandCrossProcessRetry (0.00s)
+    --- FAIL: TestFinancialCommandCrossProcessRetry/finalize (0.00s)
+    --- FAIL: TestFinancialCommandCrossProcessRetry/run (0.00s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	0.607s
+FAIL

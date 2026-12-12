@@ -1,0 +1,4 @@
+=== RUN   TestSystemLayoutBrowser
+--- PASS: TestSystemLayoutBrowser (1.89s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	3.089s

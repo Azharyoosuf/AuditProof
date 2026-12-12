@@ -1,0 +1,7 @@
+=== RUN   TestComponentInteractionPipeline
+    pipeline_interaction_test.go:60: actual auditproof-signer executable SHA256=0185ff77007bf1e4470008a7e0c8ba35069634dbf7b1968ea680e48b4d8b49d6 (explicit override=false)
+    pipeline_interaction_test.go:61: actual auditproof executable SHA256=dd4b84f692fff921c122ea6adfb762810dc40a93918c66481afc95d420716cf5 (explicit override=false)
+    pipeline_interaction_test.go:333: MX1/MX2: named FilePolicy → HTTP exact JSON/retry → restricted PostgreSQL → actual signer → worker/test-only durable custody → reviewer export → actual offline verifier; 1 event, 2 completions, 8 immutable test objects
+--- PASS: TestComponentInteractionPipeline (2.38s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	3.809s

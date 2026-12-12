@@ -256,3 +256,129 @@ Sanitized logs, results/version/cleanup and source fingerprints: [checked-append
 | V103 | Review/final gates/cleanup |Freshreadonlyindependent source/evidence review no unresolvedblocker, relatedstatusrace fixed/retested. FinalfullrealPG-race-p1/vet/build/modules/15Node/10hook/7template/finish/binaries pass. Fivechildhelpers+browser/restartguards skip standalone; parents/browserseparate run, database-restart notrerun. Firstartifact-packagefailure/driverattempts preserved, UIbeforelogs attributedsummariesonly. Approvedfixture removed/all9priorcontainers preserved. Independentcustody/R1–R6/release remainopen. |
 
 [Final source identity, raw checks, findings, failures, review, cleanup and limitations](reviews/2026-12-07-fixes/README.md); [durable bug/regression record](../verification/bug-regressions.md). Five findings fixed; Phase4.1 not started.
+
+## Phase4.1 named access — 2026-12-07
+
+| ID | Check | Observed result / limit |
+| --- | --- | --- |
+| V104 | Policy and sessions | Strict roles/scope/ID/hash/JSON/privatepath/mode/bounds, cookiebinding/livechanges/rotation/revoke, unitexpiry/capacity/rate/concurrency/cancellation/mintdeadline pass. Staticembedding snapshot explicitlydifferent; no distributedlimits/MFA/SSO claim. |
+| V105 | Local administration/security finding | CLI private randomtoken/newfile/nohashstdout/tombstone/immutablebindings/concurrentatomicupdate cases pass; actualcompiledCLI7lifecyclecases pass. Independent HIGHpathfinding reproducedbefore, commonstrongguard/normalization/lockownerfix passedafter and independentlyclosed BUG-006. |
+| V106 | RealPG route×tenant authority |7role×routes, scopedmachines,2independenthandlerssharingpolicy, immediateexistingcookie/bearerchanges, revoke/rotate, unavailablepolicy503, forgery/legacyfinancialdenial/CSRF/logout pass. Exactlyone permitted generic event; transportcustodysynthetic. |
+| V107 | Actual browser and final gates |DesktopChrome158 namedroles, machinebrowserdenial, actionvisibility/server403, activepermissiondowngrade/revocation401/login/no-storage andGo unchangedhistoryoracle pass; screenshotcaptured/inspected. FullrealPG-race-p1/vet/build/modules/16Node/10hook/7template/finish/binaries pass. Fivehelper+threeopt-inbrowser/restartguards skip; namedbrowser separatepass, oldbrowser/DBrestart notrerun. Approvedfixture removed/all9priorcontainers preserved. No productionTLS/mount/FIN/R1–R6/release acceptance. |
+
+[Commands/source/ownership/rawresults/attempts/review/cleanup and remaining limits](phase4/2026-12-07/access/README.md). Phase4.1 foundation complete; next4.2 not started; independentcustody/deferredsecurity remains open.
+
+## Cross-component interactions through4.1 — 2026-12-07
+
+| ID | Check | Observed result / limit |
+| --- | --- | --- |
+| V108 | Current-source executable pipeline | Policy/HTTP/PG/frozenactualsigner/worker/testcustody/retainedAPI/actualofflineCLI pass; exact data/hash/refs/count/accounting, retries/rotation/revocation, pre-uploadoutage/recovery and idle postexport/oldfloor refusal. Literal key/floor expectations supplied outside exports; syntheticretention/sameownerprocesses only. |
+| V109 | Financial storage/service interactions | Named helperprincipal→canonicalsource/run/proposal→exactevents/projections/dependencies/work→4frozenpublicationcycles/export pass; replayalias no duplicate, explicitcycle5/floor5positive6negative. Internaltrustedtestorchestration, no parser/matcher/financeHTTP/approval/UAT claim. |
+| V110 | Both actualbrowser modes |CurrentembeddedUI/API/PG legacyexactappend102/duplicate/conflict/pagination/logout and namedrole/export403/downgrade/revoke401/no-storage pass; independentGo sideeffectoracles pass. Screenshotscaptured/inspectedbyroot, notindependentreviewer; nodesktopvisual/a11y/mobilecertification. |
+| V111 | Final interaction checkpoint |Guardedmakecompatibility plusfullrealPG-race-p1/vet/build/modules/16Node/10hook/7template/finish/binaries pass. Missingfixtureguardnonzero;5standalonehelpers+3opt-inbrowser/restartguards skipinfullsuite, parenthelpers/bothbrowserharnessesranseparately;DBrestartnotrerun. Freshreadonlytestreview no unresolvedscopedblocker. Productionunchanged; fixture removed/all9priorcontainerspreserved. Deferredproduction/provider/restore/R1–R6/FIN gates remainopen. |
+
+[Actual commands, source/binaries, matrix, rawresults/failures, review and cleanup](integration/2026-12-07/README.md). Finite compatibility evidence is not a guarantee of every combination/version; next4.2 not started.
+
+## Phase4.2 CSV import — 2026-12-08
+
+| ID | Gate | Actual evidence and boundary |
+| --- | --- | --- |
+| V112 | Strict parser and stage persistence | Pureparser unit/race/vet/5sfuzz pass; restrictedPG18.6 ledger/migrations fullrace pass; exactbytes/paise, nativeUUIDv7, fresh/schema4upgrade, ACL/column guards, exactquotas/expiry/reclamation/finalizedpostTTL/replay/alias/owner/concurrency/tamper and atomicpublicationrollback asserted. Late TTLchecks ran in rootfullsuite. |
+| V113 | Service composition | Strict multipart/JSON/limits/namedscopes/cookieCSRF/currentpolicy/trust and sanitizederrors unitrace pass; realAPI→PG→syntheticsigner/localpublisher→retainedexport/offlineverification pass; sourceoriginalbytes/BOM/CRLF and originalfinalizer retained. No source-truth or independentcustody claim. |
+| V114 | Review fixes and browser | Separate readonlysource/oraclereview no unresolvedscopeblocker. BUG007QP andBUG008epilogue failbefore/passafter; actualheadlessChrome158 cookie/FormData/preview/finalize/retry/canonicalread/CSRF+scope+tenantoverride/no-storage/no-runtime-exception checks pass withGoexact1acceptedsource/eventoracle. Existingdashboard/API only, no importscreen/UAT. |
+| V115 | Final material gate | All11commandchecks pass: compatibility/vet/fullrealPG-race-p1/build/modules/16Node/10hook/7template/finish/4binarybuilds/help; gofmtclean. Standaloneprocesshelpers exercisedbyparents; importbrowserseparate, previousaccess/dashboardbrowser+coordinatedDBrestartnotrerun. Sourcehashesstable/SQL1–4+modulesunchanged/fixturesecretabsentfromdocs. Ownedfixture removed/all9priorcontainers preserved. FullFIN/deferredcustody/deployment/load/restore/R1–R6/release open. |
+
+[Commands/results/source/ownership/failures/skips/review/cleanup](phase4/2026-12-08/imports/README.md). Phase4.2 complete within contract; next4.3. No cloudoperations/commit/push.
+
+## Phase4.3 reconciliation/review — 2026-12-08
+
+| ID | Gate | Observed result and limit |
+| --- | --- | --- |
+| V116 | Deterministic FIN03 | Literal31row fixtures/classifications/flags and100030due/46030applied/54000net/56000positive/2000overpaymentpaise pass; duplicate/cohort/cutoff/party/maxinputs/empty/conservation/tamper and90,820fuzz executions. Standaloneapproval-v1 literalSHA/roundtrip and sharedscope earlyexact/crossperiodduplicate tests pass. No performance/RSS/source-truth claim. |
+| V117 | Atomic review/approval | Focused and finalrealPG/race pass: fresh/schema4+5→6/collisionrefusal, restrictedtable+columnguards, originalreparse/runrecompute, latestproposal/disposition/coverage/separation/currenthead/historicalretry,3distinctmakers+emptytargets,2pools exact+1accounting, postcallbackall3commandrollback,cancel/backpressure/missingapproval/requestregistrytamper. Shared16MiB/countunitboundaries+postwritecomposition, notgiantDBfixture. BUG009/010 retainedbeforefailures and passingclosure. |
+| V118 | Service/browser |7actorunit matrix/strictJSON/currentpolicy/CSRF/errorchecks andrealAPI14event/14completion/signing/localpublication/exportfloor15 pass;6,000paise variance unchanged throughreviews. FinalactualChromeFormData/API maker→checker unresolvedapproval→noteinvalidation/oldretry/denials/no-storage pass; Go8event/2sourceoracle. Existingdashboard/API, no financialGUI/UAT. Syntheticcustody; financialofflineexport/recompute remains4.4. |
+| V119 | Final4.3 gate | Independentreadonlysource/oraclereview no materialscopeblocker; all11compatibility/fullrealPG-race-p1/vet/build/modules/16Node/10hook/7template/finish/4binary/helpchecks0; gofmtclean. Sourcehashesstable/oldSQL1–5+formats/rootcrypto/modules preserved; skipsattributed, ownedfixture removed/all9priorcontainerspreserved. Deferredcustody/fullFIN/GUI/deployment/load/restore/R1–R6/release remainopen. |
+
+[Exact commands/source/ownership/attempts/review/skips/cleanup](phase4/2026-12-08/reconciliation/README.md). Scoped4.3 complete; next4.4. No cloud/download/globalinstall/commit/push.
+
+## Phase4.4 financial evidence — 2026-12-09
+
+| ID | Gate | Actual result and limit |
+| --- | --- | --- |
+| V120 | Independent selected-run proof | Strictcanonical/byte/order/metadata-bijection/identity/key/policy/cycle checks, originalreparse/matcher/totals/reviewapproval ancestry and signed-but-false financialassertions pass. Draft/unapproved/noteinvalidation/unrelatedreviewomission/raw16MiBstructuralboundary/CSVformula/cohort labels; BUG011/012beforefail/afterpass. Finalrace/vet/fuzz10063execs; earlier30cohortpreserved. No latest/livecustody/source-truth claim. |
+| V121 | Snapshot and real process composition | RestrictedPGreadonlyRR pre/postauth/cancel/currentpendingrun-review-approval/unknown/tamper/allprefixmetadata/concurrentappend snapshot12/current13 pass. Actualsource-built restrictedreader signer→worker→financialJSON/CSV→source-built offlineCLI validates exact10000due/4000applied/6000variance, cycle7/reject8/wrongtrustidentity/tamper; final9events/9completions, exportsreadonly and revocation401. GiantDBbudgetfixture/some row+unrelatedapprovalcombinations notgenerated. |
+| V122 | Actual browser and regressions | InstalledChrome158.0.8127.109 actualembeddedHTTP/PG/FormData/API/JSON+CSVattachmentBlob/header/scope/query/makerchecker/unresolved/invalidation/retry/nobrowserstorage/no-runtimeexceptions pass, Go8events/2sources/8completions unchangedbydownloads. Browserusesinprocesssigningtesthelper+realworker; actualCLI signer verifiedseparately. Screenshotcaptured/inspected existingdashboard, nofinancialGUI/UAT/OSsave-dialogclaim. |
+| V123 | Final4.4 gate | All11compatibility/fullrealPG-race-p1/vet/build/modules/16Node/10hook/7template/finish/4binary/helpchecks0, gofmtclean; readonlyindependentreview nomaterialscopeblocker. Sourcehashstable/oldcrypto+formats+SQL1–6+modulespreserved; actualskipsattributed; ownedfixture removed/all9priorcontainerspreserved/publicsecretcheckpass. Full4.5FIN/GUI/reports/deferredcustody/deployment/load/restore/R1–R6/release open. |
+
+[Exact commands/source/ownership/failed attempts/review/skips/cleanup and limits](phase4/2026-12-09/financial-export/README.md). Phase4.4 complete within contract; next4.5. No cloud/download/globalinstall/commit/push.
+
+## Phase4.5 financial backend integration — 2026-12-09
+
+| ID | Gate | Actual result and boundary |
+| --- | --- | --- |
+| V124 | Financialprocess recovery/retry |8actualHTTP-handler/testprocessSIGKILL pre/postcommitcases +2crossprocessfinalize/runraces pass focused/finalrealPGrace. Realcurrentcallback+tentativeeventpostcheck/committedsnapshotbeforekill; exactfinance/stage/original/tombstone/event/task/work/admission/requestbinding rollback/persistence; freshchild201or200sameacceptedidentity/event;changedcontent409nonewstate. LateboundedCtx/+1eventoracles runfinalfullsuite. Notproductionservebinary/networkpacketloss/hostpowerloss. |
+| V125 | Wholeliteralservice/auth/proof |31literalrows/5paise totals/17targets/38events+floor39/67CSVrows actualHTTP+source-builtofflineCLI pass;7actor12definedroutecases/foreignBvalidgenesisAresourceisolation/5cookieCSRF/currentrevoke-rotate-downgrade acceptedretrydenial/opposingCASexact+1final39events pass. Newauthenticrowdrop/reorder andunrelatedapprovalomission proofnegatives pass. NamedIDs notdistinctpeople orimmutablehistoricalpolicy. |
+| V126 | FinancialPGrestart |Controlledsameownedcontainer/labelledvolumeSIGKILL/start withdurabilitysettingson passes:6committedfinancialcommands/draft/frozenpendingapproval exactstate, uncommittedrunrollback/outage503, refreshedhostendpoint/freshpools/API/sixexactreplays, frozenpublication+financialcycle7, rolledbacknewrunretry201once. Initialstaleephemeralportharnessfailurepreserved/fixedBUG013; notapplicationdefect, powerloss orbackuprestoreproof. |
+| V127 | FinalPhase4backendgate |All11compatibility/fullrealPG-race-p1/vet/build/modules/16Node/10hook/7template/finish/4binary/helpchecks0, gofmtclean; actualChromeexistingfinancialBlob/API/8event2source8completion rerunpass, screenshotinspected. Independentreadonlyreviewnomaterialscopeblocker; sourcehashstable/productioncryptoformatsSQL1–6modulespreserved. Ownedfixture+volume removed/all9priorcontainers+9priorvolumespreserved. Scopedbackendphase4 complete; GUI/reports/deferredcustody/restore/load/deployment/fullFIN06/R1–R6/release remainopen. |
+
+[Commands/failures/source/ownership/reviewer/skips/cleanup/limits](phase4/2026-12-09/financial-acceptance/README.md). FinancialDBrestart/financialbrowser ranseparately; sixchildhelpers parent-exercised, optionalpublicfixturegenerator/legacygenericrestart/prior4browserguards skipped. Next5.1; no cloud/download/globalinstall/commit/push.
+
+
+## Phase5.1 calendar and durable financial capture — 2026-12-10
+
+| ID | Gate | Actual result and boundary |
+| --- | --- | --- |
+| V128 | Calendar and HTTP worker | Literal week/30day/year, leap/DST/date bounds, skipped/repeated midnight rejection pass. Worker URL/TLS-policy/redirect/secret/oversize/trailing-response/cancellation/private file/once unit checks pass. Live deployed TLS/long-running worker/browser not exercised. |
+| V129 | Actual capture and access | Focused/final realPG two-pool chronological capture, late/latest2invoice+payment/full-prefix watermark, frozen missing, fresh-pool resume, callback rollback/ACL/current policy/tenant/CSRF/strict requests and publication pass. Historical fixture seed is test-only; no production clock override. No schedule-specific kill/restart or report issuance claim. |
+| V130 | Migration and defect | Registered6→7 preserves ordinary bytes and repeated apply; reserved action/ID collisions atomically refuse. BUG-014 direct controlled SQL year10000 end fails intended before/passes after guard; API already refused. Watermark-negative checks exactAP004 with otherwise valid next period. |
+| V131 | Final gate | All11compatibility/vet/full serial-package realPG race/build/modules/frontend/hook/template/finish/binaries/help exit0; changedGo formatted and sourcehashes stable. Independent read-only source/oracle review no scoped blocker. Owned container+volume removed/all9prior containers+9volumes preserved. Actual skips and pending custody/restore/load/deployed security/fullFIN/R1–R6/release recorded. |
+
+[Exact commands/source/review/attempts/skips/cleanup](phase5/2026-12-10/schedules/README.md). Bounded5.1 complete; next5.2. No commit/push.
+
+
+## Phase5.2 immutable report snapshots — 2026-12-10
+
+| ID | Gate | Actual result and boundary |
+| --- | --- | --- |
+| V132 | Model and independent proof | Canonical model/empty/missing/paise/period/command validation, authentic signed false totals/omissions/reorders/parent/watermark/duplicate requests, strict wire/depth/size and safe CSV pass. Selected report+ancestors recomputed; other canonical metadata establishes context, not unrelated source truth. |
+| V133 | PostgreSQL transaction and migration | RealPG/race frozen old selection/late inputs/fresh amendment/two-pool parent CAS, stable old retry, zero-change reason, callback rollback/publication, roles/DML42501/command tamper/fresh-pool/nonUTC and preflight-before-invalidJSON pass. Registered7→8/ordinary-byte preservation/repeated apply/action+ID collision rollback pass. |
+| V134 | Actual HTTP/CLI/worker | Report10000due/4000applied/6000variance→amend20000/16000 with old unchanged; named roles/foreign tenant/body/query/pending export, rejected-reason unchanged counts, cookieCSRF/live downgrade, JSON/CSV formula protection pass. Actual source-built verify-report rejects wrong tenant/future floor and passes pinned policy; actual source-built worker localHTTP captures+issues1. Inprocess signaturehelper/realworker/testcustody, not newly deployed independent signer/TLS/browser. |
+| V135 | Confirmed regressions | BUG015 manual auto: cross-capture alias reproduced before/fixed with no mutation/internal progress. BUG016 real export409 and pure producer-order before failure, exact typed byte expectation/golden fix and actual pipeline after pass. Initial static review missed BUG016; follow-up reviewed actual proof/producer/fix. Unused import/private directory/Host fixture failures retained, not hidden app fixes. |
+| V136 | Final verification and cleanup | All11compat/vet/full serial-package realPG race/build/modules/frontend/hook/template/finish/binaries/help0, changedGo formatted/source hashes stable and22selected oldfiles preserved. Independent read-only final source/oracle follow-up, actual skips recorded. Owned container+volume removed/all9prior containers+9volumes preserved; task diagnostics/duplicate local cache removed/shared cache preserved. No report-specific crash/restore/load/deployed security/GUI/independent custody/fullFIN/R1–R6/release claim. |
+
+[Commands/source/review/before-after/attempts/skips/cleanup](phase5/2026-12-10/reports/README.md). Bounded5.2 complete; next5.3. No commit/push.
+
+
+## System-wide review through5.2 — 2026-12-11
+
+| ID | Gate | Actual result and limit |
+| --- | --- | --- |
+| V137 | Current system regression | Baseline11pass; final12compat(includes5schedule/report)/vet/fullserial-package realPGrace/build/modules/frontend/hook/template/finish/binaries/help/Linuxsignerclosure exit0. Actual198source/config/test metadata/40previousfiles unchanged; skips/separatecases explicit. |
+| V138 | Person/web | Exploratory real mouse/key/text use exposed mobile defect. Finalstrict105steps0errors0runtime/PG103numeric+hostileactor+task oracle pass; four actualChrome API journeys pass;12layout cases require visible real assets, bounded viewport/longtenant and reachable scrollable table. Screenshot inspection retained. Not human study/full keyboard/screenreader/OS-saved-file or future financial GUI acceptance. |
+| V139 | Recovery/restore | Actualsame-owned-volumePGSIGKILL/freshpools andcleanPGdumprestore exactall-table data/report/request/queue, immutablev1replayafterv2 andpendingpub/workerresume pass. OldvalidDB explicitlyErrTrust vsretainedexternalstate; truncatedpgrestorefails+incompletesnapshot. No powerloss/wrongtenant/fullcluster/globalrole/key recovery claim. |
+| V140 | Findings/independence | BUG017signerCOPYdependency beforefail/afterLinuxbuild, BUG018public+signedin mobile before/after/actualscroll, BUG019coordinator exit0/7 propagation protected. Separate internal read-only appsec/integrity/oracle reviews; no external assurance. Current dependency advisory/deployed/load gates remain open. |
+| V141 | Cleanup/handoff | Ownedfixture+volume removed/all9priorcontainers+9volumes preserved; archives/privatebrowserprofiles closed.32group matrix/repeat guide/evidence updated; no commit/push.5.3 remains onhold. |
+
+[Source/commands/attempts/review/oracles/skips/cleanup](reviews/2026-12-11-system/README.md). Scope completion does not waive remaining release gates.
+
+
+## Phase5.3 financial UI — 2026-12-11
+
+| ID | Area | Observed result and limit |
+| --- | --- | --- |
+| V142 | Final gates | All11commands exit0: gofmt/vet/fullserial-package realPGrace/build/modules/frontend32/compatibility/tooling/vault-template/finish/fourbinaries. Exact commands/logs in [manifest](phase5/2026-12-11/financial-ui/final/checks.json).18skips separately classified, not silently accepted. |
+| V143 | Actual UI/API/PG | RealChrome controls/automatedfile-select/DOMselectOption/date-text entry pass invalidCSV, digest confirmation, committed-finalize lostresponse exactretry, acceptedIDs/run/proposal/separatereviewerdisposition+approval/auditor/logout. Independent DB oracle sixevents/tasks/182rows/exact9099999999999909due/variance1/unresolved1approved. |
+| V144 | UI safeguards | Actual-controller Node tests cover ambiguity, stale requests/401, failedreads, precommandrefresh503/noPOST, sameidentityoutagecommandretention, changedfile/kind confirmation, followupapprovedreview. Sixrealviewport/table-scroll cases390/768/1440pass after measured390→404 CSVguidancefix. Not nativekeyboardselect/date, OS-picker or full accessibility proof. |
+| V145 | Findings/review | BUG020–026 mapped to protection; actualbeforelogs and preserved failedbrowserattempts. Separate final appsec/correctness reviews no scopedblocker; staleP3 truncation concern withdrawn after concretefinalsourcecheck. Internal reviews not external security assurance. |
+| V146 | Identity/cleanup | 220source/config/test/instruction hashes,154baselinefiles unchanged; existingbackend/schema/core preserved. Ownedtmpfscontainer removed/all9priorcontainers+9volumes preserved, no extraresources. No cloud/download/globalchanges/commit/push; next5.4. [Evidence/remaining gates](phase5/2026-12-11/financial-ui/README.md). |
+
+
+## Phase5.4 report UI — 2026-12-12
+
+| ID | Area | Observed result and limit |
+| --- | --- | --- |
+| V147 | Final gates |13commands exit0: gofmt/vet/priorfinancialUIbrowser/existinglayoutbrowser/fullserialrealPGrace/build/modules/frontend44/compat/tooling/template/finish/fourbinaries. [Actual commands](phase5/2026-12-12/report-ui/final/checks.json);19fullsuite skips classified. |
+| V148 | Report UI/PG | ActualChrome futureweeklyregistration/preclosetick/histories/missingzero/knownreport/lostcommittedissuanceexactretry/amendment/pending409/statusfailure/roles/logout pass. PGoracle10events/tasks/completions/2schedules/2captures/2sources/1run/3snapshots/commands, actor/predecessor/digest/nullzero exact; syntheticclosedcaptures explicitlysetup. |
+| V149 | Download/independent recomputation | Fourconstructed report/runJSONCSV Blob bytes equal separately authenticated exports; actualsourcebuilt verify-report on downloadedJSON with separatelypinnedpublictrust/policySHA/mincycle verifiesv2zero report and statesunapproved/historylimits. The three report viewports and separate prior financial/layout checks are not OS-save or independent-custody proof. |
+| V150 | Findings/review | BUG027malformed2xx requestretirement independentlyreproduced/fixed, BUG028scoperevocation Working message fixed;11report deterministiccontrollerchecks and44frontendpass. Separatefinalcorrectness/appsec reviews no scopedfinding. Originalbeforeartifact notsaved; reviewerbeforeoutputattributed. |
+| V151 | Source/cleanup |225sourcehashes,212baselinefilespreserved includingbackend/schema/core/5.3finance; onlysevenexistingintegration/web paths changed plusnewscopedfiles. Ownedcontainer/tmpfs gone/all9priorcontainers+9volumes preserved/noextraresources. No cloud/download/globalchange/commit/push. [Evidence/limits](phase5/2026-12-12/report-ui/README.md); next5.5. |

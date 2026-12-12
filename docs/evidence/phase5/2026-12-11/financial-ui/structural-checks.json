@@ -1,0 +1,21 @@
+{
+  "source_hash_mismatches": [],
+  "python_syntax": "passed",
+  "javascript_syntax": "passed",
+  "new_document_links_checked": 22,
+  "missing_links": [],
+  "potential_secret_files": [],
+  "git_diff_check_exit": 0,
+  "finish_check_exit": 0,
+  "fixture_cleanup": {
+    "owned_container_removed": true,
+    "prior_container_count": 9,
+    "prior_volume_count": 9,
+    "all_prior_containers_preserved": true,
+    "all_prior_volumes_preserved": true,
+    "additional_containers": 0,
+    "additional_volumes": 0,
+    "data": "owned tmpfs removed with container; no existing database access"
+  },
+  "passed": true
+}

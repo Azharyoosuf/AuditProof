@@ -1,0 +1,14 @@
+{
+  "source_sha256": "d8279c011d087fb982c6b299fd04fca04dafd56a0b5efe99695ffc74fa6c6cd0",
+  "method": "execute actual coordinator terminal AST node in isolated subprocess; no Docker/DB; terminal raise follows finally cleanup",
+  "checks": [
+    {
+      "simulated_go_exit": 0,
+      "coordinator_exit": 0
+    },
+    {
+      "simulated_go_exit": 7,
+      "coordinator_exit": 7
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+=== RUN   TestFinancialExportHTTPPostgresOfflineCLI
+    financial_export_test.go:206: source-built auditproof SHA256=41b11152fd34ab1e5c23efc96784e485782e831943640801ae87090ba2dfbb48
+    financial_export_test.go:289: Real HTTP imports/run/reviews/approval -> actual signer/local publication -> JSON/CSV -> source-built offline CLI; local test custody, no latest/live/independent-custody/source-truth claim
+--- PASS: TestFinancialExportHTTPPostgresOfflineCLI (3.15s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	3.558s

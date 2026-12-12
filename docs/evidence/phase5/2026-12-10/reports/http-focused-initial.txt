@@ -1,0 +1,4 @@
+# github.com/azharyoosuf/auditproof/internal/integration_test [github.com/azharyoosuf/auditproof/internal/integration.test]
+internal/integration/report_snapshots_test.go:6:2: "net/http" imported and not used
+FAIL	github.com/azharyoosuf/auditproof/internal/integration [build failed]
+FAIL

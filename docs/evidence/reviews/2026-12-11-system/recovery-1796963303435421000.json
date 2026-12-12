@@ -1,0 +1,10 @@
+{
+  "command": "go test -p 1 -race -count=1 -timeout 230s -run ^TestSystemReportRecovery$ -v ./internal/integration",
+  "source_head": "93cfbb051fe1e1c54edcd88589c73876dff5b75f",
+  "archives_private_and_removed": true,
+  "aws_operations": false,
+  "test_source_sha256": "f7c5acdb274a04469b742f0672e83fb7d2d64bd3203785656ab5f867816c146f",
+  "coordinator_sha256": "3b747e0975845d60ea189437911c825a4032ef84aa7887034ced45e87430f3bb",
+  "coordinator_error": "RuntimeError: test ended before early.json",
+  "exit_code": 1
+}

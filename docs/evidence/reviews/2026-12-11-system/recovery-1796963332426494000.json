@@ -1,0 +1,20 @@
+{
+  "command": "go test -p 1 -race -count=1 -timeout 230s -run ^TestSystemReportRecovery$ -v ./internal/integration",
+  "source_head": "93cfbb051fe1e1c54edcd88589c73876dff5b75f",
+  "archives_private_and_removed": true,
+  "aws_operations": false,
+  "test_source_sha256": "229e10ed00fb070f6c9d9780d78d8a4d0d3a533813863c011815a505f980c4d6",
+  "coordinator_sha256": "3b747e0975845d60ea189437911c825a4032ef84aa7887034ced45e87430f3bb",
+  "early_archive_bytes": 179650,
+  "early_archive_sha256": "4d6649f798491839ce0707aaa605e1ef0c43dc770399843899fce810d776faeb",
+  "current_archive_bytes": 181359,
+  "current_archive_sha256": "b6b442218fca24dcc002d694386444b9a0b7bf240ab069eb5ec89f4c679e71d6",
+  "known_whole_table_snapshot_sha256": "74ded21844f254aca8773db22176f2abab17dd5a39a312a387266f6be30c30c0",
+  "two_clean_restores_elapsed_seconds": 0.529,
+  "truncated_archive_rejected": true,
+  "exit_code": 1,
+  "same_owned_volume_verified": true,
+  "endpoint_refreshed": true,
+  "restore_database_count": 2,
+  "failure": "owned Docker SIGKILL then start; same volume"
+}

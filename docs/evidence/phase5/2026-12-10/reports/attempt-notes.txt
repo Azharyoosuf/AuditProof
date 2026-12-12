@@ -1,0 +1,16 @@
+2026-12-10 Phase5.2 attempt record
+
+Pure model/proof implementation corrected during development: ledger hash uses v2:base64url rather than hexadecimal; source event ID uses original request digest rather than source UUID; period/timezone comparisons use instants; valid final period does not require representable successor; exact shared request/reason validation added before DB. No fabricated failing-before logs are claimed for these source-inspection corrections.
+
+BUG015: reserved automatic request alias reproduced before public reservation fix; before log retained, final focused/full tests protect it.
+BUG016: root actual HTTP export returned409 despite pure synthetic tests passing. Private actual synthetic proof isolated wrong expected event-field order. Changed fixtures to producer order first, preserved failing pure test, then corrected exact verifier expectation; actual proof and normal race tests passed. Earlier independent static all-clear missed this mismatch; reviewer explicitly reassessed actual producer/proof/fix, no independent runtime execution claimed.
+
+HTTP attempts retained:
+http-focused-initial.txt: unused net/http import compile failure; no runtime tests.
+http-focused-second.txt: real initial report export409 (BUG016).
+http-focused-proof-reproduction.txt/http-focused-proof-ring.txt: same failure with conditional private diagnostic proof/public keyring capture; all synthetic, no private key/DB credential in proof. Diagnostic code removed.
+http-focused-final.txt: corrected export/CLI pass reached actual worker; private token-file parent directory was not explicitly0700, so production path guard refused.
+http-focused-pass.txt: explicit private child directory corrected; worker hit exact Host guard because test API still configured http://localhost while listener had random127.0.0.1port.
+http-focused-complete.txt: actual listener-origin configuration plus private directory; full report/CLI/worker workflow passes. Both worker failures were fixture configuration; no security check weakened.
+
+Source-built offline verifier and worker actually ran. Publication signing in the new workflow uses existing in-process synthetic signing helper with real publication worker/test custody; existing standalone signer pipeline is separately included in compatibility/full regression. No deployed worker/TLS/browser/independent custody claim.

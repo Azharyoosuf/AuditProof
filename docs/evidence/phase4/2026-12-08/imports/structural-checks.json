@@ -1,0 +1,10 @@
+{
+  "fixture_secret_absent_from_docs": true,
+  "material_source_hashes_still_match_final_gates": true,
+  "checks_all_exit_zero": true,
+  "prior_migrations_and_modules_match_HEAD": true,
+  "snapshot_scope": "unsigned local file identity; no deployment/release certification",
+  "new_document_links_resolve": true,
+  "root_go_sources_match_HEAD": true,
+  "final_diff_whitespace_check": "pass"
+}

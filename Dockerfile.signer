@@ -8,6 +8,7 @@ COPY *.go ./
 COPY cmd/auditproof-signer/*.go ./cmd/auditproof-signer/
 COPY internal/ledger/*.go ./internal/ledger/
 COPY internal/finance/*.go ./internal/finance/
+COPY internal/reports/*.go ./internal/reports/
 COPY internal/receipts/*.go ./internal/receipts/
 COPY internal/truststate/*.go ./internal/truststate/
 COPY internal/signer/*.go ./internal/signer/

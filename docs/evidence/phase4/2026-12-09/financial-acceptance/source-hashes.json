@@ -1,0 +1,42 @@
+{
+  "base_commit": "93cfbb051fe1e1c54edcd88589c73876dff5b75f",
+  "scope": "final4.5tests/testfixture-helper+Makegate; earlierdirtyproductionpreserved; unsignedlocalidentity,notreleaseattestation",
+  "files": [
+    {
+      "path": "internal/integration/financial_recovery_support_test.go",
+      "sha256": "2da06a00876a8dcfd0875bddfe1e0c01785b25e96f7466bfde7536bc163c1f72"
+    },
+    {
+      "path": "internal/integration/financial_recovery_test.go",
+      "sha256": "8ab17ef6232bd603508c11aaf002501e5615ddc73e64e097d23e11bbe5ddedce"
+    },
+    {
+      "path": "internal/integration/financial_acceptance_test.go",
+      "sha256": "86695d6a04dd529442ef23786cfb17e64f9b95cba7af5f71d9691d3d30e5602a"
+    },
+    {
+      "path": "internal/integration/financial_acceptance_helpers_test.go",
+      "sha256": "2dd0ff1608c1bad2659ddf9990913ad1d81e3da8e03ad9f223851e46cc567a73"
+    },
+    {
+      "path": "internal/integration/financial_restart_test.go",
+      "sha256": "8a3083cbd8378a32a68ce8bf31ba5e7adf0f3b37f4db1c8d748ede81c28862af"
+    },
+    {
+      "path": "internal/integration/recovery_support_test.go",
+      "sha256": "72b5a8496319f4fc3bc2a82c28b6d0da068972a08d898bf979a97f665e8bf7c7"
+    },
+    {
+      "path": "internal/financeevidence/acceptance_test.go",
+      "sha256": "66b7d633eeb58f856cfd4683cd4bbdc63803768fc2a14d63dcc0cfe2d72c59ff"
+    },
+    {
+      "path": "internal/integration/financial_export_browser_test.go",
+      "sha256": "02135a28ea0dcd486802272fdb9e9db5e8f871cc42b465ac6a8eaa6ef3931f5c"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "ada96fec4aa61ba642e6d938e331f4dfd1c40f3a8042f5e5d7cd8ffd4bc553a3"
+    }
+  ]
+}

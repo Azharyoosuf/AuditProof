@@ -1,0 +1,6 @@
+=== RUN   TestReportSnapshotsHTTPAndOfflineCLI
+    report_snapshots_test.go:206: status 409 want 200 body {"status":409,"title":"report evidence invalid","type":"urn:auditproof:error:report_evidence_invalid"}
+--- FAIL: TestReportSnapshotsHTTPAndOfflineCLI (1.97s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	2.418s
+FAIL

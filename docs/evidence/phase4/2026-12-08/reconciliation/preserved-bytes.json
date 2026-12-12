@@ -1,0 +1,82 @@
+[
+  {
+    "path": "checkpoint.go",
+    "matches_HEAD": true,
+    "sha256": "cc1f52171012e8903214835127e4bded0dc30749882bf9999e68ac0644695bf3"
+  },
+  {
+    "path": "sql_guards.go",
+    "matches_HEAD": true,
+    "sha256": "4c1e97b2612f50c8c9f25d92dfe6f641503570f380014c7672b4c4779b587468"
+  },
+  {
+    "path": "chain.go",
+    "matches_HEAD": true,
+    "sha256": "067f421ee48f8ac78e207f5fcbf853f980d38c3b21331a6b382d3f8390bd9910"
+  },
+  {
+    "path": "merkle.go",
+    "matches_HEAD": true,
+    "sha256": "34dd4f39197e7bad71f0dda597afc3c36288d69e90dba48fa041c5ce2ebe4303"
+  },
+  {
+    "path": "merkle_limits_test.go",
+    "matches_HEAD": true,
+    "sha256": "4d76af4929b4f7d480f3a2afa7f2fbb93dfd898b7a52ef3cea7af0474153a3f7"
+  },
+  {
+    "path": "epoch.go",
+    "matches_HEAD": true,
+    "sha256": "a774c87c328171127e9c275caa4b3d424a0ab87a737e1b59d66598e622021782"
+  },
+  {
+    "path": "hardening_test.go",
+    "matches_HEAD": true,
+    "sha256": "7346a3b4cc60a23f8486aa716640982647bdf97b85bb80a6662511070c173b8e"
+  },
+  {
+    "path": "auditproof_test.go",
+    "matches_HEAD": true,
+    "sha256": "4283646047055ac5e1386a65a7c391d76818357d33d8b68fbcd7d7e0fb4840d3"
+  },
+  {
+    "path": "go.mod",
+    "matches_HEAD": true,
+    "sha256": "ae4793b337270c726c05cfbc918ab63c445dde68ad291bc70004b557a5c9155c"
+  },
+  {
+    "path": "go.sum",
+    "matches_HEAD": true,
+    "sha256": "9ee27559b7c56db1d6c886fa42fad1af8261c7fe9a70ffd613b03dfb3f4fd3e0"
+  },
+  {
+    "path": "migrations/002_publication_append.sql",
+    "matches_HEAD": true,
+    "sha256": "0d6f80f1904207f6444d60e63aae9d4359c290d64f8198dea8c5974ae8bb758f"
+  },
+  {
+    "path": "migrations/004_publication_worker.sql",
+    "matches_HEAD": true,
+    "sha256": "34c1fe77b6f8cf4f88f31f367f09d171a2cd4627a13b368cebb03cf88f23f8c2"
+  },
+  {
+    "path": "migrations/001_audit_log.sql",
+    "matches_HEAD": true,
+    "sha256": "0a4237bf803a55a332aa41b33bf80f0b8157739607c21b3d1663e516c85711d3"
+  },
+  {
+    "path": "migrations/003_finance.sql",
+    "matches_HEAD": true,
+    "sha256": "972f1c0ccd4894f9d9355141fc0341d5778cd992ba3b352d130f329eb3095aaa"
+  },
+  {
+    "path": "internal/finance/manifest.go",
+    "matches_HEAD": true,
+    "sha256": "ff788605f12303e548d7824ed679bc4c330db1b44fe7b73af26f9dfd562be269"
+  },
+  {
+    "path": "migrations/005_import_staging.sql",
+    "matches_phase42": true,
+    "sha256": "82d414141ccada3858cfd86a5e7fe8cc7548e26c317f64bf7b60e5b9cb18ef72"
+  }
+]

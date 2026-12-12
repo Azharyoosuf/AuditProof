@@ -287,14 +287,22 @@ func financeReviewHistory(ctx context.Context, tx pgx.Tx, tenant string, run fin
 // event summary intentionally does not repeat run IDs. It also detects missing
 // source/run parents before returning apparently complete dependent records.
 func financeParentCoverage(ctx context.Context, tx pgx.Tx, tenant string, events []Event) error {
+	var approvalsPresent bool
+	if err := tx.QueryRow(ctx, `SELECT to_regclass('auditproof.finance_approvals') IS NOT NULL`).Scan(&approvalsPresent); err != nil {
+		return err
+	}
+	approvalUnion := ""
+	if approvalsPresent {
+		approvalUnion = ` UNION ALL SELECT 'approval'::text,id::text,event_sequence,manifest_sha256,manifest,run_id::text FROM auditproof.finance_approvals WHERE tenant_id=$1 `
+	}
 	rows, err := tx.Query(ctx, `SELECT kind,id,event_sequence,manifest_sha256,
  encode(sha256(manifest),'hex'),convert_from(manifest,'UTF8')::jsonb->>'principal_id',
- run_id,CASE WHEN kind='review' THEN convert_from(manifest,'UTF8')::jsonb->>'run_id' ELSE '' END
+ run_id,CASE WHEN kind IN ('review','approval') THEN convert_from(manifest,'UTF8')::jsonb->>'run_id' ELSE '' END
  FROM (
  SELECT 'source'::text AS kind,id::text,event_sequence,manifest_sha256,manifest,''::text AS run_id FROM auditproof.finance_sources WHERE tenant_id=$1
  UNION ALL SELECT 'run'::text,id::text,event_sequence,manifest_sha256,manifest,''::text FROM auditproof.finance_runs WHERE tenant_id=$1
  UNION ALL SELECT 'review'::text,id::text,event_sequence,manifest_sha256,manifest,run_id::text FROM auditproof.finance_reviews WHERE tenant_id=$1
- ) AS parents LIMIT $2`, tenant, int64(len(events))+1)
+ `+approvalUnion+` ) AS parents LIMIT $2`, tenant, int64(len(events))+1)
 	if err != nil {
 		return financeProjectionError(err)
 	}
@@ -334,6 +342,8 @@ func financeParentCoverage(ctx context.Context, tx pgx.Tx, tenant string, events
 			kind = "run"
 		case "finance.review.accepted":
 			kind = "review"
+		case "finance.approval.accepted":
+			kind = "approval"
 		}
 		if kind != "" && found[key{kind, e.Resource}] != e.Sequence {
 			return ErrIntegrity

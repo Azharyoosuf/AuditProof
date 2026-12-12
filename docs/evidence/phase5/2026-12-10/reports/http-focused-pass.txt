@@ -1,0 +1,6 @@
+=== RUN   TestReportSnapshotsHTTPAndOfflineCLI
+    report_snapshots_test.go:331: real opt-in report worker: exit status 1 2026/12/10 13:43:15 ERROR auditproof stopped error="worker request refused (HTTP 400)"
+--- FAIL: TestReportSnapshotsHTTPAndOfflineCLI (3.47s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	3.910s
+FAIL

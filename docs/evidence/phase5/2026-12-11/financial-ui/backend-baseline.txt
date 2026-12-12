@@ -1,0 +1,8 @@
+=== RUN   TestImportHTTPPostgresAcceptancePublication
+    imports_test.go:209: Real HTTP handler multipart -> restricted PostgreSQL stage/preview/finalize -> canonical source -> actual synthetic signer/local publisher -> retained export/offline verifier; independent custody and browser import UI unclaimed
+--- PASS: TestImportHTTPPostgresAcceptancePublication (0.82s)
+=== RUN   TestReconciliationHTTPPostgresReviewApproval
+    reconciliation_test.go:261: Real scoped HTTP import->run->immutable proposal/disposition/independent approval->note invalidation/retry/replacement->actual signer/local publisher->retained export/offline verification; unresolved differences visible, synthetic custody only
+--- PASS: TestReconciliationHTTPPostgresReviewApproval (3.64s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	5.972s

@@ -1,0 +1,9 @@
+{
+  "removed_owned_generated_files_or_directories": [
+    "debug-proof.json",
+    "debug-proof.json.keyring.json",
+    "phase52/go-cache"
+  ],
+  "existing_shared_tool_cache_preserved": true,
+  "scope": "Only known task-created synthetic diagnostics and duplicate local cache; no global tooling or unrelated resources"
+}

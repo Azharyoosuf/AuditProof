@@ -1,0 +1,8 @@
+{
+  "name": "auditproof-phase53-5904c7d672",
+  "port": 32769,
+  "postgres_version": "18.6 (Debian 18.6-1.pgdg13+2)",
+  "isolated": true,
+  "resources": "2 CPUs/768MiB RAM/512MiB tmpfs",
+  "image": "postgres:18 (cached)"
+}

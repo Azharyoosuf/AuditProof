@@ -1,0 +1,6 @@
+=== RUN   TestFinancialExportHTTPPostgresOfflineCLI
+    financial_export_test.go:173: POST /api/finance/runs/01a25b25-9eb9-765d-9deb-15c7c8a4d1f0/reviews: status 400 want 201: {"status":400,"title":"invalid import request","type":"urn:auditproof:error:invalid_import_request"}
+--- FAIL: TestFinancialExportHTTPPostgresOfflineCLI (0.64s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	1.053s
+FAIL

@@ -1,0 +1,6 @@
+=== RUN   TestReportRequiresCheck
+--- PASS: TestReportRequiresCheck (0.00s)
+=== RUN   TestReportSchedulesPostgres
+--- PASS: TestReportSchedulesPostgres (0.34s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/ledger	0.496s

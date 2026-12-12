@@ -1,0 +1,22 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'invoice'
+- 'payment'
+
+    at select (file://[WORKSPACE]/scripts/verify_financial_ui_browser.mjs:69:10)
+    at async upload (file://[WORKSPACE]/scripts/verify_financial_ui_browser.mjs:72:3)
+    at async file://[WORKSPACE]/scripts/verify_financial_ui_browser.mjs:141:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'invoice',
+  expected: 'payment',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.14.0

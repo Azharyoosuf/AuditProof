@@ -1,0 +1,10 @@
+{
+  "approved_fixture_container_removed": true,
+  "approved_temporary_volume_removed": true,
+  "preexisting_container_count": 9,
+  "all_preexisting_containers_preserved": true,
+  "preexisting_volume_count": 9,
+  "all_preexisting_volumes_preserved": true,
+  "unrelated_resources_removed": false,
+  "aws_operations": false
+}

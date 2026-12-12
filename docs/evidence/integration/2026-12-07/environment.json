@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Kolkata",
+  "base": "93cfbb051fe1e1c54edcd88589c73876dff5b75f",
+  "tree": "completed4.1local + newtests/Make/docs; no newcommit",
+  "go": "cached1.26.0 darwin/arm64",
+  "postgres": "cached18.6 Debian postgres:18",
+  "node": "v26.14.0",
+  "browsers": [
+    "Chrome/158.0.8127.108",
+    "Chrome/158.0.8127.108"
+  ],
+  "external_cloud_calls_downloads_global_installs": false,
+  "commits_pushes": false,
+  "model_effort_token_metrics": "not observed/not claimed"
+}

@@ -1,0 +1,6 @@
+=== RUN   TestAccessBrowser
+    access_browser_test.go:34: unsafe policy directory
+--- FAIL: TestAccessBrowser (0.30s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	0.774s
+FAIL

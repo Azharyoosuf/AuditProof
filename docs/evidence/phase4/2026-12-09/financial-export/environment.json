@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Kolkata",
+  "go": "cachedgo1.26.0 darwin/arm64",
+  "postgresql": "cached18.6 Debian18.6-1.pgdg13+2",
+  "chrome": "Chrome/158.0.8127.109",
+  "network": "cachedGo modules GOPROXY=off/GOSUMDB=off; nodedicatednetworkdownload/AWS",
+  "services": "ownerapprovedtmpfsPG/randomlocalhost/localtestHTTP-TLS/Chromeprivateprofile",
+  "actual_signer_process": "integrationfinancialexporttest; restrictedReaderURLonly",
+  "browser_signing": "inprocessfixturecryptohelper+realpublicationworker",
+  "commit_or_push": false
+}

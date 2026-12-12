@@ -1,0 +1,6 @@
+=== RUN   TestSystemUserBrowser
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+--- FAIL: TestSystemUserBrowser (0.00s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	0.499s
+FAIL

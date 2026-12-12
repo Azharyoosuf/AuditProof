@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Kolkata",
+  "base": "93cfbb051fe1e1c54edcd88589c73876dff5b75f",
+  "tree": "base+local changes (no commit for4.1)",
+  "go": "cached1.26.0 darwin/arm64",
+  "postgres": "cached18.6 Debian postgres:18",
+  "node": "v26.14.0",
+  "browser": "Chrome/158.0.8127.108",
+  "fixture": "approved one PostgreSQL/tmpfs plus localHTTP-TLS/browser; removed/closed",
+  "downloads_global_installs_cloud_operations": false,
+  "model_effort_token_metrics": "not observed/not claimed"
+}

@@ -1,0 +1,48 @@
+import os,json,pathlib,subprocess,time,socket,urllib.parse
+root=pathlib.Path.cwd(); local=root/'.local/phase45'; fixture=json.loads((local/'fixture.json').read_text()); out=root/'docs/evidence/phase4/2026-12-09/financial-acceptance'
+env=dict(os.environ);env.update(json.loads((root/'.local/phase34/tool-environment.json').read_text()));env.update(GOPROXY='off',GOSUMDB='off',AUDITPROOF_TEST_DATABASE_URL=fixture['database_url'])
+go='[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/bin/go'
+actual_port=subprocess.check_output(['docker','port',fixture['container'],'5432/tcp'],text=True).strip().split(':')[-1]
+parsed=urllib.parse.urlsplit(fixture['database_url']);fixture['database_url']=urllib.parse.urlunsplit((parsed.scheme,parsed.netloc.rsplit(':',1)[0]+':'+actual_port,parsed.path,parsed.query,parsed.fragment));(local/'fixture.json').write_text(json.dumps(fixture));env['AUDITPROOF_TEST_DATABASE_URL']=fixture['database_url']
+markers=local/('restart-'+str(time.time_ns()));markers.mkdir(mode=0o700);env['AUDITPROOF_FIN45_RESTART_DIR']=str(markers)
+def docker(*args):return subprocess.check_output(['docker',*args],stderr=subprocess.STDOUT,text=True)
+info=json.loads(docker('inspect',fixture['container']))[0]
+assert info['Config']['Labels'].get('auditproof.fixture')=='phase45' and info['Name']=='/'+fixture['name']
+assert any(m['Type']=='volume' and m['Name']==fixture['volume'] for m in info['Mounts'])
+original_volume=json.loads(docker('volume','inspect',fixture['volume']))[0]
+assert original_volume['Labels'].get('auditproof.fixture')=='phase45'
+log=(out/'database-restart.txt').open('w'); p=subprocess.Popen([go,'test','-p','1','-race','-count=1','-run','^TestFinancialDatabaseRestart$','-v','./internal/integration'],env=env,stdout=log,stderr=subprocess.STDOUT)
+def wait(name):
+ deadline=time.monotonic()+120
+ while not (markers/name).exists():
+  if p.poll() is not None:raise RuntimeError('test ended before '+name)
+  if time.monotonic()>deadline:raise RuntimeError('marker timeout '+name)
+  time.sleep(.1)
+try:
+ wait('ready');docker('kill','--signal','KILL',fixture['container']);(markers/'down').write_text('fixture killed\n');wait('down-checked');docker('start',fixture['container'])
+ deadline=time.monotonic()+40
+ while subprocess.run(['docker','exec',fixture['container'],'pg_isready','-h','127.0.0.1','-U','postgres'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode:
+  if time.monotonic()>deadline:raise RuntimeError('restart readiness timeout')
+  time.sleep(.2)
+ after_info=json.loads(docker('inspect',fixture['container']))[0]
+ assert any(m['Type']=='volume' and m['Name']==fixture['volume'] for m in after_info['Mounts'])
+ assert json.loads(docker('volume','inspect',fixture['volume']))[0]['CreatedAt']==original_volume['CreatedAt']
+ port=docker('port',fixture['container'],'5432/tcp').strip().split(':')[-1]
+ parsed=urllib.parse.urlsplit(fixture['database_url']);fixture['database_url']=urllib.parse.urlunsplit((parsed.scheme,parsed.netloc.rsplit(':',1)[0]+':'+port,parsed.path,parsed.query,parsed.fragment))
+ (local/'fixture.json').write_text(json.dumps(fixture))
+ deadline=time.monotonic()+35
+ while True:
+  try:
+   with socket.create_connection(('127.0.0.1',int(port)),timeout=1):pass
+   break
+  except OSError:
+   if time.monotonic()>deadline:raise RuntimeError('localhost forwarding readiness timeout')
+   time.sleep(.1)
+ (markers/'restarted.json').write_text(json.dumps({'port':port}))
+ (markers/'restarted').write_text('same fixture/volume, current localhost endpoint ready\n');code=p.wait(timeout=120)
+ print('database-restart exit:',code)
+ (out/'database-restart.json').write_text(json.dumps({'command':'go test -p 1 -race -count=1 -run ^TestFinancialDatabaseRestart$ -v ./internal/integration','exit_code':code,'fixture':'approved PostgreSQL 18 cached image; same named volume; refreshed verified localhost endpoint','failure_injection':'docker kill --signal KILL; observed down request; docker start; pg_isready','same_labelled_volume_verified':True,'localhost_endpoint_refreshed':True,'aws_operations':False},indent=2)+'\n')
+finally:
+ if p.poll() is None:p.kill();p.wait()
+ log.close()
+ if not json.loads(docker('inspect',fixture['container']))[0]['State']['Running']:docker('start',fixture['container'])

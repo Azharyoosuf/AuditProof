@@ -1,0 +1,73 @@
+{
+  "scope": "Actual full-suite skips; opt-in separate executions explicitly classified",
+  "skips": [
+    {
+      "test": "TestMerkleExtremeTreeSizesChild",
+      "disposition": "child helper exercised by parent"
+    },
+    {
+      "test": "TestSignerCommandWorker",
+      "disposition": "child helper exercised by parent"
+    },
+    {
+      "test": "TestWriteSyntheticFixture",
+      "disposition": "not separately rerun; optional generator or older coordinated restart (new system report/restore test ran separately)"
+    },
+    {
+      "test": "TestAccessBrowser",
+      "disposition": "ran separately in current review"
+    },
+    {
+      "test": "TestDashboardBrowser",
+      "disposition": "not separately rerun; optional generator or older coordinated restart (new system report/restore test ran separately)"
+    },
+    {
+      "test": "TestFinancialExportBrowser",
+      "disposition": "ran separately in current review"
+    },
+    {
+      "test": "TestFinancialCommandChild",
+      "disposition": "child helper exercised by parent"
+    },
+    {
+      "test": "TestFinancialDatabaseRestart",
+      "disposition": "not separately rerun; optional generator or older coordinated restart (new system report/restore test ran separately)"
+    },
+    {
+      "test": "TestImportBrowser",
+      "disposition": "ran separately in current review"
+    },
+    {
+      "test": "TestReconciliationBrowser",
+      "disposition": "ran separately in current review"
+    },
+    {
+      "test": "TestRecoveryProcessChild",
+      "disposition": "child helper exercised by parent"
+    },
+    {
+      "test": "TestPublicationDatabaseRestart",
+      "disposition": "not separately rerun; optional generator or older coordinated restart (new system report/restore test ran separately)"
+    },
+    {
+      "test": "TestSystemUserBrowser",
+      "disposition": "ran separately in current review"
+    },
+    {
+      "test": "TestSystemLayoutBrowser",
+      "disposition": "ran separately in current review"
+    },
+    {
+      "test": "TestSystemReportRecovery",
+      "disposition": "ran separately in current review"
+    },
+    {
+      "test": "TestAppendProcessWorker",
+      "disposition": "child helper exercised by parent"
+    },
+    {
+      "test": "TestPublicationQueueChild",
+      "disposition": "child helper exercised by parent"
+    }
+  ]
+}

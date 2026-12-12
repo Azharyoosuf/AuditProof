@@ -1,0 +1,6 @@
+=== RUN   TestReportSnapshotsRequireCheck
+--- PASS: TestReportSnapshotsRequireCheck (0.00s)
+=== RUN   TestReportSnapshotsPostgres
+--- PASS: TestReportSnapshotsPostgres (0.85s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/ledger	2.278s

@@ -1,0 +1,15 @@
+Independent internal review — phase52_review — 2026-12-10
+
+Read-only mandate in shared runtime, not a separate OS sandbox. No reviewer tests/services or implementation edits. Root remains final integrator. Reviewer received requirements/contracts/callers/test access rather than only a diff.
+
+Design conflicts found before affected implementation: old5.1unique capture cursor cannot hold amendments; amendment selection is instead committed inside a new immutable report version, old row/cursor unchanged. Full report rows exceed64KiB event envelope; use compact digest summary plus canonical full projection. Unapproved/not_assessed output is permitted; missing data is not zero. Require complete source metadata, parent/request binding, CAS/replay/auth/trust, original reparse and bounded proof.
+
+Arriving-source corrections: actual ledger v2 watermark versus hex SHA; actual source request-digest event IDs versus source UUID; tenant report/schedule request uniqueness; final-supported period without requiring successor; timestamp instant comparisons. These were development findings before final tests, without invented before logs.
+
+Confirmed BUG015: manual auto:<other capture> could occupy automatic key. Author reproduced acceptance before fix; public HTTP/service exact-prefix reservation and cross-capture nonmutation/internal automatic progress test reviewed. Added aggregate count/manifest-byte preflight before raw materialization; oversized invalid-JSON fixture proves error ordering. Added exact command-text shared validation and invalid reason/cookieCSRF oracles.
+
+Initial static review reported no remaining blocker, but actual root HTTP export still failed409. That review missed report producer/verifier JSON key-order mismatch (BUG016). Reviewer acknowledged the limitation, parsed actual private synthetic exported proof and compared its key order with ledger/reportEvent and corrected verifier/reportEvent. Fix preserves exact byte comparison and producer bytes; synthetic fixtures use independent producer-order struct plus literal golden. Actual HTTP export→offline CLI regression is decisive cross-component protection, not static review alone.
+
+Final source/test-oracle review includes complete signed prefix/source/report correspondence, frozen first selection, fresh amendments/latest-parent CAS, request registry integrity, selected+ancestor original reparse, truthful statuses, SQL7→8 namespaces/ACLs, named scopes/currentpolicy/cookieCSRF, bounded worker/CLI policy floor. No remaining material source blocker identified after corrections; runtime results belong to root's command artifacts. Root also corrected test-only private worker directory and listener-origin configuration without weakening production checks.
+
+No report-specific crash/restart, backup restore, deployed TLS/worker/browser/GUI, load/maximum-capacity or independent-custody/fullFIN/R1–R6 acceptance. Internal review is not external assurance and does not prove absence of future defects.

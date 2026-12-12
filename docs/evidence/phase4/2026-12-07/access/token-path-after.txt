@@ -1,0 +1,20 @@
+=== RUN   TestPolicyAdminConcurrentUpdates
+--- PASS: TestPolicyAdminConcurrentUpdates (0.27s)
+=== RUN   TestPolicyAdminAtomicFailureAndBindings
+--- PASS: TestPolicyAdminAtomicFailureAndBindings (0.03s)
+=== RUN   TestPolicyAdminCancellationAndUnsafeLock
+--- PASS: TestPolicyAdminCancellationAndUnsafeLock (0.04s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/httpapi	1.695s
+=== RUN   TestIdentityRejectsWritableTokenAncestors
+--- PASS: TestIdentityRejectsWritableTokenAncestors (0.00s)
+=== RUN   TestIdentityLifecycleAndSecretOutput
+--- PASS: TestIdentityLifecycleAndSecretOutput (0.09s)
+=== RUN   TestIdentityConcurrentAddNoLostUpdate
+--- PASS: TestIdentityConcurrentAddNoLostUpdate (0.15s)
+=== RUN   TestIdentityRejectsUnsafePathsAndArguments
+--- PASS: TestIdentityRejectsUnsafePathsAndArguments (0.00s)
+=== RUN   TestIdentityPreservesLegacyAndRejectsTokenPolicyAlias
+--- PASS: TestIdentityPreservesLegacyAndRejectsTokenPolicyAlias (0.03s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/cmd/auditproof	1.638s

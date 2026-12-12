@@ -1,12 +1,26 @@
 import { eventMatches, integrityState, parseEventData, readableError, shortHash } from '/helpers.mjs';
+import { createFinanceConsole } from '/finance.mjs';
+import { createReportsConsole } from '/reports.mjs';
 
 const $ = id => document.getElementById(id);
-const views = ['overview', 'events', 'verify', 'security'];
-const labels = { overview: 'Overview', events: 'Event ledger', verify: 'Verify & export', security: 'Security model' };
+const views = ['overview', 'events', 'imports', 'reconciliation', 'reports', 'verify', 'security'];
+const labels = { reports: 'Reports', imports: 'Imports', reconciliation: 'Reconciliation', overview: 'Overview', events: 'Event ledger', verify: 'Verify & export', security: 'Security model' };
 const state = { session: null, status: null, events: [], recentEvents: [], recentUnavailable: false, nextAfter: 0, hasMore: false, checkedAt: null, generation: 0 };
 let notificationTimer;
 let recentRequest = 0;
 let statusRequest = 0;
+async function refreshConsoleSession() {
+  const generation = state.generation;
+  try {
+    const session = await api('/api/session');
+    if (generation === state.generation) applySession(session);
+  } catch (error) {
+    if (generation === state.generation) { finance.suspend(error.message); reports.suspend(error.message); }
+    throw error;
+  }
+}
+const finance = createFinanceConsole({ api, getSession: () => state.session, refreshSession: refreshConsoleSession });
+const reports = createReportsConsole({ api, getSession: () => state.session, refreshSession: refreshConsoleSession });
 
 function notify(message, tone = 'good') {
   clearTimeout(notificationTimer);
@@ -17,9 +31,10 @@ function notify(message, tone = 'good') {
 }
 
 async function api(path, options = {}) {
+  const generation = state.generation;
   const headers = new Headers(options.headers);
   headers.set('Accept', 'application/json');
-  if (options.body) headers.set('Content-Type', 'application/json');
+  if (options.body && !(options.body instanceof FormData)) headers.set('Content-Type', 'application/json');
   if (options.method && !['GET', 'HEAD'].includes(options.method) && state.session?.csrf_token) {
     headers.set('X-CSRF-Token', state.session.csrf_token);
   }
@@ -32,8 +47,10 @@ async function api(path, options = {}) {
   if (!response.ok) {
     let body;
     try { body = await response.json(); } catch { body = null; }
-    if (response.status === 401 && path !== '/api/session') clearSession();
-    throw new Error(readableError(body, `Request failed (${response.status}).`));
+    if (response.status === 401 && generation === state.generation && !(path === '/api/session' && options.method === 'POST')) clearSession();
+    const error = new Error(readableError(body, `Request failed (${response.status}).`));
+    error.status = response.status;
+    throw error;
   }
   if (response.status === 204) return null;
   if (options.raw) return response;
@@ -78,17 +95,25 @@ function route() {
 }
 
 function applySession(session) {
+  const previous = state.session;
+  if (previous && (previous.tenant_id !== session.tenant_id || previous.principal_id !== session.principal_id || previous.kind !== session.kind || previous.role !== session.role)) clearSession();
   state.session = session;
-  $('tenant-label').textContent = session.tenant_id + ' / ' + session.role;
+  finance.sessionChanged(session);
+  reports.sessionChanged(session);
+  const label = session.principal_id ? session.principal_id + ' / ' + (session.roles || []).join(', ') : 'Legacy ' + session.role;
+  $('tenant-label').textContent = session.tenant_id + ' / ' + label;
   $('connection-footer').textContent = 'Tenant ' + session.tenant_id;
   $('logout').hidden = false;
-  $('open-append').hidden = !['writer', 'admin'].includes(session.role);
+  $('open-append').hidden = !session.scopes?.includes('events:append');
+  $('export').hidden = !session.scopes?.includes('evidence:export');
   route();
 }
 
 function clearSession() {
   state.generation++;
   state.session = null;
+  finance.sessionChanged(null);
+  reports.sessionChanged(null);
   state.status = null;
   state.events = [];
   state.recentEvents = [];
@@ -99,8 +124,19 @@ function clearSession() {
   $('tenant-label').textContent = 'Not connected';
   $('connection-footer').textContent = 'No ledger connection';
   $('logout').hidden = true;
+  $('open-append').hidden = true;
+  $('export').hidden = true;
   if ($('append-dialog').open) $('append-dialog').close();
   if ($('event-dialog').open) $('event-dialog').close();
+  $('append-form').reset();
+  $('append-error').textContent = '';
+  $('event-details').replaceChildren();
+  $('event-data').textContent = '';
+  $('event-search').value = '';
+  $('token').value = '';
+  clearTimeout(notificationTimer);
+  $('notification').textContent = '';
+  $('notification').hidden = true;
   renderStatus();
   renderEvents();
   renderRecent();
@@ -255,6 +291,29 @@ async function loadStatus(verify = false) {
 }
 
 async function refresh() {
+  if (state.session) {
+    const generation = state.generation;
+    try {
+      const session = await api('/api/session');
+      if (generation !== state.generation) return;
+      applySession(session);
+    } catch (error) {
+      if (generation === state.generation) {
+        state.status = { unavailable: true, error_message: error.message };
+        state.checkedAt = null;
+        state.recentEvents = [];
+        state.recentUnavailable = true;
+        finance.suspend(error.message);
+        reports.suspend(error.message);
+        $('open-append').hidden = true;
+        $('export').hidden = true;
+        renderStatus();
+        renderRecent();
+      }
+      notify(error.message, 'danger');
+      return;
+    }
+  }
   const results = await Promise.allSettled([loadRecent(), loadEvents()]);
   for (const result of results) if (result.status === 'rejected') notify(result.reason.message, 'danger');
 }
@@ -285,6 +344,10 @@ $('login-form').addEventListener('submit', async event => {
 });
 
 $('logout').addEventListener('click', async event => {
+  finance.clear();
+  finance.suspend();
+  reports.clear();
+  reports.suspend();
   await busy(event.currentTarget, async () => {
     try { await api('/api/session', { method: 'DELETE' }); clearSession(); }
     catch (error) { notify(error.message, 'danger'); }

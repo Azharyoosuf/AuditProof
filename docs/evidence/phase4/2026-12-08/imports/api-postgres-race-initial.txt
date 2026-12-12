@@ -1,0 +1,9 @@
+Offline cached Go1.26; test -p 1 -race -count=1 -v ./internal/integration -run ^TestImportHTTPPostgresAcceptancePublication$
+=== RUN   TestImportHTTPPostgresAcceptancePublication
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+--- FAIL: TestImportHTTPPostgresAcceptancePublication (0.00s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	0.435s
+FAIL
+
+Exit: 1

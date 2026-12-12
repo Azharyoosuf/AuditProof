@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-10",
+  "scope": "Documentation/evidence structural checks; not additional runtime verification or release certification",
+  "final_source_hashes_match": true,
+  "selected_prior_bytes_preserved": true,
+  "all11final_checks_pass": true,
+  "new_local_document_links_checked": 22,
+  "missing_links": [],
+  "private_fixture_password_absent_from_public_docs": true,
+  "owned_fixture_and_volume_removed": true,
+  "preexisting_containers_preserved": 9,
+  "preexisting_volumes_preserved": 9,
+  "diff_whitespace_clean": true,
+  "actual_full_suite_skips": 14
+}

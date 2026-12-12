@@ -1,0 +1,92 @@
+[
+  {
+    "name": "TestMerkleExtremeTreeSizesChild",
+    "classification": "standalone child helper skipped; spawning parent executes in the passing full suite",
+    "nearby_output": "--- PASS: TestMerkleExtremeTreeSizes (1.01s)\n=== RUN   TestMerkleExtremeTreeSizesChild\n    merkle_limits_test.go:32: bounded parent subprocess helper"
+  },
+  {
+    "name": "TestSignerCommandWorker",
+    "classification": "standalone child helper skipped; spawning parent executes in the passing full suite",
+    "nearby_output": "ok  \tgithub.com/azharyoosuf/auditproof/cmd/auditproof-publisher\t1.468s\n=== RUN   TestSignerCommandWorker\n    main_test.go:33: subprocess helper only"
+  },
+  {
+    "name": "TestWriteSyntheticFixture",
+    "classification": "optional/coordinated fixture not separately executed in Phase5.3; not claimed as a current pass",
+    "nearby_output": "--- PASS: TestFinancialCSVSpreadsheetSafety (0.03s)\n=== RUN   TestWriteSyntheticFixture\n    verify_test.go:305: optional explicit fixture generation"
+  },
+  {
+    "name": "TestAccessBrowser",
+    "classification": "optional/coordinated fixture not separately executed in Phase5.3; not claimed as a current pass",
+    "nearby_output": "ok  \tgithub.com/azharyoosuf/auditproof/internal/httpapi\t3.653s\n=== RUN   TestAccessBrowser\n    access_browser_test.go:19: requires separately coordinated named-identity browser harness"
+  },
+  {
+    "name": "TestDashboardBrowser",
+    "classification": "optional/coordinated fixture not separately executed in Phase5.3; not claimed as a current pass",
+    "nearby_output": "    --- PASS: TestAccessPolicyRealPostgres/matrix/legacy (0.05s)\n=== RUN   TestDashboardBrowser\n    dashboard_browser_test.go:23: requires separately coordinated local browser harness"
+  },
+  {
+    "name": "TestFinancialExportBrowser",
+    "classification": "optional/coordinated fixture not separately executed in Phase5.3; not claimed as a current pass",
+    "nearby_output": "    --- PASS: TestFinancialAcceptanceLiteralWorkflow/route-role-foreign (0.16s)\n=== RUN   TestFinancialExportBrowser\n    financial_export_browser_test.go:20: requires separately coordinated import API browser harness"
+  },
+  {
+    "name": "TestFinancialCommandChild",
+    "classification": "standalone child helper skipped; spawning parent executes in the passing full suite",
+    "nearby_output": "--- PASS: TestFinancialExportHTTPPostgresOfflineCLI (4.22s)\n=== RUN   TestFinancialCommandChild\n    financial_recovery_support_test.go:179: parent-controlled financial command subprocess helper"
+  },
+  {
+    "name": "TestFinancialDatabaseRestart",
+    "classification": "optional/coordinated fixture not separately executed in Phase5.3; not claimed as a current pass",
+    "nearby_output": "    --- PASS: TestFinancialCommandCrossProcessRetry/run (2.62s)\n=== RUN   TestFinancialDatabaseRestart\n    financial_restart_test.go:64: requires separately coordinated approved financial PostgreSQL crash/restart"
+  },
+  {
+    "name": "TestFinancialUIBrowser",
+    "classification": "full-suite opt-in skipped; separately executed and passed in browser-layout-fix",
+    "nearby_output": "--- SKIP: TestFinancialDatabaseRestart (0.00s)\n=== RUN   TestFinancialUIBrowser\n    financial_ui_browser_test.go:22: requires approved coordinated real PostgreSQL/Chrome financial UI fixture"
+  },
+  {
+    "name": "TestImportBrowser",
+    "classification": "optional/coordinated fixture not separately executed in Phase5.3; not claimed as a current pass",
+    "nearby_output": "--- SKIP: TestFinancialUIBrowser (0.00s)\n=== RUN   TestImportBrowser\n    imports_browser_test.go:19: requires separately coordinated import API browser harness"
+  },
+  {
+    "name": "TestReconciliationBrowser",
+    "classification": "optional/coordinated fixture not separately executed in Phase5.3; not claimed as a current pass",
+    "nearby_output": "--- PASS: TestPublicationPostgresPipeline (0.98s)\n=== RUN   TestReconciliationBrowser\n    reconciliation_browser_test.go:19: requires separately coordinated import API browser harness"
+  },
+  {
+    "name": "TestRecoveryProcessChild",
+    "classification": "standalone child helper skipped; spawning parent executes in the passing full suite",
+    "nearby_output": "    --- PASS: TestRecoveryFaultF4ContextAndObservedPointer/confirmed-rollback-fork-and-restart-limit (0.64s)\n=== RUN   TestRecoveryProcessChild\n    recovery_process_test.go:74: parent subprocess helper"
+  },
+  {
+    "name": "TestPublicationDatabaseRestart",
+    "classification": "optional/coordinated fixture not separately executed in Phase5.3; not claimed as a current pass",
+    "nearby_output": "    --- PASS: TestRecoveryProcessBoundaries/REC35-P5 (1.56s)\n=== RUN   TestPublicationDatabaseRestart\n    recovery_restart_test.go:23: requires separately coordinated approved PostgreSQL crash/restart"
+  },
+  {
+    "name": "TestSystemUserBrowser",
+    "classification": "optional/coordinated fixture not separately executed in Phase5.3; not claimed as a current pass",
+    "nearby_output": "--- PASS: TestReportSnapshotsHTTPAndOfflineCLI (4.11s)\n=== RUN   TestSystemUserBrowser\n    system_browser_test.go:25: requires approved coordinated interactive browser fixture"
+  },
+  {
+    "name": "TestSystemLayoutBrowser",
+    "classification": "optional/coordinated fixture not separately executed in Phase5.3; not claimed as a current pass",
+    "nearby_output": "--- SKIP: TestSystemUserBrowser (0.00s)\n=== RUN   TestSystemLayoutBrowser\n    system_browser_test.go:99: requires approved coordinated layout browser fixture"
+  },
+  {
+    "name": "TestSystemReportRecovery",
+    "classification": "optional/coordinated fixture not separately executed in Phase5.3; not claimed as a current pass",
+    "nearby_output": "--- SKIP: TestSystemLayoutBrowser (0.00s)\n=== RUN   TestSystemReportRecovery\n    system_recovery_test.go:33: requires separately authorized owned PostgreSQL restart/restore coordinator"
+  },
+  {
+    "name": "TestAppendProcessWorker",
+    "classification": "standalone child helper skipped; spawning parent executes in the passing full suite",
+    "nearby_output": "    --- PASS: TestImportPostgres/global_admission_and_byte_budgets (2.84s)\n=== RUN   TestAppendProcessWorker\n    process_test.go:113: worker is run only as an explicitly spawned restricted child"
+  },
+  {
+    "name": "TestPublicationQueueChild",
+    "classification": "standalone child helper skipped; spawning parent executes in the passing full suite",
+    "nearby_output": "--- PASS: TestPublicationQueueValidation (0.00s)\n=== RUN   TestPublicationQueueChild\n    publication_queue_test.go:47: publication process helper"
+  }
+]

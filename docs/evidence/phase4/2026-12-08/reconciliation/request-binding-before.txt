@@ -1,0 +1,8 @@
+=== RUN   TestReconciliationPostgres
+=== RUN   TestReconciliationPostgres/rewritten_request_binding_cannot_alias_another_command
+    reconciliation_store_test.go:484: rewritten retry binding accepted run <nil>
+--- FAIL: TestReconciliationPostgres (0.37s)
+    --- FAIL: TestReconciliationPostgres/rewritten_request_binding_cannot_alias_another_command (0.01s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/ledger	2.352s
+FAIL

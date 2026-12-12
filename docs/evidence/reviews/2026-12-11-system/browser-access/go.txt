@@ -1,0 +1,5 @@
+=== RUN   TestAccessBrowser
+    access_browser_test.go:90: named browser role changes, denied mutations and revocation left accepted history unchanged
+--- PASS: TestAccessBrowser (1.57s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	3.233s

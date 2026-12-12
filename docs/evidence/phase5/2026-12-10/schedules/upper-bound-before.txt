@@ -1,0 +1,8 @@
+=== RUN   TestReportRequiresCheck
+--- PASS: TestReportRequiresCheck (0.00s)
+=== RUN   TestReportSchedulesPostgres
+    report_schedule_test.go:356: SQL accepted schedule whose exclusive end is year 10000 <nil>
+--- FAIL: TestReportSchedulesPostgres (0.40s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/ledger	0.985s
+FAIL

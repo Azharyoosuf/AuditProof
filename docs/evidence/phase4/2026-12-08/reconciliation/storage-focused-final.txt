@@ -1,0 +1,56 @@
+=== RUN   TestReconciliationRequiresCheck
+--- PASS: TestReconciliationRequiresCheck (0.00s)
+=== RUN   TestReconciliationReservedApproval
+--- PASS: TestReconciliationReservedApproval (0.00s)
+=== RUN   TestReconciliationPostgres
+=== RUN   TestReconciliationPostgres/run_exact_computation_and_retry
+=== RUN   TestReconciliationPostgres/tenant_isolation_and_source_kinds
+=== RUN   TestReconciliationPostgres/incomplete_and_self_approval_denied
+=== RUN   TestReconciliationPostgres/stale_current_command_conflicts,_accepted_retry_succeeds
+=== RUN   TestReconciliationPostgres/maker_checker_scope_and_unresolved_approval
+=== RUN   TestReconciliationPostgres/approval_guards_and_role_misgrant
+=== RUN   TestReconciliationPostgres/new_review_invalidates_current_approval,_old_approval_retries
+=== RUN   TestReconciliationPostgres/postcheck_failure_rolls_back_approval_and_publication
+=== RUN   TestReconciliationPostgres/latest_proposal_author_separation_and_stale_disposition
+=== RUN   TestReconciliationPostgres/two_pool_concurrent_identical_approval
+=== RUN   TestReconciliationPostgres/cancellation_and_backpressure_preserve_acceptance
+=== RUN   TestReconciliationPostgres/tampered_missing_approval_fails_reads_and_writes
+--- PASS: TestReconciliationPostgres (0.66s)
+    --- PASS: TestReconciliationPostgres/run_exact_computation_and_retry (0.03s)
+    --- PASS: TestReconciliationPostgres/tenant_isolation_and_source_kinds (0.00s)
+    --- PASS: TestReconciliationPostgres/incomplete_and_self_approval_denied (0.02s)
+    --- PASS: TestReconciliationPostgres/stale_current_command_conflicts,_accepted_retry_succeeds (0.03s)
+    --- PASS: TestReconciliationPostgres/maker_checker_scope_and_unresolved_approval (0.01s)
+    --- PASS: TestReconciliationPostgres/approval_guards_and_role_misgrant (0.02s)
+    --- PASS: TestReconciliationPostgres/new_review_invalidates_current_approval,_old_approval_retries (0.05s)
+    --- PASS: TestReconciliationPostgres/postcheck_failure_rolls_back_approval_and_publication (0.02s)
+    --- PASS: TestReconciliationPostgres/latest_proposal_author_separation_and_stale_disposition (0.09s)
+    --- PASS: TestReconciliationPostgres/two_pool_concurrent_identical_approval (0.04s)
+    --- PASS: TestReconciliationPostgres/cancellation_and_backpressure_preserve_acceptance (0.02s)
+    --- PASS: TestReconciliationPostgres/tampered_missing_approval_fails_reads_and_writes (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/ledger	2.112s
+=== RUN   TestMigrationRegistryRejectsDriftAndGaps
+=== RUN   TestMigrationRegistryRejectsDriftAndGaps/duplicate
+=== RUN   TestMigrationRegistryRejectsDriftAndGaps/newer
+=== RUN   TestMigrationRegistryRejectsDriftAndGaps/checksum
+=== RUN   TestMigrationRegistryRejectsDriftAndGaps/gap
+--- PASS: TestMigrationRegistryRejectsDriftAndGaps (0.00s)
+    --- PASS: TestMigrationRegistryRejectsDriftAndGaps/duplicate (0.00s)
+    --- PASS: TestMigrationRegistryRejectsDriftAndGaps/newer (0.00s)
+    --- PASS: TestMigrationRegistryRejectsDriftAndGaps/checksum (0.00s)
+    --- PASS: TestMigrationRegistryRejectsDriftAndGaps/gap (0.00s)
+=== RUN   TestImportMigrationFreshAndUpgradePostgres
+=== RUN   TestImportMigrationFreshAndUpgradePostgres/upgrade=false
+=== RUN   TestImportMigrationFreshAndUpgradePostgres/upgrade=true
+--- PASS: TestImportMigrationFreshAndUpgradePostgres (0.15s)
+    --- PASS: TestImportMigrationFreshAndUpgradePostgres/upgrade=false (0.08s)
+    --- PASS: TestImportMigrationFreshAndUpgradePostgres/upgrade=true (0.05s)
+=== RUN   TestApprovalMigrationSchema5AndCollisionPostgres
+=== RUN   TestApprovalMigrationSchema5AndCollisionPostgres/collision=false
+=== RUN   TestApprovalMigrationSchema5AndCollisionPostgres/collision=true
+--- PASS: TestApprovalMigrationSchema5AndCollisionPostgres (0.20s)
+    --- PASS: TestApprovalMigrationSchema5AndCollisionPostgres/collision=false (0.14s)
+    --- PASS: TestApprovalMigrationSchema5AndCollisionPostgres/collision=true (0.06s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/migrations	2.080s

@@ -1,0 +1,5 @@
+=== RUN   TestReportUIBrowser
+    report_ui_browser_test.go:238: Actual report controls, synthetic closed capture setup, distinct human roles, exact durable counts, nullable/zero summaries, predecessor/version binding, raw Blob byte equality and source-built offline verification; no OS save or independent deployment custody claim
+--- PASS: TestReportUIBrowser (6.01s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	7.305s

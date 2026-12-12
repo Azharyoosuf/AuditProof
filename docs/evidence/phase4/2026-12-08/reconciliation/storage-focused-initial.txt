@@ -1,0 +1,4 @@
+# github.com/azharyoosuf/auditproof/internal/ledger [github.com/azharyoosuf/auditproof/internal/ledger.test]
+internal/ledger/reconciliation_store_test.go:38:13: undefined: NormalizeInput
+FAIL	github.com/azharyoosuf/auditproof/internal/ledger [build failed]
+FAIL

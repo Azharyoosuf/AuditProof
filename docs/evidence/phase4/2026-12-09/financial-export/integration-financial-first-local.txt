@@ -1,0 +1,6 @@
+=== RUN   TestFinancialExportHTTPPostgresOfflineCLI
+    financial_export_test.go:35: unsafe policy directory
+--- FAIL: TestFinancialExportHTTPPostgresOfflineCLI (0.19s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	0.341s
+FAIL

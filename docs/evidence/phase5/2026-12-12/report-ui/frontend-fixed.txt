@@ -1,0 +1,53 @@
+node --test web/helpers_test.mjs web/app_test.mjs web/finance_test.mjs web/reports_test.mjs
+✔ actual append handler preserves raw JSON data and safely encodes metadata (28.757667ms)
+✔ actual refresh loads newest five independently of ledger pagination and after append (11.426291ms)
+✔ recent fetch failure and status failure clear old recent data (11.390541ms)
+✔ logout prevents an in-flight recent response from restoring tenant data (6.253958ms)
+✔ an older refresh cannot replace a newer recent page (5.812084ms)
+✔ empty and short histories use one bounded recent request (0.616042ms)
+✔ older status success cannot re-green a newer verification failure (2.738875ms)
+✔ older status error cannot replace a newer verification result (2.75975ms)
+✔ named session scopes control actions and refresh updates grants or clears revoked identity (6.7495ms)
+✔ an old-session unauthorized response cannot clear a replacement session (12.532833ms)
+✔ shared API preserves native multipart boundaries and sends the session CSRF token (0.468208ms)
+✔ failed financial authorization refresh surfaces its specific error before a command (0.43925ms)
+✔ report controller receives refreshed scopes and logout clearing through the application lifecycle (5.820917ms)
+✔ paise formatting preserves exact large, signed and zero decimal amounts (0.351209ms)
+✔ finalization requires valid, unexpired digest-bound stage, not accepted state (0.087917ms)
+✔ logical command preserves exact payload and request ID on ambiguous retry; changed input starts a command (0.068375ms)
+✔ identity keys ignore refreshed capabilities but distinguish tenant/principal/kind (0.046667ms)
+✔ bounded tables and UUID checks do not trust supplied display strings (0.09225ms)
+✔ actual review and approval controllers reuse exact command after ambiguous server response (12.215958ms)
+✔ old-session success or forbidden cannot clear or suspend a replacement-session retry command (1.576083ms)
+✔ conflict and failed run reads discard actionable state (0.576125ms)
+✔ an approved run permits follow-up review and reloads the server approval state (0.502792ms)
+✔ a pending run read cannot restore sensitive state after logout (0.458542ms)
+✔ changing selected file or kind invalidates a loaded stage and digest confirmation (0.922833ms)
+✔ pre-command session refresh failure shows error, disables actions and sends no mutation (0.504333ms)
+✔ same-identity permission outage preserves exact ambiguous command until capabilities refresh (0.893833ms)
+✔ missing or stale checkpoints never display a verified state (0.285875ms)
+✔ verification failure overrides an otherwise verified checkpoint label (0.041834ms)
+✔ event data accepts only JSON objects (0.100333ms)
+✔ event filters inspect selected fields without treating payload as markup (0.066792ms)
+✔ API errors support problem details and ordinary errors (0.045375ms)
+✔ commitment placeholders never imply a hash exists (0.056834ms)
+✔ retained status reports storage verification without claiming independent custody (0.031083ms)
+✔ actual controller reads raw arrays, caps history, and distinguishes missing from exact zero totals (3.219875ms)
+✔ registration and amendment preserve exact ambiguous request bytes; ticks never promise replay (1.956167ms)
+✔ stale history and failed detail reads cannot restore actionable data (0.489375ms)
+✔ raw Blob bytes download with deterministic UUID filename and URL cleanup (0.621042ms)
+✔ logout, selected-ID changes and grant revocation during awaited download body suppress all files (0.921875ms)
+✔ export rechecks policy after body; pending evidence differs from invalid trust; status failure replaces success (1.37325ms)
+✔ same-identity permission outage retains frozen command while old responses cannot erase replacement retry (0.756833ms)
+✔ stale fetch response and changed inputs suppress download before consuming the body (0.326208ms)
+✔ malformed 2xx registration and issuance responses retain the exact frozen command for retry (0.488ms)
+✔ scope revocation during precommand refresh sends no POST and replaces Working with a permission message (0.377833ms)
+✔ ambiguous amendment survives same-identity authorization outage, recovery and capture reload with exact bytes (0.464208ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 153.224209

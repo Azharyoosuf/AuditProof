@@ -1,0 +1,6 @@
+test_actual_copied_source_closure_builds_offline (__main__.SignerBuildContext.test_actual_copied_source_closure_builds_offline) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.279s
+
+OK

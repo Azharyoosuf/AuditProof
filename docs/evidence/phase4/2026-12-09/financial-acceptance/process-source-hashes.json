@@ -1,0 +1,14 @@
+{
+  "author": "phase45_recovery",
+  "scope": "finaltest-onlysource; rootfinalsuite must rerun final boundedCtx/tentative-count oracle refinements",
+  "files": [
+    {
+      "path": "internal/integration/financial_recovery_support_test.go",
+      "sha256": "2da06a00876a8dcfd0875bddfe1e0c01785b25e96f7466bfde7536bc163c1f72"
+    },
+    {
+      "path": "internal/integration/financial_recovery_test.go",
+      "sha256": "8ab17ef6232bd603508c11aaf002501e5615ddc73e64e097d23e11bbe5ddedce"
+    }
+  ]
+}

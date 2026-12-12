@@ -1,0 +1,794 @@
+{
+  "browser": "Chrome/158.0.8127.109",
+  "steps": [
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "eval",
+      "label": "Logged out password field",
+      "result": true
+    },
+    {
+      "op": "type",
+      "label": "#token",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "click",
+      "label": "#login-form button[type=submit]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "eval",
+      "label": "Wrong credential feedback",
+      "result": true
+    },
+    {
+      "op": "type",
+      "label": "#token",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "click",
+      "label": "#login-form button[type=submit]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "eval",
+      "label": "Writer complete baseline",
+      "result": true
+    },
+    {
+      "op": "click",
+      "label": "a[data-view=events]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "eval",
+      "label": "First100 loaded",
+      "result": true
+    },
+    {
+      "op": "click",
+      "label": "#load-more",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "eval",
+      "label": "Pagination101",
+      "result": true
+    },
+    {
+      "op": "type",
+      "label": "#event-search",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "eval",
+      "label": "Empty filter feedback",
+      "result": true
+    },
+    {
+      "op": "type",
+      "label": "#event-search",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "click",
+      "label": "#open-append",
+      "result": "clicked"
+    },
+    {
+      "op": "type",
+      "label": "[name=actor]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=action]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=resource]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=id]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=data]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "click",
+      "label": "#append-form button[type=submit]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "eval",
+      "label": "Nonobject refused",
+      "result": true
+    },
+    {
+      "op": "type",
+      "label": "[name=data]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "click",
+      "label": "#append-form button[type=submit]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "eval",
+      "label": "Exact numeric event committed",
+      "result": true
+    },
+    {
+      "op": "click",
+      "label": "#open-append",
+      "result": "clicked"
+    },
+    {
+      "op": "type",
+      "label": "[name=actor]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=action]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=resource]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=id]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=data]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "click",
+      "label": "#append-form button[type=submit]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "eval",
+      "label": "Same retry no duplicate",
+      "result": true
+    },
+    {
+      "op": "click",
+      "label": "#open-append",
+      "result": "clicked"
+    },
+    {
+      "op": "type",
+      "label": "[name=actor]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=action]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=resource]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=id]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=data]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "click",
+      "label": "#append-form button[type=submit]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "eval",
+      "label": "Changed retry conflict",
+      "result": true
+    },
+    {
+      "op": "type",
+      "label": "[name=id]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=actor]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=data]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "click",
+      "label": "#append-form button[type=submit]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "eval",
+      "label": "Second logical event",
+      "result": true
+    },
+    {
+      "op": "click",
+      "label": "#load-more",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "type",
+      "label": "#event-search",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "eval",
+      "label": "Hostile text is actually rendered safely",
+      "result": true
+    },
+    {
+      "op": "click",
+      "label": "#events-body button",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "eval",
+      "label": "Unicode detail preserved",
+      "result": true
+    },
+    {
+      "op": "click",
+      "label": "#close-event",
+      "result": "clicked"
+    },
+    {
+      "op": "viewport",
+      "label": "",
+      "result": "viewport changed"
+    },
+    {
+      "op": "reload",
+      "label": "",
+      "result": "page reloaded"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "eval",
+      "label": "Mobile layout actual metrics",
+      "result": {
+        "inner": 390,
+        "scroll": 390,
+        "wide": [
+          {
+            "tag": "A",
+            "id": "",
+            "w": 159.578125,
+            "right": 461.125
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "w": 160.21875,
+            "right": 627.34375
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "w": 22,
+            "right": 502.125
+          },
+          {
+            "tag": "TABLE",
+            "id": "",
+            "w": 720,
+            "right": 765
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "w": 720,
+            "right": 765
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "w": 720,
+            "right": 765
+          },
+          {
+            "tag": "TH",
+            "id": "",
+            "w": 175.265625,
+            "right": 546.359375
+          },
+          {
+            "tag": "TH",
+            "id": "",
+            "w": 146.828125,
+            "right": 693.1875
+          }
+        ]
+      }
+    },
+    {
+      "op": "eval",
+      "label": "Real signed-in mobile viewport bounded",
+      "result": true
+    },
+    {
+      "op": "shot",
+      "label": "events-mobile.png",
+      "result": "events-mobile.png"
+    },
+    {
+      "op": "viewport",
+      "label": "",
+      "result": "viewport changed"
+    },
+    {
+      "op": "click",
+      "label": "a[data-view=overview]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "offline",
+      "label": "",
+      "result": "network changed"
+    },
+    {
+      "op": "click",
+      "label": "#refresh",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "eval",
+      "label": "Offline never stale green",
+      "result": true
+    },
+    {
+      "op": "shot",
+      "label": "offline-desktop.png",
+      "result": "offline-desktop.png"
+    },
+    {
+      "op": "offline",
+      "label": "",
+      "result": "network changed"
+    },
+    {
+      "op": "publish",
+      "label": "",
+      "result": "publication requested"
+    },
+    {
+      "op": "eval",
+      "label": "Await full103 publication",
+      "result": true
+    },
+    {
+      "op": "click",
+      "label": "#refresh",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "eval",
+      "label": "Retained103 after recovery",
+      "result": true
+    },
+    {
+      "op": "click",
+      "label": "a[data-view=verify]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "click",
+      "label": "#verify-now",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "eval",
+      "label": "Visible verified count103",
+      "result": true
+    },
+    {
+      "op": "click",
+      "label": "#export",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "eval",
+      "label": "Visible export feedback",
+      "result": true
+    },
+    {
+      "op": "eval",
+      "label": "Secrets not browser-readable",
+      "result": true
+    },
+    {
+      "op": "click",
+      "label": "#logout",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "eval",
+      "label": "Logout cleared token",
+      "result": true
+    },
+    {
+      "op": "type",
+      "label": "#token",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "click",
+      "label": "#login-form button[type=submit]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "eval",
+      "label": "Reader cannot append",
+      "result": true
+    },
+    {
+      "op": "click",
+      "label": "a[data-view=security]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Await visible rendering",
+      "result": true
+    },
+    {
+      "op": "shot",
+      "label": "reader-security.png",
+      "result": "reader-security.png"
+    },
+    {
+      "op": "key",
+      "label": "",
+      "result": "key sent"
+    },
+    {
+      "op": "eval",
+      "label": "Keyboard has a focus target",
+      "result": {
+        "tag": "BUTTON",
+        "name": "Sign out"
+      }
+    }
+  ],
+  "exceptions": [],
+  "responses": [
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 409
+    },
+    {
+      "path": "/api/events",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/verify",
+      "status": 200
+    },
+    {
+      "path": "/api/export",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 204
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    }
+  ],
+  "passed": true
+}

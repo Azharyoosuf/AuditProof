@@ -1,0 +1,9 @@
+Historical attempts preserved rather than replaced:
+- parser-unit-race-initial.txt: author test expected-money constants wrong; corrected using independent decimal arithmetic, parser unchanged. Current unit/fuzz pass.
+- storage-db-initial.txt / storage-db-upgrade-fixture-failure.txt: schema4→5 fixture created registry too late for004; corrected test setup, not old migration bytes. Real storage full race passed afterward. Initial sandbox loopback refusal preceded SQL; authorized scoped escalation used.
+- api-unit-race-initial.txt: invalid machine finance:view policy fixture (existing policy intentionally disallows it); changed test to valid restricted finance:run credential.
+- api-postgres-race-initial.txt: sandbox fixture connect refused, no credentials printed. Authorized escalation rerun.
+- api-postgres-race.txt: unsafe nonprivate test policy directory correctly refused; fixed0700fixture like prior access harness, no guard weakening. api-postgres-race-final.txt passed.
+- Root attempted offline compile while test lane still writing: unused net/http import transiently failed, integration without DB skipped; this was not used as acceptance. Frozen unit/final gates supersede it.
+- quoted-printable-before.txt and multipart-budget-before.txt deliberately restore bounded old handler behavior, regressions fail as expected; multipart-after.txt passes and exact fixed source restored before browser/fullgate.
+- No downloads/globaltooling/AWS/production mutation. Commands use existing cache/installedGo/Chrome. Private disposable credentials stay in ignored .local/phase42/fixture.json; public evidence is scanned before completion.

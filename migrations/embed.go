@@ -18,3 +18,15 @@ var financeSQL string
 
 //go:embed 004_publication_worker.sql
 var publicationWorkerSQL string
+
+//go:embed 005_import_staging.sql
+var importStagingSQL string
+
+//go:embed 006_finance_approval.sql
+var financeApprovalSQL string
+
+//go:embed 007_report_schedules.sql
+var reportSchedulesSQL string
+
+//go:embed 008_report_snapshots.sql
+var reportSnapshotsSQL string

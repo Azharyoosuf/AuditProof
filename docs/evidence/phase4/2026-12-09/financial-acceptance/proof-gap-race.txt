@@ -1,0 +1,10 @@
+=== RUN   TestFinancialEvidenceAuthenticSourceRowLossAndReorder
+=== RUN   TestFinancialEvidenceAuthenticSourceRowLossAndReorder/dropped
+=== RUN   TestFinancialEvidenceAuthenticSourceRowLossAndReorder/reordered
+--- PASS: TestFinancialEvidenceAuthenticSourceRowLossAndReorder (0.12s)
+    --- PASS: TestFinancialEvidenceAuthenticSourceRowLossAndReorder/dropped (0.03s)
+    --- PASS: TestFinancialEvidenceAuthenticSourceRowLossAndReorder/reordered (0.03s)
+=== RUN   TestFinancialEvidenceUnrelatedApprovalOmission
+--- PASS: TestFinancialEvidenceUnrelatedApprovalOmission (0.06s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/financeevidence	1.618s

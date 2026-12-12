@@ -1,0 +1,5 @@
+=== RUN   TestFinancialExportBrowser
+    financial_export_browser_test.go:96: actual browser financial JSON/CSV attachment fetches preserve eight accepted events/two sources and eight completed publication tasks
+--- PASS: TestFinancialExportBrowser (3.43s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	5.174s

@@ -1,0 +1,35 @@
+=== RUN   TestFinancialEvidenceRecomputesHistoricalRun
+--- PASS: TestFinancialEvidenceRecomputesHistoricalRun (0.06s)
+=== RUN   TestFinancialEvidenceTamperAndOmission
+=== RUN   TestFinancialEvidenceTamperAndOmission/original
+=== RUN   TestFinancialEvidenceTamperAndOmission/run_result
+=== RUN   TestFinancialEvidenceTamperAndOmission/rule
+=== RUN   TestFinancialEvidenceTamperAndOmission/omit_review
+=== RUN   TestFinancialEvidenceTamperAndOmission/reorder_review
+=== RUN   TestFinancialEvidenceTamperAndOmission/omit_approval
+=== RUN   TestFinancialEvidenceTamperAndOmission/source_order
+=== RUN   TestFinancialEvidenceTamperAndOmission/duplicate_review
+=== RUN   TestFinancialEvidenceTamperAndOmission/decision
+=== RUN   TestFinancialEvidenceTamperAndOmission/approval_author
+=== RUN   TestFinancialEvidenceTamperAndOmission/event
+--- PASS: TestFinancialEvidenceTamperAndOmission (0.15s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/original (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/run_result (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/rule (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/omit_review (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/reorder_review (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/omit_approval (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/source_order (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/duplicate_review (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/decision (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/approval_author (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/event (0.01s)
+=== RUN   TestFinancialEvidenceStrictWire
+--- PASS: TestFinancialEvidenceStrictWire (0.04s)
+=== RUN   TestFinancialCSVSpreadsheetSafety
+--- PASS: TestFinancialCSVSpreadsheetSafety (0.03s)
+=== RUN   TestWriteSyntheticFixture
+    verify_test.go:304: optional explicit fixture generation
+--- SKIP: TestWriteSyntheticFixture (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/financeevidence	1.681s

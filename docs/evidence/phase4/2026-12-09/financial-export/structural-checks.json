@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-09",
+  "finalmaterial_hashes_match_testedsource": true,
+  "all11finalchecks_exit0": true,
+  "new_local_links_resolve": true,
+  "fixture_secret_absent_from_public_docs": true,
+  "oldcrypto_financeformats_sql1_to_6_modules_preserved": "see preserved-bytes.json",
+  "ownedfixture_removed_all9priorcontainers_preserved": true,
+  "scope": "unsignedlocalidentity; docs checks are not additional runtime evidence"
+}

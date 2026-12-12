@@ -1,0 +1,5 @@
+=== RUN   TestReportSnapshotsHTTPAndOfflineCLI
+    report_snapshots_test.go:351: Real PG/HTTP report issuance, frozen original, fresh-input amendment, retained JSON/CSV, source-built verify-report and local-HTTP opt-in worker; in-process signing helper/test custody, not independent deployment or approval
+--- PASS: TestReportSnapshotsHTTPAndOfflineCLI (3.57s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	5.035s

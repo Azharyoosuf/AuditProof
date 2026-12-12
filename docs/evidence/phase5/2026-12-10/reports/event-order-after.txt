@@ -1,0 +1,105 @@
+=== RUN   TestComputeLiteralAndStrictCanonical
+--- PASS: TestComputeLiteralAndStrictCanonical (0.00s)
+=== RUN   TestMissingAvailableAndEmpty
+--- PASS: TestMissingAvailableAndEmpty (0.00s)
+=== RUN   TestMetadataAndSourceBindings
+=== RUN   TestMetadataAndSourceBindings/timezone
+=== RUN   TestMetadataAndSourceBindings/watermark
+=== RUN   TestMetadataAndSourceBindings/period
+=== RUN   TestMetadataAndSourceBindings/digest
+=== RUN   TestMetadataAndSourceBindings/missing
+=== RUN   TestMetadataAndSourceBindings/request
+=== RUN   TestMetadataAndSourceBindings/parent
+--- PASS: TestMetadataAndSourceBindings (0.00s)
+    --- PASS: TestMetadataAndSourceBindings/timezone (0.00s)
+    --- PASS: TestMetadataAndSourceBindings/watermark (0.00s)
+    --- PASS: TestMetadataAndSourceBindings/period (0.00s)
+    --- PASS: TestMetadataAndSourceBindings/digest (0.00s)
+    --- PASS: TestMetadataAndSourceBindings/missing (0.00s)
+    --- PASS: TestMetadataAndSourceBindings/request (0.00s)
+    --- PASS: TestMetadataAndSourceBindings/parent (0.00s)
+=== RUN   TestFinalSupportedPeriodAndCivilTimezone
+--- PASS: TestFinalSupportedPeriodAndCivilTimezone (0.00s)
+=== RUN   TestValidateCommand
+=== RUN   TestValidateCommand/initial
+=== RUN   TestValidateCommand/amend
+=== RUN   TestValidateCommand/request_limit
+=== RUN   TestValidateCommand/reason_limit
+=== RUN   TestValidateCommand/initial_reason
+=== RUN   TestValidateCommand/empty_request
+=== RUN   TestValidateCommand/empty_amend_reason
+=== RUN   TestValidateCommand/trailing
+=== RUN   TestValidateCommand/control
+=== RUN   TestValidateCommand/C1
+=== RUN   TestValidateCommand/invalid_utf8
+=== RUN   TestValidateCommand/whitespace
+=== RUN   TestValidateCommand/leading
+--- PASS: TestValidateCommand (0.00s)
+    --- PASS: TestValidateCommand/initial (0.00s)
+    --- PASS: TestValidateCommand/amend (0.00s)
+    --- PASS: TestValidateCommand/request_limit (0.00s)
+    --- PASS: TestValidateCommand/reason_limit (0.00s)
+    --- PASS: TestValidateCommand/initial_reason (0.00s)
+    --- PASS: TestValidateCommand/empty_request (0.00s)
+    --- PASS: TestValidateCommand/empty_amend_reason (0.00s)
+    --- PASS: TestValidateCommand/trailing (0.00s)
+    --- PASS: TestValidateCommand/control (0.00s)
+    --- PASS: TestValidateCommand/C1 (0.00s)
+    --- PASS: TestValidateCommand/invalid_utf8 (0.00s)
+    --- PASS: TestValidateCommand/whitespace (0.00s)
+    --- PASS: TestValidateCommand/leading (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/reports	1.098s
+=== RUN   TestActualCapturedProofDiagnostic
+    debug_test.go:32: selected_report_historical 01a25f01-139c-781f-a7e4-4e9bb0db6735
+--- PASS: TestActualCapturedProofDiagnostic (0.03s)
+=== RUN   TestHistoricalReportAndCSV
+--- PASS: TestHistoricalReportAndCSV (0.07s)
+=== RUN   TestAuthenticSemanticNegatives
+=== RUN   TestAuthenticSemanticNegatives/summary
+=== RUN   TestAuthenticSemanticNegatives/parent_omission
+=== RUN   TestAuthenticSemanticNegatives/source_omission
+=== RUN   TestAuthenticSemanticNegatives/report_order
+=== RUN   TestAuthenticSemanticNegatives/source_order
+=== RUN   TestAuthenticSemanticNegatives/watermark
+=== RUN   TestAuthenticSemanticNegatives/source_original
+=== RUN   TestAuthenticSemanticNegatives/capture_latest_omission
+=== RUN   TestAuthenticSemanticNegatives/parent_digest
+=== RUN   TestAuthenticSemanticNegatives/version
+=== RUN   TestAuthenticSemanticNegatives/duplicate_request
+=== RUN   TestAuthenticSemanticNegatives/schedule_uuid
+=== RUN   TestAuthenticSemanticNegatives/schedule_principal
+=== RUN   TestAuthenticSemanticNegatives/schedule_end
+--- PASS: TestAuthenticSemanticNegatives (0.62s)
+    --- PASS: TestAuthenticSemanticNegatives/summary (0.05s)
+    --- PASS: TestAuthenticSemanticNegatives/parent_omission (0.03s)
+    --- PASS: TestAuthenticSemanticNegatives/source_omission (0.03s)
+    --- PASS: TestAuthenticSemanticNegatives/report_order (0.03s)
+    --- PASS: TestAuthenticSemanticNegatives/source_order (0.03s)
+    --- PASS: TestAuthenticSemanticNegatives/watermark (0.05s)
+    --- PASS: TestAuthenticSemanticNegatives/source_original (0.03s)
+    --- PASS: TestAuthenticSemanticNegatives/capture_latest_omission (0.05s)
+    --- PASS: TestAuthenticSemanticNegatives/parent_digest (0.05s)
+    --- PASS: TestAuthenticSemanticNegatives/version (0.05s)
+    --- PASS: TestAuthenticSemanticNegatives/duplicate_request (0.05s)
+    --- PASS: TestAuthenticSemanticNegatives/schedule_uuid (0.05s)
+    --- PASS: TestAuthenticSemanticNegatives/schedule_principal (0.05s)
+    --- PASS: TestAuthenticSemanticNegatives/schedule_end (0.05s)
+=== RUN   TestMissingReportVerifiesAvailableOriginal
+--- PASS: TestMissingReportVerifiesAvailableOriginal (0.05s)
+=== RUN   TestWireDuplicateRawEventAndBudgets
+--- PASS: TestWireDuplicateRawEventAndBudgets (0.02s)
+=== RUN   TestNonUTCCivilScheduleAndWire
+=== RUN   TestNonUTCCivilScheduleAndWire/Asia/Kolkata
+=== RUN   TestNonUTCCivilScheduleAndWire/America/New_York
+--- PASS: TestNonUTCCivilScheduleAndWire (0.09s)
+    --- PASS: TestNonUTCCivilScheduleAndWire/Asia/Kolkata (0.04s)
+    --- PASS: TestNonUTCCivilScheduleAndWire/America/New_York (0.04s)
+=== RUN   TestAuthenticDuplicateScheduleRequest
+--- PASS: TestAuthenticDuplicateScheduleRequest (0.06s)
+=== RUN   TestProductionReportEventCanonicalBytes
+--- PASS: TestProductionReportEventCanonicalBytes (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/reportevidence	2.411s
+ok  	github.com/azharyoosuf/auditproof/internal/reports	1.099s
+ok  	github.com/azharyoosuf/auditproof/internal/reportevidence	2.279s

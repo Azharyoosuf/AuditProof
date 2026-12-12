@@ -1,0 +1,20 @@
+=== RUN   TestFinancialAcceptanceLiteralWorkflow
+=== RUN   TestFinancialAcceptanceLiteralWorkflow/route-role-maker
+=== RUN   TestFinancialAcceptanceLiteralWorkflow/route-role-preparer
+=== RUN   TestFinancialAcceptanceLiteralWorkflow/route-role-checker
+=== RUN   TestFinancialAcceptanceLiteralWorkflow/route-role-auditor
+=== RUN   TestFinancialAcceptanceLiteralWorkflow/route-role-machine
+=== RUN   TestFinancialAcceptanceLiteralWorkflow/route-role-legacy
+=== RUN   TestFinancialAcceptanceLiteralWorkflow/route-role-foreign
+=== NAME  TestFinancialAcceptanceLiteralWorkflow
+    financial_acceptance_test.go:136: FIN45: literal31rows/17exceptions/38approvedevents, realHTTP scopedrole+foreignworkspace matrix, cookieCSRF/currentpolicy and two-handlerCAS; one later note yields39events/39completed; in-process synthetic signatures, actual source-built offline CLI
+--- PASS: TestFinancialAcceptanceLiteralWorkflow (19.99s)
+    --- PASS: TestFinancialAcceptanceLiteralWorkflow/route-role-maker (0.85s)
+    --- PASS: TestFinancialAcceptanceLiteralWorkflow/route-role-preparer (0.34s)
+    --- PASS: TestFinancialAcceptanceLiteralWorkflow/route-role-checker (0.68s)
+    --- PASS: TestFinancialAcceptanceLiteralWorkflow/route-role-auditor (0.32s)
+    --- PASS: TestFinancialAcceptanceLiteralWorkflow/route-role-machine (0.11s)
+    --- PASS: TestFinancialAcceptanceLiteralWorkflow/route-role-legacy (0.01s)
+    --- PASS: TestFinancialAcceptanceLiteralWorkflow/route-role-foreign (0.16s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	21.455s

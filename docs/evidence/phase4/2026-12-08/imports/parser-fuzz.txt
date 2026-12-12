@@ -1,0 +1,11 @@
+Command: [USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/bin/go test ./internal/finance -run=^$ -fuzz=FuzzParseCSV -fuzztime=5s -parallel=1
+GOPROXY=off GOSUMDB=off; cached Go 1.26.0
+fuzz: elapsed: 0s, gathering baseline coverage: 0/4 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 4/4 completed, now fuzzing with 1 workers
+fuzz: elapsed: 3s, execs: 54393 (18125/sec), new interesting: 42 (total: 46)
+fuzz: elapsed: 6s, execs: 54393 (0/sec), new interesting: 42 (total: 46)
+fuzz: elapsed: 6s, execs: 54393 (0/sec), new interesting: 42 (total: 46)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/finance	6.404s
+
+Exit: 0

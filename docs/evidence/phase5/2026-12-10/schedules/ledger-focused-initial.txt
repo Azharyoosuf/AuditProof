@@ -1,0 +1,8 @@
+=== RUN   TestReportRequiresCheck
+--- PASS: TestReportRequiresCheck (0.00s)
+=== RUN   TestReportSchedulesPostgres
+    report_schedule_test.go:42: connect approved fixture
+--- FAIL: TestReportSchedulesPostgres (0.00s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/ledger	0.143s
+FAIL

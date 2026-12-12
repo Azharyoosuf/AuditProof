@@ -1,0 +1,17 @@
+test_actual_copied_source_closure_builds_offline (__main__.SignerBuildContext.test_actual_copied_source_closure_builds_offline) ... FAIL
+
+======================================================================
+FAIL: test_actual_copied_source_closure_builds_offline (__main__.SignerBuildContext.test_actual_copied_source_closure_builds_offline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[WORKSPACE]/scripts/test_signer_build_context.py", line 62, in test_actual_copied_source_closure_builds_offline
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : internal/ledger/report_snapshot.go:11:2: no required module provides package github.com/azharyoosuf/auditproof/internal/reports; to add it:
+	go get github.com/azharyoosuf/auditproof/internal/reports
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.040s
+
+FAILED (failures=1)

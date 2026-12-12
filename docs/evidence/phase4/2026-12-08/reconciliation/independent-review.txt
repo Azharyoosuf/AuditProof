@@ -1,0 +1,15 @@
+Independent internal reviewer phase43_review: readonly contract/source/test-oracle/saved-log inspection, separate from root/engine/storage authors. No tests/services/browser/scanner/cloud operations executed by reviewer. No externalaudit/modelindependence certification.
+
+Reviewed deterministic fullsnapshotduplicate/cohort/cutoff/sourcebinding/checkedpaise and canonicalrecompute; shared physicalscope/flaggedexact exception predicate; standaloneapproval-v1 canonicalformat/literalvector, previousformats untouched; strictHTTP types/fields/duplicate/trailing/UTF8/budgets/currentidentity/CSRF/callbacks; typedparent/projection/originalCSV checks; latestproposal/disposition and makerchecker; currentheadCAS versus historical acceptedretry; atomic event/publication/accounting and restricted roles.
+
+Design/source issues closed before rootfinalacceptance:
+- Explicit in-scope exception predicate shared by service and approval, with earlyexactpayments reviewed.
+- New approval action reserved from genericwrite; migration006 refuses occupied namespace beforeDDL, conditionalparentcoverage detects missing/relocated approvals.
+- Postreview readRunDetails/postapproval readApprovals precommit prevent accepted payloadhistory exceeding count/byte readbudget. Shared consumeFinancePayload exact16MiB/onebyteover/10000unitboundary checks. Actualgiantdatabasehistory notconstructed.
+- Approval scope uses target/proposal indexes rather than repeated scans, contextchecked between historicalapprovalrecords. No performanceclaim follows.
+- NewRun/Review Original nil incorrectly reachedSQLNULL unlikepublicwrapper; explicit emptybytea restores oldSQL contract. InitialrealPGfailures/fixpasses retained.
+- Operation/requesthash acceptedEvent.ID guards bind run/review/approval retries against rewritten requestregistryalias. Regression deliberately redirects mapping with samecanonicalsemantics and expectsErrIntegrity; oldguards-disabled realPG variant fails as expected.
+
+Final late-source followup: separateinvoice-maker/payment-maker/run-maker emptyexceptioncase deniesall3 and permitsindependentchecker; UPDATE(manifest) newapprovalcolumnmisgrant constructor refusal; postcallbackrun/reviewrollback; exacttwopool +1event/approval/task/work/accounting/command assertions. No remaining material scoped source/oracle concern.
+
+API integration14event/14completion/floor15 oracle consistent with actualacceptedsequence. Browser8events/8pending/2sources beyondseed is FormData/API viaexistingdashboard, notGUI/UAT. Root owns currentfinalruntime outcomes/hashes; latecases mustrun inrootfinalsuite. No providerindependentcustody/deployment/load/restore/fullFIN/R1–R6/release acceptance.

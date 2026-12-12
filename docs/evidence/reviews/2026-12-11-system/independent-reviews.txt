@@ -1,0 +1,25 @@
+Independent review record — 2026-12-11
+
+All reviewers received task requirements, source/callers/contracts and safety context, not just the author's diff. No model identity/effort/time/token claims inferred. Read-only is a mandate in a shared runtime, not an OS sandbox. Root remains final integrator.
+
+system_security_review:
+- Reviewed existing/current HTTP/session/policy/tenant/CSRF/secret/error/import/reconcile/report/export and CLI/worker paths. No confirmed auth/tenant/CSRF/injection/secret bypass in inspected scope.
+- Found dedicated signer image missing internal/reports source dependency (BUG017); root exact before-build reproduction and COPY fix reviewed. Reviewer independently ran offline copied-source build successfully, no Docker/listener.
+- Requested resolved-source ancestor containment guard; root added guard + temporary symlink negative test. Make tooling-test includes actual dependency closure. Final target is Linux/CGO0; no image/runtime claim.
+- Pure targeted httpapi/cmd tests passed. Global concurrent request abuse/load, deployment TLS/proxy/UID/mount, dependency advisories/external security and custody remain open.
+
+system_integrity_review:
+- Reviewed v2/Merkle/checkpoint, controlled SQL/projection/request binding, signer/publication/trust/vault, finance/report completeness and amendment chains. No confirmed material integrity defect found.
+- Pure root/finance/proof/trust/signer/publication suites and pure vault subset passed. Initial full vault package attempted TLS fixture; sandbox rejected bind before startup; no escalation/service hidden, then constrained pure subset passed.
+- Noted timestamp submicrosecond equivalence: commitment is documented UTC microseconds; root preserved protocol, no false nanosecond authenticity claim.
+- Independently reviewed final recovery source hashes/logs/full-table snapshot/literal reports/retry/external policy. Requested old-backup reason pinning; direct valid-earlier-chain + shorter-than-retained + errors.Is(ErrTrust) added.
+- Found coordinator failure-status propagation defect BUG019; code corrected after finally, actual terminal-node subprocess0/7 gate and new GoPASS run/source hashes reviewed. Cleanup0DB/0roles read. Truncation evidence remains pg_restore failure/incomplete snapshot, not every damaged-DB API test. No reviewer DB/services/edits.
+
+system_coverage:
+- Authored initial32-group coverage and manual worksheet only; no runtime. Root updated outcomes.
+- Reviewed actual person-replay and layout oracles. Warned that initial public security layout could miss signed-in table case, need visible loaded target/long label/actual horizontal scrolling. Root strengthened public driver and strict actual input replay; initial mobile failures preserved.
+- Read final person-verified105steps/0errors/0runtime exceptions + PG103 oracle and bounded390viewport. Read12layout measurements and stronger visible-table/scroll predicates. Limited keyboard/download notification must not be advertised as complete keyboard/OS-file acceptance.
+
+system_recovery_tests:
+- Assigned new integration test/coordinator and actual scoped execution, not production fixes. Preserved failed fixture JSON-tag/private-token-parent attempts and corrected fixture without weakening guards.
+- Final actual SIGKILL/clean restore/old trust/truncated archive/source-built worker test passed. Terminal exit propagation and direct ErrTrust oracle added after independent review. Source hashes/cleanup recorded. No wrong-tenant archive/power-loss/uncommitted-amendment kill claim.

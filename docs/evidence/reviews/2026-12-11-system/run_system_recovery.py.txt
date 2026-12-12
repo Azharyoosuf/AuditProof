@@ -1,0 +1,76 @@
+"""Only run after root grants the exclusive owned-fixture database slot."""
+import hashlib, json, os, pathlib, socket, subprocess, time, urllib.parse
+root=pathlib.Path.cwd(); local=root/'.local/system_review'; fixture=json.loads((local/'fixture.json').read_text())
+out=root/'docs/evidence/reviews/2026-12-11-system';out.mkdir(parents=True,exist_ok=True)
+stamp=str(time.time_ns()); markers=local/('recovery-'+stamp);markers.mkdir(mode=0o700)
+def docker(*args, **kwargs):
+ return subprocess.check_output(['docker',*args],stderr=subprocess.PIPE,**kwargs)
+def inspect():return json.loads(docker('inspect',fixture['container']))[0]
+info=inspect();assert info['Name']=='/'+fixture['name'] and info['Config']['Labels'].get('auditproof.fixture')=='system_review'
+assert fixture['container'] not in fixture['preexisting_containers'] and fixture['volume'] not in fixture['preexisting_volumes']
+assert any(m['Type']=='volume' and m['Name']==fixture['volume'] for m in info['Mounts'])
+vol=json.loads(docker('volume','inspect',fixture['volume']))[0];assert vol['Labels'].get('auditproof.fixture')=='system_review'
+env=dict(os.environ);env.update(json.loads((root/'.local/phase34/tool-environment.json').read_text()));env.update(GOPROXY='off',GOSUMDB='off',AUDITPROOF_TEST_DATABASE_URL=fixture['database_url'],AUDITPROOF_SYSTEM_RECOVERY_DIR=str(markers))
+go='[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/bin/go'
+command=[go,'test','-p','1','-race','-count=1','-timeout','230s','-run','^TestSystemReportRecovery$','-v','./internal/integration']
+log=(out/('recovery-'+stamp+'.txt')).open('w');p=subprocess.Popen(command,env=env,stdout=log,stderr=subprocess.STDOUT)
+record={'command':'go test -p 1 -race -count=1 -timeout 230s -run ^TestSystemReportRecovery$ -v ./internal/integration','source_head':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'archives_private_and_removed':False,'aws_operations':False,'test_source_sha256':hashlib.sha256((root/'internal/integration/system_recovery_test.go').read_bytes()).hexdigest(),'coordinator_sha256':hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()}
+archives=[];restore_dbs=[]
+def wait(name):
+ deadline=time.monotonic()+110
+ while not (markers/name).exists():
+  if p.poll() is not None:raise RuntimeError('test ended before '+name)
+  if time.monotonic()>deadline:raise RuntimeError('timeout '+name)
+  time.sleep(.1)
+def dump(marker,label):
+ spec=json.loads((markers/marker).read_text());assert spec['source_db'].startswith('ap_recovery_') and spec['restore_db']==spec['source_db']+('_old' if label=='early' else '_restore')
+ path=markers/(label+'.dump');archives.append(path)
+ with path.open('wb') as target:subprocess.run(['docker','exec',fixture['container'],'pg_dump','-U','postgres','-Fc','--dbname',spec['source_db']],stdout=target,stderr=subprocess.PIPE,check=True,timeout=30)
+ path.chmod(0o600);record[label+'_archive_bytes']=path.stat().st_size;record[label+'_archive_sha256']=hashlib.sha256(path.read_bytes()).hexdigest();restore_dbs.append(spec['restore_db']);return spec,path
+def restore(spec,path):
+ docker('exec',fixture['container'],'createdb','-U','postgres',spec['restore_db'])
+ with path.open('rb') as src:subprocess.run(['docker','exec','-i',fixture['container'],'pg_restore','-U','postgres','--exit-on-error','--dbname',spec['restore_db']],stdin=src,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,check=True,timeout=30)
+try:
+ wait('early.json');early,early_path=dump('early.json','early');(markers/'early-dumped').write_text('ready')
+ wait('ready.json');current,current_path=dump('ready.json','current');record['known_whole_table_snapshot_sha256']=current['snapshot_sha256']
+ docker('kill','--signal','KILL',fixture['container']);(markers/'down').write_text('killed');wait('down-checked');docker('start',fixture['container'])
+ deadline=time.monotonic()+40
+ while subprocess.run(['docker','exec',fixture['container'],'pg_isready','-h','127.0.0.1','-U','postgres'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode:
+  if time.monotonic()>deadline:raise RuntimeError('restart readiness timeout')
+  time.sleep(.2)
+ after=inspect();assert any(m['Type']=='volume' and m['Name']==fixture['volume'] for m in after['Mounts']);assert json.loads(docker('volume','inspect',fixture['volume']))[0]['CreatedAt']==vol['CreatedAt']
+ port=docker('port',fixture['container'],'5432/tcp').decode().strip().split(':')[-1]
+ parsed=urllib.parse.urlsplit(fixture['database_url']);fixture['database_url']=urllib.parse.urlunsplit((parsed.scheme,parsed.netloc.rsplit(':',1)[0]+':'+port,parsed.path,parsed.query,parsed.fragment));(local/'fixture.json').write_text(json.dumps(fixture))
+ deadline=time.monotonic()+30
+ while True:
+  try:
+   with socket.create_connection(('127.0.0.1',int(port)),timeout=1):pass
+   break
+  except OSError:
+   if time.monotonic()>deadline:raise RuntimeError('localhost forwarding timeout')
+   time.sleep(.1)
+ (markers/'restarted.json').write_text(json.dumps({'port':port}));(markers/'restarted').write_text('ready')
+ restore_start=time.monotonic();restore(early,early_path);restore(current,current_path);record['two_clean_restores_elapsed_seconds']=round(time.monotonic()-restore_start,3)
+ # Restore a truncated archive into a third clean isolated DB. The Go oracle
+ # separately rejects its partial all-table snapshot against the known backup.
+ corrupt_db=current['corrupt_db'];assert corrupt_db==current['source_db']+'_corrupt'
+ restore_dbs.append(corrupt_db);docker('exec',fixture['container'],'createdb','-U','postgres',corrupt_db)
+ archive_bytes=current_path.read_bytes();partial=archive_bytes[:len(archive_bytes)//2]
+ bad=subprocess.run(['docker','exec','-i',fixture['container'],'pg_restore','-U','postgres','--exit-on-error','--dbname',corrupt_db],input=partial,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,timeout=15)
+ assert bad.returncode!=0;record['truncated_archive_rejected']=True
+ (markers/'restored').write_text('ready');record['exit_code']=p.wait(timeout=180)
+ record.update(same_owned_volume_verified=True,endpoint_refreshed=True,restore_database_count=2,failure='owned Docker SIGKILL then start; same volume')
+except Exception as e:
+ record['coordinator_error']=type(e).__name__+': '+str(e);record['exit_code']=p.poll() if p.poll() is not None else -1
+ raise
+finally:
+ if p.poll() is None:p.kill();p.wait()
+ log.close()
+ if not inspect()['State']['Running']:docker('start',fixture['container'])
+ for db in restore_dbs:
+  subprocess.run(['docker','exec',fixture['container'],'dropdb','-U','postgres','--if-exists','--force',db],stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
+ for archive in archives:archive.unlink(missing_ok=True)
+ record['archives_private_and_removed']=all(not a.exists() for a in archives)
+ (out/('recovery-'+stamp+'.json')).write_text(json.dumps(record,indent=2)+'\n')
+print(json.dumps(record))
+raise SystemExit(record['exit_code'])

@@ -1,0 +1,7 @@
+test_actual_copied_source_closure_builds_offline (__main__.SignerBuildContext.test_actual_copied_source_closure_builds_offline) ... ok
+test_ancestor_symlink_cannot_copy_outside_repository (__main__.SignerBuildContext.test_ancestor_symlink_cannot_copy_outside_repository) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.652s
+
+OK

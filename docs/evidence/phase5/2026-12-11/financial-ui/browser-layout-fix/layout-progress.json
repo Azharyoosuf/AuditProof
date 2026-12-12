@@ -1,0 +1,212 @@
+[
+  {
+    "view": "imports",
+    "width": 390,
+    "scroll": 390,
+    "tables": [
+      {
+        "client": 308,
+        "scroll": 680,
+        "accessible": true
+      },
+      {
+        "client": 308,
+        "scroll": 680,
+        "accessible": true
+      }
+    ],
+    "overflow": [
+      {
+        "tag": "A",
+        "id": "",
+        "class": "",
+        "right": 526.09375,
+        "width": 153.546875
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "",
+        "right": 407.546875,
+        "width": 22
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "class": "",
+        "right": 691.671875,
+        "width": 159.578125
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "",
+        "right": 567.09375,
+        "width": 22
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "class": "",
+        "right": 857.890625,
+        "width": 160.21875
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "",
+        "right": 732.671875,
+        "width": 22
+      }
+    ]
+  },
+  {
+    "view": "reconciliation",
+    "width": 390,
+    "scroll": 390,
+    "tables": [
+      {
+        "client": 308,
+        "scroll": 680,
+        "accessible": true
+      },
+      {
+        "client": 308,
+        "scroll": 680,
+        "accessible": true
+      },
+      {
+        "client": 308,
+        "scroll": 680,
+        "accessible": true
+      },
+      {
+        "client": 308,
+        "scroll": 680,
+        "accessible": true
+      }
+    ],
+    "overflow": [
+      {
+        "tag": "A",
+        "id": "",
+        "class": "",
+        "right": 532.671875,
+        "width": 159.578125
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "",
+        "right": 408.09375,
+        "width": 22
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "class": "",
+        "right": 698.890625,
+        "width": 160.21875
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "class": "",
+        "right": 573.671875,
+        "width": 22
+      }
+    ]
+  },
+  {
+    "view": "imports",
+    "width": 768,
+    "scroll": 768,
+    "tables": [
+      {
+        "client": 678,
+        "scroll": 680,
+        "accessible": true
+      },
+      {
+        "client": 678,
+        "scroll": 680,
+        "accessible": true
+      }
+    ],
+    "overflow": []
+  },
+  {
+    "view": "reconciliation",
+    "width": 768,
+    "scroll": 768,
+    "tables": [
+      {
+        "client": 678,
+        "scroll": 680,
+        "accessible": true
+      },
+      {
+        "client": 678,
+        "scroll": 680,
+        "accessible": true
+      },
+      {
+        "client": 678,
+        "scroll": 680,
+        "accessible": true
+      },
+      {
+        "client": 678,
+        "scroll": 680,
+        "accessible": true
+      }
+    ],
+    "overflow": []
+  },
+  {
+    "view": "imports",
+    "width": 1440,
+    "scroll": 1440,
+    "tables": [
+      {
+        "client": 1052,
+        "scroll": 1052,
+        "accessible": true
+      },
+      {
+        "client": 1052,
+        "scroll": 1052,
+        "accessible": true
+      }
+    ],
+    "overflow": []
+  },
+  {
+    "view": "reconciliation",
+    "width": 1440,
+    "scroll": 1440,
+    "tables": [
+      {
+        "client": 1052,
+        "scroll": 1052,
+        "accessible": true
+      },
+      {
+        "client": 1052,
+        "scroll": 1052,
+        "accessible": true
+      },
+      {
+        "client": 1052,
+        "scroll": 1052,
+        "accessible": true
+      },
+      {
+        "client": 1052,
+        "scroll": 1052,
+        "accessible": true
+      }
+    ],
+    "overflow": []
+  }
+]

@@ -1,0 +1,88 @@
+test -n "$AUDITPROOF_TEST_DATABASE_URL"
+go test -p 1 -race -count=1 -v -run '^Test(ComponentInteractionPipeline|FinancialInteractionStoragePublication|ImportHTTPPostgresAcceptancePublication|ReconciliationHTTPPostgresReviewApproval|FinancialExportHTTPPostgresOfflineCLI|FinancialAcceptanceLiteralWorkflow|AccessPolicyRealPostgres|PublicationPostgresPipeline)$' ./internal/integration
+=== RUN   TestAccessPolicyRealPostgres
+=== RUN   TestAccessPolicyRealPostgres/matrix/preparer
+=== RUN   TestAccessPolicyRealPostgres/matrix/reviewer
+=== RUN   TestAccessPolicyRealPostgres/matrix/auditor
+=== RUN   TestAccessPolicyRealPostgres/matrix/combined
+=== RUN   TestAccessPolicyRealPostgres/matrix/machine-append
+=== RUN   TestAccessPolicyRealPostgres/matrix/machine-import-run
+=== RUN   TestAccessPolicyRealPostgres/matrix/legacy
+--- PASS: TestAccessPolicyRealPostgres (0.78s)
+    --- PASS: TestAccessPolicyRealPostgres/matrix/preparer (0.04s)
+    --- PASS: TestAccessPolicyRealPostgres/matrix/reviewer (0.05s)
+    --- PASS: TestAccessPolicyRealPostgres/matrix/auditor (0.05s)
+    --- PASS: TestAccessPolicyRealPostgres/matrix/combined (0.05s)
+    --- PASS: TestAccessPolicyRealPostgres/matrix/machine-append (0.00s)
+    --- PASS: TestAccessPolicyRealPostgres/matrix/machine-import-run (0.00s)
+    --- PASS: TestAccessPolicyRealPostgres/matrix/legacy (0.05s)
+=== RUN   TestFinancialInteractionStoragePublication
+    finance_interaction_test.go:320: MX3 internal service/storage: named policy -> canonical sources/run/review -> exact projections/events/tasks -> frozen synthetic signer result -> local retained publication/export/offline verification; computation, source truth, maker/checker, public finance routes and independent custody unclaimed
+--- PASS: TestFinancialInteractionStoragePublication (1.16s)
+=== RUN   TestFinancialAcceptanceLiteralWorkflow
+=== RUN   TestFinancialAcceptanceLiteralWorkflow/route-role-maker
+=== RUN   TestFinancialAcceptanceLiteralWorkflow/route-role-preparer
+=== RUN   TestFinancialAcceptanceLiteralWorkflow/route-role-checker
+=== RUN   TestFinancialAcceptanceLiteralWorkflow/route-role-auditor
+=== RUN   TestFinancialAcceptanceLiteralWorkflow/route-role-machine
+=== RUN   TestFinancialAcceptanceLiteralWorkflow/route-role-legacy
+=== RUN   TestFinancialAcceptanceLiteralWorkflow/route-role-foreign
+=== NAME  TestFinancialAcceptanceLiteralWorkflow
+    financial_acceptance_test.go:136: FIN45: literal31rows/17exceptions/38approvedevents, realHTTP scopedrole+foreignworkspace matrix, cookieCSRF/currentpolicy and two-handlerCAS; one later note yields39events/39completed; in-process synthetic signatures, actual source-built offline CLI
+--- PASS: TestFinancialAcceptanceLiteralWorkflow (18.43s)
+    --- PASS: TestFinancialAcceptanceLiteralWorkflow/route-role-maker (0.89s)
+    --- PASS: TestFinancialAcceptanceLiteralWorkflow/route-role-preparer (0.35s)
+    --- PASS: TestFinancialAcceptanceLiteralWorkflow/route-role-checker (0.72s)
+    --- PASS: TestFinancialAcceptanceLiteralWorkflow/route-role-auditor (0.32s)
+    --- PASS: TestFinancialAcceptanceLiteralWorkflow/route-role-machine (0.12s)
+    --- PASS: TestFinancialAcceptanceLiteralWorkflow/route-role-legacy (0.01s)
+    --- PASS: TestFinancialAcceptanceLiteralWorkflow/route-role-foreign (0.17s)
+=== RUN   TestFinancialExportHTTPPostgresOfflineCLI
+    financial_export_test.go:83: source-built auditproof-signer SHA256=ef0a402adc7f5335464664894c3bfd58e8f2f2bc3828b37e785cfd3a4dc568b4
+    financial_export_test.go:275: source-built auditproof SHA256=81673c4c09e19249c8e3a67ec1a0e502127b8d8ef1364a420d35b2875c700aa9
+    financial_export_test.go:358: Real HTTP imports/run/reviews/approval -> actual signer/local publication -> JSON/CSV -> source-built offline CLI; local test custody, no latest/live/independent-custody/source-truth claim
+--- PASS: TestFinancialExportHTTPPostgresOfflineCLI (4.35s)
+=== RUN   TestImportHTTPPostgresAcceptancePublication
+    imports_test.go:209: Real HTTP handler multipart -> restricted PostgreSQL stage/preview/finalize -> canonical source -> actual synthetic signer/local publisher -> retained export/offline verifier; independent custody and browser import UI unclaimed
+--- PASS: TestImportHTTPPostgresAcceptancePublication (0.89s)
+=== RUN   TestComponentInteractionPipeline
+    pipeline_interaction_test.go:60: actual auditproof-signer executable SHA256=ef0a402adc7f5335464664894c3bfd58e8f2f2bc3828b37e785cfd3a4dc568b4 (explicit override=false)
+    pipeline_interaction_test.go:61: actual auditproof executable SHA256=81673c4c09e19249c8e3a67ec1a0e502127b8d8ef1364a420d35b2875c700aa9 (explicit override=false)
+    pipeline_interaction_test.go:352: MX1/MX2: named FilePolicy → HTTP exact JSON/retry → restricted PostgreSQL → actual signer → worker/test-only durable custody → reviewer export → actual offline verifier; 1 event, 2 completions, 8 immutable test objects
+--- PASS: TestComponentInteractionPipeline (2.05s)
+=== RUN   TestPublicationPostgresPipeline
+    publication_test.go:494: real PostgreSQL/app+publisher+reader, frozen signer journal, protected CAS recovery and HTTP append/status/export pipeline passed; custody transport synthetic only
+--- PASS: TestPublicationPostgresPipeline (1.14s)
+=== RUN   TestReconciliationHTTPPostgresReviewApproval
+    reconciliation_test.go:261: Real scoped HTTP import->run->immutable proposal/disposition/independent approval->note invalidation/retry/replacement->actual signer/local publisher->retained export/offline verification; unresolved differences visible, synthetic custody only
+--- PASS: TestReconciliationHTTPPostgresReviewApproval (4.19s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	34.443s
+go test -p 1 -race -count=1 ./internal/vault
+ok  	github.com/azharyoosuf/auditproof/internal/vault	1.735s
+/Library/Developer/CommandLineTools/usr/bin/make frontend-test
+node --test web/helpers_test.mjs web/app_test.mjs
+✔ actual append handler preserves raw JSON data and safely encodes metadata (37.102833ms)
+✔ actual refresh loads newest five independently of ledger pagination and after append (10.976458ms)
+✔ recent fetch failure and status failure clear old recent data (10.857417ms)
+✔ logout prevents an in-flight recent response from restoring tenant data (6.353792ms)
+✔ an older refresh cannot replace a newer recent page (5.644041ms)
+✔ empty and short histories use one bounded recent request (0.592666ms)
+✔ older status success cannot re-green a newer verification failure (2.628583ms)
+✔ older status error cannot replace a newer verification result (2.621667ms)
+✔ named session scopes control actions and refresh updates grants or clears revoked identity (6.815084ms)
+✔ missing or stale checkpoints never display a verified state (0.4485ms)
+✔ verification failure overrides an otherwise verified checkpoint label (0.039292ms)
+✔ event data accepts only JSON objects (0.263834ms)
+✔ event filters inspect selected fields without treating payload as markup (0.071417ms)
+✔ API errors support problem details and ordinary errors (0.040792ms)
+✔ commitment placeholders never imply a hash exists (0.057291ms)
+✔ retained status reports storage verification without claiming independent custody (0.023958ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 136.691583

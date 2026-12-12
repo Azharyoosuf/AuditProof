@@ -1,0 +1,71 @@
+=== RUN   TestFinancialEvidenceRecomputesHistoricalRun
+--- PASS: TestFinancialEvidenceRecomputesHistoricalRun (0.06s)
+=== RUN   TestFinancialEvidenceTamperAndOmission
+=== RUN   TestFinancialEvidenceTamperAndOmission/approval_author
+=== RUN   TestFinancialEvidenceTamperAndOmission/event
+=== RUN   TestFinancialEvidenceTamperAndOmission/original
+=== RUN   TestFinancialEvidenceTamperAndOmission/rule
+=== RUN   TestFinancialEvidenceTamperAndOmission/reorder_review
+=== RUN   TestFinancialEvidenceTamperAndOmission/decision
+=== RUN   TestFinancialEvidenceTamperAndOmission/omit_approval
+=== RUN   TestFinancialEvidenceTamperAndOmission/source_order
+=== RUN   TestFinancialEvidenceTamperAndOmission/run_result
+=== RUN   TestFinancialEvidenceTamperAndOmission/omit_review
+=== RUN   TestFinancialEvidenceTamperAndOmission/duplicate_review
+--- PASS: TestFinancialEvidenceTamperAndOmission (0.16s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/approval_author (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/event (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/original (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/rule (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/reorder_review (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/decision (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/omit_approval (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/source_order (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/run_result (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/omit_review (0.01s)
+    --- PASS: TestFinancialEvidenceTamperAndOmission/duplicate_review (0.01s)
+=== RUN   TestFinancialEvidenceStrictWire
+--- PASS: TestFinancialEvidenceStrictWire (0.04s)
+=== RUN   TestFinancialCSVSpreadsheetSafety
+--- PASS: TestFinancialCSVSpreadsheetSafety (0.03s)
+=== RUN   TestWriteSyntheticFixture
+    verify_test.go:305: optional explicit fixture generation
+--- SKIP: TestWriteSyntheticFixture (0.00s)
+=== RUN   TestFinancialEvidenceRejectsAuthenticFalseAssertions
+=== RUN   TestFinancialEvidenceRejectsAuthenticFalseAssertions/asserted_result_not_recomputed
+=== RUN   TestFinancialEvidenceRejectsAuthenticFalseAssertions/normalized_source_not_original
+=== RUN   TestFinancialEvidenceRejectsAuthenticFalseAssertions/disconnected_review_head
+=== RUN   TestFinancialEvidenceRejectsAuthenticFalseAssertions/incomplete_approval
+=== RUN   TestFinancialEvidenceRejectsAuthenticFalseAssertions/maker_self_approval
+--- PASS: TestFinancialEvidenceRejectsAuthenticFalseAssertions (0.20s)
+    --- PASS: TestFinancialEvidenceRejectsAuthenticFalseAssertions/asserted_result_not_recomputed (0.04s)
+    --- PASS: TestFinancialEvidenceRejectsAuthenticFalseAssertions/normalized_source_not_original (0.04s)
+    --- PASS: TestFinancialEvidenceRejectsAuthenticFalseAssertions/disconnected_review_head (0.04s)
+    --- PASS: TestFinancialEvidenceRejectsAuthenticFalseAssertions/incomplete_approval (0.04s)
+    --- PASS: TestFinancialEvidenceRejectsAuthenticFalseAssertions/maker_self_approval (0.04s)
+=== RUN   TestFinancialEvidenceDraftAndHistoricalInvalidation
+--- PASS: TestFinancialEvidenceDraftAndHistoricalInvalidation (0.08s)
+=== RUN   TestFinancialEvidenceRequiresUnrelatedMetadataForCompleteness
+--- PASS: TestFinancialEvidenceRequiresUnrelatedMetadataForCompleteness (0.06s)
+=== RUN   TestFinancialEvidenceRawPayloadBudget
+--- PASS: TestFinancialEvidenceRawPayloadBudget (0.33s)
+=== RUN   TestFinancialCSVIncludesCohortMetadata
+--- PASS: TestFinancialCSVIncludesCohortMetadata (0.03s)
+=== RUN   TestFinancialEvidenceRejectsRawEventDuplicateKeys
+=== RUN   TestFinancialEvidenceRejectsRawEventDuplicateKeys/duplicate
+=== RUN   TestFinancialEvidenceRejectsRawEventDuplicateKeys/escaped_duplicate
+=== RUN   TestFinancialEvidenceRejectsRawEventDuplicateKeys/nested_duplicate
+--- PASS: TestFinancialEvidenceRejectsRawEventDuplicateKeys (0.04s)
+    --- PASS: TestFinancialEvidenceRejectsRawEventDuplicateKeys/duplicate (0.01s)
+    --- PASS: TestFinancialEvidenceRejectsRawEventDuplicateKeys/escaped_duplicate (0.01s)
+    --- PASS: TestFinancialEvidenceRejectsRawEventDuplicateKeys/nested_duplicate (0.01s)
+=== RUN   FuzzFinancialWire
+=== RUN   FuzzFinancialWire/seed#0
+=== RUN   FuzzFinancialWire/seed#1
+=== RUN   FuzzFinancialWire/seed#2
+--- PASS: FuzzFinancialWire (0.01s)
+    --- PASS: FuzzFinancialWire/seed#0 (0.01s)
+    --- PASS: FuzzFinancialWire/seed#1 (0.00s)
+    --- PASS: FuzzFinancialWire/seed#2 (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/financeevidence	2.436s

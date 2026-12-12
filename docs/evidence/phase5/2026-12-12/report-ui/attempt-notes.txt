@@ -1,0 +1,13 @@
+Preserved actual attempts — Phase5.4
+
+Baseline frontend/build and realPG schedule/report/run-export API checks passed before final UI integration. Early frontend-attempt1 ran while reports_test.mjs had not yet been authored; its33checks are partial, not final report-controller coverage. Final frontend has44checks including11report tests.
+
+browser-attempt1 and2 ended before browser startup: new test reused fin45HTTP.accepted, whose hidden Sign/RunOnce side effect assumes no earlier pending event. The fixture already had schedule/capture work, so its checkpoint-count assertion failed. Root first suspected an intermediate source but actual repeat traced the helper. Test author replaced only new-test calls with a nonpublishing validated response decoder; publication remains behind explicit later marker and ten contiguous steps. No product/signature/queue rule changed.
+
+browser-attempt3 reached real UI but capture history returned zero after editing a prefilled maxlength36 schedule field. The selected input value was not recorded, so the original cause remains a driver hypothesis rather than a confirmed backend defect. Added native CDP selectAll plus focus/full-selection/exact-value assertions and API request/failure diagnostics; subsequent run confirmed expected typed IDs and two captures. No direct API shortcut substituted for UI controls. Select dropdowns still use documented selectOption-equivalent input/change; dates are ISO text fields.
+
+browser-attempt4: actualChrome controls/PG durable counts/direct evidence verification and all four Blob-to-API byte comparisons passed, but source-built offline CLI returned invalid report evidence input. Default temporary marker path retained macOS /var symlink; strict ReadPublicFile rejected it. Canonicalized only fixture marker path (Path(tmp).resolve), no weakening verifier or backend. Files/failed Go result retained.
+
+browser-final: browser0/Go0; downloaded report version2 verified by actual source-built CLI using separate public trust/policySHA/min-cycle; raw report/runJSON+CSV equality, exactdurable effects and threeviewport checks pass. Root inspected390/768/1440screenshots. More general OS save dialogs/nativekeyboard/crossbrowser/accessibility remain separate acceptance.
+
+BUG027 malformed2xx retry and BUG028 permission-change Working display were source/reviewer confirmed during implementation and protected by new deterministic actual-controller regressions. No original historical before-source artifact saved; do not relabel a later root copy as before-proof. Final-source independent reviews pass, with remaining environment/coverage limits explicit.

@@ -1,0 +1,6 @@
+=== RUN   TestReportSnapshotsPostgres
+    report_snapshot_test.go:134: manual worker request alias accepted <nil>
+--- FAIL: TestReportSnapshotsPostgres (0.29s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/ledger	0.695s
+FAIL

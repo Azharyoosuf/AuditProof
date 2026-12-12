@@ -1,0 +1,5 @@
+=== RUN   TestSystemReportRecovery
+    system_recovery_test.go:318: SYSTEM-RECOVERY: SIGKILL/same-volume exact snapshot; clean pg_dump/restore exact all-table snapshot and original replay; external retained trust unchanged; frozen pending publication and bounded capture/issue resumed; restored reports verify; older archive/export rejected below retained floor. Synthetic local custody; no power-loss or independent-custody claim.
+--- PASS: TestSystemReportRecovery (6.08s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	7.591s

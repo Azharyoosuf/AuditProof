@@ -1,0 +1,6 @@
+=== RUN   TestSystemReportRecovery
+    system_recovery_test.go:88: status 400 want 201 body {"status":400,"title":"invalid import request","type":"urn:auditproof:error:invalid_import_request"}
+--- FAIL: TestSystemReportRecovery (0.71s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	1.203s
+FAIL

@@ -1,0 +1,97 @@
+[
+  {
+    "name": "TestMerkleExtremeTreeSizesChild",
+    "disposition": "standalone child helper skipped; spawning parent executes in passing full suite",
+    "nearby_output": "=== RUN   TestMerkleExtremeTreeSizesChild\n    merkle_limits_test.go:32: bounded parent subprocess helper"
+  },
+  {
+    "name": "TestSignerCommandWorker",
+    "disposition": "standalone child helper skipped; spawning parent executes in passing full suite",
+    "nearby_output": "=== RUN   TestSignerCommandWorker\n    main_test.go:33: subprocess helper only"
+  },
+  {
+    "name": "TestWriteSyntheticFixture",
+    "disposition": "optional/coordinated fixture not separately executed in5.4; not claimed as current pass",
+    "nearby_output": "=== RUN   TestWriteSyntheticFixture\n    verify_test.go:305: optional explicit fixture generation"
+  },
+  {
+    "name": "TestAccessBrowser",
+    "disposition": "optional/coordinated fixture not separately executed in5.4; not claimed as current pass",
+    "nearby_output": "=== RUN   TestAccessBrowser\n    access_browser_test.go:19: requires separately coordinated named-identity browser harness"
+  },
+  {
+    "name": "TestDashboardBrowser",
+    "disposition": "optional/coordinated fixture not separately executed in5.4; not claimed as current pass",
+    "nearby_output": "=== RUN   TestDashboardBrowser\n    dashboard_browser_test.go:23: requires separately coordinated local browser harness"
+  },
+  {
+    "name": "TestFinancialExportBrowser",
+    "disposition": "optional/coordinated fixture not separately executed in5.4; not claimed as current pass",
+    "nearby_output": "=== RUN   TestFinancialExportBrowser\n    financial_export_browser_test.go:20: requires separately coordinated import API browser harness"
+  },
+  {
+    "name": "TestFinancialCommandChild",
+    "disposition": "standalone child helper skipped; spawning parent executes in passing full suite",
+    "nearby_output": "=== RUN   TestFinancialCommandChild\n    financial_recovery_support_test.go:179: parent-controlled financial command subprocess helper"
+  },
+  {
+    "name": "TestFinancialDatabaseRestart",
+    "disposition": "optional/coordinated fixture not separately executed in5.4; not claimed as current pass",
+    "nearby_output": "=== RUN   TestFinancialDatabaseRestart\n    financial_restart_test.go:64: requires separately coordinated approved financial PostgreSQL crash/restart"
+  },
+  {
+    "name": "TestFinancialUIBrowser",
+    "disposition": "full-suite opt-in skipped; separately passed in final/financial-ui-browser",
+    "nearby_output": "=== RUN   TestFinancialUIBrowser\n    financial_ui_browser_test.go:22: requires approved coordinated real PostgreSQL/Chrome financial UI fixture"
+  },
+  {
+    "name": "TestImportBrowser",
+    "disposition": "optional/coordinated fixture not separately executed in5.4; not claimed as current pass",
+    "nearby_output": "=== RUN   TestImportBrowser\n    imports_browser_test.go:19: requires separately coordinated import API browser harness"
+  },
+  {
+    "name": "TestReconciliationBrowser",
+    "disposition": "optional/coordinated fixture not separately executed in5.4; not claimed as current pass",
+    "nearby_output": "=== RUN   TestReconciliationBrowser\n    reconciliation_browser_test.go:19: requires separately coordinated import API browser harness"
+  },
+  {
+    "name": "TestRecoveryProcessChild",
+    "disposition": "standalone child helper skipped; spawning parent executes in passing full suite",
+    "nearby_output": "=== RUN   TestRecoveryProcessChild\n    recovery_process_test.go:74: parent subprocess helper"
+  },
+  {
+    "name": "TestPublicationDatabaseRestart",
+    "disposition": "optional/coordinated fixture not separately executed in5.4; not claimed as current pass",
+    "nearby_output": "=== RUN   TestPublicationDatabaseRestart\n    recovery_restart_test.go:23: requires separately coordinated approved PostgreSQL crash/restart"
+  },
+  {
+    "name": "TestReportUIBrowser",
+    "disposition": "full-suite opt-in skipped; separately passed in browser-final",
+    "nearby_output": "=== RUN   TestReportUIBrowser\n    report_ui_browser_test.go:31: requires approved coordinated real PostgreSQL/Chrome report UI fixture"
+  },
+  {
+    "name": "TestSystemUserBrowser",
+    "disposition": "optional/coordinated fixture not separately executed in5.4; not claimed as current pass",
+    "nearby_output": "=== RUN   TestSystemUserBrowser\n    system_browser_test.go:25: requires approved coordinated interactive browser fixture"
+  },
+  {
+    "name": "TestSystemLayoutBrowser",
+    "disposition": "full-suite opt-in skipped; separately passed in final/existing-layout-browser",
+    "nearby_output": "=== RUN   TestSystemLayoutBrowser\n    system_browser_test.go:99: requires approved coordinated layout browser fixture"
+  },
+  {
+    "name": "TestSystemReportRecovery",
+    "disposition": "optional/coordinated fixture not separately executed in5.4; not claimed as current pass",
+    "nearby_output": "=== RUN   TestSystemReportRecovery\n    system_recovery_test.go:33: requires separately authorized owned PostgreSQL restart/restore coordinator"
+  },
+  {
+    "name": "TestAppendProcessWorker",
+    "disposition": "standalone child helper skipped; spawning parent executes in passing full suite",
+    "nearby_output": "=== RUN   TestAppendProcessWorker\n    process_test.go:113: worker is run only as an explicitly spawned restricted child"
+  },
+  {
+    "name": "TestPublicationQueueChild",
+    "disposition": "standalone child helper skipped; spawning parent executes in passing full suite",
+    "nearby_output": "=== RUN   TestPublicationQueueChild\n    publication_queue_test.go:47: publication process helper"
+  }
+]

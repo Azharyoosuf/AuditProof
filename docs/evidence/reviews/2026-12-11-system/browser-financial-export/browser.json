@@ -1,0 +1,326 @@
+{
+  "version": "Chrome/158.0.8127.109",
+  "result": {
+    "financialJSONAttachment": true,
+    "derivedCSVAttachment": true,
+    "anchoredPrefixComplete": true,
+    "downloadHeaders": true,
+    "duplicateFormatDenied": true,
+    "passed": true,
+    "importToRun": true,
+    "exactUnpaidPaise": true,
+    "csrfDenied": true,
+    "makerApprovalDenied": true,
+    "incompleteApprovalDenied": true,
+    "checkerDispositionAndApproval": true,
+    "unresolvedVisible": true,
+    "laterReviewInvalidatesApproval": true,
+    "oldApprovalRetry": true,
+    "noBrowserStorage": true
+  },
+  "logout": true,
+  "consoleRuntimeExceptions": [],
+  "apiResponses": [
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/imports",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/imports/01a2635e-6e83-7780-b598-ce4c72c8360e/finalize",
+      "status": 201
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/imports",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/imports/01a2635e-6f59-75f3-832b-bd0b58b6b629/finalize",
+      "status": 201
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs",
+      "status": 403
+    },
+    {
+      "path": "/api/finance/runs",
+      "status": 201
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2635e-7048-731e-8930-c0740b576f4f",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2635e-7048-731e-8930-c0740b576f4f/reviews",
+      "status": 201
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2635e-7048-731e-8930-c0740b576f4f/approvals",
+      "status": 403
+    },
+    {
+      "path": "/api/session",
+      "status": 204
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2635e-7048-731e-8930-c0740b576f4f",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2635e-7048-731e-8930-c0740b576f4f/approvals",
+      "status": 409
+    },
+    {
+      "path": "/api/finance/runs/01a2635e-7048-731e-8930-c0740b576f4f/reviews",
+      "status": 201
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2635e-7048-731e-8930-c0740b576f4f",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2635e-7048-731e-8930-c0740b576f4f/approvals",
+      "status": 201
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2635e-7048-731e-8930-c0740b576f4f",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2635e-7048-731e-8930-c0740b576f4f/export",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2635e-7048-731e-8930-c0740b576f4f/reviews",
+      "status": 201
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2635e-7048-731e-8930-c0740b576f4f",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2635e-7048-731e-8930-c0740b576f4f/approvals",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2635e-7048-731e-8930-c0740b576f4f/export",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2635e-7048-731e-8930-c0740b576f4f/export",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2635e-7048-731e-8930-c0740b576f4f/export",
+      "status": 400
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    }
+  ],
+  "submittedEventBodies": []
+}

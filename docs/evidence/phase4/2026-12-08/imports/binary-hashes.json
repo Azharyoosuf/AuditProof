@@ -1,0 +1,18 @@
+[
+  {
+    "path": "bin/auditproof",
+    "sha256": "2b8073df0d4ce217ef6b08aacb9c4d4d1feae8fed66dc462aa4fabca6f3d3962"
+  },
+  {
+    "path": "bin/auditproof-publisher",
+    "sha256": "b1b48d9f98cc61bf3b07a587e8b41a4403107f7e2d2943489544b16b3b38106a"
+  },
+  {
+    "path": "bin/auditproof-signer",
+    "sha256": "33c0ddbb0a3d47a67d0144fac9921d877a8bbae83862544c3e65cffe813af412"
+  },
+  {
+    "path": "bin/auditproof-vault",
+    "sha256": "4202697ed2f76b03d6d7144abd3d7234eb855ad01a38ac7aea7f0040d7031d64"
+  }
+]

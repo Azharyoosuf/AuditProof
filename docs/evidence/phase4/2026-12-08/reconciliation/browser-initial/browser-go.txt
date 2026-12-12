@@ -1,0 +1,5 @@
+=== RUN   TestReconciliationBrowser
+    reconciliation_browser_test.go:74: actual browser FormData upload/preview/finalize/retry and denied requests persisted exactly two accepted sources and seven workflow events beyond seed
+--- PASS: TestReconciliationBrowser (1.69s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	3.108s

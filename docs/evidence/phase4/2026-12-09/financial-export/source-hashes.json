@@ -1,0 +1,86 @@
+{
+  "base_commit": "93cfbb051fe1e1c54edcd88589c73876dff5b75f",
+  "scope": "final4.4source+syntheticfixture; preservesprioruncommitted4.1\u20134.3; unsignedlocalidentity, notreleaseattestation",
+  "files": [
+    {
+      "path": "internal/financeevidence/bundle.go",
+      "sha256": "d9afb35d038370327dc17991cc7c977504008155b978eaecc3c5bb7966604f29"
+    },
+    {
+      "path": "internal/financeevidence/csv.go",
+      "sha256": "7f5764e863dfba83ff06483e237691745d40f4ec1f22632c3456ba66ba88c065"
+    },
+    {
+      "path": "internal/financeevidence/verify_test.go",
+      "sha256": "b3c3b6afb657e50117731c8c9e1b98a15cbbec96fc7d17ce7c138f4046116315"
+    },
+    {
+      "path": "internal/financeevidence/verify.go",
+      "sha256": "b997815ef12ca5595f82364123ee41c1ce08fba4cc2c5d9fc44ce49525e42986"
+    },
+    {
+      "path": "internal/financeevidence/testdata/policy.sha256",
+      "sha256": "3684b2bf2d6b2128146222dd5383cb32cf4da8ba3867c0726cfc1c059bb76239"
+    },
+    {
+      "path": "internal/financeevidence/testdata/keyring.json",
+      "sha256": "0bf3b1111e65c6717d6a116e96842b07f98d0c05594587d72eb137353b65c880"
+    },
+    {
+      "path": "internal/financeevidence/testdata/bundle.json",
+      "sha256": "28724b29882e40da44e19c012cce6a4efef03bfe6c5fe9f94c0466eb384d9bbc"
+    },
+    {
+      "path": "internal/financeevidence/testdata/README.md",
+      "sha256": "7584faa95f7c9d71ea0f456d69c7b616552bc8f4434258a2cbb4024787693e93"
+    },
+    {
+      "path": "internal/ledger/finance_export.go",
+      "sha256": "b9970900ee622114ecb28459d2bec7b021f0a5150e43d92a3dce2b5f962b7fa1"
+    },
+    {
+      "path": "internal/ledger/finance_export_test.go",
+      "sha256": "1e238d19dbdb872176279e9877e3c84ea7a18f3045367ac5cb7b7de5f965bd01"
+    },
+    {
+      "path": "internal/httpapi/financial_export.go",
+      "sha256": "7717cdc4ed9f9dddbe2f8a4b9b3f8d307853ae1e20fefea86f4244cb3ed6a262"
+    },
+    {
+      "path": "internal/httpapi/financial_export_test.go",
+      "sha256": "9152cfef33f7a403cf8d20a0606ed5931f59359afedf8e7ace1891c91fb05aa2"
+    },
+    {
+      "path": "internal/httpapi/imports.go",
+      "sha256": "23bb3e0b5c7ccecf36710ee451fca5c83f1dc7aecdf2027726168869a1461827"
+    },
+    {
+      "path": "internal/httpapi/server.go",
+      "sha256": "39a7c9c39e1fbe27893d933f552c565e5ee2e58ea465e5839749d5ffac5c720f"
+    },
+    {
+      "path": "cmd/auditproof/financial.go",
+      "sha256": "03c162961266f9f3716cb496ece3cac18c6cb0651136b78aa7ea77c29e668071"
+    },
+    {
+      "path": "cmd/auditproof/financial_test.go",
+      "sha256": "4f5670a63571c6d6ab36e2af5270cce6bad40ea7e7afab9ea2adfa3019ad71bc"
+    },
+    {
+      "path": "cmd/auditproof/main.go",
+      "sha256": "d8d5adb2a645bfbf6729a9fed7a2dbcc1e4a4b33c9cd9c75e3b9ae4a48c24c35"
+    },
+    {
+      "path": "internal/integration/financial_export_test.go",
+      "sha256": "ae411237e4273c1218399b03017d99e1ffa891d5b444a3e8f2a6a37bb482ef6e"
+    },
+    {
+      "path": "internal/integration/financial_export_browser_test.go",
+      "sha256": "02135a28ea0dcd486802272fdb9e9db5e8f871cc42b465ac6a8eaa6ef3931f5c"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "189abec73d03823afadc598eb1f1dc195ee6f4c63f077bbac45f612ac35e2289"
+    }
+  ]
+}

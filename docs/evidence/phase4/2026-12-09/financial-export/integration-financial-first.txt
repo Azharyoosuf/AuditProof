@@ -1,0 +1,6 @@
+=== RUN   TestFinancialExportHTTPPostgresOfflineCLI
+    recovery_support_test.go:48: connect approved disposable PostgreSQL fixture
+--- FAIL: TestFinancialExportHTTPPostgresOfflineCLI (0.00s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	0.379s
+FAIL

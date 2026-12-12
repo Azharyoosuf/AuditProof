@@ -37,13 +37,17 @@ func main() {
 }
 func run(args []string) error {
 	if len(args) == 0 {
-		return errors.New("usage: auditproof <serve|migrate|init|checkpoint|verify|verify-retained> [flags]")
+		return errors.New("usage: auditproof <serve|migrate|init|identity|checkpoint|verify|verify-retained|verify-financial|verify-report|schedule-worker> [flags]")
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	switch args[0] {
 	case "serve":
 		return serve(ctx, args[1:])
+	case "schedule-worker":
+		return runScheduleWorker(ctx, args[1:], os.Stdout)
+	case "identity":
+		return runIdentity(ctx, args[1:], os.Stdout)
 	case "init":
 		return initialize(args[1:])
 	case "migrate":
@@ -54,6 +58,10 @@ func run(args []string) error {
 		return verify(args[1:])
 	case "verify-retained":
 		return verifyRetained(args[1:])
+	case "verify-report":
+		return verifyReport(ctx, args[1:], os.Stdout)
+	case "verify-financial":
+		return verifyFinancial(ctx, args[1:], os.Stdout)
 	default:
 		return fmt.Errorf("unknown command %q", args[0])
 	}
@@ -204,7 +212,8 @@ func serve(ctx context.Context, args []string) error {
 			return e
 		}
 	}
-	credentials, e := httpapi.LoadCredentials(filepath.Join(*config, "auth.json"))
+	policy := httpapi.FilePolicy{Path: filepath.Join(*config, "auth.json")}
+	_, e = policy.Credentials(ctx)
 	if e != nil {
 		return e
 	}
@@ -217,7 +226,7 @@ func serve(ctx context.Context, args []string) error {
 		return e
 	}
 	defer store.Close()
-	handler, e := httpapi.New(httpapi.Config{Store: store, Retained: retained, Credentials: credentials, PublicKey: pub, Checkpoints: evidence.Directory{Path: *anchors}, Origin: *origin, MaxCheckpointAge: *maxAge, Static: web.Handler()})
+	handler, e := httpapi.New(httpapi.Config{Store: store, Retained: retained, PolicySource: policy, PublicKey: pub, Checkpoints: evidence.Directory{Path: *anchors}, Origin: *origin, MaxCheckpointAge: *maxAge, Static: web.Handler()})
 	if e != nil {
 		return e
 	}

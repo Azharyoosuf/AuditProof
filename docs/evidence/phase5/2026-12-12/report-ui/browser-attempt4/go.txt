@@ -1,0 +1,6 @@
+=== RUN   TestReportUIBrowser
+    report_ui_browser_test.go:233: downloaded raw JSON offline CLI: exit status 1 2026/12/12 09:05:26 ERROR auditproof stopped error="invalid report evidence input"
+--- FAIL: TestReportUIBrowser (6.11s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	6.348s
+FAIL

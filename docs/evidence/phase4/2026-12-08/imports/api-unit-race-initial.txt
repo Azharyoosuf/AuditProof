@@ -1,0 +1,61 @@
+Offline cached Go1.26; go test -race -count=1 -v ./internal/httpapi -run TestImportHTTP
+=== RUN   TestImportHTTPMultipartStrictAndBounded
+=== RUN   TestImportHTTPMultipartStrictAndBounded/valid
+    imports_test.go:161: invalid credential policy
+=== RUN   TestImportHTTPMultipartStrictAndBounded/missing
+    imports_test.go:161: invalid credential policy
+=== RUN   TestImportHTTPMultipartStrictAndBounded/duplicate
+    imports_test.go:161: invalid credential policy
+=== RUN   TestImportHTTPMultipartStrictAndBounded/unknown
+    imports_test.go:161: invalid credential policy
+=== RUN   TestImportHTTPMultipartStrictAndBounded/metadata_limit
+    imports_test.go:161: invalid credential policy
+=== RUN   TestImportHTTPMultipartStrictAndBounded/unknown_kind
+    imports_test.go:161: invalid credential policy
+=== RUN   TestImportHTTPMultipartStrictAndBounded/file_limit
+    imports_test.go:161: invalid credential policy
+=== RUN   TestImportHTTPMultipartStrictAndBounded/filename_limit
+    imports_test.go:161: invalid credential policy
+=== RUN   TestImportHTTPMultipartStrictAndBounded/encoded_file
+    imports_test.go:161: invalid credential policy
+=== RUN   TestImportHTTPMultipartStrictAndBounded/quoted_printable_file
+    imports_test.go:161: invalid credential policy
+--- FAIL: TestImportHTTPMultipartStrictAndBounded (0.09s)
+    --- FAIL: TestImportHTTPMultipartStrictAndBounded/valid (0.02s)
+    --- FAIL: TestImportHTTPMultipartStrictAndBounded/missing (0.01s)
+    --- FAIL: TestImportHTTPMultipartStrictAndBounded/duplicate (0.01s)
+    --- FAIL: TestImportHTTPMultipartStrictAndBounded/unknown (0.01s)
+    --- FAIL: TestImportHTTPMultipartStrictAndBounded/metadata_limit (0.01s)
+    --- FAIL: TestImportHTTPMultipartStrictAndBounded/unknown_kind (0.01s)
+    --- FAIL: TestImportHTTPMultipartStrictAndBounded/file_limit (0.01s)
+    --- FAIL: TestImportHTTPMultipartStrictAndBounded/filename_limit (0.01s)
+    --- FAIL: TestImportHTTPMultipartStrictAndBounded/encoded_file (0.01s)
+    --- FAIL: TestImportHTTPMultipartStrictAndBounded/quoted_printable_file (0.01s)
+=== RUN   TestImportHTTPFinalizeStrictJSON
+    imports_test.go:185: invalid credential policy
+--- FAIL: TestImportHTTPFinalizeStrictJSON (0.01s)
+=== RUN   TestImportHTTPNamedScopesAndCookieCSRF
+    imports_test.go:204: invalid credential policy
+--- FAIL: TestImportHTTPNamedScopesAndCookieCSRF (0.01s)
+=== RUN   TestImportHTTPErrorsSanitizedAndTrustRequired
+    imports_test.go:253: invalid credential policy
+--- FAIL: TestImportHTTPErrorsSanitizedAndTrustRequired (0.01s)
+=== RUN   TestImportHTTPPolicyRecheckedInsideTransaction
+    imports_test.go:287: invalid credential policy
+--- FAIL: TestImportHTTPPolicyRecheckedInsideTransaction (0.01s)
+=== RUN   TestImportHTTPMultipartTruncationAndBodyLimit
+=== RUN   TestImportHTTPMultipartTruncationAndBodyLimit/truncated
+    imports_test.go:323: invalid credential policy
+=== RUN   TestImportHTTPMultipartTruncationAndBodyLimit/oversized_epilogue_known
+    imports_test.go:323: invalid credential policy
+=== RUN   TestImportHTTPMultipartTruncationAndBodyLimit/oversized_epilogue_unknown
+    imports_test.go:323: invalid credential policy
+--- FAIL: TestImportHTTPMultipartTruncationAndBodyLimit (0.02s)
+    --- FAIL: TestImportHTTPMultipartTruncationAndBodyLimit/truncated (0.01s)
+    --- FAIL: TestImportHTTPMultipartTruncationAndBodyLimit/oversized_epilogue_known (0.01s)
+    --- FAIL: TestImportHTTPMultipartTruncationAndBodyLimit/oversized_epilogue_unknown (0.01s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/httpapi	0.514s
+FAIL
+
+Exit: 1

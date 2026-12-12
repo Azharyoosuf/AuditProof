@@ -1,0 +1,32 @@
+node --test web/helpers_test.mjs web/app_test.mjs web/finance_test.mjs
+✔ actual append handler preserves raw JSON data and safely encodes metadata (27.483334ms)
+✔ actual refresh loads newest five independently of ledger pagination and after append (10.933291ms)
+✔ recent fetch failure and status failure clear old recent data (10.984833ms)
+✔ logout prevents an in-flight recent response from restoring tenant data (6.257125ms)
+✔ an older refresh cannot replace a newer recent page (5.633708ms)
+✔ empty and short histories use one bounded recent request (0.536459ms)
+✔ older status success cannot re-green a newer verification failure (2.577959ms)
+✔ older status error cannot replace a newer verification result (2.568ms)
+✔ named session scopes control actions and refresh updates grants or clears revoked identity (7.250417ms)
+✔ an old-session unauthorized response cannot clear a replacement session (9.653833ms)
+✔ shared API preserves native multipart boundaries and sends the session CSRF token (0.468375ms)
+✔ paise formatting preserves exact large, signed and zero decimal amounts (0.319459ms)
+✔ finalization requires valid, unexpired digest-bound stage, not accepted state (0.081917ms)
+✔ logical command preserves exact payload and request ID on ambiguous retry; changed input starts a command (0.065416ms)
+✔ identity keys ignore refreshed capabilities but distinguish tenant/principal/kind (0.04075ms)
+✔ bounded tables and UUID checks do not trust supplied display strings (0.085333ms)
+✔ missing or stale checkpoints never display a verified state (0.278625ms)
+✔ verification failure overrides an otherwise verified checkpoint label (0.038375ms)
+✔ event data accepts only JSON objects (0.098292ms)
+✔ event filters inspect selected fields without treating payload as markup (0.069334ms)
+✔ API errors support problem details and ordinary errors (0.045709ms)
+✔ commitment placeholders never imply a hash exists (0.061333ms)
+✔ retained status reports storage verification without claiming independent custody (0.027042ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 139.801083

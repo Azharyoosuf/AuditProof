@@ -1,0 +1,52 @@
+{
+  "actual_binary": "bin/auditproof",
+  "cases": [
+    {
+      "command": "add",
+      "expected_success": true,
+      "exit_code": 0,
+      "metadata_only": true
+    },
+    {
+      "command": "list",
+      "expected_success": true,
+      "exit_code": 0,
+      "metadata_only": true
+    },
+    {
+      "command": "update",
+      "expected_success": true,
+      "exit_code": 0,
+      "metadata_only": true
+    },
+    {
+      "command": "rotate",
+      "expected_success": true,
+      "exit_code": 0,
+      "metadata_only": true
+    },
+    {
+      "command": "revoke",
+      "expected_success": true,
+      "exit_code": 0,
+      "metadata_only": true
+    },
+    {
+      "command": "add",
+      "expected_success": false,
+      "exit_code": 1,
+      "metadata_only": true
+    },
+    {
+      "command": "rotate",
+      "expected_success": false,
+      "exit_code": 1,
+      "metadata_only": true
+    }
+  ],
+  "token_files_private": true,
+  "random_token_length": 43,
+  "temporary_directory_removed": true,
+  "no_token_or_hash_in_stdout": true,
+  "no_database_or_cloud_calls": true
+}

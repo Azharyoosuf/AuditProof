@@ -1,0 +1,13 @@
+{
+  "full_suite_skips": [
+    "--- SKIP: TestMerkleExtremeTreeSizesChild (0.00s)",
+    "--- SKIP: TestSignerCommandWorker (0.00s)",
+    "--- SKIP: TestAccessBrowser (0.00s)",
+    "--- SKIP: TestDashboardBrowser (0.00s)",
+    "--- SKIP: TestRecoveryProcessChild (0.00s)",
+    "--- SKIP: TestPublicationDatabaseRestart (0.00s)",
+    "--- SKIP: TestAppendProcessWorker (0.00s)",
+    "--- SKIP: TestPublicationQueueChild (0.00s)"
+  ],
+  "meaning": "five standalone subprocesshelpers run through parents; old/new opt-in browser and DBrestart guards skipped withoutcoordinators; named-access browser explicitly passed separately; old dashboard/destructive DBrestart notrerun"
+}

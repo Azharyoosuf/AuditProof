@@ -1,0 +1,28 @@
+✖ an old-session unauthorized response cannot clear a replacement session (26.026958ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74.027208
+
+✖ failing tests:
+
+test at web/app_test.mjs:193:1
+✖ an old-session unauthorized response cannot clear a replacement session (26.026958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 'bob'
+  
+      at TestContext.<anonymous> (file://[WORKSPACE]/web/app_test.mjs:212:10)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'bob',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

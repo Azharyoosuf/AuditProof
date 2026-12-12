@@ -1,0 +1,70 @@
+{
+  "base_commit": "93cfbb051fe1e1c54edcd88589c73876dff5b75f",
+  "scope": "Phase4.2 material source including earlier dirty4.1 integration; hashes are unsigned local identity, not attestation",
+  "files": [
+    {
+      "path": "internal/finance/import.go",
+      "sha256": "9b773122787fbd9efa75e316c3e953f3776afd8ea38bfb8468f92cd743c3ae3c"
+    },
+    {
+      "path": "internal/finance/import_test.go",
+      "sha256": "37bb64ecc475c49ff40a97aefe55f5fd2bb7d3fac3f017f9c169ba05046c080a"
+    },
+    {
+      "path": "internal/httpapi/imports.go",
+      "sha256": "82a1d35ec20b2d6074ff8382c7797bd47e3f38ec4fe4a567fda8f4f1997f3800"
+    },
+    {
+      "path": "internal/httpapi/imports_test.go",
+      "sha256": "c00586f808e482ae6b51816c0e70ef95ee73462a36f86839b6bf446a898525c1"
+    },
+    {
+      "path": "internal/httpapi/server.go",
+      "sha256": "310c090aacf2d4890d236549a7b4d8f32da627747d75a42d6b17d70f862d310f"
+    },
+    {
+      "path": "internal/integration/imports_test.go",
+      "sha256": "2baded2eb7cde3dd4f451df75d5d0de6b1faa40194a59760860ba03e7bfc96ed"
+    },
+    {
+      "path": "internal/integration/imports_browser_test.go",
+      "sha256": "a4569172f29813f79f08c200a6c9b168e6df7a5d0e184257afd1c0d7ddcee92c"
+    },
+    {
+      "path": "internal/ledger/import_store.go",
+      "sha256": "ddaa430a6e7c3225a0877835de63ed577a7e1a6eea43f057e4a62c19ff75f69c"
+    },
+    {
+      "path": "internal/ledger/import_store_test.go",
+      "sha256": "81bf6281d3a6fca0ce0b77d9daf9bc5de059ea58635bfb3378a2f8ba6967fc1f"
+    },
+    {
+      "path": "internal/ledger/finance_store.go",
+      "sha256": "d00498bf9f366e42d5ed1e19e48a75c211d26f04d7349cfdc34137416353ee58"
+    },
+    {
+      "path": "internal/ledger/store.go",
+      "sha256": "83bcfcf2b6b6e1328651b9a8bd4f012ca7b4def9eba69309aee6a5e3d0715749"
+    },
+    {
+      "path": "migrations/005_import_staging.sql",
+      "sha256": "82d414141ccada3858cfd86a5e7fe8cc7548e26c317f64bf7b60e5b9cb18ef72"
+    },
+    {
+      "path": "migrations/apply.go",
+      "sha256": "786de6172e261efcefed2c600a02f1110723416c18ed1674794c8b67ddff790c"
+    },
+    {
+      "path": "migrations/apply_test.go",
+      "sha256": "6ef6b2d52285dc65cf3b1c0b3f529015af73073d4ae6a92bcd0bed05e3a79a6a"
+    },
+    {
+      "path": "migrations/embed.go",
+      "sha256": "b749e2abda1e62b714d7f9008c36a66c85d4e15683761881f440ba136153f64b"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "005e9bff59f1683760b004f9848f59288b6052142125cf76357a77761f814bbc"
+    }
+  ]
+}

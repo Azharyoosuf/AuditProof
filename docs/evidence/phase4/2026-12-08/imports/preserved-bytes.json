@@ -1,0 +1,32 @@
+[
+  {
+    "path": "migrations/002_publication_append.sql",
+    "matches_HEAD": true,
+    "sha256": "0d6f80f1904207f6444d60e63aae9d4359c290d64f8198dea8c5974ae8bb758f"
+  },
+  {
+    "path": "migrations/004_publication_worker.sql",
+    "matches_HEAD": true,
+    "sha256": "34c1fe77b6f8cf4f88f31f367f09d171a2cd4627a13b368cebb03cf88f23f8c2"
+  },
+  {
+    "path": "migrations/001_audit_log.sql",
+    "matches_HEAD": true,
+    "sha256": "0a4237bf803a55a332aa41b33bf80f0b8157739607c21b3d1663e516c85711d3"
+  },
+  {
+    "path": "migrations/003_finance.sql",
+    "matches_HEAD": true,
+    "sha256": "972f1c0ccd4894f9d9355141fc0341d5778cd992ba3b352d130f329eb3095aaa"
+  },
+  {
+    "path": "go.mod",
+    "matches_HEAD": true,
+    "sha256": "ae4793b337270c726c05cfbc918ab63c445dde68ad291bc70004b557a5c9155c"
+  },
+  {
+    "path": "go.sum",
+    "matches_HEAD": true,
+    "sha256": "9ee27559b7c56db1d6c886fa42fad1af8261c7fe9a70ffd613b03dfb3f4fd3e0"
+  }
+]

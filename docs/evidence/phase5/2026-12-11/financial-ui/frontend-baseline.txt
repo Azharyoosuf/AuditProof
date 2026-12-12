@@ -1,0 +1,24 @@
+✔ actual append handler preserves raw JSON data and safely encodes metadata (26.657375ms)
+✔ actual refresh loads newest five independently of ledger pagination and after append (10.872417ms)
+✔ recent fetch failure and status failure clear old recent data (10.686584ms)
+✔ logout prevents an in-flight recent response from restoring tenant data (6.13ms)
+✔ an older refresh cannot replace a newer recent page (5.750958ms)
+✔ empty and short histories use one bounded recent request (0.524291ms)
+✔ older status success cannot re-green a newer verification failure (2.625167ms)
+✔ older status error cannot replace a newer verification result (2.625167ms)
+✔ named session scopes control actions and refresh updates grants or clears revoked identity (6.937042ms)
+✔ missing or stale checkpoints never display a verified state (0.270334ms)
+✔ verification failure overrides an otherwise verified checkpoint label (0.037791ms)
+✔ event data accepts only JSON objects (0.096666ms)
+✔ event filters inspect selected fields without treating payload as markup (0.070291ms)
+✔ API errors support problem details and ordinary errors (0.077416ms)
+✔ commitment placeholders never imply a hash exists (0.125958ms)
+✔ retained status reports storage verification without claiming independent custody (0.045792ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126.522583

@@ -1,0 +1,10 @@
+Preserved attempts — Phase5.3
+- frontend-baseline/build-baseline/backend-baseline passed before final UI integration.
+- The first container readiness used pg_isready while initdb's temporary server was accepting connections before the named database existed. Removed only that failed owned fixture; the approved replacement waits for actual TCP SQL against the requested isolated database. No existing DB was read/changed.
+- browser-attempt1: isolated Go test policy directory was not private; server never became ready. Fixed test fixture by creating an explicit0700 config directory. No product policy protections relaxed.
+- browser-attempt2: native driver tried an import control before hash navigation rendered its view. Added bounded visible/enabled readiness wait. Product unchanged.
+- browser-attempt3 and4: headless macOS native select popup keyboard routing did not change invoice to payment. After two keyboard-path failures stopped that path; used explicit DOM selectOption-equivalent input/change instead. Native keyboard selects remain unverified.
+- browser-final (an earlier candidate directory name, NOT final acceptance): actual mobile check failed390→404 after reaching run/proposal. layout-before and layout-diagnosis retain screenshots/measurements. Found unbroken CSV header guidance, fixed one CSS wrapping rule; no overflow hiding.
+- browser-layout-fix: accepted final real Chrome journey and durable PostgreSQL oracle both exit0, six viewport cases pass. This is the final accepted browser run despite earlier candidate naming.
+- stale401-before and refresh-error-before are actual failing regressions; final Node suite passes. Other implementation findings were source-confirmed and have final regression protection; no fabricated historical pre-fix controller snapshot claimed.
+- Reviewer withdrew a stale truncation concern after actual source verification; preserved in independent-reviews.txt rather than counting it as a fixed/unresolved product defect.

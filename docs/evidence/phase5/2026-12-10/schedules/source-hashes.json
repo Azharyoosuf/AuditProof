@@ -1,0 +1,82 @@
+{
+  "scope": "Phase5.1 final source including shared integration; unsigned local identity, not signed attestation",
+  "files": [
+    {
+      "path": "internal/finance/periods.go",
+      "sha256": "beaeec00073f5164435308fa0f3670e28368c0923203881efa541abf8a67b2a8"
+    },
+    {
+      "path": "internal/finance/periods_test.go",
+      "sha256": "187dfb94dc214e4dade1fb414327a5da8cf308c07d56b933e7dcf404de1fd3c4"
+    },
+    {
+      "path": "internal/ledger/report_schedule.go",
+      "sha256": "9fe33887cba7507e075e76801c9b19da9001b5f926d1cc5bb28b21c87fbb033a"
+    },
+    {
+      "path": "internal/ledger/report_schedule_test.go",
+      "sha256": "d9a9476f9116c4075240af62dfdfd7d94b76dbe9357348784161f68a45a569c5"
+    },
+    {
+      "path": "migrations/007_report_schedules.sql",
+      "sha256": "ae7832f286be35f64cd2b02b98e3e5cee0ef3a96cc53efff3012f975b8ac9562"
+    },
+    {
+      "path": "migrations/embed.go",
+      "sha256": "fa384b31411aef304d57cebcf9501d0469ed81ea022da30b6343b040d00eb4d1"
+    },
+    {
+      "path": "migrations/apply.go",
+      "sha256": "531539a546ff26bc1a83dced4e36beead942524b47850ea85ad4c5446cd8889c"
+    },
+    {
+      "path": "migrations/apply_test.go",
+      "sha256": "9dd9c0cf3e7c3422b4e324df5c7541a58cbfb1bc99903de474fc9e98c4221b40"
+    },
+    {
+      "path": "migrations/report_schedules_test.go",
+      "sha256": "3f78cc2de7ba7f4ba99c4149a3e1b4475854f954b11c053181effcc1a5c5e24b"
+    },
+    {
+      "path": "internal/ledger/store.go",
+      "sha256": "dab110a38686b7ecd636b7250d8da856681fff8fb131a018a3e3b15587fe825b"
+    },
+    {
+      "path": "internal/httpapi/report_schedules.go",
+      "sha256": "775fc3dd6690afe46bf34549ebf75c6f6be96b763918879edd927c6a876e6dd5"
+    },
+    {
+      "path": "internal/httpapi/machine_token.go",
+      "sha256": "ddd3912f76e647f8252145a77270ca034d92a9911ed826ed17c992f44140e807"
+    },
+    {
+      "path": "internal/httpapi/auth.go",
+      "sha256": "dda3baa38b30ba9077f1e33b77b14d84729371193d77a36b580742bc79ff542e"
+    },
+    {
+      "path": "internal/httpapi/policy.go",
+      "sha256": "8c5e08483f7819cdae9065d351d8dbc86c7dbab1a6cb2c22336e580f1e29cdea"
+    },
+    {
+      "path": "internal/httpapi/server.go",
+      "sha256": "6989221a52df83b3663e5f7e668248a99a72cb1d307822a2a48cc30a4d863cc6"
+    },
+    {
+      "path": "internal/integration/report_schedules_test.go",
+      "sha256": "ae8eaa68f8bb18463451ef920791b1ac6a7fac7fa746b9a86de79ba6ea26916d"
+    },
+    {
+      "path": "cmd/auditproof/main.go",
+      "sha256": "d337074c98c3ae43f01d12c5fd43c6777dcfef042ed28da7ec0275f029623037"
+    },
+    {
+      "path": "cmd/auditproof/schedule_worker.go",
+      "sha256": "00564cbee4405c0e20a640197cd12282ae315f63982d17a63b544dd5aac68345"
+    },
+    {
+      "path": "cmd/auditproof/schedule_worker_test.go",
+      "sha256": "c4f4afa02de520822372c86a0eaef4a2ec8ed8d19b03d9c94ff398d3728ba5cc"
+    }
+  ],
+  "base_commit": "93cfbb051fe1e1c54edcd88589c73876dff5b75f"
+}

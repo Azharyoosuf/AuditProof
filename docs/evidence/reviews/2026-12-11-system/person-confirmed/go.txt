@@ -1,0 +1,5 @@
+=== RUN   TestSystemUserBrowser
+    system_browser_test.go:91: Actual visible controls, exact append/idempotent conflict/no mutation, hostile text preservation, real browser and PG103 events/completions; no financial-screen or independent-custody claim
+--- PASS: TestSystemUserBrowser (26.92s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	28.171s

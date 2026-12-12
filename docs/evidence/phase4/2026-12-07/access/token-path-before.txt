@@ -1,0 +1,6 @@
+=== RUN   TestIdentityRejectsWritableTokenAncestors
+    identity_path_test.go:25: created credential beneath a directory writable by an untrusted user
+--- FAIL: TestIdentityRejectsWritableTokenAncestors (0.02s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/cmd/auditproof	0.355s
+FAIL

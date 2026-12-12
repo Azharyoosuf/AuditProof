@@ -1,0 +1,21 @@
+{
+  "scope": "Task-only coordinators; privatefixtureconfig/archive bytes excluded",
+  "files": [
+    {
+      "path": ".local/system_review/run_system_recovery.py",
+      "sha256": "d8279c011d087fb982c6b299fd04fca04dafd56a0b5efe99695ffc74fa6c6cd0"
+    },
+    {
+      "path": ".local/system_review/run_browsers.py",
+      "sha256": "c23714c67cb0fa96150a48f76cb26f91c14c7fde592f6997df7c98aa3b359e74"
+    },
+    {
+      "path": ".local/system_review/person.mjs",
+      "sha256": "213a35a2497c242257a49ae9a0bdea1090aef6d85c8961eb42cbf160a726bbf9"
+    },
+    {
+      "path": ".local/system_review/run_person_verified.py",
+      "sha256": "3d1934613da323683ef2fcc35413eb87d0eca2cbe1ab56e06b16fc995cc6bcb6"
+    }
+  ]
+}

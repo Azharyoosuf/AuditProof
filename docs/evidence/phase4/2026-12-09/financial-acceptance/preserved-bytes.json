@@ -1,0 +1,415 @@
+{
+  "production_unchanged_from_preceding_phase": true,
+  "files": [
+    {
+      "path": "chain.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "067f421ee48f8ac78e207f5fcbf853f980d38c3b21331a6b382d3f8390bd9910"
+    },
+    {
+      "path": "checkpoint.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "cc1f52171012e8903214835127e4bded0dc30749882bf9999e68ac0644695bf3"
+    },
+    {
+      "path": "cmd/auditproof/identity.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "fbb33e027e480bf5b65ac8da6b46bf6a9debc02fcc84844bbd9fc66c053b5154"
+    },
+    {
+      "path": "cmd/auditproof/main.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "d8d5adb2a645bfbf6729a9fed7a2dbcc1e4a4b33c9cd9c75e3b9ae4a48c24c35"
+    },
+    {
+      "path": "cmd/auditproof/retained.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "36c26e1961d264423c4e36601b40129fbf4e0b0a8191080d44f67f914da6dbf1"
+    },
+    {
+      "path": "cmd/auditproof-publisher/main.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "3f786a234286368b539228a4cdbd5b21fed162c902a5fa23d9978af0f43941b4"
+    },
+    {
+      "path": "cmd/auditproof-signer/main.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "e3e5e6af297aa0cf56febc80e069ad88457208212296dccd691bb7cb5c378cdc"
+    },
+    {
+      "path": "cmd/auditproof-vault/main.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "cb712da70b4d95af7a106f02b92dbfc757228a2b25a88bf72741fe94bc6d41d9"
+    },
+    {
+      "path": "epoch.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "a774c87c328171127e9c275caa4b3d424a0ab87a737e1b59d66598e622021782"
+    },
+    {
+      "path": "internal/evidence/evidence.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "6e663ed2c2fcae2f18c3947f8b168a13ed1bf59fbc3f42c1069d3d545387fc67"
+    },
+    {
+      "path": "internal/finance/manifest.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "ff788605f12303e548d7824ed679bc4c330db1b44fe7b73af26f9dfd562be269"
+    },
+    {
+      "path": "internal/httpapi/auth.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "6882447ed0aac9860a9b28b5b0d9cb07d442f096bf778ba1c680107cc6d5222f"
+    },
+    {
+      "path": "internal/httpapi/policy.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "19374bbac8c8ae12f97701b083f5155864ef3a4babca767fe4bf796569efc5ee"
+    },
+    {
+      "path": "internal/httpapi/policy_admin.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "8d56ad3f024f986bc8f4aa88475b98727e2b5fc9562d7a0b6527d5d22b86ca0c"
+    },
+    {
+      "path": "internal/httpapi/policy_owner_other.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "35c8208e269c8a21d62d327eade5f4a8225d27c7f8d0e843cf6bcd3cd0df9002"
+    },
+    {
+      "path": "internal/httpapi/policy_owner_unix.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "60bfd5d333d9e0987ef178b0add69bdaf529bd29a14c5bb62a417a3a4c7abbfb"
+    },
+    {
+      "path": "internal/httpapi/retained.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "88225a83ed9c769d603f2563dc998c2999dee56031922b4283dfd8a5c8f7a604"
+    },
+    {
+      "path": "internal/httpapi/server.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "39a7c9c39e1fbe27893d933f552c565e5ee2e58ea465e5839749d5ffac5c720f"
+    },
+    {
+      "path": "internal/ledger/finance_integrity.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "a2be38e655817f38b356b88653a2a0f5d9a6fdd43e8b9e6f4be21f4bcd70f67b"
+    },
+    {
+      "path": "internal/ledger/finance_store.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "d00498bf9f366e42d5ed1e19e48a75c211d26f04d7349cfdc34137416353ee58"
+    },
+    {
+      "path": "internal/ledger/publication_queue.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "087025041516fd7a2f99bb7b72b6fa7a247a4cf6333639e393329dd311d68670"
+    },
+    {
+      "path": "internal/ledger/reader.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "a68a9ccb87f57d811a093d7ffffbed7a54f92100ae90ae1438431da9fed5856c"
+    },
+    {
+      "path": "internal/ledger/store.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "cfc93e5892df6ebd22856232c6d6603555239ec5508787ef955ad3fabf451bf2"
+    },
+    {
+      "path": "internal/publication/bundle.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "91fcaab12e4817523bd3cd1f683a6a229751b363d9213176ea548d32be9f9323"
+    },
+    {
+      "path": "internal/publication/config.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "fb5deef14aa4522cb4185411c62e82d65fb55fa226fba827ad7f52e7fbb157e6"
+    },
+    {
+      "path": "internal/publication/custody.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "bdae5aba08996dfbafe4bd52597320e99d4b68aee48b61f3d3c27360be380fcf"
+    },
+    {
+      "path": "internal/publication/journal.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "7c079ffe14bfe510b5cb698b456d1cec335eff440e958a32e3684627a1c51f40"
+    },
+    {
+      "path": "internal/publication/manifest.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "65b136d1c5e8d9367b8d97fd4a1bf3c1f9e1fc2b73c720a43a655ef983fb4724"
+    },
+    {
+      "path": "internal/publication/provider.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "8c43685a3f96ef4d97d5a40d9504de132268e62a809469f6567cf42c570dd35c"
+    },
+    {
+      "path": "internal/publication/types.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "34ae39bf5fbd44fbdff350fdb49745188761761bf04c966072227410ae42b099"
+    },
+    {
+      "path": "internal/publication/worker.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "f242b85881561a935d122829909f534aadef1b5fe66ce653f3c15350c261cb04"
+    },
+    {
+      "path": "internal/receipts/receipt.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "1d044aacf58482e057c5562cf83664ee2dd6847b7a7f87bf4ed19c97b9639016"
+    },
+    {
+      "path": "internal/receipts/transition.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "4220c185d08beb211a87081b97f6c0cca67be30ff34fa4c47363fa876c3259cd"
+    },
+    {
+      "path": "internal/signer/keys.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "ca19fb0d5daaf71dbb921949ff067a9071fafc80398bac39b2aba156e2caf4d1"
+    },
+    {
+      "path": "internal/signer/local_other.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "6b009ed7c87aa5c68fdc4b6654a5659af4cdb8dd77656d5762e48644134fae92"
+    },
+    {
+      "path": "internal/signer/local_unix.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "d1122f13b54fb5654332695cfe2b2c35b3947fc87aa664562089ebb3372b0d92"
+    },
+    {
+      "path": "internal/signer/store.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "bf64baadbae47198b325a8567c41da6e538a8aeb755a32c098f6cc776996505b"
+    },
+    {
+      "path": "internal/truststate/encoding.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "47118c1109e79a7999833b72122593bb7339614d1ba359d596a1eacb9665e1b1"
+    },
+    {
+      "path": "internal/truststate/protocol.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "8f2b047789cf463432702d8d27560d2376e1f304a90427ba3da612f05da2b0b1"
+    },
+    {
+      "path": "internal/truststate/types.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "c2f256a0cfa11c5a4d4115fa3c972edb5127468c474171a6d80736da69fb6829"
+    },
+    {
+      "path": "internal/vault/artifact.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "60ca7bdfe824f5c3ae58405f4f70a93f32270264735fa4b4b5dd081c309b6c07"
+    },
+    {
+      "path": "internal/vault/config.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "49fdd4e0e52625ece18fdf28985a137ad10487900ded84d9ca7fe016abaacff3"
+    },
+    {
+      "path": "internal/vault/s3.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "afb55217c634b654e263935e9abe65cd99c5ed4a51cb41c6c0c3286d69cf3a66"
+    },
+    {
+      "path": "merkle.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "34dd4f39197e7bad71f0dda597afc3c36288d69e90dba48fa041c5ce2ebe4303"
+    },
+    {
+      "path": "migrations/apply.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "023ab0f841aa9df8ef45bb0f89973d7c11b9abf77ebfc10ad23f3652744973d1"
+    },
+    {
+      "path": "migrations/embed.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "f17895ac770f2276a9f9e989ace9dda0e60f03372506a2a121b9fb15d86cf346"
+    },
+    {
+      "path": "sql_guards.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "4c1e97b2612f50c8c9f25d92dfe6f641503570f380014c7672b4c4779b587468"
+    },
+    {
+      "path": "web/assets.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "3c3be59e7a7ef88fb2df0a0602aec30960101022dae3e4a6856e52841f98ad56"
+    },
+    {
+      "path": "internal/finance/import.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "9b773122787fbd9efa75e316c3e953f3776afd8ea38bfb8468f92cd743c3ae3c"
+    },
+    {
+      "path": "internal/httpapi/imports.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "23bb3e0b5c7ccecf36710ee451fca5c83f1dc7aecdf2027726168869a1461827"
+    },
+    {
+      "path": "internal/ledger/import_store.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "ddaa430a6e7c3225a0877835de63ed577a7e1a6eea43f057e4a62c19ff75f69c"
+    },
+    {
+      "path": "internal/finance/approval.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "3807231b6e720bcc296ecf7b500239915b46d001ce1ef04ebdc225cd3f2dec69"
+    },
+    {
+      "path": "internal/finance/review_scope.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "134aae61f3cbcc31479120634144e1485b58a2b37b4c8f18e8d25c2f25b7b0ee"
+    },
+    {
+      "path": "internal/finance/reconcile.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "dad787bee91a95d7eeea777c2b8a50a9aaca09e21680ec1fa6230b9766caccf3"
+    },
+    {
+      "path": "internal/httpapi/reconciliation.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "356157ddd5169de15ed142c8d07ecdd496ea0dfa2832240966ad4fd33eabbb47"
+    },
+    {
+      "path": "internal/ledger/reconciliation_store.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "9a2e239da46a8f5e1cf4e55f01e2c6385c75923c1691a6805e33903d5f32fd21"
+    },
+    {
+      "path": "internal/financeevidence/bundle.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "d9afb35d038370327dc17991cc7c977504008155b978eaecc3c5bb7966604f29"
+    },
+    {
+      "path": "internal/financeevidence/csv.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "7f5764e863dfba83ff06483e237691745d40f4ec1f22632c3456ba66ba88c065"
+    },
+    {
+      "path": "internal/financeevidence/verify.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "b997815ef12ca5595f82364123ee41c1ce08fba4cc2c5d9fc44ce49525e42986"
+    },
+    {
+      "path": "internal/ledger/finance_export.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "b9970900ee622114ecb28459d2bec7b021f0a5150e43d92a3dce2b5f962b7fa1"
+    },
+    {
+      "path": "internal/httpapi/financial_export.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "7717cdc4ed9f9dddbe2f8a4b9b3f8d307853ae1e20fefea86f4244cb3ed6a262"
+    },
+    {
+      "path": "cmd/auditproof/financial.go",
+      "matches_previous_tested_phase": true,
+      "sha256": "03c162961266f9f3716cb496ece3cac18c6cb0651136b78aa7ea77c29e668071"
+    },
+    {
+      "path": "checkpoint.go",
+      "matches_HEAD": true,
+      "sha256": "cc1f52171012e8903214835127e4bded0dc30749882bf9999e68ac0644695bf3"
+    },
+    {
+      "path": "sql_guards.go",
+      "matches_HEAD": true,
+      "sha256": "4c1e97b2612f50c8c9f25d92dfe6f641503570f380014c7672b4c4779b587468"
+    },
+    {
+      "path": "chain.go",
+      "matches_HEAD": true,
+      "sha256": "067f421ee48f8ac78e207f5fcbf853f980d38c3b21331a6b382d3f8390bd9910"
+    },
+    {
+      "path": "merkle.go",
+      "matches_HEAD": true,
+      "sha256": "34dd4f39197e7bad71f0dda597afc3c36288d69e90dba48fa041c5ce2ebe4303"
+    },
+    {
+      "path": "merkle_limits_test.go",
+      "matches_HEAD": true,
+      "sha256": "4d76af4929b4f7d480f3a2afa7f2fbb93dfd898b7a52ef3cea7af0474153a3f7"
+    },
+    {
+      "path": "epoch.go",
+      "matches_HEAD": true,
+      "sha256": "a774c87c328171127e9c275caa4b3d424a0ab87a737e1b59d66598e622021782"
+    },
+    {
+      "path": "hardening_test.go",
+      "matches_HEAD": true,
+      "sha256": "7346a3b4cc60a23f8486aa716640982647bdf97b85bb80a6662511070c173b8e"
+    },
+    {
+      "path": "auditproof_test.go",
+      "matches_HEAD": true,
+      "sha256": "4283646047055ac5e1386a65a7c391d76818357d33d8b68fbcd7d7e0fb4840d3"
+    },
+    {
+      "path": "go.mod",
+      "matches_HEAD": true,
+      "sha256": "ae4793b337270c726c05cfbc918ab63c445dde68ad291bc70004b557a5c9155c"
+    },
+    {
+      "path": "go.sum",
+      "matches_HEAD": true,
+      "sha256": "9ee27559b7c56db1d6c886fa42fad1af8261c7fe9a70ffd613b03dfb3f4fd3e0"
+    },
+    {
+      "path": "migrations/002_publication_append.sql",
+      "matches_HEAD": true,
+      "sha256": "0d6f80f1904207f6444d60e63aae9d4359c290d64f8198dea8c5974ae8bb758f"
+    },
+    {
+      "path": "migrations/004_publication_worker.sql",
+      "matches_HEAD": true,
+      "sha256": "34c1fe77b6f8cf4f88f31f367f09d171a2cd4627a13b368cebb03cf88f23f8c2"
+    },
+    {
+      "path": "migrations/001_audit_log.sql",
+      "matches_HEAD": true,
+      "sha256": "0a4237bf803a55a332aa41b33bf80f0b8157739607c21b3d1663e516c85711d3"
+    },
+    {
+      "path": "migrations/003_finance.sql",
+      "matches_HEAD": true,
+      "sha256": "972f1c0ccd4894f9d9355141fc0341d5778cd992ba3b352d130f329eb3095aaa"
+    },
+    {
+      "path": "migrations/002_publication_append.sql",
+      "matches_HEAD": true,
+      "sha256": "0d6f80f1904207f6444d60e63aae9d4359c290d64f8198dea8c5974ae8bb758f"
+    },
+    {
+      "path": "migrations/004_publication_worker.sql",
+      "matches_HEAD": true,
+      "sha256": "34c1fe77b6f8cf4f88f31f367f09d171a2cd4627a13b368cebb03cf88f23f8c2"
+    },
+    {
+      "path": "migrations/001_audit_log.sql",
+      "matches_HEAD": true,
+      "sha256": "0a4237bf803a55a332aa41b33bf80f0b8157739607c21b3d1663e516c85711d3"
+    },
+    {
+      "path": "migrations/003_finance.sql",
+      "matches_HEAD": true,
+      "sha256": "972f1c0ccd4894f9d9355141fc0341d5778cd992ba3b352d130f329eb3095aaa"
+    },
+    {
+      "path": "migrations/005_import_staging.sql",
+      "matches_previous_phase": true,
+      "sha256": "82d414141ccada3858cfd86a5e7fe8cc7548e26c317f64bf7b60e5b9cb18ef72"
+    },
+    {
+      "path": "migrations/006_finance_approval.sql",
+      "matches_previous_phase": true,
+      "sha256": "c31001b8c750919304839bc43d8e4c83f13dad87841fc3f090a805f840ac3922"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "version": "Chrome/158.0.8127.109",
+  "result": [
+    {
+      "case": "baseline",
+      "inner": 740,
+      "scroll": 740,
+      "visual": 390,
+      "tableClient": 300,
+      "tableScroll": 720
+    },
+    {
+      "case": "inline-size",
+      "inner": 740,
+      "scroll": 740,
+      "visual": 390,
+      "tableClient": 300,
+      "tableScroll": 720
+    },
+    {
+      "case": "layout-containment",
+      "inner": 390,
+      "scroll": 390,
+      "visual": 390,
+      "tableClient": 300,
+      "tableScroll": 720
+    },
+    {
+      "case": "workspace-clip",
+      "inner": 390,
+      "scroll": 390,
+      "visual": 390,
+      "tableClient": 300,
+      "tableScroll": 720
+    },
+    {
+      "case": "shell-clip",
+      "inner": 390,
+      "scroll": 390,
+      "visual": 390,
+      "tableClient": 300,
+      "tableScroll": 720
+    },
+    {
+      "case": "table-flex",
+      "inner": 740,
+      "scroll": 740,
+      "visual": 390,
+      "tableClient": 300,
+      "tableScroll": 720
+    }
+  ],
+  "logout": true,
+  "consoleRuntimeExceptions": [],
+  "apiResponses": [
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/session",
+      "status": 401
+    }
+  ],
+  "submittedEventBodies": []
+}

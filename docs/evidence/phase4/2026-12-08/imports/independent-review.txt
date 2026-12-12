@@ -1,0 +1,13 @@
+Independent internal source/evidence reviewer: phase42_review, separate from root/parser/storage authors. Read-only source/log inspection only: no runtime tests, services, browser, scanner or cloud calls executed by reviewer. No claim of external audit or elimination of model bias.
+
+Reviewed pre-code contract, strict parser/provenance, SQL grants/lock ordering/expiry/quotas, acceptance helper/canonical/dependency preservation, source alias attribution, transaction re-auth/CSRF/tenant binding, retained trust/time/budget checks, input decoding and sanitized DTO/errors.
+
+Findings closed before final acceptance:
+1. App SELECT FOR UPDATE required prohibited UPDATE grants: narrow owner SECURITY DEFINER lock_import_v1 owns the row lock; app gets only EXECUTE. RealPG grants/constructor tests pass author-attributed.
+2. NextPart silently decodes quoted-printable/removes CTE: NextRawPart and denial. Exact failing-before201 vs expected400, fixed400/no storage. Literal fixture proves forbidden encoding-header acceptance; source review establishes transparent-decoding hazard.
+3. MaxBytesReader only bounds consumed bytes, oversized epilogue bypass: known ContentLength precheck and bounded remainder drain, known/unknown201before vs413/no-storage after.
+4. Malformed MIME/read errors default503: map400 with413 retained for size errors.
+
+Final test-oracle followup accepted metadata413, truncation400, epilogue limits, exact canonical bytes/BOM/CRLF, realHTTP stage/finalize/replay/alias+originalfinalizer, signing/publication/export and revocation/stale-trust retries. Storage late tests meaningfully verify finalized upload replay/afterTTL, expired draft reclamation/new retrywindow/oldID404 with no events.
+
+No remaining material scoped source/oracle blocker. Browser saved Chrome158 results and exact Go count oracle inspected as evidence, not reviewer-executed. Actualbrowser is headless FormData/cookie/API through existing dashboard, not importGUI or fullUAT. Synthetic custody/independent administration, deployed appsec, fullFIN/R1–R6/restore/load/external review/release remain outside this acceptance. Final full-suite outcomes owned by root.

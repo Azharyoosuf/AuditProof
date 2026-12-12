@@ -1,0 +1,104 @@
+=== RUN   TestReconciliationHTTPRoleScopes
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-alice/POST/api/finance/runs/0
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-alice/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-alice/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-alice/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-alice/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/POST/api/finance/runs/0
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/POST/api/finance/runs/0
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/POST/api/finance/runs/0
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/POST/api/finance/runs/0
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine/POST/api/finance/runs/0
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-legacy/POST/api/finance/runs/0
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-legacy/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-legacy/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-legacy/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-legacy/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4
+--- PASS: TestReconciliationHTTPRoleScopes (0.30s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-alice/POST/api/finance/runs/0 (0.02s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-alice/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-alice/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-alice/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-alice/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/POST/api/finance/runs/0 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/POST/api/finance/runs/0 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/POST/api/finance/runs/0 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/POST/api/finance/runs/0 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine/POST/api/finance/runs/0 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-legacy/POST/api/finance/runs/0 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-legacy/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-legacy/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-legacy/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-legacy/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4 (0.01s)
+=== RUN   TestReconciliationHTTPStrictRequests
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs{"request_id":"duplicate"
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs{"tenant_id":"forged","re
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs{"rows":[],"request_id":"
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs{"request_id":null,"invoi
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs{"request_id":"run-one","
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs_________________________
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews{"request_id":"review-one
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews{"request_id":"review-one#01
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews{"request_id":"review-one#02
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews{"request_id":"review-one#03
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals{"request_id":"approve-on
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals{"request_id":"approve-on#01
+--- PASS: TestReconciliationHTTPStrictRequests (0.09s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs{"request_id":"duplicate" (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs{"tenant_id":"forged","re (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs{"rows":[],"request_id":" (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs{"request_id":null,"invoi (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs{"request_id":"run-one"," (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs_________________________ (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews{"request_id":"review-one (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews{"request_id":"review-one#01 (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews{"request_id":"review-one#02 (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews{"request_id":"review-one#03 (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals{"request_id":"approve-on (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals{"request_id":"approve-on#01 (0.01s)
+=== RUN   TestReconciliationHTTPCurrentPolicyAndCookieCSRF
+--- PASS: TestReconciliationHTTPCurrentPolicyAndCookieCSRF (0.01s)
+=== RUN   TestReconciliationHTTPErrorCategories
+--- PASS: TestReconciliationHTTPErrorCategories (0.07s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/httpapi	1.874s

@@ -1,0 +1,15 @@
+Independent internal review — phase51_review — 2026-12-10
+
+Read-only mandate; shared runtime, not an OS-isolated review sandbox. No reviewer tests/services or implementation edits. Reviewer received scope/security/contract/callers, not only a diff. Root retained final integration responsibility.
+
+Initial design: independent immutable schedule series are acceptable with future first close and fixed timezone/anchor; old catch-up must not be recomputed. No implicit replacement/retirement. Require actual DB clock/latest accepted sequence/missing-input freeze/full watermark/transaction rollback and bounds.
+
+HTTP/worker/shared source: no material blocker found. Document first-failure exit/supervisor and advancement tick versus per-period immutable retry identity; root updated contract/operations accordingly.
+
+Test-oracle gaps identified and addressed: competing invoice versions, complete source pair/MissingInput=false, complete-prefix watermark, fresh-pool committed-capture resume, explicit DML42501, reader/publisher execute denial, registration postcheck zero-row rollback, schema6→7 namespace collision rollback. Corrected malformed-watermark test to use otherwise-valid next-period/latest-source metadata and require exact AP004 message.
+
+Confirmed SQL date-bound issue: direct annual9999-01-01 call could admit year10000 exclusive end. Root delegated before/after reproduction to persistence author. Reviewer inspected actual failing-before and passing-after logs plus final computed-end/capture-end finance_date guards; issue resolved (BUG-014). Earlier lower-date/anchor concerns were resolved in the then-current SQL before final review.
+
+Final frozen-source conclusion: no remaining material blocker in bounded5.1. Reviewed calendar, ledger/SQL, HTTP routes, worker/token handling, authorization, reserved namespaces, registry, associated tests, contract and operations. Focused logs inspected, not independently executed. Full regression remains root-owned.
+
+Remaining limits: no schedule-specific process/DB crash injection, backup restore, deployed worker/TLS/browser testing, review-specific watermark fixture, comprehensive projection-corruption cases or maximum-capacity measurements. This is not external assurance or full R1–R6/product acceptance.

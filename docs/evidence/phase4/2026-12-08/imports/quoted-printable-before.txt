@@ -1,0 +1,8 @@
+=== RUN   TestImportHTTPMultipartStrictAndBounded
+=== RUN   TestImportHTTPMultipartStrictAndBounded/quoted_printable_file
+    imports_test.go:165: status=201 want=400 body={"id":"019b0000-0000-7000-8000-000000000001","tenant_id":"synthetic-retained","principal_id":"alice","request_id":"stage-request","source_type":"invoice","filename":"input.csv","original_sha256":"7ca18f1e9da036546544c3e4414f58cf3001a925dd34e10f23a5f69dd0e96f60","manifest_sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","preview":{"parser_version":"csv-v1","source_type":"invoice","original_sha256":"7ca18f1e9da036546544c3e4414f58cf3001a925dd34e10f23a5f69dd0e96f60","total_paise":"10","rows":[{"ordinal":1,"invoice_id":"I","payment_id":"","party_id":"P","date":"2026-01-01","original_amount":"0.10","amount_paise":"10"}],"row_count":1,"error_count":0,"duplicate_count":0,"errors":[],"valid":true},"created_at":"2026-12-08T03:54:45.40797Z","expires_at":"2026-12-08T04:54:45.40797Z","replay":false}
+--- FAIL: TestImportHTTPMultipartStrictAndBounded (0.03s)
+    --- FAIL: TestImportHTTPMultipartStrictAndBounded/quoted_printable_file (0.03s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/httpapi	0.411s
+FAIL

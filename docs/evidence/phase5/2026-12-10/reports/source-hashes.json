@@ -1,0 +1,106 @@
+{
+  "scope": "Phase5.2 final new report model/evidence/persistence/SQL/API/CLI/tests and shared integration; unsigned local source identity, not attestation",
+  "base_commit": "93cfbb051fe1e1c54edcd88589c73876dff5b75f",
+  "files": [
+    {
+      "path": "internal/ledger/report_snapshot.go",
+      "sha256": "336833f0176f83cd178049a78a2a3540464f517623ef59c24001f2dfa8e724ed"
+    },
+    {
+      "path": "internal/ledger/report_snapshot_test.go",
+      "sha256": "c13cc39ce8150d2204019f68b7b082b37308754dad0eada7de56d971eea89433"
+    },
+    {
+      "path": "migrations/008_report_snapshots.sql",
+      "sha256": "25d5b513b1f3517ca3e9676a464ee4628a872564564e6ada8dcb7d112c6183f4"
+    },
+    {
+      "path": "migrations/embed.go",
+      "sha256": "e6305881c15aa2a5edbecd501180c88dbdca0459f0f7396777cc215ad5349b20"
+    },
+    {
+      "path": "migrations/apply.go",
+      "sha256": "bea95c3325cab1200baf20063746c3b12aebe71638b67fc36f667bb73ac20c52"
+    },
+    {
+      "path": "migrations/apply_test.go",
+      "sha256": "b4854d14b8b6cae00d9c6609e90f41eb4fedd8e911a5d74484282be851cfc0c8"
+    },
+    {
+      "path": "migrations/report_schedules_test.go",
+      "sha256": "c082916447c9c373d501e1552cc48520ca6ef1e0fbfad296e0799bea1a416e17"
+    },
+    {
+      "path": "migrations/report_snapshots_test.go",
+      "sha256": "685f20f663b454c4f7af10dacb0ce05e9e6a2681c0392ce22cf8bde744a29aaf"
+    },
+    {
+      "path": "internal/ledger/store.go",
+      "sha256": "e4aa28ba15cbf434b6fcd94d435d9abd6739675eac8a0b5ff3248d9ac972a8c0"
+    },
+    {
+      "path": "internal/httpapi/report_snapshots.go",
+      "sha256": "475f0d3ac583a63d205aa5dbbfdea4483c93ffd85f43ea07761f0c577e43e35f"
+    },
+    {
+      "path": "internal/httpapi/auth.go",
+      "sha256": "7c7bbae94335079da888898d1cb5bb7d3e3f410a453168fc84373867cef7f380"
+    },
+    {
+      "path": "internal/httpapi/policy.go",
+      "sha256": "7819988041c74be21880f60a6cb3064add7ca317d09807fa18a09fb109ef9703"
+    },
+    {
+      "path": "internal/httpapi/server.go",
+      "sha256": "002c359809aad4c67dd69ed72fe6659b69b8df4950d0e8f0464a13099208fcfe"
+    },
+    {
+      "path": "internal/integration/report_snapshots_test.go",
+      "sha256": "863fdb7729cbc44a3c79361638d9dd1f26a264403fbd136766b564cd60aa78b8"
+    },
+    {
+      "path": "cmd/auditproof/main.go",
+      "sha256": "8bb9591fee74281a7f1f1a9cf306c84180d4068e490c369d2f7cf2b3fbac782e"
+    },
+    {
+      "path": "cmd/auditproof/report.go",
+      "sha256": "1b9795f1c80fa6df1d9fccbba769af8af263ff78f3b4b9f08b3ef38d46db327f"
+    },
+    {
+      "path": "cmd/auditproof/schedule_worker.go",
+      "sha256": "33dbc30ec1a61015cb916344f2b5dba32200b680452178e7e80cb406455fe3d3"
+    },
+    {
+      "path": "cmd/auditproof/schedule_worker_test.go",
+      "sha256": "a01202558fee57e3ea625f73c00c1b276c2264271e06b77f9e212e0b442cf077"
+    },
+    {
+      "path": "internal/reportevidence/bundle.go",
+      "sha256": "ccbf72598fd65164e35d23ef8e6b365af3d034df90c4a02c3191f28006e5958b"
+    },
+    {
+      "path": "internal/reportevidence/csv.go",
+      "sha256": "223770a47b2444a3fd8c7cb9f0c76d5daa4a915d2bb8cc45e2dcabb343353a62"
+    },
+    {
+      "path": "internal/reportevidence/history.go",
+      "sha256": "6fdb25c98177ad74754249c53961ab4b2642cc80009df1ce54d5328eef9f33c9"
+    },
+    {
+      "path": "internal/reportevidence/verify.go",
+      "sha256": "905133a4183d65856dc1a787c73d6377f3a8e305752b328bafd8438dc294ef9f"
+    },
+    {
+      "path": "internal/reportevidence/verify_test.go",
+      "sha256": "3585533bb3bea7fe0c85852fa00586c7b1af117cff2aff999005845710dafe46"
+    },
+    {
+      "path": "internal/reports/manifest.go",
+      "sha256": "cb74394f5be5c734e0629c812bc44802885f52b35d90b81b38ffbdd081f098ca"
+    },
+    {
+      "path": "internal/reports/manifest_test.go",
+      "sha256": "09808a7496e50a2dada46f323f3c745e05756c884feb28f27b51f2d4bc883ec5"
+    }
+  ]
+}

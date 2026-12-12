@@ -89,7 +89,16 @@ func newRecoveryFixtureAt(t *testing.T, issued time.Time) *recoveryFixture {
 		if f.Admin != nil {
 			f.Admin.Close(cleanup)
 		}
-		control, err := pgx.Connect(cleanup, base)
+		// Docker may assign a new ephemeral published port on restart. Keep the
+		// original control database/credentials, using this fixture's current host.
+		controlURL := base
+		if current, parseErr := url.Parse(f.AdminURL); parseErr == nil && current.Host != "" {
+			if original, parseErr := url.Parse(base); parseErr == nil {
+				original.Host = current.Host
+				controlURL = original.String()
+			}
+		}
+		control, err := pgx.Connect(cleanup, controlURL)
 		if err != nil {
 			t.Error("fresh cleanup control connection failed")
 			return

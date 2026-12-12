@@ -1,0 +1,14 @@
+{
+  "full_suite_skips": [
+    "TestMerkleExtremeTreeSizesChild (0.00s)",
+    "TestSignerCommandWorker (0.00s)",
+    "TestAccessBrowser (0.00s)",
+    "TestDashboardBrowser (0.00s)",
+    "TestImportBrowser (0.00s)",
+    "TestRecoveryProcessChild (0.00s)",
+    "TestPublicationDatabaseRestart (0.00s)",
+    "TestAppendProcessWorker (0.00s)",
+    "TestPublicationQueueChild (0.00s)"
+  ],
+  "interpretation": "five standalone process helpers are parent-invoked; import browser ran separately; prior access/dashboard browsers and coordinated database restart not rerun in this increment"
+}

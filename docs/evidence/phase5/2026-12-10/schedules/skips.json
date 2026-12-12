@@ -1,0 +1,61 @@
+{
+  "scope": "Actual final full-suite skip lines; no separate browser/database restart runs in5.1",
+  "skips": [
+    {
+      "test": "TestMerkleExtremeTreeSizesChild",
+      "reason": "standalone child helper; parent tests exercise subprocess"
+    },
+    {
+      "test": "TestSignerCommandWorker",
+      "reason": "standalone child helper; parent tests exercise subprocess"
+    },
+    {
+      "test": "TestWriteSyntheticFixture",
+      "reason": "optional synthetic fixture generator; checked-in fixture used"
+    },
+    {
+      "test": "TestAccessBrowser",
+      "reason": "opt-in browser or coordinated database-restart harness not enabled; not claimed"
+    },
+    {
+      "test": "TestDashboardBrowser",
+      "reason": "opt-in browser or coordinated database-restart harness not enabled; not claimed"
+    },
+    {
+      "test": "TestFinancialExportBrowser",
+      "reason": "opt-in browser or coordinated database-restart harness not enabled; not claimed"
+    },
+    {
+      "test": "TestFinancialCommandChild",
+      "reason": "standalone child helper; parent tests exercise subprocess"
+    },
+    {
+      "test": "TestFinancialDatabaseRestart",
+      "reason": "opt-in browser or coordinated database-restart harness not enabled; not claimed"
+    },
+    {
+      "test": "TestImportBrowser",
+      "reason": "opt-in browser or coordinated database-restart harness not enabled; not claimed"
+    },
+    {
+      "test": "TestReconciliationBrowser",
+      "reason": "opt-in browser or coordinated database-restart harness not enabled; not claimed"
+    },
+    {
+      "test": "TestRecoveryProcessChild",
+      "reason": "standalone child helper; parent tests exercise subprocess"
+    },
+    {
+      "test": "TestPublicationDatabaseRestart",
+      "reason": "opt-in browser or coordinated database-restart harness not enabled; not claimed"
+    },
+    {
+      "test": "TestAppendProcessWorker",
+      "reason": "standalone child helper; parent tests exercise subprocess"
+    },
+    {
+      "test": "TestPublicationQueueChild",
+      "reason": "standalone child helper; parent tests exercise subprocess"
+    }
+  ]
+}

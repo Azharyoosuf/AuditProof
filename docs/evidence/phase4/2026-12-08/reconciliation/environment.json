@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Kolkata",
+  "go": "cached go1.26.0 darwin/arm64",
+  "postgresql": "cached PostgreSQL18.6 Debian18.6-1.pgdg13+2",
+  "chrome": "Chrome/158.0.8127.108",
+  "network": "cached modules GOPROXY=off/GOSUMDB=off; no downloads/AWS operations",
+  "services": "approved isolated tmpfsPG/randomlocalhost and localtestservers/headlessChromeprofile",
+  "commit_or_push": false
+}

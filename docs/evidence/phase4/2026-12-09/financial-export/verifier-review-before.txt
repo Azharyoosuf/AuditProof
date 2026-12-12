@@ -1,0 +1,22 @@
+=== RUN   TestFinancialCSVIncludesCohortMetadata
+    verify_test.go:540: missing verified cohort column invoice_to
+    verify_test.go:540: missing verified cohort column payments_before
+    verify_test.go:540: missing verified cohort column rule_version
+    verify_test.go:540: missing verified cohort column currency
+    verify_test.go:540: missing verified cohort column basis
+    verify_test.go:540: missing verified cohort column invoice_from
+--- FAIL: TestFinancialCSVIncludesCohortMetadata (0.05s)
+=== RUN   TestFinancialEvidenceRejectsRawEventDuplicateKeys
+=== RUN   TestFinancialEvidenceRejectsRawEventDuplicateKeys/duplicate
+    verify_test.go:561: duplicate raw event keys accepted
+=== RUN   TestFinancialEvidenceRejectsRawEventDuplicateKeys/escaped_duplicate
+    verify_test.go:561: duplicate raw event keys accepted
+=== RUN   TestFinancialEvidenceRejectsRawEventDuplicateKeys/nested_duplicate
+    verify_test.go:561: duplicate raw event keys accepted
+--- FAIL: TestFinancialEvidenceRejectsRawEventDuplicateKeys (0.06s)
+    --- FAIL: TestFinancialEvidenceRejectsRawEventDuplicateKeys/duplicate (0.01s)
+    --- FAIL: TestFinancialEvidenceRejectsRawEventDuplicateKeys/escaped_duplicate (0.01s)
+    --- FAIL: TestFinancialEvidenceRejectsRawEventDuplicateKeys/nested_duplicate (0.01s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/financeevidence	0.501s
+FAIL

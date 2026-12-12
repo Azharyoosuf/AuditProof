@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-09",
+  "scope": "Documentation and saved evidence structural checks; unsigned local identity, not a new runtime test or release attestation",
+  "source_hashes_match": true,
+  "preserved_production_hashes_match": true,
+  "final_checks_passed": 11,
+  "new_document_local_links_checked": 32,
+  "missing_links": [],
+  "private_fixture_password_absent_from_public_docs": true,
+  "owned_fixture_and_volume_removed": true,
+  "preexisting_containers_preserved": 9,
+  "preexisting_volumes_preserved": 9
+}

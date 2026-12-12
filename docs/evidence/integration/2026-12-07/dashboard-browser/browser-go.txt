@@ -1,0 +1,5 @@
+=== RUN   TestDashboardBrowser
+    dashboard_browser_test.go:66: real browser/API/PostgreSQL: exact numeric lexemes committed; duplicate/conflict attempts made no extra event
+--- PASS: TestDashboardBrowser (2.85s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	4.338s

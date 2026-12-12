@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Asia/Kolkata",
+  "go": "cached Go1.26.0 darwin/arm64",
+  "postgres": "cached postgres:18 reported18.6 (Debian18.6-1.pgdg13+2)",
+  "fixture": "owner-approved named isolated container/temporary volume/random127.0.0.1port, isolated test databases",
+  "network": "temporary localhostHTTP/TLS tests; actual source-built worker exercised localHTTP",
+  "browser_tests_run": false,
+  "schedule_or_report_specific_crash_injection_run": false,
+  "existing_child_process_recovery": "Existing parent-owned child kill/retry regressions run in full suite; coordinated PostgreSQL/container restart harness not enabled",
+  "downloads_or_new_aws_operations": false
+}

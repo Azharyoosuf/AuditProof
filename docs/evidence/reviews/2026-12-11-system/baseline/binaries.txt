@@ -1,0 +1,4 @@
+go build -trimpath -o bin/auditproof ./cmd/auditproof
+go build -trimpath -o bin/auditproof-signer ./cmd/auditproof-signer
+go build -trimpath -o bin/auditproof-vault ./cmd/auditproof-vault
+go build -trimpath -o bin/auditproof-publisher ./cmd/auditproof-publisher

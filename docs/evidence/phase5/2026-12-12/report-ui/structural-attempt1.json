@@ -1,0 +1,26 @@
+{
+  "source_hash_mismatches": [],
+  "python_syntax": "passed",
+  "javascript_syntax": "passed",
+  "new_document_links_checked": 27,
+  "missing_links": [
+    "docs/evidence/phase5/2026-12-12/report-ui/README.md:structural-checks.json"
+  ],
+  "potential_secret_files": [],
+  "git_diff_check_exit": 0,
+  "finish_check_exit": 0,
+  "final_gate_count": 13,
+  "all_final_gates_passed": true,
+  "report_browser_and_go_passed": true,
+  "fixture_cleanup": {
+    "owned_container_removed": true,
+    "prior_container_count": 9,
+    "prior_volume_count": 9,
+    "all_prior_containers_preserved": true,
+    "all_prior_volumes_preserved": true,
+    "additional_containers": 0,
+    "additional_volumes": 0,
+    "data": "owned tmpfs removed with container; no existing database access"
+  },
+  "passed": false
+}

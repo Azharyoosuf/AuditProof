@@ -1,0 +1,4 @@
+auditproof-publisher <bootstrap|run-once|run> --config FILE --tenant TENANT --publisher-profile PROFILE
+bootstrap: --state FILE --receipt FILE --genesis-sha SHA --confirm-retained-writes
+run-once/run: --signer-journal DIR --confirm-retained-writes; run: --poll 5s
+AUDITPROOF_PUBLISHER_DATABASE_URL must select a restricted publisher login. No signing key or provisioning. All uploads use the explicit configured absolute retain-until.

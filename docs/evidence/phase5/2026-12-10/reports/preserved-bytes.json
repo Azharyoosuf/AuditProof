@@ -1,0 +1,115 @@
+{
+  "scope": "Selected prior cryptography, finance manifest, period/schedule implementation, SQL1\u20137 and dependencies; registry/API/CLI integration intentionally changed",
+  "files": [
+    {
+      "path": "chain.go",
+      "sha256": "067f421ee48f8ac78e207f5fcbf853f980d38c3b21331a6b382d3f8390bd9910",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "checkpoint.go",
+      "sha256": "cc1f52171012e8903214835127e4bded0dc30749882bf9999e68ac0644695bf3",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "epoch.go",
+      "sha256": "a774c87c328171127e9c275caa4b3d424a0ab87a737e1b59d66598e622021782",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "internal/finance/manifest.go",
+      "sha256": "ff788605f12303e548d7824ed679bc4c330db1b44fe7b73af26f9dfd562be269",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "checkpoint.go",
+      "sha256": "cc1f52171012e8903214835127e4bded0dc30749882bf9999e68ac0644695bf3",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "chain.go",
+      "sha256": "067f421ee48f8ac78e207f5fcbf853f980d38c3b21331a6b382d3f8390bd9910",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "epoch.go",
+      "sha256": "a774c87c328171127e9c275caa4b3d424a0ab87a737e1b59d66598e622021782",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "go.mod",
+      "sha256": "ae4793b337270c726c05cfbc918ab63c445dde68ad291bc70004b557a5c9155c",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "go.sum",
+      "sha256": "9ee27559b7c56db1d6c886fa42fad1af8261c7fe9a70ffd613b03dfb3f4fd3e0",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "migrations/002_publication_append.sql",
+      "sha256": "0d6f80f1904207f6444d60e63aae9d4359c290d64f8198dea8c5974ae8bb758f",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "migrations/004_publication_worker.sql",
+      "sha256": "34c1fe77b6f8cf4f88f31f367f09d171a2cd4627a13b368cebb03cf88f23f8c2",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "migrations/001_audit_log.sql",
+      "sha256": "0a4237bf803a55a332aa41b33bf80f0b8157739607c21b3d1663e516c85711d3",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "migrations/003_finance.sql",
+      "sha256": "972f1c0ccd4894f9d9355141fc0341d5778cd992ba3b352d130f329eb3095aaa",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "migrations/002_publication_append.sql",
+      "sha256": "0d6f80f1904207f6444d60e63aae9d4359c290d64f8198dea8c5974ae8bb758f",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "migrations/004_publication_worker.sql",
+      "sha256": "34c1fe77b6f8cf4f88f31f367f09d171a2cd4627a13b368cebb03cf88f23f8c2",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "migrations/001_audit_log.sql",
+      "sha256": "0a4237bf803a55a332aa41b33bf80f0b8157739607c21b3d1663e516c85711d3",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "migrations/003_finance.sql",
+      "sha256": "972f1c0ccd4894f9d9355141fc0341d5778cd992ba3b352d130f329eb3095aaa",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "migrations/005_import_staging.sql",
+      "sha256": "82d414141ccada3858cfd86a5e7fe8cc7548e26c317f64bf7b60e5b9cb18ef72",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "migrations/006_finance_approval.sql",
+      "sha256": "c31001b8c750919304839bc43d8e4c83f13dad87841fc3f090a805f840ac3922",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "internal/finance/periods.go",
+      "sha256": "beaeec00073f5164435308fa0f3670e28368c0923203881efa541abf8a67b2a8",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "internal/ledger/report_schedule.go",
+      "sha256": "9fe33887cba7507e075e76801c9b19da9001b5f926d1cc5bb28b21c87fbb033a",
+      "matches_preceding_tested_phase": true
+    },
+    {
+      "path": "migrations/007_report_schedules.sql",
+      "sha256": "ae7832f286be35f64cd2b02b98e3e5cee0ef3a96cc53efff3012f975b8ac9562",
+      "matches_preceding_tested_phase": true
+    }
+  ]
+}

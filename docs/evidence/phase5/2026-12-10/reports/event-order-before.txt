@@ -1,0 +1,13 @@
+Captured from the actual focused pre-fix command during this task.
+The fixture had already been changed to production ledger struct field order;
+the verifier still expected a sorted map. No verifier condition was relaxed.
+
+Command:
+GOTOOLCHAIN=local GOPROXY=off GOCACHE=/tmp/auditproof-phase52-cache go test -count=1 -run '^TestHistoricalReportAndCSV$' ./internal/reportevidence
+
+Exit: 1
+--- FAIL: TestHistoricalReportAndCSV (0.01s)
+    verify_test.go:204: invalid report evidence
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/reportevidence	0.385s
+FAIL

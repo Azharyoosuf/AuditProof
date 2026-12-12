@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-10",
+  "scope": "Final documentation/saved-evidence structural checks, not additional runtime tests or signed attestation",
+  "final_source_hashes_match": true,
+  "selected_prior_files_preserved": 22,
+  "final_checks_passed": 11,
+  "new_document_local_links_checked": 27,
+  "missing_links": [],
+  "private_fixture_password_absent_from_public_docs": true,
+  "task_diagnostics_and_debug_code_removed": true,
+  "owned_fixture_and_volume_removed": true,
+  "preexisting_containers_preserved": 9,
+  "preexisting_volumes_preserved": 9,
+  "changed_go_files_formatted": true,
+  "diff_whitespace_clean": true,
+  "actual_full_suite_skip_entries": 14
+}

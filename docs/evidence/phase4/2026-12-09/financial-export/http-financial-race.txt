@@ -1,0 +1,14 @@
+=== RUN   TestFinancialExportHTTPBoundary
+=== RUN   TestFinancialExportHTTPBoundary/pending
+=== RUN   TestFinancialExportHTTPBoundary/unknown
+=== RUN   TestFinancialExportHTTPBoundary/integrity
+=== RUN   TestFinancialExportHTTPBoundary/limit
+=== RUN   TestFinancialExportHTTPBoundary/private
+--- PASS: TestFinancialExportHTTPBoundary (0.05s)
+    --- PASS: TestFinancialExportHTTPBoundary/pending (0.00s)
+    --- PASS: TestFinancialExportHTTPBoundary/unknown (0.00s)
+    --- PASS: TestFinancialExportHTTPBoundary/integrity (0.00s)
+    --- PASS: TestFinancialExportHTTPBoundary/limit (0.00s)
+    --- PASS: TestFinancialExportHTTPBoundary/private (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/httpapi	1.461s

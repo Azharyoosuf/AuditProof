@@ -1,0 +1,10 @@
+=== RUN   TestReportSnapshotMigrationPostgres
+=== RUN   TestReportSnapshotMigrationPostgres/collision_
+=== RUN   TestReportSnapshotMigrationPostgres/collision_action
+=== RUN   TestReportSnapshotMigrationPostgres/collision_id
+--- PASS: TestReportSnapshotMigrationPostgres (0.39s)
+    --- PASS: TestReportSnapshotMigrationPostgres/collision_ (0.16s)
+    --- PASS: TestReportSnapshotMigrationPostgres/collision_action (0.11s)
+    --- PASS: TestReportSnapshotMigrationPostgres/collision_id (0.09s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/migrations	1.802s

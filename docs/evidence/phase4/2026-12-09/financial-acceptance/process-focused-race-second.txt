@@ -1,0 +1,34 @@
+=== RUN   TestFinancialCommandProcessRecovery
+=== RUN   TestFinancialCommandProcessRecovery/finalize/precommit
+    financial_recovery_test.go:302: actual SIGKILL at precommit financial finalize boundary; fresh HTTP app retry and exact durable snapshot verified
+=== RUN   TestFinancialCommandProcessRecovery/finalize/postcommit
+    financial_recovery_test.go:302: actual SIGKILL at postcommit financial finalize boundary; fresh HTTP app retry and exact durable snapshot verified
+=== RUN   TestFinancialCommandProcessRecovery/run/precommit
+    financial_recovery_test.go:302: actual SIGKILL at precommit financial run boundary; fresh HTTP app retry and exact durable snapshot verified
+=== RUN   TestFinancialCommandProcessRecovery/run/postcommit
+    financial_recovery_test.go:302: actual SIGKILL at postcommit financial run boundary; fresh HTTP app retry and exact durable snapshot verified
+=== RUN   TestFinancialCommandProcessRecovery/review/precommit
+    financial_recovery_test.go:302: actual SIGKILL at precommit financial review boundary; fresh HTTP app retry and exact durable snapshot verified
+=== RUN   TestFinancialCommandProcessRecovery/review/postcommit
+    financial_recovery_test.go:302: actual SIGKILL at postcommit financial review boundary; fresh HTTP app retry and exact durable snapshot verified
+=== RUN   TestFinancialCommandProcessRecovery/approval/precommit
+    financial_recovery_test.go:302: actual SIGKILL at precommit financial approval boundary; fresh HTTP app retry and exact durable snapshot verified
+=== RUN   TestFinancialCommandProcessRecovery/approval/postcommit
+    financial_recovery_test.go:302: actual SIGKILL at postcommit financial approval boundary; fresh HTTP app retry and exact durable snapshot verified
+--- PASS: TestFinancialCommandProcessRecovery (22.42s)
+    --- PASS: TestFinancialCommandProcessRecovery/finalize/precommit (2.72s)
+    --- PASS: TestFinancialCommandProcessRecovery/finalize/postcommit (2.68s)
+    --- PASS: TestFinancialCommandProcessRecovery/run/precommit (2.78s)
+    --- PASS: TestFinancialCommandProcessRecovery/run/postcommit (2.71s)
+    --- PASS: TestFinancialCommandProcessRecovery/review/precommit (2.84s)
+    --- PASS: TestFinancialCommandProcessRecovery/review/postcommit (2.84s)
+    --- PASS: TestFinancialCommandProcessRecovery/approval/precommit (2.93s)
+    --- PASS: TestFinancialCommandProcessRecovery/approval/postcommit (2.93s)
+=== RUN   TestFinancialCommandCrossProcessRetry
+=== RUN   TestFinancialCommandCrossProcessRetry/finalize
+=== RUN   TestFinancialCommandCrossProcessRetry/run
+--- PASS: TestFinancialCommandCrossProcessRetry (5.31s)
+    --- PASS: TestFinancialCommandCrossProcessRetry/finalize (2.63s)
+    --- PASS: TestFinancialCommandCrossProcessRetry/run (2.68s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	29.174s

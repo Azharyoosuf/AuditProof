@@ -1,0 +1,9 @@
+file://[WORKSPACE]/.local/system_review/layout.mjs:27
+ if(result.some(r=>r.width!==r.requested||r.scroll>r.requested))throw new Error('Document viewport overflow: '+JSON.stringify(result));
+                                                                      ^
+
+Error: Document viewport overflow: [{"requested":390,"width":650,"scroll":650,"screen":390},{"requested":768,"width":768,"scroll":768,"screen":768},{"requested":1440,"width":1440,"scroll":1440,"screen":1440}]
+    at file://[WORKSPACE]/.local/system_review/layout.mjs:27:71
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v26.14.0

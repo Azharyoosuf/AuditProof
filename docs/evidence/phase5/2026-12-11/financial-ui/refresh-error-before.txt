@@ -1,0 +1,30 @@
+✖ failed financial authorization refresh surfaces its specific error before a command (8.989875ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56.72525
+
+✖ failing tests:
+
+test at web/app_test.mjs:236:1
+✖ failed financial authorization refresh surfaces its specific error before a command (8.989875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'session service unavailable'
+  
+      at TestContext.<anonymous> (file://[WORKSPACE]/web/app_test.mjs:241:10)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'session service unavailable',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

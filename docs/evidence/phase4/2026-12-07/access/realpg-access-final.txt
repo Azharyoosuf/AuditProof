@@ -1,0 +1,18 @@
+=== RUN   TestAccessPolicyRealPostgres
+=== RUN   TestAccessPolicyRealPostgres/matrix/preparer
+=== RUN   TestAccessPolicyRealPostgres/matrix/reviewer
+=== RUN   TestAccessPolicyRealPostgres/matrix/auditor
+=== RUN   TestAccessPolicyRealPostgres/matrix/combined
+=== RUN   TestAccessPolicyRealPostgres/matrix/machine-append
+=== RUN   TestAccessPolicyRealPostgres/matrix/machine-import-run
+=== RUN   TestAccessPolicyRealPostgres/matrix/legacy
+--- PASS: TestAccessPolicyRealPostgres (0.60s)
+    --- PASS: TestAccessPolicyRealPostgres/matrix/preparer (0.04s)
+    --- PASS: TestAccessPolicyRealPostgres/matrix/reviewer (0.06s)
+    --- PASS: TestAccessPolicyRealPostgres/matrix/auditor (0.05s)
+    --- PASS: TestAccessPolicyRealPostgres/matrix/combined (0.05s)
+    --- PASS: TestAccessPolicyRealPostgres/matrix/machine-append (0.00s)
+    --- PASS: TestAccessPolicyRealPostgres/matrix/machine-import-run (0.00s)
+    --- PASS: TestAccessPolicyRealPostgres/matrix/legacy (0.05s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	2.038s

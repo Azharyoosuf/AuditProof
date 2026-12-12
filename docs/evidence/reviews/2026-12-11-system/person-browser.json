@@ -1,0 +1,767 @@
+{
+  "browser": "Chrome/158.0.8127.109",
+  "steps": [
+    {
+      "op": "eval",
+      "label": "Initial logged-out controls",
+      "result": {
+        "title": "Auditproof · Overview",
+        "loginVisible": true,
+        "tokenType": "password",
+        "storage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "op": "type",
+      "label": "#token",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "click",
+      "label": "#login-form button[type=submit]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Wrong login feedback",
+      "result": {
+        "error": "invalid credentials",
+        "connected": "Not connected"
+      }
+    },
+    {
+      "op": "type",
+      "label": "#token",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "click",
+      "label": "#login-form button[type=submit]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Writer overview",
+      "result": {
+        "tenant": "synthetic-pipeline / Legacy writer",
+        "count": "101",
+        "coverage": "1",
+        "integrity": "Retention verified",
+        "summary": "The signed commitment matches verified retained storage. Newer entries may be pending publication. Independent custody is not verified."
+      }
+    },
+    {
+      "op": "shot",
+      "label": "person-overview-desktop.png",
+      "result": "person-overview-desktop.png"
+    },
+    {
+      "op": "click",
+      "label": "a[data-view=events]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "First event page",
+      "result": {
+        "rows": 100,
+        "more": true,
+        "count": "100 shown / 100 loaded"
+      }
+    },
+    {
+      "op": "click",
+      "label": "#load-more",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Pagination",
+      "result": {
+        "rows": 101,
+        "count": "101 shown / 101 loaded"
+      }
+    },
+    {
+      "op": "type",
+      "label": "#event-search",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "eval",
+      "label": "Empty filter feedback",
+      "result": {
+        "rows": "No matching eventsTry a different filter.",
+        "count": "0 shown / 101 loaded"
+      }
+    },
+    {
+      "op": "type",
+      "label": "#event-search",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "click",
+      "label": "#open-append",
+      "result": "clicked"
+    },
+    {
+      "op": "type",
+      "label": "[name=actor]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=action]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=resource]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=id]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=data]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "click",
+      "label": "#append-form button[type=submit]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Invalid object no append",
+      "result": {
+        "error": "Event data must be a JSON object.",
+        "open": true
+      }
+    },
+    {
+      "op": "type",
+      "label": "[name=data]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "click",
+      "label": "#append-form button[type=submit]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Exact event commit",
+      "result": {
+        "notice": "Event #102 committed. Publication and retention are verified separately.",
+        "count": "102",
+        "open": false
+      }
+    },
+    {
+      "op": "eval",
+      "label": "Commit feedback",
+      "result": {
+        "count": "102",
+        "notice": "Event #102 committed. Publication and retention are verified separately."
+      }
+    },
+    {
+      "op": "click",
+      "label": "#open-append",
+      "result": "clicked"
+    },
+    {
+      "op": "type",
+      "label": "[name=actor]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=action]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=resource]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=id]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=data]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "click",
+      "label": "#append-form button[type=submit]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Identical retry no extra event",
+      "result": {
+        "count": "102",
+        "open": false
+      }
+    },
+    {
+      "op": "click",
+      "label": "#open-append",
+      "result": "clicked"
+    },
+    {
+      "op": "type",
+      "label": "[name=actor]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=action]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=resource]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=id]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=data]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "click",
+      "label": "#append-form button[type=submit]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Changed retry conflict",
+      "result": {
+        "error": "event conflict",
+        "count": "102"
+      }
+    },
+    {
+      "op": "type",
+      "label": "[name=id]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=actor]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "type",
+      "label": "[name=data]",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "click",
+      "label": "#append-form button[type=submit]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Hostile-looking text commit",
+      "result": {
+        "count": "103",
+        "injected": false,
+        "images": 0
+      }
+    },
+    {
+      "op": "viewport",
+      "label": "",
+      "result": "viewport changed"
+    },
+    {
+      "op": "eval",
+      "label": "Narrow layout and safe text",
+      "result": {
+        "count": "103",
+        "documentWidth": 705,
+        "viewport": 705,
+        "injected": false
+      }
+    },
+    {
+      "op": "shot",
+      "label": "person-events-mobile.png",
+      "result": "person-events-mobile.png"
+    },
+    {
+      "op": "click",
+      "label": "a[data-view=overview]",
+      "result": "clicked"
+    },
+    {
+      "op": "offline",
+      "label": "",
+      "result": "network changed"
+    },
+    {
+      "op": "click",
+      "error": "{\"exceptionId\":1,\"text\":\"Uncaught\",\"lineNumber\":0,\"columnNumber\":188,\"scriptId\":\"31\",\"stackTrace\":{\"callFrames\":[{\"functionName\":\"\",\"scriptId\":\"31\",\"url\":\"\",\"lineNumber\":0,\"columnNumber\":194},{\"functionName\":\"\",\"scriptId\":\"31\",\"url\":\"\",\"lineNumber\":0,\"columnNumber\":264}]},\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"Error\",\"description\":\"Error: element hidden\\n    at <anonymous>:1:195\\n    at <anonymous>:1:265\",\"objectId\":\"-849887038092119983.2.2\"}}"
+    },
+    {
+      "op": "eval",
+      "label": "Offline status honesty",
+      "result": {
+        "title": "Retention verified",
+        "summary": "The signed commitment matches verified retained storage. Newer entries may be pending publication. Independent custody is not verified."
+      }
+    },
+    {
+      "op": "shot",
+      "label": "person-offline-mobile.png",
+      "result": "person-offline-mobile.png"
+    },
+    {
+      "op": "offline",
+      "label": "",
+      "result": "network changed"
+    },
+    {
+      "op": "eval",
+      "label": "Identify mobile overflow",
+      "result": {
+        "inner": 650,
+        "screen": 390,
+        "visual": 650,
+        "body": 650,
+        "wide": [
+          {
+            "tag": "ASIDE",
+            "id": "",
+            "c": "sidebar",
+            "w": 650,
+            "right": 650
+          },
+          {
+            "tag": "NAV",
+            "id": "",
+            "c": "",
+            "w": 604,
+            "right": 627
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "c": "",
+            "w": 160,
+            "right": 461
+          },
+          {
+            "tag": "A",
+            "id": "",
+            "c": "",
+            "w": 160,
+            "right": 627
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "c": "",
+            "w": 22,
+            "right": 502
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "c": "workspace",
+            "w": 650,
+            "right": 650
+          },
+          {
+            "tag": "HEADER",
+            "id": "",
+            "c": "topbar",
+            "w": 650,
+            "right": 650
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "c": "account",
+            "w": 303,
+            "right": 627
+          },
+          {
+            "tag": "SPAN",
+            "id": "",
+            "c": "environment",
+            "w": 116,
+            "right": 440
+          },
+          {
+            "tag": "SPAN",
+            "id": "tenant-label",
+            "c": "",
+            "w": 175,
+            "right": 627
+          },
+          {
+            "tag": "MAIN",
+            "id": "main",
+            "c": "",
+            "w": 650,
+            "right": 650
+          },
+          {
+            "tag": "SECTION",
+            "id": "view-overview",
+            "c": "view",
+            "w": 604,
+            "right": 627
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "c": "page-heading",
+            "w": 604,
+            "right": 627
+          },
+          {
+            "tag": "BUTTON",
+            "id": "refresh",
+            "c": "button",
+            "w": 103,
+            "right": 627
+          },
+          {
+            "tag": "DIV",
+            "id": "integrity-banner",
+            "c": "integrity-banner",
+            "w": 604,
+            "right": 627
+          }
+        ]
+      }
+    },
+    {
+      "op": "viewport",
+      "label": "",
+      "result": "viewport changed"
+    },
+    {
+      "op": "click",
+      "label": "a[data-view=overview]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Overview navigation settled",
+      "result": "#overview"
+    },
+    {
+      "op": "offline",
+      "label": "",
+      "result": "network changed"
+    },
+    {
+      "op": "click",
+      "label": "#refresh",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Actual offline refresh",
+      "result": {
+        "title": "Verification unavailable",
+        "summary": "The server could not be reached. Check your connection and try again."
+      }
+    },
+    {
+      "op": "shot",
+      "label": "person-offline-desktop.png",
+      "result": "person-offline-desktop.png"
+    },
+    {
+      "op": "offline",
+      "label": "",
+      "result": "network changed"
+    },
+    {
+      "op": "click",
+      "label": "#refresh",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Recovered retained status",
+      "result": {
+        "count": "103",
+        "coverage": "103",
+        "pending": "0",
+        "title": "Retention verified"
+      }
+    },
+    {
+      "op": "click",
+      "label": "a[data-view=verify]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Verification view navigation settled",
+      "result": "#verify"
+    },
+    {
+      "op": "click",
+      "label": "#verify-now",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Verification user result",
+      "result": {
+        "title": "Retention verified",
+        "count": "103"
+      }
+    },
+    {
+      "op": "click",
+      "label": "#export",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Download feedback and secret storage",
+      "result": {
+        "notice": "Evidence downloaded. Verify it with your independently trusted verification keys.",
+        "storage": [
+          0,
+          0
+        ],
+        "cookieReadable": false
+      }
+    },
+    {
+      "op": "click",
+      "label": "#logout",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Logout clears credential and page state",
+      "result": {
+        "tenant": "Not connected",
+        "tokenEmpty": true,
+        "storage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "op": "type",
+      "label": "#token",
+      "result": "typed (value omitted)"
+    },
+    {
+      "op": "click",
+      "label": "#login-form button[type=submit]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Read-only role restrictions",
+      "result": {
+        "tenant": "synthetic-pipeline / Legacy reader",
+        "appendHidden": true,
+        "exportHidden": false,
+        "count": "103"
+      }
+    },
+    {
+      "op": "click",
+      "label": "a[data-view=security]",
+      "result": "clicked"
+    },
+    {
+      "op": "eval",
+      "label": "Security limitations visible",
+      "result": true
+    },
+    {
+      "op": "shot",
+      "label": "person-security-reader.png",
+      "result": "person-security-reader.png"
+    }
+  ],
+  "exceptions": [],
+  "responses": [
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 409
+    },
+    {
+      "path": "/api/events",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/verify",
+      "status": 200
+    },
+    {
+      "path": "/api/export",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 204
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    }
+  ],
+  "passed": true
+}

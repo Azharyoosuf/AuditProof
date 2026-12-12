@@ -1,0 +1,94 @@
+{
+  "base_commit": "93cfbb051fe1e1c54edcd88589c73876dff5b75f",
+  "scope": "final Phase4.3 material source; includes preserved earlier dirtywork in sharedfiles; unsignedlocalidentity, not releaseattestation",
+  "files": [
+    {
+      "path": "internal/finance/approval.go",
+      "sha256": "3807231b6e720bcc296ecf7b500239915b46d001ce1ef04ebdc225cd3f2dec69"
+    },
+    {
+      "path": "internal/finance/approval_test.go",
+      "sha256": "e36f99d898562b3318cd59aac0934d5e3b7d652a38e5b965841f98024365a985"
+    },
+    {
+      "path": "internal/finance/review_scope.go",
+      "sha256": "134aae61f3cbcc31479120634144e1485b58a2b37b4c8f18e8d25c2f25b7b0ee"
+    },
+    {
+      "path": "internal/finance/review_scope_test.go",
+      "sha256": "d4c5b93827da0c7b171ffab2859bcfd450e0e012d72b8e1e72c4911a06126943"
+    },
+    {
+      "path": "internal/finance/reconcile.go",
+      "sha256": "dad787bee91a95d7eeea777c2b8a50a9aaca09e21680ec1fa6230b9766caccf3"
+    },
+    {
+      "path": "internal/finance/reconcile_test.go",
+      "sha256": "6e0f1ffcd2b0a4421754fcdb5a4da5a2085f2265fb3f2ddfaade938aea6975cd"
+    },
+    {
+      "path": "internal/httpapi/reconciliation.go",
+      "sha256": "356157ddd5169de15ed142c8d07ecdd496ea0dfa2832240966ad4fd33eabbb47"
+    },
+    {
+      "path": "internal/httpapi/reconciliation_test.go",
+      "sha256": "4e084eea6724a357ebb7ca7fef565719898d0dd0727556d1bdd2a7cc847cb67a"
+    },
+    {
+      "path": "internal/httpapi/server.go",
+      "sha256": "1876b8e3f1fe77bb8ad19d482dd3104cd0d374f52d2fd8e43ce13aa5ebaddc1d"
+    },
+    {
+      "path": "internal/ledger/reconciliation_store.go",
+      "sha256": "9a2e239da46a8f5e1cf4e55f01e2c6385c75923c1691a6805e33903d5f32fd21"
+    },
+    {
+      "path": "internal/ledger/reconciliation_store_test.go",
+      "sha256": "f7ce6300303e44dc4d84aae79343f8b251dfcc589936fd8b83184307105fb9d6"
+    },
+    {
+      "path": "internal/ledger/finance_integrity.go",
+      "sha256": "a2be38e655817f38b356b88653a2a0f5d9a6fdd43e8b9e6f4be21f4bcd70f67b"
+    },
+    {
+      "path": "internal/ledger/store.go",
+      "sha256": "cfc93e5892df6ebd22856232c6d6603555239ec5508787ef955ad3fabf451bf2"
+    },
+    {
+      "path": "internal/integration/reconciliation_test.go",
+      "sha256": "db9bb0a1a517b2846e1eb1577c141258344db406df7e4e803ac0c10c331858cb"
+    },
+    {
+      "path": "internal/integration/reconciliation_browser_test.go",
+      "sha256": "fe7211b311fd4a30efdec254dbd1c5103acd09f7c66ed8519293bcd23ab6ead9"
+    },
+    {
+      "path": "migrations/006_finance_approval.sql",
+      "sha256": "c31001b8c750919304839bc43d8e4c83f13dad87841fc3f090a805f840ac3922"
+    },
+    {
+      "path": "migrations/apply.go",
+      "sha256": "023ab0f841aa9df8ef45bb0f89973d7c11b9abf77ebfc10ad23f3652744973d1"
+    },
+    {
+      "path": "migrations/apply_test.go",
+      "sha256": "5b3fcefeb7a1594af47746a9368996829577e254e0590233b93b4760c566de2b"
+    },
+    {
+      "path": "migrations/embed.go",
+      "sha256": "f17895ac770f2276a9f9e989ace9dda0e60f03372506a2a121b9fb15d86cf346"
+    },
+    {
+      "path": "docs/evidence/finance/approval-v1.canonical.json",
+      "sha256": "8fe1c4d7ccd0168c9a342cce7b5e59c4f5a481fc901e2d1ed31e02f57ab6018b"
+    },
+    {
+      "path": "docs/evidence/finance/approval-v1.sha256",
+      "sha256": "e9981bffcc710d57e6594f58c35934f190bb95cfdaea117d405b6ca08251c715"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "486d1931ab3d94d784228a362b28485bdfc4f1e9d6beae0b7f712d43c0335165"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+=== RUN   TestFinancialUIBrowser
+    financial_ui_browser_test.go:64: browser journey failed; see coordinator evidence: <nil>
+--- FAIL: TestFinancialUIBrowser (1.19s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	1.672s
+FAIL

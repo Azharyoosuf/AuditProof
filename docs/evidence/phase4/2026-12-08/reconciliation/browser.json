@@ -1,0 +1,173 @@
+{
+  "version": "Chrome/158.0.8127.108",
+  "result": {
+    "passed": true,
+    "importToRun": true,
+    "exactUnpaidPaise": true,
+    "csrfDenied": true,
+    "makerApprovalDenied": true,
+    "incompleteApprovalDenied": true,
+    "checkerDispositionAndApproval": true,
+    "unresolvedVisible": true,
+    "laterReviewInvalidatesApproval": true,
+    "oldApprovalRetry": true,
+    "noBrowserStorage": true
+  },
+  "logout": true,
+  "consoleRuntimeExceptions": [],
+  "apiResponses": [
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/imports",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/imports/01a25534-1b95-7458-b6be-54f233530e12/finalize",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/imports",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/imports/01a25534-1bca-704f-aa21-ee9f5fd8be5b/finalize",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/runs",
+      "status": 403
+    },
+    {
+      "path": "/api/finance/runs",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/runs/01a25534-1bef-749d-81a3-13eb7ef1c575",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a25534-1bef-749d-81a3-13eb7ef1c575/reviews",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/runs/01a25534-1bef-749d-81a3-13eb7ef1c575/approvals",
+      "status": 403
+    },
+    {
+      "path": "/api/session",
+      "status": 204
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a25534-1bef-749d-81a3-13eb7ef1c575",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a25534-1bef-749d-81a3-13eb7ef1c575/approvals",
+      "status": 409
+    },
+    {
+      "path": "/api/finance/runs/01a25534-1bef-749d-81a3-13eb7ef1c575/reviews",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/runs/01a25534-1bef-749d-81a3-13eb7ef1c575",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a25534-1bef-749d-81a3-13eb7ef1c575/approvals",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/runs/01a25534-1bef-749d-81a3-13eb7ef1c575",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a25534-1bef-749d-81a3-13eb7ef1c575/reviews",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/runs/01a25534-1bef-749d-81a3-13eb7ef1c575",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a25534-1bef-749d-81a3-13eb7ef1c575/approvals",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    }
+  ],
+  "submittedEventBodies": []
+}
