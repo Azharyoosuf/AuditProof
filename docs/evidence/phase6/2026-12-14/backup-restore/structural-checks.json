@@ -1,0 +1,17 @@
+{
+  "source_count": 282,
+  "source_hash_mismatches": [],
+  "checked_local_doc_files": 13,
+  "broken_local_links": [],
+  "python_syntax": "PASS",
+  "targeted_evidence_secret_scan_matches": [],
+  "secret_scan_limit": "Pattern scan only, not universal secrets certification. Synthetic public fixtures remain intentional.",
+  "git_diff_check_exit": 0,
+  "final_gates": 14,
+  "all_gate_exits_zero": true,
+  "fixture_and_volume_removed": true,
+  "prior_resources_preserved": true,
+  "private_fixture_metadata_absent": true,
+  "shared_cache_preserved": true,
+  "status": "PASS"
+}

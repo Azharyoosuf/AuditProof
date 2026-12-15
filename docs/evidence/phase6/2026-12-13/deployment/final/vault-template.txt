@@ -1,0 +1,13 @@
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_vault_template.py
+test_bucket_and_kms_safeguards (__main__.TemplateChecks.test_bucket_and_kms_safeguards) ... ok
+test_kms_context_via_service_and_no_admin_grants (__main__.TemplateChecks.test_kms_context_via_service_and_no_admin_grants) ... ok
+test_policy_resource_action_and_condition_applicability (__main__.TemplateChecks.test_policy_resource_action_and_condition_applicability) ... ok
+test_retention_has_no_defaults_and_owner_bounds (__main__.TemplateChecks.test_retention_has_no_defaults_and_owner_bounds) ... ok
+test_role_trust_and_no_circular_resource_dependencies (__main__.TemplateChecks.test_role_trust_and_no_circular_resource_dependencies) ... ok
+test_synthetic_upload_and_negative_headers (__main__.TemplateChecks.test_synthetic_upload_and_negative_headers) ... ok
+test_verifier_readonly_and_runtime_administration_denials (__main__.TemplateChecks.test_verifier_readonly_and_runtime_administration_denials) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK

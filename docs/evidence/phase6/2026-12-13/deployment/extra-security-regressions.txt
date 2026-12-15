@@ -1,0 +1,18 @@
+=== RUN   TestDeploymentFileOwnershipPolicy
+=== RUN   TestDeploymentFileOwnershipPolicy/root
+=== RUN   TestDeploymentFileOwnershipPolicy/current-user
+=== RUN   TestDeploymentFileOwnershipPolicy/foreign-user
+--- PASS: TestDeploymentFileOwnershipPolicy (0.00s)
+    --- PASS: TestDeploymentFileOwnershipPolicy/root (0.00s)
+    --- PASS: TestDeploymentFileOwnershipPolicy/current-user (0.00s)
+    --- PASS: TestDeploymentFileOwnershipPolicy/foreign-user (0.00s)
+=== RUN   TestProbeRejectsReplaceableCATrust
+=== RUN   TestProbeRejectsReplaceableCATrust/public-file
+=== RUN   TestProbeRejectsReplaceableCATrust/writable-directory
+=== RUN   TestProbeRejectsReplaceableCATrust/symlink
+--- PASS: TestProbeRejectsReplaceableCATrust (0.01s)
+    --- PASS: TestProbeRejectsReplaceableCATrust/public-file (0.01s)
+    --- PASS: TestProbeRejectsReplaceableCATrust/writable-directory (0.00s)
+    --- PASS: TestProbeRejectsReplaceableCATrust/symlink (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/cmd/auditproof	1.708s

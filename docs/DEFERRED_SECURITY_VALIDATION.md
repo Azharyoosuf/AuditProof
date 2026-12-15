@@ -20,3 +20,5 @@ Actual results, failures and retained resource inventory: [AWS live evidence](ev
 
 
 2026-12-11 update: [system review](evidence/reviews/2026-12-11-system/README.md) adds actual localreport/schedule PGcrash/clean isolated database restore/exactsnapshot/oldretainedtrust/truncatedarchive/newworker evidence. This does not close independentlyadministeredcustody, protectedexternalrestartfloor, deployedUID/TLS/mounts, fullcluster/globalrole/key recovery, wrongtenantarchive/powerloss/load/externalvulnerabilitysecurity gates. No AWS work performed in this review.
+
+On 2026-12-12 the owner planned to prepare a second AWS account during the [post-Phase 7 parallel work](PHASE_PLAN.md#post-phase-7-parallel-work). Before closing Phase 3.3, verify who controls both accounts, the relevant roles, key policies and recovery access. Repeat the outstanding custody and recovery checks above under the observed boundary. A second account alone cannot establish independent administration. Setup and tests remain pending.

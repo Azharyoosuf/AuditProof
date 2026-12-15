@@ -1,0 +1,105 @@
+✖ ledger export cannot download after logout during fetch or response body (22.684416ms)
+✖ ledger export rechecks permission after body and preserves ordinary authorized downloads (4.030667ms)
+✖ skip link focuses main without changing the financial route (0.336916ms)
+✖ logout intent clears browser authority and blocks login until server reply settles (3.396ms)
+✖ old append completion after logout cannot restore dialog feedback or refresh a session (6.223833ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 92.979334
+
+✖ failing tests:
+
+test at web/app_test.mjs:281:1
+✖ ledger export cannot download after logout during fetch or response body (22.684416ms)
+  AssertionError [ERR_ASSERTION]: fetch
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://[WORKSPACE]/web/app_test.mjs:294:12)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at web/app_test.mjs:298:1
+✖ ledger export rechecks permission after body and preserves ordinary authorized downloads (4.030667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://[WORKSPACE]/web/app_test.mjs:303:12)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at web/app_test.mjs:307:1
+✖ skip link focuses main without changing the financial route (0.336916ms)
+  TypeError [Error]: get(...).listeners.get(...) is not a function
+      at Object.click (file://[WORKSPACE]/web/app_test.mjs:81:300)
+      at TestContext.<anonymous> (file://[WORKSPACE]/web/app_test.mjs:309:11)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at web/app_test.mjs:314:1
+✖ logout intent clears browser authority and blocks login until server reply settles (3.396ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   csrf_token: 'synthetic-export',
+  +   kind: 'human',
+  +   principal_id: 'auditor',
+  +   roles: [
+  +     'auditor'
+  +   ],
+  +   scopes: [
+  +     'events:read',
+  +     'evidence:export'
+  +   ],
+  +   tenant_id: 'tenant'
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file://[WORKSPACE]/web/app_test.mjs:319:10)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { tenant_id: 'tenant', principal_id: 'auditor', kind: 'human', roles: [ 'auditor' ], scopes: [ 'events:read', 'evidence:export' ], csrf_token: 'synthetic-export' },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at web/app_test.mjs:328:1
+✖ old append completion after logout cannot restore dialog feedback or refresh a session (6.223833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  12 !== 9
+  
+      at TestContext.<anonymous> (file://[WORKSPACE]/web/app_test.mjs:337:10)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 12,
+    expected: 9,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

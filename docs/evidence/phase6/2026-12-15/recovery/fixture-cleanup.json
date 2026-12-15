@@ -1,0 +1,34 @@
+{
+  "owned_containers_removed": [
+    "target",
+    "source"
+  ],
+  "owned_volumes_removed": 3,
+  "comparison": {
+    "containers": {
+      "before": 9,
+      "after": 9,
+      "missing": [],
+      "extra": []
+    },
+    "volumes": {
+      "before": 9,
+      "after": 9,
+      "missing": [],
+      "extra": []
+    },
+    "networks": {
+      "before": 5,
+      "after": 5,
+      "missing": [
+        "2391953cc8792f36580617990b7b2983cda9e787b6be77990a5299df971e84e9"
+      ],
+      "extra": [
+        "642806a14d2b9524f4c3739697882ee8f0c357cc8077607ec3bfd6b059bfd065"
+      ]
+    }
+  },
+  "shared_cache_preserved": true,
+  "private_planning_preserved": true,
+  "private_connection_metadata_removed": true
+}

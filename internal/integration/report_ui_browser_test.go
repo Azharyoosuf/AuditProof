@@ -24,11 +24,18 @@ import (
 // Expected durable effects: fixture setup adds a historical schedule, two frozen
 // captures (missing inputs, then valid empty inputs), two sources and one run.
 // Actual browser controls add one future schedule and three report versions.
+// Phase5.5 opt-in adds two future series and an empty issue-due tick, then
+// revokes/restores the reviewer's export grant through current server policy.
 // No accepted row or timestamp is rewritten; publication is a separate handshake.
 func TestReportUIBrowser(t *testing.T) {
 	dir := os.Getenv("AUDITPROOF_REPORT_UI_BROWSER_DIR")
 	if dir == "" {
 		t.Skip("requires approved coordinated real PostgreSQL/Chrome report UI fixture")
+	}
+	extended := os.Getenv("AUDITPROOF_PHASE55_REPORT_CONTROLS") == "1"
+	wantSchedules, wantEvents := 2, 10
+	if extended {
+		wantSchedules, wantEvents = 4, 12
 	}
 	f := newRecoveryFixture(t)
 	scheduleID := seedReportSchedule(t, f)
@@ -109,15 +116,33 @@ func TestReportUIBrowser(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	ready, _ := json.Marshal(map[string]string{"url": server.URL, "schedule": scheduleID, "missing_capture": missing.ID, "zero_capture": zero.ID, "run": run.ID, "future_from": period.From})
+	mode := "phase54"
+	if extended {
+		mode = "phase55"
+	}
+	ready, _ := json.Marshal(map[string]string{"url": server.URL, "schedule": scheduleID, "missing_capture": missing.ID, "zero_capture": zero.ID, "run": run.ID, "future_from": period.From, "year_from": time.Date(now.Year()+1, 1, 1, 0, 0, 0, 0, time.UTC).Format(time.DateOnly), "mode": mode})
 	if err = os.WriteFile(filepath.Join(dir, "ready.json"), ready, 0600); err != nil {
 		t.Fatal(err)
 	}
 	published := false
+	revoked, restored := false, false
+	setReviewerRoles := func(roles []string) {
+		t.Helper()
+		if err := httpapi.UpdatePolicyFile(f.Ctx, policy, func(p *httpapi.AuthFile) error {
+			for i := range p.Credentials {
+				if p.Credentials[i].PrincipalID == "report-ui-reviewer" {
+					p.Credentials[i].Roles = roles
+				}
+			}
+			return nil
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
 	deadline := time.Now().Add(210 * time.Second)
 	for {
 		if _, err = os.Stat(filepath.Join(dir, "publish")); err == nil && !published {
-			for i := 0; i < 10; i++ {
+			for i := 0; i < wantEvents; i++ {
 				f.Sign(t, true)
 				if _, err = f.Worker(strings.Repeat("b", 64)).RunOnce(f.Ctx); err != nil {
 					t.Fatal(err)
@@ -127,6 +152,20 @@ func TestReportUIBrowser(t *testing.T) {
 				t.Fatal(err)
 			}
 			published = true
+		}
+		if _, err = os.Stat(filepath.Join(dir, "revoke-reviewer-export")); extended && err == nil && !revoked {
+			setReviewerRoles([]string{"preparer"})
+			if err = os.WriteFile(filepath.Join(dir, "reviewer-export-revoked"), []byte("revoked\n"), 0600); err != nil {
+				t.Fatal(err)
+			}
+			revoked = true
+		}
+		if _, err = os.Stat(filepath.Join(dir, "restore-reviewer-export")); extended && err == nil && revoked && !restored {
+			setReviewerRoles([]string{"reviewer"})
+			if err = os.WriteFile(filepath.Join(dir, "reviewer-export-restored"), []byte("restored\n"), 0600); err != nil {
+				t.Fatal(err)
+			}
+			restored = true
 		}
 		if _, err = os.Stat(filepath.Join(dir, "done")); err == nil {
 			break
@@ -143,7 +182,10 @@ func TestReportUIBrowser(t *testing.T) {
 	if !published {
 		t.Fatal("browser skipped publication handshake")
 	}
-	for table, want := range map[string]int{"report_schedules": 2, "report_captures": 2, "report_snapshots": 3, "report_commands": 3, "finance_sources": 2, "finance_source_rows": 0, "finance_runs": 1, "finance_results": 0, "publication_tasks": 10} {
+	if extended && (!revoked || !restored) {
+		t.Fatal("browser skipped policy revocation/restoration handshake")
+	}
+	for table, want := range map[string]int{"report_schedules": wantSchedules, "report_captures": 2, "report_snapshots": 3, "report_commands": 3, "finance_sources": 2, "finance_source_rows": 0, "finance_runs": 1, "finance_results": 0, "publication_tasks": wantEvents} {
 		var got int
 		if err = f.Admin.QueryRow(f.Ctx, "SELECT count(*) FROM auditproof."+table+" WHERE tenant_id=$1", f.Tenant).Scan(&got); err != nil {
 			t.Fatal(err)
@@ -152,7 +194,10 @@ func TestReportUIBrowser(t *testing.T) {
 			t.Errorf("%s count=%d want=%d", table, got, want)
 		}
 	}
-	faultCounts(t, f, 10, 0, 10)
+	faultCounts(t, f, int64(wantEvents), 0, int64(wantEvents))
+	if extended {
+		t.Log("Phase5.5 controls: four schedules/twelve events and completed publication tasks; empty issue-due produced no extra report; server policy revocation/restoration handshake completed")
+	}
 	var ids struct {
 		Missing   string `json:"missing"`
 		Initial   string `json:"initial"`

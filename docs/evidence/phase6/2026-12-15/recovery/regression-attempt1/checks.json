@@ -1,0 +1,111 @@
+[
+  {
+    "name": "vet",
+    "command": [
+      "go",
+      "vet",
+      "./..."
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.281
+  },
+  {
+    "name": "race-postgres",
+    "command": [
+      "go",
+      "test",
+      "-p",
+      "1",
+      "-race",
+      "-count=1",
+      "-v",
+      "./..."
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 203.921
+  },
+  {
+    "name": "build",
+    "command": [
+      "go",
+      "build",
+      "./..."
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.758
+  },
+  {
+    "name": "modules",
+    "command": [
+      "go",
+      "mod",
+      "verify"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.232
+  },
+  {
+    "name": "frontend",
+    "command": [
+      "make",
+      "frontend-test"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.297
+  },
+  {
+    "name": "compatibility",
+    "command": [
+      "make",
+      "compatibility-test"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 40.304
+  },
+  {
+    "name": "tooling",
+    "command": [
+      "make",
+      "tooling-test"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 1.935
+  },
+  {
+    "name": "fresh-safety",
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts",
+      "-p",
+      "test_fresh_cluster_restore.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.078
+  },
+  {
+    "name": "vault-template",
+    "command": [
+      "make",
+      "vault-template-test"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.077
+  },
+  {
+    "name": "binaries",
+    "command": [
+      "make",
+      "build",
+      "signer-build",
+      "vault-build",
+      "publisher-build"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.386
+  }
+]

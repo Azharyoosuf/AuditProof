@@ -1,0 +1,6 @@
+=== RUN   TestFinancialRecomputationNonemptyReportAmendmentAcceptance
+    financial_recomputation_acceptance_test.go:207: source CLI verify-financial: exit status 1 2026/12/12 10:19:41 ERROR auditproof stopped error="trusted financial policy unavailable"
+--- FAIL: TestFinancialRecomputationNonemptyReportAmendmentAcceptance (3.85s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	4.337s
+FAIL

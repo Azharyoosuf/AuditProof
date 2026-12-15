@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 const [markers, out] = process.argv.slice(2);
 const fixture = JSON.parse(readFileSync(join(markers, 'ready.json'), 'utf8'));
 const {url}=fixture;
+const extended=fixture.mode==='phase55';
 const profile = mkdtempSync(join(markers, 'chrome-profile-'));
 const chrome = spawn(process.env.AUDITPROOF_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', [
   '--headless', '--remote-debugging-address=127.0.0.1', '--remote-debugging-port=0',
@@ -15,6 +16,7 @@ const chrome = spawn(process.env.AUDITPROOF_CHROME || '/Applications/Google Chro
 ], {stdio: ['ignore', 'ignore', 'pipe']});
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 const pending = new Map(), exceptions = [], responses = [], requests = [], inputs = [], checks = [], reportPayloads = [], reportResults = [];
+const scheduleResults=[], tickResults=[];
 let stderr = '', sequence = 0, socket, passed = false, session, dropReport = false, intercepted = false, failStatus = false;
 chrome.stderr.on('data', bytes => {stderr += bytes.toString();});
 function send(method, params = {}, sessionId = session) {
@@ -50,7 +52,10 @@ async function type(selector, value) {
   await send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'a', code: 'KeyA', modifiers: 4, commands:['selectAll']});
   await send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'a', code: 'KeyA', modifiers: 4});
   assert(await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});return e.selectionStart===0&&e.selectionEnd===e.value.length})()`), `select all existing text ${selector}`);
-  await send('Input.insertText', {text: value});
+  if(value==='') {
+    await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Backspace',code:'Backspace',windowsVirtualKeyCode:8});
+    await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Backspace',code:'Backspace',windowsVirtualKeyCode:8});
+  } else await send('Input.insertText', {text: value});
   const actual=await evaluate(`document.querySelector(${JSON.stringify(selector)}).value`);
   if(selector!=='#token')inputs.push({selector,expected:value,actual});
   assert.equal(actual,value,`typed input value ${selector}`);
@@ -63,6 +68,16 @@ async function select(selector, value) {
   await send('Input.dispatchKeyEvent', {type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
   await evaluate(`(() => {const e=document.querySelector(${JSON.stringify(selector)});const o=Array.from(e.options).find(o=>o.value===${JSON.stringify(value)}&&!o.disabled);if(!o)throw Error('Missing enabled select option');e.value=o.value;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));})()`);
   assert.equal(await evaluate(`document.querySelector(${JSON.stringify(selector)}).value`),value);
+}
+async function dateText(selector,value) {
+ // Existing harness date entry deliberately uses text ISO input; native date
+ // segments and popup keyboard routing belong to the separate acceptance lane.
+ await evaluate(`document.querySelector(${JSON.stringify(selector)}).type='text'`);
+ await type(selector,value);
+}
+async function marker(request,ack) {
+ writeFileSync(join(markers,request),'requested\n');
+ for(let n=0;!existsSync(join(markers,ack));n++){if(n>1000)throw Error(`policy marker timeout: ${ack}`);await pause(25);}
 }
 
 async function login(role) {
@@ -84,8 +99,16 @@ async function issue() {
 }
 async function download(selector,format,file) {
  await select(selector==='report'?'#report-export-format':'#run-export-format',format);
+ const button=selector==='report'?'#report-export':'#run-export';
+ await until(`(()=>{const e=document.querySelector(${JSON.stringify(button)});return !e.disabled&&e.closest('form').getAttribute('aria-busy')==='false'})()`,'export form idle');
+ for(let step=0;step<20&&!await evaluate(`document.activeElement===document.querySelector(${JSON.stringify(button)})`);step++) {
+  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+  await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+ }
+ assert(await evaluate(`document.activeElement===document.querySelector(${JSON.stringify(button)})`),'native export submit focus');
  const n=await evaluate('window.__reportDownloads.length');
- await click(selector==='report'?'#report-export':'#run-export');
+ await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13,text:'\r',unmodifiedText:'\r'});
+ await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
  await until(`window.__reportDownloads.length>${n}`,'raw Blob download');
  const data=await evaluate(`(async()=>{const d=window.__reportDownloads[${n}];const bytes=new Uint8Array(await d.blob.arrayBuffer());let binary='';for(const b of bytes)binary+=String.fromCharCode(b);return {name:d.name,base64:btoa(binary),type:d.blob.type};})()`);
  assert.match(data.name,new RegExp(`^[a-z-]*[0-9a-f]{8}-[0-9a-f-]{27}\\.${format}$`),'safe deterministic UUID filename');
@@ -108,6 +131,13 @@ try {
   if(m.method==='Fetch.requestPaused') {
    const p=m.params;
    (async()=>{
+    const path=new URL(p.request.url).pathname;
+    if(p.request.method==='POST'&&p.responseStatusCode===201&&path==='/api/finance/schedules') {
+     const body=await send('Fetch.getResponseBody',{requestId:p.requestId});scheduleResults.push(JSON.parse(body.base64Encoded?Buffer.from(body.body,'base64').toString():body.body));
+    }
+    if(p.request.method==='POST'&&p.responseStatusCode===200&&(path==='/api/finance/reports/issue-due'||/^\/api\/finance\/schedules\/[^/]+\/capture$/.test(path))) {
+     const body=await send('Fetch.getResponseBody',{requestId:p.requestId});tickResults.push({path,payload:JSON.parse(p.request.postData),value:JSON.parse(body.base64Encoded?Buffer.from(body.body,'base64').toString():body.body)});
+    }
     if(p.request.url===url+'/api/finance/reports'&&p.request.method==='POST'&&[200,201].includes(p.responseStatusCode)) {
      const body=await send('Fetch.getResponseBody',{requestId:p.requestId});reportResults.push(JSON.parse(body.base64Encoded?Buffer.from(body.body,'base64').toString():body.body));
      if(dropReport&&p.responseStatusCode===201){dropReport=false;intercepted=true;await send('Fetch.failRequest',{requestId:p.requestId,errorReason:'Failed'});return;}
@@ -125,15 +155,38 @@ try {
  // Capture the actual Blob bytes passed to the download anchor. This asserts
  // browser download construction; it deliberately makes no OS-save claim.
  await evaluate(`(()=>{window.__reportDownloads=[];window.__reportURLs=new Map();const create=URL.createObjectURL.bind(URL),revoke=URL.revokeObjectURL.bind(URL);URL.createObjectURL=b=>{const u=create(b);window.__reportURLs.set(u,b);return u};URL.revokeObjectURL=u=>{window.__reportURLs.delete(u);revoke(u)};document.addEventListener('click',e=>{const a=e.target.closest('a[download]');if(a&&window.__reportURLs.has(a.href)){window.__reportDownloads.push({name:a.download,blob:window.__reportURLs.get(a.href)});e.preventDefault()}},true)})()`);
- await send('Fetch.enable',{patterns:[{urlPattern:'*/api/finance/reports',requestStage:'Response'},{urlPattern:'*/api/status',requestStage:'Response'}]});
+ await send('Fetch.enable',{patterns:[{urlPattern:'*/api/finance/reports',requestStage:'Response'},{urlPattern:'*/api/status',requestStage:'Response'},...(extended?[{urlPattern:'*/api/finance/schedules*',requestStage:'Response'},{urlPattern:'*/api/finance/reports/issue-due',requestStage:'Response'}]:[])]});
  await login('reviewer');await click('#schedules-load');
  await until(`document.querySelector('#schedules-result').textContent.includes(${JSON.stringify(fixture.schedule)})`,'schedule list actual array');
  await select('#schedule-kind','week');await type('#schedule-timezone','UTC');
- await evaluate(`document.querySelector('#schedule-first-from').type='text'`);await type('#schedule-first-from',fixture.future_from);await click('#schedule-create');
+ await dateText('#schedule-first-from',fixture.future_from);await click('#schedule-create');
  await until(`!!document.querySelector('#schedule-id').value&&document.querySelector('#schedule-id').value!==${JSON.stringify(fixture.schedule)}`,'future schedule registration');
  const future=await evaluate(`document.querySelector('#schedule-id').value`);assert.match(future,/^[0-9a-f-]{36}$/);
  await click('#capture-tick');await until(`!document.querySelector('#capture-tick').disabled`,'preclose empty tick settled');
  assert(responses.some(r=>r.path===`/api/finance/schedules/${future}/capture`&&r.status===200),'preclose UI tick reached real API');
+ if(extended) {
+  assert.equal(scheduleResults.at(-1).schedule.id,future);assert.equal(scheduleResults.at(-1).schedule.kind,'week');
+  assert.deepEqual(tickResults.at(-1).value,[],'future week capture tick is empty');
+  const ids=[future];
+  for(const kind of ['30_day','year']) {
+   await select('#schedule-kind',kind);
+   await dateText('#schedule-anchor',kind==='30_day'?fixture.future_from:'');
+   await dateText('#schedule-first-from',kind==='year'?fixture.year_from:fixture.future_from);
+   const before=scheduleResults.length;
+   await click('#schedule-create');await until(`!document.querySelector('#schedule-create').disabled`,'additional schedule registered');
+   for(let n=0;scheduleResults.length===before&&n<200;n++)await pause(25);
+   assert.equal(scheduleResults.length,before+1,'real schedule registration201 captured');
+   const result=scheduleResults.at(-1),id=await evaluate(`document.querySelector('#schedule-id').value`);
+   assert.match(id,/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
+   assert.equal(result.schedule.id,id);assert.equal(result.schedule.kind,kind);assert.equal(result.replay,false);
+   assert.equal(result.schedule.first_from,kind==='year'?fixture.year_from:fixture.future_from);
+   assert.equal(result.schedule.anchor,kind==='30_day'?fixture.future_from:'');assert(!ids.includes(id));ids.push(id);
+   const ticks=tickResults.length;
+   await click('#capture-tick');await until(`!document.querySelector('#capture-tick').disabled`,'additional future capture tick settled');
+   assert.equal(tickResults.length,ticks+1);assert.equal(tickResults.at(-1).path,`/api/finance/schedules/${id}/capture`);assert.deepEqual(tickResults.at(-1).value,[]);
+  }
+  checks.push('real week/30_day/year registration201 typed IDs and empty future capture ticks; DOM selectOption and text ISO dates');
+ }
  await type('#schedule-id',fixture.schedule);await click('#captures-load');
  await until(`document.querySelector('#captures-result').textContent.includes(${JSON.stringify(fixture.zero_capture)})`,'capture history');
  assert(requests.some(r=>r.path===`/api/finance/schedules/${fixture.schedule}/captures`&&r.method==='GET'),'historical schedule capture request used typed ID');
@@ -153,6 +206,13 @@ try {
  await select('#report-mode','amend');await type('#report-previous-sha256',initial.manifest_sha256);await type('#report-reason','=explicit fresh-input amendment');
  const amendment=await issue();assert.equal(amendment.report.version,2);assert.equal(amendment.report.previous_sha256,initial.manifest_sha256);
  assert.equal(amendment.report.previous_id,initial.report.id);
+ if(extended) {
+  assert.equal(await evaluate(`document.querySelector('#issue-limit').value`),'1','issue-due default limit1');const ticks=tickResults.length;
+  await click('#issue-tick');await until(`!document.querySelector('#issue-tick').disabled`,'issue-due tick settled');
+  assert.equal(tickResults.length,ticks+1);assert.equal(tickResults.at(-1).path,'/api/finance/reports/issue-due');
+  assert.deepEqual(tickResults.at(-1).payload,{limit:1});assert.deepEqual(tickResults.at(-1).value,[],'all captures already issued, tick creates no report');
+  checks.push('actual issue-due limit1 empty advancing tick; durable counts establish no additional event');
+ }
  await click('#reports-load');await until(`document.querySelector('#reports-history').textContent.includes(${JSON.stringify(initial.report.id)})&&document.querySelector('#reports-history').textContent.includes(${JSON.stringify(amendment.report.id)})`,'both immutable report versions');
  await type('#report-export-id',amendment.report.id);
  const n=await evaluate('window.__reportDownloads.length');await click('#report-export');
@@ -168,6 +228,23 @@ try {
  failStatus=true;await click('#report-status-refresh');await until(`!document.querySelector('#report-status-refresh').disabled&&document.querySelector('#reports-ledger-status').textContent!==${JSON.stringify(goodStatus)}`,'failed status replaces prior state');
  assert(await evaluate(`document.querySelector('#reports-ledger-status').textContent.toLowerCase().match(/unavailable|failed|error|stale|could not/)`),'status failure visibly unavailable');
  await click('#report-status-refresh');await until(`!document.querySelector('#report-status-refresh').disabled`,'status recovers explicitly');
+ if(extended) {
+  await type('#report-export-id',amendment.report.id);
+  const downloadsBefore=await evaluate('window.__reportDownloads.length');
+  const requestsBefore=requests.filter(r=>r.path.endsWith(`/${amendment.report.id}/export`)).length;
+  await marker('revoke-reviewer-export','reviewer-export-revoked');
+  // The visible old grant is exercised; its fresh GET /api/session must apply
+  // current policy before the export request can be sent.
+  await click('#report-export');
+  await until(`document.querySelector('#report-export-form').hidden`,'fresh session removes revoked export grant');
+  assert.equal(await evaluate('window.__reportDownloads.length'),downloadsBefore,'revoked grant produces no Blob/download');
+  assert.equal(requests.filter(r=>r.path.endsWith(`/${amendment.report.id}/export`)).length,requestsBefore,'fresh policy prevents UI export request');
+  const denied=await evaluate(`(async()=>{const r=await fetch('/api/finance/reports/'+${JSON.stringify(amendment.report.id)}+'/export',{credentials:'same-origin',cache:'no-store'});return r.status})()`);
+  assert.equal(denied,403,'same authenticated cookie export also denied by server policy');
+  await marker('restore-reviewer-export','reviewer-export-restored');
+  await click('#report-status-refresh');await until(`!document.querySelector('#report-export-form').hidden&&!document.querySelector('#report-status-refresh').disabled`,'explicit session refresh restores reviewer export grant');
+  checks.push('live policy reviewer→preparer: fresh session hides export, no UI request/download; direct authenticated403; explicit refresh restores reviewer grant');
+ }
  const measurements=[];
  for(const width of [390,768,1440]) {
   await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<800});await pause(50);
@@ -188,7 +265,7 @@ try {
  assert.equal(await evaluate('window.__reportURLs.size'),0,'object URLs revoked');
  await logout();assert.equal(exceptions.length,0,'no uncaught runtime exceptions');
  checks.push('published retained report/run raw Blob JSON/CSV; failure replaces status; historical original; auditor/preparer grants; 390/768/1440 screenshots and internal scroll; storage empty; object URLs revoked');
- writeFileSync(join(out,'report-browser.json'),JSON.stringify({browser:version.product,checks,measurements,downloads,requests,responses,inputs,consoleRuntimeExceptions:exceptions,limits:['Synthetic historical captures are fixture setup, not browser scheduling or clock manipulation.','Select uses DOM selectOption input/change; date controls use text ISO entry.','Blob interception proves constructed bytes, not OS save-dialog behavior.','No full accessibility audit or deployment-independent custody claim.'],passed:true},null,2)+'\n');
+ writeFileSync(join(out,'report-browser.json'),JSON.stringify({browser:version.product,mode:fixture.mode||'phase54',checks,measurements,downloads,requests,responses,inputs,scheduleResults,tickResults,consoleRuntimeExceptions:exceptions,limits:['Synthetic historical captures are fixture setup, not browser scheduling or clock manipulation.','Select uses DOM selectOption input/change; date controls use text ISO entry.','Blob interception proves constructed bytes, not OS save-dialog behavior.','No full accessibility audit or deployment-independent custody claim.'],passed:true},null,2)+'\n');
  passed=true;console.log('Actual Chrome report UI journeys passed');
 } catch(error) {
  const failure={error:String(error),stack:error.stack,requests,responses,inputs,consoleRuntimeExceptions:exceptions};

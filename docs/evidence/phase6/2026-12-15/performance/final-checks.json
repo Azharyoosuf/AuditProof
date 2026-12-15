@@ -1,0 +1,37 @@
+[
+  {
+    "name": "format",
+    "command": [
+      "gofmt",
+      "-l",
+      "internal/integration/performance_calibration_test.go"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "vet",
+    "command": [
+      "go",
+      "vet",
+      "./..."
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "build",
+    "command": [
+      "go",
+      "build",
+      "./..."
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "tooling",
+    "command": [
+      "make",
+      "tooling-test"
+    ],
+    "exit_code": 0
+  }
+]

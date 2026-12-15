@@ -1,0 +1,130 @@
+{
+  "count": 25,
+  "skips": [
+    {
+      "test": "TestMerkleExtremeTreeSizesChild",
+      "classification": "helper exercised through parent",
+      "evidence": null
+    },
+    {
+      "test": "TestSignerCommandWorker",
+      "classification": "helper exercised through parent",
+      "evidence": null
+    },
+    {
+      "test": "TestWriteSyntheticFixture",
+      "classification": "optional fixture generator",
+      "evidence": null
+    },
+    {
+      "test": "TestAccessBrowser",
+      "classification": "not enabled in this suite; no fresh pass inferred from history",
+      "evidence": null
+    },
+    {
+      "test": "TestBackupRestoreAcceptance",
+      "classification": "separate current execution",
+      "evidence": "restore-attempt3/result.json"
+    },
+    {
+      "test": "TestDashboardBrowser",
+      "classification": "not enabled in this suite; no fresh pass inferred from history",
+      "evidence": null
+    },
+    {
+      "test": "TestDeploymentDatabaseTLSPostgres",
+      "classification": "not enabled in this suite; no fresh pass inferred from history",
+      "evidence": null
+    },
+    {
+      "test": "TestFinancialExportBrowser",
+      "classification": "not enabled in this suite; no fresh pass inferred from history",
+      "evidence": null
+    },
+    {
+      "test": "TestFinancialCommandChild",
+      "classification": "helper exercised through parent",
+      "evidence": null
+    },
+    {
+      "test": "TestFinancialDatabaseRestart",
+      "classification": "not enabled in this suite; no fresh pass inferred from history",
+      "evidence": null
+    },
+    {
+      "test": "TestFinancialUIBrowser",
+      "classification": "separate current execution",
+      "evidence": "final/financial-ui/result.json"
+    },
+    {
+      "test": "TestImportBrowser",
+      "classification": "not enabled in this suite; no fresh pass inferred from history",
+      "evidence": null
+    },
+    {
+      "test": "TestReconciliationBrowser",
+      "classification": "not enabled in this suite; no fresh pass inferred from history",
+      "evidence": null
+    },
+    {
+      "test": "TestRecoveryProcessChild",
+      "classification": "helper exercised through parent",
+      "evidence": null
+    },
+    {
+      "test": "TestPublicationDatabaseRestart",
+      "classification": "not enabled in this suite; no fresh pass inferred from history",
+      "evidence": null
+    },
+    {
+      "test": "TestReport62CommandChild",
+      "classification": "helper exercised through parent",
+      "evidence": null
+    },
+    {
+      "test": "TestReportDatabaseRestart",
+      "classification": "not enabled in this suite; no fresh pass inferred from history",
+      "evidence": null
+    },
+    {
+      "test": "TestReportUIBrowser",
+      "classification": "separate current execution",
+      "evidence": "final/report-ui/result.json"
+    },
+    {
+      "test": "TestSafariConsoleBrowser",
+      "classification": "not enabled in this suite; no fresh pass inferred from history",
+      "evidence": null
+    },
+    {
+      "test": "TestSystemUserBrowser",
+      "classification": "not enabled in this suite; no fresh pass inferred from history",
+      "evidence": null
+    },
+    {
+      "test": "TestSystemLayoutBrowser",
+      "classification": "separate current execution",
+      "evidence": "final/layout/result.json"
+    },
+    {
+      "test": "TestSystemReportRecovery",
+      "classification": "not enabled in this suite; no fresh pass inferred from history",
+      "evidence": null
+    },
+    {
+      "test": "TestUIAcceptanceBrowser",
+      "classification": "not enabled in this suite; no fresh pass inferred from history",
+      "evidence": null
+    },
+    {
+      "test": "TestAppendProcessWorker",
+      "classification": "helper exercised through parent",
+      "evidence": null
+    },
+    {
+      "test": "TestPublicationQueueChild",
+      "classification": "helper exercised through parent",
+      "evidence": null
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "base_commit": "2580373af990639638a7d046b12924be4598f7cd",
+  "comparison": "pre6.2 dirtytree vs final files, unsigned localidentity",
+  "baseline_count": 273,
+  "current_count": 278,
+  "preserved_count": 271,
+  "changed_existing": [
+    "Makefile",
+    "scripts/verify_report_ui_browser.mjs"
+  ],
+  "new_files": [
+    "internal/integration/report_command_recovery_test.go",
+    "internal/integration/report_command_support_test.go",
+    "internal/integration/report_database_restart_test.go",
+    "scripts/test_reliability_recovery.py",
+    "scripts/verify_reliability_recovery.py"
+  ]
+}

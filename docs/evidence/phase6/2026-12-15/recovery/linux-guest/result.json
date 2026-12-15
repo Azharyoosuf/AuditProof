@@ -1,0 +1,30 @@
+{
+  "status": "PASS_BOUNDED_LINUX_DEPLOYMENT",
+  "systemd": "255 (255.4-1ubuntu8.19)",
+  "postgresql": "18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "distribution": "Ubuntu24.04 noble arm64",
+  "runtime": "OrbStack LXC Linux machine; not independent kernel VM",
+  "security_fix": "per-unit zzzz-required override restores settings cleared by managed zzz-lxc global drop-in; global file/host unchanged",
+  "checks": {
+    "TLS_HEALTH": "200",
+    "DISTINCT_NETWORK_NAMESPACE": "true",
+    "NO_NEW_PRIVILEGES": "true",
+    "SERVICE_UID": "true",
+    "CAPABILITIES_EMPTY": "true",
+    "LOAD_CREDENTIAL_READABLE": "true",
+    "SIGNER_MASKED": "true",
+    "ROOT_WRITE_DENIED_EROFS": "true",
+    "CUSTODY_OUTAGE_READINESS": "503",
+    "API_CRASH_RESTART_TLS": "200",
+    "GRACEFUL_STOP": "STOPPED; clean-exit-status not recorded"
+  },
+  "limits": [
+    "Healthy AWS-backed retained readiness not verified. API was deliberately network-isolated; outage returns503.",
+    "Only APIprocessSIGKILL/restart proved; no guest kernel/physicalpowerloss claim.",
+    "Fixture exporter pass is setup/cleanup evidence; separate driver is APIacceptance.",
+    "Actual runtime driver preceded final nonmutating approval guards and Go directoryguard; those have focused safety verification separately.",
+    "Driver stopped the service, but original run did not assert clean exit status vs forced termination; do not claim proven graceful exit.",
+    "Signer file was created by the successful exporter and hidden in the service namespace; added explicit outside-namespace existence precondition was not rerun.",
+    "Final driver adds strict clean-exit checks and approval/directory safety guards; guest already deleted, those new runtime assertions remain unexecuted."
+  ]
+}

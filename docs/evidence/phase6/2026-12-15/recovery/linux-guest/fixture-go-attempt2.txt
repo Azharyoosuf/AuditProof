@@ -1,0 +1,4 @@
+=== RUN   TestLinuxDeploymentFixture
+    linux_deployment_fixture_test.go:99: Linux fixture exported; direct source-truth retained AWS readiness not claimed
+--- PASS: TestLinuxDeploymentFixture (178.60s)
+PASS

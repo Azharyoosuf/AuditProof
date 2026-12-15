@@ -1,0 +1,14 @@
+test_foreign_cleanup_identity_never_removed (test_calibration_fixture.FixtureApproval.test_foreign_cleanup_identity_never_removed) ... ok
+test_no_approval_never_runs_docker (test_calibration_fixture.FixtureApproval.test_no_approval_never_runs_docker) ... usage: python3 -m unittest [-h] [--approved-fixture] [--allow-image-pull]
+                           [--seconds SECONDS] --output OUTPUT
+python3 -m unittest: error: explicit fixture approval and duration2..3600 required
+ok
+test_only_owned_fixture_removed (test_calibration_fixture.FixtureApproval.test_only_owned_fixture_removed) ... ok
+test_uncached_image_not_downloaded_without_approval (test_calibration_fixture.FixtureApproval.test_uncached_image_not_downloaded_without_approval) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+OK
+FAIL
+PASS_CALIBRATION_ONLY

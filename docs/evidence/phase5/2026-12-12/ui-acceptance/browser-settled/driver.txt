@@ -1,0 +1,16 @@
+Actual Chrome UI acceptance passed
+node:fs:1596
+  return binding.rmSync(getValidatedPath(path), opts.maxRetries, opts.recursive, opts.retryDelay);
+                 ^
+
+Error: ENOTEMPTY, Directory not empty: '[HOST_TEMP]/auditproof-ui-acceptance-s87i6m7z/chrome-profile-bl0ZfO'
+    at rmSync (node:fs:1596:18)
+    at file://[WORKSPACE]/scripts/verify_ui_acceptance_browser.mjs:204:185
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  errno: 66,
+  code: 'ENOTEMPTY',
+  path: '[HOST_TEMP]/auditproof-ui-acceptance-s87i6m7z/chrome-profile-bl0ZfO',
+  syscall: 'rm'
+}
+
+Node.js v26.14.0

@@ -1,0 +1,462 @@
+{
+  "browser": "Chrome/159.0.8154.59",
+  "checks": [
+    "invalid CSV preview disables finalization",
+    "native file upload, hostile filename, exact paise, explicit digest, ambiguous retry, source ID handoff",
+    "run creation, exact summary, exception proposal",
+    "distinct reviewer disposition and explicit approval retain unresolved variance",
+    "read-only auditor, session clearing, empty browser storage"
+  ],
+  "measurements": [
+    {
+      "view": "imports",
+      "width": 390,
+      "scroll": 390,
+      "tables": [
+        {
+          "client": 308,
+          "scroll": 680,
+          "accessible": true
+        },
+        {
+          "client": 308,
+          "scroll": 680,
+          "accessible": true
+        }
+      ],
+      "overflow": [
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "right": 526.09375,
+          "width": 153.546875
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "right": 407.546875,
+          "width": 22
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "right": 644.890625,
+          "width": 112.796875
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "right": 567.09375,
+          "width": 22
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "right": 810.46875,
+          "width": 159.578125
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "right": 685.890625,
+          "width": 22
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "right": 976.6875,
+          "width": 160.21875
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "right": 851.46875,
+          "width": 22
+        }
+      ]
+    },
+    {
+      "view": "reconciliation",
+      "width": 390,
+      "scroll": 390,
+      "tables": [
+        {
+          "client": 308,
+          "scroll": 680,
+          "accessible": true
+        },
+        {
+          "client": 308,
+          "scroll": 680,
+          "accessible": true
+        },
+        {
+          "client": 308,
+          "scroll": 680,
+          "accessible": true
+        },
+        {
+          "client": 308,
+          "scroll": 680,
+          "accessible": true
+        }
+      ],
+      "overflow": [
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "right": 485.890625,
+          "width": 112.796875
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "right": 408.09375,
+          "width": 22
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "right": 651.46875,
+          "width": 159.578125
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "right": 526.890625,
+          "width": 22
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "right": 817.6875,
+          "width": 160.21875
+        },
+        {
+          "tag": "SPAN",
+          "id": "",
+          "class": "",
+          "right": 692.46875,
+          "width": 22
+        }
+      ]
+    },
+    {
+      "view": "imports",
+      "width": 768,
+      "scroll": 768,
+      "tables": [
+        {
+          "client": 678,
+          "scroll": 680,
+          "accessible": true
+        },
+        {
+          "client": 678,
+          "scroll": 680,
+          "accessible": true
+        }
+      ],
+      "overflow": [
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "right": 817.6875,
+          "width": 160.21875
+        }
+      ]
+    },
+    {
+      "view": "reconciliation",
+      "width": 768,
+      "scroll": 768,
+      "tables": [
+        {
+          "client": 678,
+          "scroll": 680,
+          "accessible": true
+        },
+        {
+          "client": 678,
+          "scroll": 680,
+          "accessible": true
+        },
+        {
+          "client": 678,
+          "scroll": 680,
+          "accessible": true
+        },
+        {
+          "client": 678,
+          "scroll": 680,
+          "accessible": true
+        }
+      ],
+      "overflow": [
+        {
+          "tag": "A",
+          "id": "",
+          "class": "",
+          "right": 817.6875,
+          "width": 160.21875
+        }
+      ]
+    },
+    {
+      "view": "imports",
+      "width": 1440,
+      "scroll": 1440,
+      "tables": [
+        {
+          "client": 1052,
+          "scroll": 1052,
+          "accessible": true
+        },
+        {
+          "client": 1052,
+          "scroll": 1052,
+          "accessible": true
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "view": "reconciliation",
+      "width": 1440,
+      "scroll": 1440,
+      "tables": [
+        {
+          "client": 1052,
+          "scroll": 1052,
+          "accessible": true
+        },
+        {
+          "client": 1052,
+          "scroll": 1052,
+          "accessible": true
+        },
+        {
+          "client": 1052,
+          "scroll": 1052,
+          "accessible": true
+        },
+        {
+          "client": 1052,
+          "scroll": 1052,
+          "accessible": true
+        }
+      ],
+      "overflow": []
+    }
+  ],
+  "responses": [
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/imports",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/imports",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/imports/01a2739a-9b8f-7862-b5db-db0fce1e1746/finalize",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/imports",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/imports/01a2739a-9c89-7efe-b8e5-de9cf23634cf/finalize",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/runs/01a2739a-9d4f-75fc-b38f-4080547850d8",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2739a-9d4f-75fc-b38f-4080547850d8/reviews",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/runs/01a2739a-9d4f-75fc-b38f-4080547850d8",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 204
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2739a-9d4f-75fc-b38f-4080547850d8",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2739a-9d4f-75fc-b38f-4080547850d8/reviews",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/runs/01a2739a-9d4f-75fc-b38f-4080547850d8",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2739a-9d4f-75fc-b38f-4080547850d8/approvals",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/runs/01a2739a-9d4f-75fc-b38f-4080547850d8",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 204
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2739a-9d4f-75fc-b38f-4080547850d8",
+      "status": 200
+    }
+  ],
+  "consoleRuntimeExceptions": [],
+  "passed": true
+}

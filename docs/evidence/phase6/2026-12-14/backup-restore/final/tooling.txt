@@ -1,0 +1,66 @@
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_signer_build_context.py
+test_actual_copied_source_closure_builds_offline (__main__.SignerBuildContext.test_actual_copied_source_closure_builds_offline) ... ok
+test_ancestor_symlink_cannot_copy_outside_repository (__main__.SignerBuildContext.test_ancestor_symlink_cannot_copy_outside_repository) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.502s
+
+OK
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_codex_finish_check.py -v
+test_clean_and_formatted_untracked_files_pass_without_writes (test_codex_finish_check.FinishCheckTests.test_clean_and_formatted_untracked_files_pass_without_writes) ... ok
+test_command_output_and_lazy_fetch_are_bounded (test_codex_finish_check.FinishCheckTests.test_command_output_and_lazy_fetch_are_bounded) ... ok
+test_executable_filter_refused_before_it_can_run (test_codex_finish_check.FinishCheckTests.test_executable_filter_refused_before_it_can_run) ... ok
+test_missing_formatter_timeout_and_repeat_do_not_claim_success (test_codex_finish_check.FinishCheckTests.test_missing_formatter_timeout_and_repeat_do_not_claim_success) ... ok
+test_staged_and_unstaged_go_changes_are_checked (test_codex_finish_check.FinishCheckTests.test_staged_and_unstaged_go_changes_are_checked) ... ok
+test_subdirectory_hook_and_json_protocol (test_codex_finish_check.FinishCheckTests.test_subdirectory_hook_and_json_protocol) ... ok
+test_symlink_escape_and_size_limit_fail_safely (test_codex_finish_check.FinishCheckTests.test_symlink_escape_and_size_limit_fail_safely) ... ok
+test_tracked_go_file_type_change_to_symlink_is_not_missed (test_codex_finish_check.FinishCheckTests.test_tracked_go_file_type_change_to_symlink_is_not_missed) ... ok
+test_tracked_whitespace_failure_and_ignored_files (test_codex_finish_check.FinishCheckTests.test_tracked_whitespace_failure_and_ignored_files) ... ok
+test_untracked_unformatted_file_blocks_without_formatting_it (test_codex_finish_check.FinishCheckTests.test_untracked_unformatted_file_blocks_without_formatting_it) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.090s
+
+OK
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_reliability_recovery.py -v
+test_complete_handshake_and_go_success_required (test_reliability_recovery.CoordinatorOutcomeTests.test_complete_handshake_and_go_success_required) ... ok
+test_early_child_exit_never_kills_postgres (test_reliability_recovery.CoordinatorOutcomeTests.test_early_child_exit_never_kills_postgres) ... ok
+test_existing_evidence_is_preserved (test_reliability_recovery.CoordinatorOutcomeTests.test_existing_evidence_is_preserved) ... ok
+test_failed_handshake_after_kill_recovers_only_owned_fixture (test_reliability_recovery.CoordinatorOutcomeTests.test_failed_handshake_after_kill_recovers_only_owned_fixture) ... ok
+test_nonzero_go_never_becomes_coordinator_pass (test_reliability_recovery.CoordinatorOutcomeTests.test_nonzero_go_never_becomes_coordinator_pass) ... ok
+test_restart_endpoint_is_published_before_restart_signal (test_reliability_recovery.CoordinatorOutcomeTests.test_restart_endpoint_is_published_before_restart_signal) ... ok
+test_completed_child_cannot_authorize_ready_marker (test_reliability_recovery.FixtureSafetyTests.test_completed_child_cannot_authorize_ready_marker) ... ok
+test_foreign_or_changed_fixture_is_rejected (test_reliability_recovery.FixtureSafetyTests.test_foreign_or_changed_fixture_is_rejected) ... ok
+test_log_redacts_fixture_and_other_database_urls (test_reliability_recovery.FixtureSafetyTests.test_log_redacts_fixture_and_other_database_urls) ... ok
+test_missing_marker_has_bounded_wait (test_reliability_recovery.FixtureSafetyTests.test_missing_marker_has_bounded_wait) ... ok
+test_short_id_never_invokes_docker (test_reliability_recovery.FixtureSafetyTests.test_short_id_never_invokes_docker) ... ok
+test_symlink_marker_refused (test_reliability_recovery.FixtureSafetyTests.test_symlink_marker_refused) ... ok
+test_valid_running_and_stopped_fixed_binding (test_reliability_recovery.FixtureSafetyTests.test_valid_running_and_stopped_fixed_binding) ... ok
+test_wrong_target_urls_never_inspect_or_mutate (test_reliability_recovery.FixtureSafetyTests.test_wrong_target_urls_never_inspect_or_mutate) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.008s
+
+OK
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_backup_restore.py -v
+test_archive_corruption_and_truncation_are_bound_to_manifest (test_backup_restore.BackupSafetyTests.test_archive_corruption_and_truncation_are_bound_to_manifest) ... ok
+test_archive_symlink_and_public_mode_refused (test_backup_restore.BackupSafetyTests.test_archive_symlink_and_public_mode_refused) ... ok
+test_database_names_and_targets_are_exact (test_backup_restore.BackupSafetyTests.test_database_names_and_targets_are_exact) ... ok
+test_existing_target_creation_failure_is_not_cleanup_owned (test_backup_restore.BackupSafetyTests.test_existing_target_creation_failure_is_not_cleanup_owned) ... ok
+test_failure_before_handshake_keeps_nonzero_result (test_backup_restore.BackupSafetyTests.test_failure_before_handshake_keeps_nonzero_result) ... ok
+test_foreign_fixture_and_volume_refused (test_backup_restore.BackupSafetyTests.test_foreign_fixture_and_volume_refused) ... ok
+test_invalid_id_and_url_never_inspect (test_backup_restore.BackupSafetyTests.test_invalid_id_and_url_never_inspect) ... ok
+test_manifest_pin_and_tenant_reject_before_database_creation (test_backup_restore.BackupSafetyTests.test_manifest_pin_and_tenant_reject_before_database_creation) ... ok
+test_marker_dead_child_does_not_authorize_mutation (test_backup_restore.BackupSafetyTests.test_marker_dead_child_does_not_authorize_mutation) ... ok
+test_marker_symlink_refused (test_backup_restore.BackupSafetyTests.test_marker_symlink_refused) ... ok
+test_nonempty_output_is_preserved (test_backup_restore.BackupSafetyTests.test_nonempty_output_is_preserved) ... ok
+test_restore_failure_propagates_and_retains_owned_target (test_backup_restore.BackupSafetyTests.test_restore_failure_propagates_and_retains_owned_target) ... ok
+test_unapproved_target_never_mutates (test_backup_restore.BackupSafetyTests.test_unapproved_target_never_mutates) ... ok
+test_valid_fixture (test_backup_restore.BackupSafetyTests.test_valid_fixture) ... ok
+test_verified_go_success_and_actual_archive_cleanup_required (test_backup_restore.BackupSafetyTests.test_verified_go_success_and_actual_archive_cleanup_required) ... ok
+test_verified_marker_cannot_hide_failed_go_process (test_backup_restore.BackupSafetyTests.test_verified_marker_cannot_hide_failed_go_process) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.010s
+
+OK

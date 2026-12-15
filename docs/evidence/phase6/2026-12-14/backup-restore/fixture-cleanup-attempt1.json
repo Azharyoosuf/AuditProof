@@ -1,0 +1,42 @@
+{
+  "owned_container_removed": true,
+  "owned_volume_removed": true,
+  "labels_verified": "auditproof.fixture=phase63 on both; single owned volume mount verified",
+  "prior_resources": {
+    "containers": {
+      "before": 9,
+      "after": 9,
+      "missing": [
+        "0daee59c1772",
+        "29a6f05d27bd",
+        "362b72c4efc1",
+        "4d8a7e75a197",
+        "66ef517dfab7",
+        "815e89a4d4ea",
+        "82f8b388be93",
+        "9cc63aa73422",
+        "e2021d427f49"
+      ],
+      "extra": [
+        "0daee59c17720830661a5c719f0c28b77dcc5bc8e7962c16dff290d304f7d400",
+        "29a6f05d27bdfe69ff05287428aa2a227d71d10e4a6bebe4ac13bb46fa5b5e26",
+        "362b72c4efc1c178f01419ec4233a8316c1e801f878438bc823b2be57447600e",
+        "4d8a7e75a1975c2c78064ae7db60c81ad320cf2987f73a51ba4fec690060bf7a",
+        "66ef517dfab7956dbde9f30d06547054ce56eaac47b307f2381381132a9f2d0f",
+        "815e89a4d4ea6529309076f747df87bb6bc806723e63802bda0c486138d5351f",
+        "82f8b388be93fde64f2652abb5b3f6111c82f2c9ee270d4fa3c83508b33c186c",
+        "9cc63aa73422323e0e6bf3e041d4dac9f66fdb0b096976093003554ed47018a6",
+        "e2021d427f49b85e4bacba66ab815d82f0e6f4a2121721ae6718bc5523c7c0e9"
+      ]
+    },
+    "volumes": {
+      "before": 9,
+      "after": 9,
+      "missing": [],
+      "extra": []
+    }
+  },
+  "private_connection_metadata_removed": true,
+  "shared_tool_cache_preserved": true,
+  "startup_and_restore_authorization_consumed": true
+}

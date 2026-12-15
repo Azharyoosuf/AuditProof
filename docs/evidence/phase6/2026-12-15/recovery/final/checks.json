@@ -1,0 +1,65 @@
+[
+  {
+    "name": "gofmt",
+    "command": [
+      "gofmt",
+      "-l",
+      "all source Go files"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "vet",
+    "command": [
+      "go",
+      "vet",
+      "./..."
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "build",
+    "command": [
+      "go",
+      "build",
+      "./..."
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "crypto-race",
+    "command": [
+      "go",
+      "test",
+      "-race",
+      "-count=1",
+      "./scripts/fixturecrypt"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "tooling",
+    "command": [
+      "make",
+      "tooling-test"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "finish",
+    "command": [
+      "make",
+      "finish-check"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "modules",
+    "command": [
+      "go",
+      "mod",
+      "verify"
+    ],
+    "exit_code": 0
+  }
+]

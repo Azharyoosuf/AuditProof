@@ -1,0 +1,25 @@
+=== RUN   TestReportDatabaseRestart
+--- FAIL: TestReportDatabaseRestart (1.88s)
+panic: runtime error: index out of range [7] with length 7 [recovered, repanicked]
+
+goroutine 5 [running]:
+testing.tRunner.func1.2({0x103022720, 0xc000464318})
+	[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/src/testing/testing.go:1974 +0x2b8
+testing.tRunner.func1()
+	[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/src/testing/testing.go:1977 +0x460
+panic({0x103022720?, 0xc000464318?})
+	[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/src/runtime/panic.go:860 +0x12c
+github.com/azharyoosuf/auditproof/internal/integration_test.integrationSign(_, {{0xc0003f40a0, 0x1f}, {0xc000347c00, 0x40}, {{0xc0003f40c0, 0x1c}, {0xc000340fc0, 0x27}, {0xc00071f650, ...}, ...}, ...}, ...)
+	[WORKSPACE]/internal/integration/publication_test.go:142 +0xa14
+github.com/azharyoosuf/auditproof/internal/integration_test.(*recoveryFixture).Sign(_, _, _)
+	[WORKSPACE]/internal/integration/recovery_support_test.go:241 +0x3c4
+github.com/azharyoosuf/auditproof/internal/integration_test.fin55Publish(0xc0000fc6c8, 0xc0002bed00)
+	[WORKSPACE]/internal/integration/financial_recomputation_acceptance_test.go:84 +0x4c
+github.com/azharyoosuf/auditproof/internal/integration_test.TestReportDatabaseRestart(0xc0000fc6c8)
+	[WORKSPACE]/internal/integration/report_database_restart_test.go:74 +0x4f8
+testing.tRunner(0xc0000fc6c8, 0x103066d58)
+	[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/src/testing/testing.go:2036 +0x168
+created by testing.(*T).Run in goroutine 1
+	[USER_HOME]/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/src/testing/testing.go:2101 +0x7c0
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	2.094s
+FAIL

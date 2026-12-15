@@ -1,0 +1,2 @@
+Verified historical report 01a26df4-f927-73f0-a50a-1b13cf771cf9 version 2. Due=0 paise; applied=0 paise; variance=0 paise.
+Unapproved; review status not assessed. Historical selected-report evidence only: latest state, live freshness, independent custody and source truth are not established.

@@ -1,0 +1,16 @@
+# Optional, operator-installed override for runtimes that reset service hardening.
+# Verify effective properties and behavior after daemon-reload; presence is not proof.
+[Service]
+NoNewPrivileges=true
+LoadCredential=
+LoadCredential=database-url:/etc/auditproof-api/private/database-url
+LoadCredential=tls-key:/etc/auditproof-api/private/tls-key.pem
+ProtectSystem=strict
+ProtectHome=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ReadOnlyPaths=/etc/auditproof-api /var/lib/auditproof-api
+InaccessiblePaths=-/var/lib/auditproof-signer -/etc/auditproof-signer -/var/lib/auditproof-publisher -/etc/auditproof-publisher

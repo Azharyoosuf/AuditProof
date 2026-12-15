@@ -1,0 +1,13 @@
+{
+  "source_files": 291,
+  "hash_mismatches": [],
+  "broken_local_links": [],
+  "python_syntax": "PASS",
+  "targeted_evidence_secret_matches": [],
+  "secret_scan_limit": "Pattern scan, not exhaustive certification.",
+  "git_diff_check_exit": 0,
+  "phase_status": "RECOVERY VERIFIED; FULL6.4a OPEN FOR LINUX DEPLOYMENT",
+  "network_inventory": "one ID replacement unattributed across interruption",
+  "services_removed": true,
+  "status": "PASS"
+}

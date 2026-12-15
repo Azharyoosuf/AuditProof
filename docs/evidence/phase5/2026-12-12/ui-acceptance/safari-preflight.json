@@ -1,0 +1,12 @@
+{
+  "browser": "installed Safari",
+  "global_preferences_changed": false,
+  "driver_exit": 0,
+  "status": "blocked",
+  "http_status": 500,
+  "error": {
+    "error": "session not created",
+    "message": "Could not create a session: You must enable 'Allow remote automation' in the Developer section of Safari Settings to control Safari via WebDriver.",
+    "stacktrace": ""
+  }
+}

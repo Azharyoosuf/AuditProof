@@ -21,6 +21,9 @@ class Element {
   addEventListener(name, handler) { this.listeners.set(name, handler); }
   close() { this.open = false; }
   reset() {}
+  focus() { this.focused = true; }
+  click() { this.clicked = true; }
+  remove() { this.removed = true; }
 }
 
 async function harness() {
@@ -32,9 +35,14 @@ async function harness() {
   const requests = [];
   const financeSuspensions = [];
   const reportLifecycle = { sessions: [], suspensions: [] };
+  const created = [], revokedURLs = [];
+  class BrowserURL extends URL {
+    static createObjectURL() { return 'blob:synthetic-export'; }
+    static revokeObjectURL(value) { revokedURLs.push(value); }
+  }
   const app = { count: 205, failRecent: false, failStatus: false, pendingRecent: null, pendingStatus: null, verifyResponse: response({ title: 'verification unavailable' }, 503), session: null };
   const context = vm.createContext({
-    helpers, Headers, Date, URL, console,
+    helpers, Headers, Date, URL: BrowserURL, console,
     createFinanceConsole: config => {
       app.financeConfig = config;
       return { sessionChanged() {}, clear() {}, suspend(message) { financeSuspensions.push(message); } };
@@ -45,16 +53,19 @@ async function harness() {
     },
     setTimeout: () => 0, clearTimeout() {},
     location: { hash: '' }, window: { addEventListener() {} },
-    document: { getElementById: get, querySelectorAll: () => [], createElement: () => new Element() },
+    document: { getElementById: get, querySelectorAll: () => [], body: new Element(), createElement: tag => { const el = new Element(); el.tagName = tag; created.push(el); return el; } },
     FormData: class { constructor(form) { this.fields = form.fields; } get(name) { return this.fields[name] ?? ''; } },
     fetch: async (path, options) => {
       requests.push({ path, options });
       if (path === '/api/session') {
+        if (options.method === 'DELETE' && app.pendingDelete) return app.pendingDelete;
         if (app.sessionFailure && !options.method) return response({ title: 'session service unavailable' }, 503);
         return options.method === 'DELETE' ? response(null, 204) : app.session ? response(app.session) : response({ title: 'unauthorized' }, 401);
       }
       if (path === '/api/status') return app.pendingStatus || (app.failStatus ? response({ title: 'database unavailable' }, 503) : response({ record_count: app.count }));
       if (path === '/api/verify') return app.verifyResponse;
+      if (path === '/api/export') return app.exportResponse || response({});
+      if (path === '/api/events' && options.method === 'POST' && app.pendingAppend) return app.pendingAppend;
       if (options.method === 'POST') return response({ sequence: ++app.count }, 201);
       const query = new URL(path, 'http://localhost').searchParams;
       const after = Number(query.get('after'));
@@ -67,7 +78,7 @@ async function harness() {
   });
   const script = 'const { eventMatches, integrityState, parseEventData, readableError, shortHash } = helpers;\n' + source.replace(/^import .*;\n/gm, '');
   await vm.runInContext(`(async () => { ${script}\n globalThis.appState = state; globalThis.appApi = api; })()`, context);
-  return { app, get, requests, financeSuspensions, reportLifecycle, state: context.appState, api: context.appApi, FormData: context.FormData, click: id => get(id).listeners.get('click')({ currentTarget: get(id) }) };
+  return { app, get, requests, financeSuspensions, reportLifecycle, state: context.appState, location: context.location, api: context.appApi, FormData: context.FormData, downloads: () => created.filter(el => el.tagName === 'a' && el.clicked), revokedURLs, click: id => get(id).listeners.get('click')({ currentTarget: get(id), preventDefault() {} }) };
 }
 
 test('actual append handler preserves raw JSON data and safely encodes metadata', async () => {
@@ -259,4 +270,71 @@ test('report controller receives refreshed scopes and logout clearing through th
   assert.deepEqual([...h.reportLifecycle.sessions.at(-1).scopes], ['finance:view']);
   await h.click('logout');
   assert.equal(h.reportLifecycle.sessions.at(-1), null);
+});
+
+async function exportSession(h) {
+  h.app.session = { tenant_id: 'tenant', principal_id: 'auditor', kind: 'human', roles: ['auditor'], scopes: ['events:read', 'evidence:export'], csrf_token: 'synthetic-export' };
+  h.get('token').value = 'synthetic-export';
+  await h.get('login-form').listeners.get('submit')({ preventDefault() {}, submitter: new Element() });
+}
+
+test('ledger export cannot download after logout during fetch or response body', async () => {
+  for (const phase of ['fetch', 'body']) {
+    const h = await harness(); await exportSession(h);
+    let release, started = false;
+    const deferred = new Promise(resolve => { release = resolve; });
+    const raw = { ok: true, status: 200, blob: async () => { started = true; return phase === 'body' ? deferred : 'old-tenant-bytes'; } };
+    h.app.exportResponse = phase === 'fetch' ? deferred : raw;
+    const exporting = h.click('export');
+    for (let i = 0; i < 30 && (phase === 'body' ? !started : !h.requests.some(r => r.path === '/api/export')); i++) await new Promise(resolve => setImmediate(resolve));
+    assert.ok(phase === 'body' ? started : h.requests.some(r => r.path === '/api/export'));
+    await h.click('logout');
+    release(phase === 'fetch' ? raw : 'old-tenant-bytes');
+    await exporting;
+    assert.equal(h.downloads().length, 0, phase);
+  }
+});
+
+test('ledger export rechecks permission after body and preserves ordinary authorized downloads', async () => {
+  for (const revoked of [true, false]) {
+    const h = await harness(); await exportSession(h);
+    h.app.exportResponse = { ok: true, status: 200, blob: async () => { if (revoked) h.app.session = { ...h.app.session, scopes: ['events:read'] }; return 'exact-raw-blob'; } };
+    await h.click('export');
+    assert.equal(h.downloads().length, revoked ? 0 : 1);
+  }
+});
+
+test('skip link focuses main without changing the financial route', async () => {
+  const h = await harness(); h.location.hash = '#reports';
+  await h.click('skip-to-content');
+  assert.equal(h.location.hash, '#reports');
+  assert.equal(h.get('main').focused, true);
+});
+
+test('logout intent clears browser authority and blocks login until server reply settles', async () => {
+  const h = await harness(); await exportSession(h);
+  let release;
+  h.app.pendingDelete = new Promise(resolve => { release = resolve; });
+  const signingOut = h.click('logout');
+  assert.equal(h.state.session, null);
+  const before = h.requests.filter(r => r.path === '/api/session' && r.options.method === 'POST').length;
+  h.get('token').value = 'another-token';
+  await h.get('login-form').listeners.get('submit')({ preventDefault() {}, submitter: new Element() });
+  assert.equal(h.requests.filter(r => r.path === '/api/session' && r.options.method === 'POST').length, before);
+  release(response(null, 204)); await signingOut;
+  assert.equal(h.get('login-submit').disabled, false);
+});
+
+test('old append completion after logout cannot restore dialog feedback or refresh a session', async () => {
+  const h = await harness(); await exportSession(h);
+  const form = h.get('append-form'); form.fields = { actor: 'old-actor', action: 'old-action', resource: 'old-resource', data: '{}' };
+  let release;
+  h.app.pendingAppend = new Promise(resolve => { release = resolve; });
+  const append = form.listeners.get('submit')({ preventDefault() {}, currentTarget: form, submitter: new Element() });
+  await h.click('logout');
+  const before = h.requests.length;
+  release(response({ sequence: 999 }, 201)); await append;
+  assert.equal(h.requests.length, before);
+  assert.doesNotMatch(h.get('notification').textContent, /999/);
+  assert.equal(h.state.session, null);
 });

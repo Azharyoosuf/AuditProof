@@ -1,0 +1,5 @@
+=== RUN   TestPhysicalRecoveryAcceptance
+    physical_recovery_acceptance_test.go:258: PITR64: exact post-basebackup target history recovered in distinct cluster; later sentinel excluded; source unavailable; external trust/key recovery, restricted role/replay/frozen signature and original/amended offline CLI verified. Synthetic local custody/key files; no physical power-loss or production RPO/RTO claim.
+--- PASS: TestPhysicalRecoveryAcceptance (10.41s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	11.867s

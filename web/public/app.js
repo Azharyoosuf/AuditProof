@@ -5,7 +5,7 @@ import { createReportsConsole } from '/reports.mjs';
 const $ = id => document.getElementById(id);
 const views = ['overview', 'events', 'imports', 'reconciliation', 'reports', 'verify', 'security'];
 const labels = { reports: 'Reports', imports: 'Imports', reconciliation: 'Reconciliation', overview: 'Overview', events: 'Event ledger', verify: 'Verify & export', security: 'Security model' };
-const state = { session: null, status: null, events: [], recentEvents: [], recentUnavailable: false, nextAfter: 0, hasMore: false, checkedAt: null, generation: 0 };
+const state = { session: null, status: null, events: [], recentEvents: [], recentUnavailable: false, nextAfter: 0, hasMore: false, checkedAt: null, generation: 0, signingOut: false };
 let notificationTimer;
 let recentRequest = 0;
 let statusRequest = 0;
@@ -327,6 +327,7 @@ async function busy(button, work) {
 
 $('login-form').addEventListener('submit', async event => {
   event.preventDefault();
+  if (state.signingOut) return;
   $('login-error').textContent = '';
   await busy(event.submitter, async () => {
     try {
@@ -344,14 +345,21 @@ $('login-form').addEventListener('submit', async event => {
 });
 
 $('logout').addEventListener('click', async event => {
-  finance.clear();
-  finance.suspend();
-  reports.clear();
-  reports.suspend();
+  state.signingOut = true;
+  // Capture the current CSRF credential before clearing local authority.
+  const request = api('/api/session', { method: 'DELETE' });
+  clearSession();
+  $('login-submit').disabled = true;
   await busy(event.currentTarget, async () => {
-    try { await api('/api/session', { method: 'DELETE' }); clearSession(); }
-    catch (error) { notify(error.message, 'danger'); }
+    try { await request; }
+    catch (error) { notify('Server sign-out could not be confirmed. ' + error.message, 'danger'); }
+    finally { state.signingOut = false; $('login-submit').disabled = false; }
   });
+});
+
+$('skip-to-content').addEventListener('click', event => {
+  event.preventDefault();
+  $('main').focus();
 });
 
 $('refresh').addEventListener('click', event => busy(event.currentTarget, refresh));
@@ -375,6 +383,7 @@ for (const id of ['close-append', 'cancel-append']) $(id).addEventListener('clic
 $('close-event').addEventListener('click', () => $('event-dialog').close());
 $('append-form').addEventListener('submit', async event => {
   event.preventDefault();
+  const generation = state.generation;
   $('append-error').textContent = '';
   await busy(event.submitter, async () => {
     try {
@@ -388,18 +397,26 @@ $('append-form').addEventListener('submit', async event => {
       if (id) payload.id = id;
       const body = JSON.stringify(payload).slice(0, -1) + ',"data":' + data + '}';
       const recorded = await api('/api/events', { method: 'POST', body });
+      if (generation !== state.generation) return;
       $('append-dialog').close();
       $('append-form').reset();
       notify('Event #' + recorded.sequence + ' committed. Publication and retention are verified separately.');
       await refresh();
-    } catch (error) { $('append-error').textContent = error.message; }
+    } catch (error) { if (generation === state.generation) $('append-error').textContent = error.message; }
   });
 });
 
 $('export').addEventListener('click', event => busy(event.currentTarget, async () => {
+  const generation = state.generation;
+  const current = () => generation === state.generation && !state.signingOut && state.session?.scopes?.includes('evidence:export');
   try {
+    if (!current()) return;
     const response = await api('/api/export', { raw: true });
+    if (!current()) return;
     const blob = await response.blob();
+    if (!current()) return;
+    await refreshConsoleSession();
+    if (!current()) return;
     const url = URL.createObjectURL(blob);
     const link = node('a');
     link.href = url;
@@ -409,7 +426,7 @@ $('export').addEventListener('click', event => busy(event.currentTarget, async (
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     notify('Evidence downloaded. Verify it with your independently trusted verification keys.');
-  } catch (error) { notify(error.message, 'danger'); }
+  } catch (error) { if (generation === state.generation) notify(error.message, 'danger'); }
 }));
 
 window.addEventListener('hashchange', route);

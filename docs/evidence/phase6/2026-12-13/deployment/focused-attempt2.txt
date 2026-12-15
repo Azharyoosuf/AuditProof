@@ -1,0 +1,78 @@
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/mode
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/http
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/nonloopback-http
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/partial-tls
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/tls-http
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/no-trust
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/no-file
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/two-secrets
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/origin-path
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/origin-user
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/origin-query
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/trailing-query
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/invalid-key
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/missing-cert
+--- PASS: TestDeploymentConfigurationRejectsUnsafeInputs (0.04s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/mode (0.01s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/http (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/nonloopback-http (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/partial-tls (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/tls-http (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/no-trust (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/no-file (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/two-secrets (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/origin-path (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/origin-user (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/origin-query (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/trailing-query (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/invalid-key (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/missing-cert (0.00s)
+=== RUN   TestDeploymentPrivateFiles
+=== RUN   TestDeploymentPrivateFiles/mode
+=== RUN   TestDeploymentPrivateFiles/symlink
+=== RUN   TestDeploymentPrivateFiles/parent-mode
+=== RUN   TestDeploymentPrivateFiles/parent-symlink
+=== RUN   TestDeploymentPrivateFiles/oversized
+=== RUN   TestDeploymentPrivateFiles/directory
+=== RUN   TestDeploymentPrivateFiles/empty
+=== RUN   TestDeploymentPrivateFiles/embedded-newline
+--- PASS: TestDeploymentPrivateFiles (0.02s)
+    --- PASS: TestDeploymentPrivateFiles/mode (0.00s)
+    --- PASS: TestDeploymentPrivateFiles/symlink (0.00s)
+    --- PASS: TestDeploymentPrivateFiles/parent-mode (0.00s)
+    --- PASS: TestDeploymentPrivateFiles/parent-symlink (0.00s)
+    --- PASS: TestDeploymentPrivateFiles/oversized (0.00s)
+    --- PASS: TestDeploymentPrivateFiles/directory (0.00s)
+    --- PASS: TestDeploymentPrivateFiles/empty (0.00s)
+    --- PASS: TestDeploymentPrivateFiles/embedded-newline (0.00s)
+=== RUN   TestDeploymentPrivateKeyAndReadOnlySecret
+--- PASS: TestDeploymentPrivateKeyAndReadOnlySecret (0.00s)
+=== RUN   TestProbeTLSAndTruthfulReadiness
+=== RUN   TestProbeTLSAndTruthfulReadiness/pending
+=== RUN   TestProbeTLSAndTruthfulReadiness/legacy
+=== RUN   TestProbeTLSAndTruthfulReadiness/missing_count
+=== RUN   TestProbeTLSAndTruthfulReadiness/unavailable
+=== RUN   TestProbeTLSAndTruthfulReadiness/oversize
+=== RUN   TestProbeTLSAndTruthfulReadiness/redirect
+2026/12/13 11:17:10 http: TLS handshake error from 127.0.0.1:49896: remote error: tls: bad certificate
+--- PASS: TestProbeTLSAndTruthfulReadiness (0.05s)
+    --- PASS: TestProbeTLSAndTruthfulReadiness/pending (0.00s)
+    --- PASS: TestProbeTLSAndTruthfulReadiness/legacy (0.00s)
+    --- PASS: TestProbeTLSAndTruthfulReadiness/missing_count (0.00s)
+    --- PASS: TestProbeTLSAndTruthfulReadiness/unavailable (0.00s)
+    --- PASS: TestProbeTLSAndTruthfulReadiness/oversize (0.00s)
+    --- PASS: TestProbeTLSAndTruthfulReadiness/redirect (0.00s)
+=== RUN   TestProbeRejectsCredentialBearingOrigins
+--- PASS: TestProbeRejectsCredentialBearingOrigins (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/cmd/auditproof	1.529s
+=== RUN   TestDeploymentReadinessPostgres
+    deployment_acceptance_test.go:106: deliberate isolated history tamper ERROR: new row for relation "events" violates check constraint "events_hash_chain_check" (SQLSTATE 23514)
+--- FAIL: TestDeploymentReadinessPostgres (0.52s)
+=== RUN   TestDeploymentServeTLSProcessPostgres
+    deployment_acceptance_test.go:336: Source-built serve process: reference-mode TLS1.2/1.3, CA/name/obsolete-version negatives, private DSN input, HTTPS cookie/Host/CSRF boundaries and graceful shutdown verified; hardened retained/cloud deployment is separate
+--- PASS: TestDeploymentServeTLSProcessPostgres (1.39s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	2.402s
+FAIL

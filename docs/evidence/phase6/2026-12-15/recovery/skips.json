@@ -1,0 +1,141 @@
+{
+  "count": 27,
+  "skips": [
+    {
+      "test": "TestMerkleExtremeTreeSizesChild",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestSignerCommandWorker",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestWriteSyntheticFixture",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestAccessBrowser",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestBackupRestoreAcceptance",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestFreshClusterRestoreAcceptance",
+      "status": "separate current execution",
+      "evidence": "fresh-attempt2/result.json"
+    },
+    {
+      "test": "TestDashboardBrowser",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestDeploymentDatabaseTLSPostgres",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestFinancialExportBrowser",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestFinancialCommandChild",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestFinancialDatabaseRestart",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestFinancialUIBrowser",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestImportBrowser",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestPhysicalRecoveryAcceptance",
+      "status": "separate current execution",
+      "evidence": "physical-attempt3/result.json"
+    },
+    {
+      "test": "TestReconciliationBrowser",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestRecoveryProcessChild",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestPublicationDatabaseRestart",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestReport62CommandChild",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestReportDatabaseRestart",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestReportUIBrowser",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestSafariConsoleBrowser",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestSystemUserBrowser",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestSystemLayoutBrowser",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestSystemReportRecovery",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestUIAcceptanceBrowser",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestAppendProcessWorker",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    },
+    {
+      "test": "TestPublicationQueueChild",
+      "status": "helper or optional lane; no fresh standalone pass inferred",
+      "evidence": null
+    }
+  ],
+  "note": "Parent-run child helpers are exercised through parent tests; optional browser/TLS/restart coordinator lanes not rerun here. Old6.3 full wrapper not independently rerun, shared default logic covered by current source review and broader compile."
+}

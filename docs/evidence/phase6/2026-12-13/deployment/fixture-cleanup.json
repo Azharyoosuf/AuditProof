@@ -1,0 +1,23 @@
+{
+  "owned_fixture_removed": true,
+  "label_verified": "auditproof.fixture=phase61",
+  "storage": "tmpfs, no persistent fixture volume",
+  "prior_resources": {
+    "containers": {
+      "before": 9,
+      "after": 9,
+      "missing": [],
+      "extra": []
+    },
+    "volumes": {
+      "before": 9,
+      "after": 9,
+      "missing": [],
+      "extra": []
+    }
+  },
+  "synthetic_tls_key_and_ca_removed": true,
+  "private_connection_metadata_removed": true,
+  "shared_tool_cache_preserved": true,
+  "startup_authorization_consumed": true
+}

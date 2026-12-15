@@ -1,0 +1,6 @@
+=== RUN   TestUIAcceptanceBrowser
+    ui_acceptance_browser_test.go:68: actual browser acceptance failed; see coordinator evidence <nil>
+--- FAIL: TestUIAcceptanceBrowser (2.52s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	2.748s
+FAIL

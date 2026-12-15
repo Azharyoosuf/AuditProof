@@ -1,0 +1,17 @@
+{
+  "source_count": 273,
+  "source_hash_mismatches": [],
+  "missing_local_links": [],
+  "targeted_evidence_secret_scan_hits": [],
+  "unit_structural_validation": "INI inspection with repeatable directives, required hardening fields,2credentialfiles,allExecStartflags declared",
+  "unit_actual_systemd_execution": "NOT RUN, systemd-analyze absent on macOS",
+  "unknown_unit_flags": [],
+  "gofmt_exit": 0,
+  "gofmt_files": [],
+  "diff_check_exit": 0,
+  "diff_check_output": "",
+  "final_gates": 14,
+  "all_gates_exit_zero": true,
+  "fixture_removed": true,
+  "scan_limits": "Targeted evidence patterns only; no universal secrets/security certification"
+}

@@ -1,0 +1,2082 @@
+{
+  "checks": [
+    {
+      "message": "signed out AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "signed out rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #token",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"reports\"]",
+      "passed": true
+    },
+    {
+      "message": "first Tab reaches skip link",
+      "passed": true
+    },
+    {
+      "message": "skip link visible on focus",
+      "passed": true
+    },
+    {
+      "message": "skip link keeps Reports and focuses main",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"reports\"]",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #schedule-kind",
+      "passed": true
+    },
+    {
+      "message": "native select #schedule-kind chooses 30_day",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #schedule-kind",
+      "passed": true
+    },
+    {
+      "message": "native select #schedule-kind chooses year",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #schedule-kind",
+      "passed": true
+    },
+    {
+      "message": "native select #schedule-kind chooses week",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #schedule-first-from",
+      "passed": true
+    },
+    {
+      "message": "native date ArrowUp changes date without type/value mutation",
+      "passed": true
+    },
+    {
+      "message": "Shift Tab returns to date",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"events\"]",
+      "passed": true
+    }
+  ],
+  "samples": [
+    {
+      "label": "signed out",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 24,
+        "excluded": [
+          "H2",
+          "P",
+          "LABEL",
+          "token",
+          "login-submit",
+          "SMALL"
+        ],
+        "fails": []
+      }
+    },
+    {
+      "beforeSkip": {
+        "hasFocus": false,
+        "activeTag": "BODY",
+        "activeId": ""
+      }
+    },
+    {
+      "nativeSelect": {
+        "selector": "#schedule-kind",
+        "expected": "30_day",
+        "actual": "30_day",
+        "strategy": "native printable typeahead then Tab"
+      }
+    },
+    {
+      "nativeSelect": {
+        "selector": "#schedule-kind",
+        "expected": "year",
+        "actual": "year",
+        "strategy": "native printable typeahead then Tab"
+      }
+    },
+    {
+      "nativeSelect": {
+        "selector": "#schedule-kind",
+        "expected": "week",
+        "actual": "week",
+        "strategy": "native printable typeahead then Tab"
+      }
+    },
+    {
+      "nativeDate": {
+        "type": "date",
+        "value": "2026-01-01"
+      }
+    }
+  ],
+  "downloads": [],
+  "failures": [],
+  "exceptions": [],
+  "focus": [
+    {
+      "label": "login after Tab",
+      "tag": "BUTTON",
+      "id": "login-submit",
+      "type": "submit",
+      "loginSubmit": true
+    },
+    {
+      "label": "login submit before Enter",
+      "tag": "BUTTON",
+      "id": "login-submit",
+      "type": "submit",
+      "loginSubmit": true
+    },
+    {
+      "label": "after actual Reports reload",
+      "tag": "BODY",
+      "id": "",
+      "loginSubmit": false
+    },
+    {
+      "label": "failure",
+      "tag": "INPUT",
+      "id": "issue-limit",
+      "type": "number",
+      "loginSubmit": false
+    }
+  ],
+  "network": [
+    {
+      "event": "request",
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "event": "response",
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "event": "request",
+      "path": "/api/session",
+      "method": "POST"
+    },
+    {
+      "event": "response",
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "event": "response",
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "event": "response",
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "path": "/api/status",
+      "method": "GET"
+    },
+    {
+      "event": "request",
+      "path": "/api/events",
+      "method": "GET"
+    },
+    {
+      "event": "response",
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "path": "/api/events",
+      "method": "GET"
+    },
+    {
+      "event": "response",
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "event": "response",
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "event": "response",
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "path": "/api/status",
+      "method": "GET"
+    },
+    {
+      "event": "request",
+      "path": "/api/events",
+      "method": "GET"
+    },
+    {
+      "event": "response",
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "path": "/api/events",
+      "method": "GET"
+    },
+    {
+      "event": "response",
+      "path": "/api/events",
+      "status": 200
+    }
+  ],
+  "keyEvents": [
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Enter",
+      "code": "Enter",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Enter",
+      "code": "Enter",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Enter",
+      "code": "Enter",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Enter",
+      "code": "Enter",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "ArrowUp",
+      "code": "ArrowUp",
+      "modifiers": 0
+    },
+    {
+      "key": "ArrowRight",
+      "code": "ArrowRight",
+      "modifiers": 0
+    },
+    {
+      "key": "ArrowUp",
+      "code": "ArrowUp",
+      "modifiers": 0
+    },
+    {
+      "key": "ArrowRight",
+      "code": "ArrowRight",
+      "modifiers": 0
+    },
+    {
+      "key": "ArrowUp",
+      "code": "ArrowUp",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 8
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Enter",
+      "code": "Enter",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    }
+  ]
+}

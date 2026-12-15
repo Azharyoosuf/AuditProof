@@ -1,0 +1,127 @@
+{
+  "browser": "Chrome/159.0.8154.59",
+  "measurements": [
+    {
+      "requested": 390,
+      "view": "security",
+      "width": 390,
+      "scroll": 390,
+      "screen": 390,
+      "tableAccessible": true,
+      "tableClient": 0,
+      "tableScroll": 0
+    },
+    {
+      "requested": 390,
+      "view": "events",
+      "width": 390,
+      "scroll": 390,
+      "screen": 390,
+      "tableAccessible": true,
+      "tableClient": 300,
+      "tableScroll": 720
+    },
+    {
+      "requested": 390,
+      "view": "overview",
+      "width": 390,
+      "scroll": 390,
+      "screen": 390,
+      "tableAccessible": true,
+      "tableClient": 0,
+      "tableScroll": 0
+    },
+    {
+      "requested": 390,
+      "view": "verify",
+      "width": 390,
+      "scroll": 390,
+      "screen": 390,
+      "tableAccessible": true,
+      "tableClient": 0,
+      "tableScroll": 0
+    },
+    {
+      "requested": 768,
+      "view": "security",
+      "width": 768,
+      "scroll": 768,
+      "screen": 768,
+      "tableAccessible": true,
+      "tableClient": 0,
+      "tableScroll": 0
+    },
+    {
+      "requested": 768,
+      "view": "events",
+      "width": 768,
+      "scroll": 768,
+      "screen": 768,
+      "tableAccessible": true,
+      "tableClient": 678,
+      "tableScroll": 720
+    },
+    {
+      "requested": 768,
+      "view": "overview",
+      "width": 768,
+      "scroll": 768,
+      "screen": 768,
+      "tableAccessible": true,
+      "tableClient": 0,
+      "tableScroll": 0
+    },
+    {
+      "requested": 768,
+      "view": "verify",
+      "width": 768,
+      "scroll": 768,
+      "screen": 768,
+      "tableAccessible": true,
+      "tableClient": 0,
+      "tableScroll": 0
+    },
+    {
+      "requested": 1440,
+      "view": "security",
+      "width": 1440,
+      "scroll": 1440,
+      "screen": 1440,
+      "tableAccessible": true,
+      "tableClient": 0,
+      "tableScroll": 0
+    },
+    {
+      "requested": 1440,
+      "view": "events",
+      "width": 1440,
+      "scroll": 1440,
+      "screen": 1440,
+      "tableAccessible": true,
+      "tableClient": 1052,
+      "tableScroll": 1052
+    },
+    {
+      "requested": 1440,
+      "view": "overview",
+      "width": 1440,
+      "scroll": 1440,
+      "screen": 1440,
+      "tableAccessible": true,
+      "tableClient": 0,
+      "tableScroll": 0
+    },
+    {
+      "requested": 1440,
+      "view": "verify",
+      "width": 1440,
+      "scroll": 1440,
+      "screen": 1440,
+      "tableAccessible": true,
+      "tableClient": 0,
+      "tableScroll": 0
+    }
+  ],
+  "consoleRuntimeExceptions": [],
+  "passed": true
+}

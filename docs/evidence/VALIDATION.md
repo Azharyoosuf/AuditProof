@@ -382,3 +382,70 @@ Sanitized logs, results/version/cleanup and source fingerprints: [checked-append
 | V149 | Download/independent recomputation | Fourconstructed report/runJSONCSV Blob bytes equal separately authenticated exports; actualsourcebuilt verify-report on downloadedJSON with separatelypinnedpublictrust/policySHA/mincycle verifiesv2zero report and statesunapproved/historylimits. The three report viewports and separate prior financial/layout checks are not OS-save or independent-custody proof. |
 | V150 | Findings/review | BUG027malformed2xx requestretirement independentlyreproduced/fixed, BUG028scoperevocation Working message fixed;11report deterministiccontrollerchecks and44frontendpass. Separatefinalcorrectness/appsec reviews no scopedfinding. Originalbeforeartifact notsaved; reviewerbeforeoutputattributed. |
 | V151 | Source/cleanup |225sourcehashes,212baselinefilespreserved includingbackend/schema/core/5.3finance; onlysevenexistingintegration/web paths changed plusnewscopedfiles. Ownedcontainer/tmpfs gone/all9priorcontainers+9volumes preserved/noextraresources. No cloud/download/globalchange/commit/push. [Evidence/limits](phase5/2026-12-12/report-ui/README.md); next5.5. |
+
+
+## Phase5.5 UI/recomputation acceptance — 2026-12-12
+
+| ID | Area | Observed result and limit |
+| --- | --- | --- |
+| V152 | Final gates |13commands exit0 including full serial-package realPG race, vet/build/modules/frontend49 and current priorfinancial/layout browsers;21skips explicitly classified. [Commands](phase5/2026-12-12/ui-acceptance/final/checks.json). |
+| V153 | Native Chrome |196checks,28reflow cases, actual nativekeyboard/select/date, reducedmotion/focus, currentnetworkfailure, namedscopes; four real-manager files bytechecked and bothofflineCLIs. Settled contrast coverage recorded after reviewer found animation exclusions. [Finalresult](phase5/2026-12-12/ui-acceptance/browser-final-settled/result.json). No nativeOSsave/screenreader/fullWCAG claim. |
+| V154 | Financial oracles | Literal nonempty64000due/50000applied/14000variance/19000positive/5000overpayment; amendment69000/19000/24000; originalbytesstable. Authenticfalse assertions pass generictrust but domainrecomputation rejects; tenant/ID/floor negatives. [Log](phase5/2026-12-12/ui-acceptance/financial-after.txt). |
+| V155 | Portability/report controls | Safari27.2 seventeen coreconsole checks pass via nativeOptionTab; selecttypeahead explicitlyunverified. Extended reportcontrols durable week/30day/year, issue-due and livepolicy403 pass; older lane Blob/date/select setters distinguished. [Coverage/limits](phase5/2026-12-12/ui-acceptance/README.md). |
+| V156 | Findings/source/cleanup | Eightproduction BUG029–036 fixed/tested, contrast/cleanup harness BUG037–038 recorded; independent readonlyreview.262sourcehashes/250baselinepreserved; backend/schema/core/finance/report production unchanged. [Cleanup](phase5/2026-12-12/ui-acceptance/fixture-cleanup.json) preserves unrelated resources/sharedcache. NoAWS/download/globalchange/commit/push; Phase6–7 anddeferredcustody remain. |
+
+## Phase6.1 secure deployment —2026-12-13
+
+| ID | Area | Observed result and limit |
+| --- | --- | --- |
+| V157 | Final regression |14gates all0, fullserialrealPGrace/frontend49/currentfinancial-report-layout browsers;21skips classified. Two lateaddedsecuritytestgroups separatelyracepass onfinalsource. [Commands](phase6/2026-12-13/deployment/final/checks.json). |
+| V158 | Transport and readiness | Actualsourcebuiltserve/probeTLS1.2/1.3/certificateCA-name/oldTLS/Host-forwarded-cookie-CSRF/gracefulshutdown; actualrestrictedPGverify-full/pg_stat_ssl andtypedbadCA-name negatives; retainedreadinessfresh-pending-published-stale-outage-tamper/tenant/scope. [Focused](phase6/2026-12-13/deployment/focused-attempt3.txt). Syntheticcustody andreferenceCLI aredistinctproof, nofullhardenedAWSdeployment. |
+| V159 | Security review/regressions | BUG039fileowner/BUG040CApath hardened; controlledpriorCApolicyfails2cases/currentracepasses. Independentreadonlyreview/pureexecution. NoforeignownerOSexploit orcompleteinjection/securitycertificationclaim. [Evidence](phase6/2026-12-13/deployment/README.md). |
+| V160 | Identity and operations |273sourcehashes/261baselinepreserved; only2existingproductionpaths+10newsource/test/templatefiles; core/schema/finance/frontend unchanged. OperatorLinuxexample structurallychecked, notexecuted. Ownedfixturecleanup/priorresources/sharedcache documented; noAWS/download/globalinstall/commit/push. Next6.2 andremainingrelease/custody gatesopen. |
+
+## Phase6.2 reliability demonstrations —2026-12-13
+
+| ID | Area | Observed result and limit |
+| --- | --- | --- |
+| V161 | Process/transaction/retry |10actualSIGKILL pre/postcommit cases across5schedule/report commands; exactschema snapshots andadvancingtick vsreplay semantics. Strengthenedpublication_tenants equality infinalfullsuite. [Coverage](phase6/2026-12-13/reliability/coverage.json). |
+| V162 | Concurrency |4actualcrossprocess cases initialreplay/conflict, amendmentCAS, captureticks, issue-dueuniqueness. Exactreport/request/event/work identities, contiguoushistory andpriorrows preserved. Fullrace complements ratherthanreplaces theseoracles. |
+| V163 | Databasecrash |3labelledPGSIGKILL/samevolume restartlanesPASS. Reportfixture exactschema8/pendingamend/rollback/frozensignerbytes andactualofflineCLI original64000/amended69000due. fsync/synchronous_commit/full_page_writes on; notpowerloss/backup/independentcustody. [Results](phase6/2026-12-13/reliability/README.md). |
+| V164 | Finalregression/review |14finalgates0/fullserialPGrace/frontend49/current3browserlanes;24skipsclassified.14coordinatorsafetytests andindependentreview pass. BUG041–043 fixed, failuresretained. Pointerexporttimeoutcauseunproven; finalreportbrowser nativeTabEnter/fourrawexports/CLI passes. |
+| V165 | Source/cleanup |278sourcehashes/271baselinepreserved; onlyMakefile+existingreportdriver changed plus5test/coordinatorfiles. Applicationproduction/schema/crypto/finance/frontend unchanged. Ownedfixture+volumecleanup andpriorresources/sharedcachepreservation recorded. [Evidence/limits](phase6/2026-12-13/reliability/README.md). NoAWS/download/globalinstall/commit/push. Next6.3. |
+
+## Phase6.3 backup and restore —2026-12-14
+
+| ID | Area | Observed result and limit |
+| --- | --- | --- |
+| V166 | Fresh logical restore | Real cachedPG18.6 pg_dump/pg_restore, exact schema8 state into fresh DB, new restricted logins and original retry;8 acknowledged/recovered events, same timestamp,0 snapshot-cohort loss.3.672692s incident-to-verified; paused small fixture, no operational RPO/RTO proof. [Final result](phase6/2026-12-14/backup-restore/restore-attempt3/result.json). |
+| V167 | Trust, key and financial evidence | Protected external artifacts restored to fresh private directories, pinned key recovery with missing/wrong/mode/symlink negatives and actual new signing; frozen result publishes once; original64000/amended69000 financial/report offline CLI verifies. Valid older/foreign histories rejected, five archive checks and incomplete restore rejection pass. Same-cluster globals and unencrypted protected test key; no off-host/PITR/custody acceptance. |
+| V168 | Final gates and review |14 final gates0, fullserial realPG race,49 frontend tests,16 pure backup coordinator tests, three current browser workflows;25 skips classified. Independent source/oracle/result review found no remaining blocker. BUG-044 test-only identity history fix; compile/runtime failures and source-level oracle corrections retained. [Commands](phase6/2026-12-14/backup-restore/final/checks.json). |
+| V169 | Source and cleanup |282 source hashes/277 preserved baseline paths; existing Makefile plus4 new test/tooling files only. Production/schema/core/finance/frontend unchanged. Owned container+volume removed;9 prior containers/9 volumes/cache preserved. Initial ID representation comparison corrected with failed evidence retained. [Evidence and limits](phase6/2026-12-14/backup-restore/README.md). No commit/push/cloud/download/global install. |
+
+## Phase6.4a recovery extension —2026-12-15
+
+| ID | Area | Actual result and limitation |
+| --- | --- | --- |
+| V170 | Fresh cluster | Fresh attempt2 globals, original restricted credentials, encrypted archives/artifacts/key,8/8 exact snapshot/replay/financial CLI and stale/foreign/corrupt negatives PASS. Same host, no independent custody. |
+| V171 | Physical PITR | Attempt3 base6→target8 via WAL, sentinel9excluded, sourceoff, full snapshot/roles/replay/frozenpublication/newsigning/financial CLI PASS; missing/corruptrequiredWAL reject.3.582717s small fixture only, no latest continuous RPO/RTO. |
+| V172 | Faults/review/gates | OS tmpfs ENOSPC/EACCES recover; not database fsync/powerloss. Fresh9/physical15/storage9/crypto-race pass. Final7gates and earlier10-gate fullPG milestone timing explicit; final focused source validated separately. BUG045–048 corrected. |
+| V173 | Identity and limits |291hashes/279 preserved baseline; production unchanged. Cleanup2containers3volumes,9 prior containers/9volumes preserved; network1IDdiff unattributed. Full6.4a remains OPEN onLinuxsystemd/fullhardeneddeployment; custody/scale/release stillopen. [Evidence](phase6/2026-12-15/recovery/README.md). |
+
+
+## Linux deployment continuation —2026-12-15
+
+| ID | Check | Observed result and limitation |
+| --- | --- | --- |
+| V174 | Runtime override | Managed LXC reset credentials/security. Per-unit override restored actual netns/NoNewPriv1/RO/root EROFS, uid/caps, credentials and signer masking. Configuration-only proof avoided. |
+| V175 | Real service | Hardened sourcebuilt API/directTLS200/guestPG18.7 Unix restricted connection, custody-outage503, API SIGKILL restartTLS200. No healthyAWS/kernelcrash/physicalpowerloss; stop clean exit status unverified. |
+| V176 | Tooling/review | Five empty-root safety subcases racepass; format/vet/build/shell. Independent findings incorporated; final guard assertions not rerun in guest and final reviewer signoff unavailable after usage limit. |
+| V177 | Cleanup | Guest/ownedhostfixtures removed;9 original containers/9volumes preserved. One anonymous extra volume provenance unresolved, untouched. [Exact evidence/limits](phase6/2026-12-15/recovery/linux-guest/README.md). |
+
+## Phase6.4b fanless calibration —2026-12-15
+
+| ID | Check | Observed result and limitation |
+| --- | --- | --- |
+| V178 | Short load |600seconds/1Hz/1tenant/1KiB,600offeredacceptedcommittedpublished,0pending/failures. p95=26.107709ms/p99=28.580042ms through scheduled commit response. Not10Hz60minB1. |
+| V179 | Resources/correctness |CombinedGoRSSpeak33.812MiB/PGDocker58.3MiB,117samples/0reportedthermalwarnings. No actualtemperature/isolatedCPUbudgetproof. Exactackhistory/trust and stable retry/conflict checks pass; custody synthetic. |
+| V180 | Tool/handoff |Goquantiles race/compile,5coordinatorguards/4wrapperguards/2privacytests,format/vet/build/tooling andextractedhandoffcompileMac pass. Windowsexecution/fullregression/independentreview notrun. |
+| V181 | Cleanup/limits |308hashes/293preservedbaseline,productionunchanged; ownedcontainer/volume removed/all9priorcontainers/9volumes preserved. PrivateZIPsource/prompt/samples prepared withoutupload. Originallarge/long/financial/AWS targetsremainopen. [Evidence](phase6/2026-12-15/performance/README.md). |

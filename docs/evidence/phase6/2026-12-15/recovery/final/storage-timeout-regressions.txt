@@ -1,0 +1,14 @@
+test_cleanup_inspection_timeout_still_restarts_and_records_failure (test_storage_failure.StorageSafety.test_cleanup_inspection_timeout_still_restarts_and_records_failure) ... ok
+test_exact_oracles_and_successful_restart_pass (test_storage_failure.StorageSafety.test_exact_oracles_and_successful_restart_pass) ... ok
+test_guard_failure_does_not_stop_or_mutate (test_storage_failure.StorageSafety.test_guard_failure_does_not_stop_or_mutate) ... ok
+test_helper_errors_and_wrong_output_fail_but_restart (test_storage_failure.StorageSafety.test_helper_errors_and_wrong_output_fail_but_restart) ... ok
+test_helper_removal_failure_cannot_pass (test_storage_failure.StorageSafety.test_helper_removal_failure_cannot_pass) ... ok
+test_restart_failure_cannot_pass (test_storage_failure.StorageSafety.test_restart_failure_cannot_pass) ... ok
+test_restart_timeout_records_failure (test_storage_failure.StorageSafety.test_restart_timeout_records_failure) ... ok
+test_timed_out_owned_helper_is_removed_before_restart (test_storage_failure.StorageSafety.test_timed_out_owned_helper_is_removed_before_restart) ... ok
+test_unlabelled_helper_is_never_removed (test_storage_failure.StorageSafety.test_unlabelled_helper_is_never_removed) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.006s
+
+OK

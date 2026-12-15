@@ -1,0 +1,6 @@
+=== RUN   TestFinancialDatabaseRestart
+    financial_restart_test.go:190: missing approved restart endpoint
+--- FAIL: TestFinancialDatabaseRestart (2.17s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	2.370s
+FAIL

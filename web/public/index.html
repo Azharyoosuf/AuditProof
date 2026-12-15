@@ -10,7 +10,7 @@
   <script type="module" src="/app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a id="skip-to-content" class="skip-link" href="#main">Skip to content</a>
   <div class="shell">
     <aside class="sidebar" aria-label="Main navigation">
       <a class="brand" href="#overview" aria-label="Auditproof home"><span class="brand-mark" aria-hidden="true">a<span>p</span></span><span>auditproof<small>INTEGRITY CONSOLE</small></span></a>
@@ -32,7 +32,7 @@
         <div id="notification" class="notification" role="status" aria-live="polite" hidden></div>
         <section id="connection" class="connection-panel" aria-labelledby="connection-title" hidden>
           <div class="connection-copy"><span class="eyebrow">YOUR HISTORY. YOUR INFRASTRUCTURE.</span><h1 id="connection-title">A clear view of<br>what stayed true.</h1><p>Connect to your tenant’s audit ledger to inspect events, verify commitments, and export evidence.</p><div class="connection-points"><span>Append-only records</span><span>Signed checkpoints</span><span>Independent verification</span></div></div>
-          <form id="login-form" class="login-card"><span class="card-icon" aria-hidden="true">◇</span><h2>Connect to your ledger</h2><p>Use a credential issued by your Auditproof operator. It is exchanged for a session cookie and is never saved in browser storage.</p><label for="token">Access credential</label><input id="token" name="token" type="password" autocomplete="off" required spellcheck="false" placeholder="Enter your access credential"><button class="button primary" type="submit">Connect securely</button><p id="login-error" class="form-error" role="alert"></p><small>Need access? Ask the person who operates this instance.</small></form>
+          <form id="login-form" class="login-card"><span class="card-icon" aria-hidden="true">◇</span><h2>Connect to your ledger</h2><p>Use a credential issued by your Auditproof operator. It is exchanged for a session cookie and is never saved in browser storage.</p><label for="token">Access credential</label><input id="token" name="token" type="password" autocomplete="off" required spellcheck="false" placeholder="Enter your access credential"><button id="login-submit" class="button primary" type="submit">Connect securely</button><p id="login-error" class="form-error" role="alert"></p><small>Need access? Ask the person who operates this instance.</small></form>
         </section>
         <section id="view-overview" class="view" hidden>
           <div class="page-heading"><div><span class="eyebrow">LEDGER INTELLIGENCE</span><h1>Integrity, in view.</h1><p>Your audit history and the commitments that protect it.</p></div><button class="button" id="refresh">Refresh status</button></div>

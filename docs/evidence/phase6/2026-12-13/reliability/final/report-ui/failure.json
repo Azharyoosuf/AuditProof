@@ -1,0 +1,601 @@
+{
+  "error": "Error: Timed out: raw Blob download; DOM: Skip to content\na\np\nauditproof\nINTEGRITY CONSOLE\n\nWORKSPACE\n\n◫\nOverview\n≡\nEvent ledger\n↥\nImports\n⇄\nReconciliation\n▤\nReports\n◇\nVerify & export\n⌑\nSecurity model\nPostgreSQL + Go\n\nEvidence you can verify.\nHistory you can inspect.\n\nSign out\nWorkspace / Reports\nSELF-HOSTED\nsynthetic-pipeline / report-ui-auditor / auditor\nAP\nFROZEN FINANCIAL HISTORY\nReports\n\nRegister immutable schedules, capture closed periods, and issue historical report versions.\n\nEach schedule is an independent immutable series; registering another does not retire older series. Periods are half-open [from, to), with an exclusive payment cutoff. No background worker or polling starts here.\n\nHistorical evidence downloaded. Verify JSON offline with independently pinned public trust. CSV is a derived view, not proof.\nLedger publication status\n\nPublication status not checked.\n\nRefresh publication status\n\nCommitment and downloads do not establish report approval, source truth, latest state, or independent custody.\n\nRegister an independent series\nSchedule and capture history\nLoad schedule history\nKnown schedule ID\nLoad capture history\n\nTicks advance bounded work and cannot replay an earlier batch. If the outcome is unknown, inspect durable history before deliberately advancing again.\n\nCapture report history\nKnown capture ID\nLoad report history\n\nKnown IDs remain usable beyond the visible history slice. Report ancestry is bounded to 20 versions.\n\nLoad a historical report\nKnown report ID\nLoad report detail\n\nIssue-due only creates initial versions. It does not automatically amend. On an ambiguous tick, inspect history before advancing again.\n\nReport ID\n01a26fb2-4897-7e65-945f-9ba5a5e35e2c\nCapture ID\n01a26fb2-440e-7a23-883c-54e13468c461\nVersion\n1\nManifest SHA256\n8e13187a325bdb2aa93786381c079d98d6512fc4acad0ccd177e4c96f12cf8fa\nPrevious report\nNone · initial report\nPrevious SHA256\nNone\nAmendment reason\nNone · initial report\nIssued at\n2026-12-13T13:58:04.695717Z\nIssued by\nreport-ui-reviewer\nPeriod [from, to)\n2001-01-01 → 2002-01-01\nPeriod kind / timezone\nyear / UTC\nPayments before (exclusive)\n2002-01-01\nNominal close\n2002-01-01T00:00:00Z\nActually captured at\n2026-12-13T13:58:03.534435Z\nWatermark sequence\n4\nWatermark hash\nv2:RJHtpUYN2Nu3W3FvMa6jXSerm-kZIv7P3mJxeaXqtFg\nInvoice source / SHA256\n01a26fb2-4399-70ee-89a5-59ee665fc007 / d6628e73f612d69b844ff1b4cee9b471a3d5aa1d2d23ae5266586f6b29974173\nPayment source / SHA256\n01a26fb2-43d8-7e24-b44e-8f55cc6ba73c / 8cc07bbbf632e4366362853c7b0dfb9e50c3556500b0cf4b86c79aea7096f2eb\nComputation status\nunapproved\nBusiness approval\nUnapproved · independent of run approval and publication\nReview status\nnot_assessed\nExceptions\n0\ndue_paise\n0.00 INR (0 paise)\napplied_paise\n0.00 INR (0 paise)\nvariance_paise\n0.00 INR (0 paise)\npositive_variance_paise\n0.00 INR (0 paise)\noverpayment_paise\n0.00 INR (0 paise)\nFrozen report rows\n\n0 shown / 0 total\n\nSource\tOrdinal\tStatus\tDue\tApplied\tVariance\tFlags\nNo rows.\nRetained historical evidence\n\nReport versions remain unapproved and not assessed independently of reconciliation run approval. Pending publication can make evidence unavailable. Downloading is not independent verification.\n\nKnown report ID for export\nReport evidence format\nJSON · offline evidence\nCSV · derived spreadsheet view\nDownload report evidence\nKnown reconciliation run ID\nRun evidence format\nJSON · offline evidence\nCSV · derived spreadsheet view\nDownload run evidence\n\nNo source or run catalog is available. JSON preserves the original response bytes. Verify JSON offline against independently pinned public trust, expected tenant/report or run ID, and checkpoint floor. CSV is not proof. Evidence describes the selected historical version, not latest state or live custody.\n\nAuditproof / Verifiable history\nTenant synthetic-pipeline",
+  "stack": "Error: Timed out: raw Blob download; DOM: Skip to content\na\np\nauditproof\nINTEGRITY CONSOLE\n\nWORKSPACE\n\n◫\nOverview\n≡\nEvent ledger\n↥\nImports\n⇄\nReconciliation\n▤\nReports\n◇\nVerify & export\n⌑\nSecurity model\nPostgreSQL + Go\n\nEvidence you can verify.\nHistory you can inspect.\n\nSign out\nWorkspace / Reports\nSELF-HOSTED\nsynthetic-pipeline / report-ui-auditor / auditor\nAP\nFROZEN FINANCIAL HISTORY\nReports\n\nRegister immutable schedules, capture closed periods, and issue historical report versions.\n\nEach schedule is an independent immutable series; registering another does not retire older series. Periods are half-open [from, to), with an exclusive payment cutoff. No background worker or polling starts here.\n\nHistorical evidence downloaded. Verify JSON offline with independently pinned public trust. CSV is a derived view, not proof.\nLedger publication status\n\nPublication status not checked.\n\nRefresh publication status\n\nCommitment and downloads do not establish report approval, source truth, latest state, or independent custody.\n\nRegister an independent series\nSchedule and capture history\nLoad schedule history\nKnown schedule ID\nLoad capture history\n\nTicks advance bounded work and cannot replay an earlier batch. If the outcome is unknown, inspect durable history before deliberately advancing again.\n\nCapture report history\nKnown capture ID\nLoad report history\n\nKnown IDs remain usable beyond the visible history slice. Report ancestry is bounded to 20 versions.\n\nLoad a historical report\nKnown report ID\nLoad report detail\n\nIssue-due only creates initial versions. It does not automatically amend. On an ambiguous tick, inspect history before advancing again.\n\nReport ID\n01a26fb2-4897-7e65-945f-9ba5a5e35e2c\nCapture ID\n01a26fb2-440e-7a23-883c-54e13468c461\nVersion\n1\nManifest SHA256\n8e13187a325bdb2aa93786381c079d98d6512fc4acad0ccd177e4c96f12cf8fa\nPrevious report\nNone · initial report\nPrevious SHA256\nNone\nAmendment reason\nNone · initial report\nIssued at\n2026-12-13T13:58:04.695717Z\nIssued by\nreport-ui-reviewer\nPeriod [from, to)\n2001-01-01 → 2002-01-01\nPeriod kind / timezone\nyear / UTC\nPayments before (exclusive)\n2002-01-01\nNominal close\n2002-01-01T00:00:00Z\nActually captured at\n2026-12-13T13:58:03.534435Z\nWatermark sequence\n4\nWatermark hash\nv2:RJHtpUYN2Nu3W3FvMa6jXSerm-kZIv7P3mJxeaXqtFg\nInvoice source / SHA256\n01a26fb2-4399-70ee-89a5-59ee665fc007 / d6628e73f612d69b844ff1b4cee9b471a3d5aa1d2d23ae5266586f6b29974173\nPayment source / SHA256\n01a26fb2-43d8-7e24-b44e-8f55cc6ba73c / 8cc07bbbf632e4366362853c7b0dfb9e50c3556500b0cf4b86c79aea7096f2eb\nComputation status\nunapproved\nBusiness approval\nUnapproved · independent of run approval and publication\nReview status\nnot_assessed\nExceptions\n0\ndue_paise\n0.00 INR (0 paise)\napplied_paise\n0.00 INR (0 paise)\nvariance_paise\n0.00 INR (0 paise)\npositive_variance_paise\n0.00 INR (0 paise)\noverpayment_paise\n0.00 INR (0 paise)\nFrozen report rows\n\n0 shown / 0 total\n\nSource\tOrdinal\tStatus\tDue\tApplied\tVariance\tFlags\nNo rows.\nRetained historical evidence\n\nReport versions remain unapproved and not assessed independently of reconciliation run approval. Pending publication can make evidence unavailable. Downloading is not independent verification.\n\nKnown report ID for export\nReport evidence format\nJSON · offline evidence\nCSV · derived spreadsheet view\nDownload report evidence\nKnown reconciliation run ID\nRun evidence format\nJSON · offline evidence\nCSV · derived spreadsheet view\nDownload run evidence\n\nNo source or run catalog is available. JSON preserves the original response bytes. Verify JSON offline against independently pinned public trust, expected tenant/report or run ID, and checkpoint floor. CSV is not proof. Evidence describes the selected historical version, not latest state or live custody.\n\nAuditproof / Verifiable history\nTenant synthetic-pipeline\n    at until (file://[WORKSPACE]/scripts/verify_report_ui_browser.mjs:41:9)\n    at async download (file://[WORKSPACE]/scripts/verify_report_ui_browser.mjs:104:2)\n    at async file://[WORKSPACE]/scripts/verify_report_ui_browser.mjs:254:98",
+  "requests": [
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/events",
+      "method": "GET"
+    },
+    {
+      "path": "/api/events",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/schedules",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/schedules",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/schedules/01a26fb2-46e2-7d03-97e5-415c071f9370/capture",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/schedules/01a26fb2-42f6-7c72-9e4f-6127a05aceb0/captures",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/captures/01a26fb2-4378-78cb-87f7-d99e299fbcec/reports",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/reports",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/reports/01a26fb2-47db-7df0-ab9c-d254ab69e315",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/captures/01a26fb2-440e-7a23-883c-54e13468c461/reports",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/reports",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/reports",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/reports",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/captures/01a26fb2-440e-7a23-883c-54e13468c461/reports",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/reports/01a26fb2-491f-7329-8595-3804b4ad56a1/export",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/session",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/events",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/session",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/events",
+      "method": "GET"
+    },
+    {
+      "path": "/api/events",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/reports/01a26fb2-4897-7e65-945f-9ba5a5e35e2c",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/reports/01a26fb2-491f-7329-8595-3804b4ad56a1/export",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    }
+  ],
+  "responses": [
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/schedules",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/schedules",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/schedules/01a26fb2-46e2-7d03-97e5-415c071f9370/capture",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/schedules/01a26fb2-42f6-7c72-9e4f-6127a05aceb0/captures",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/captures/01a26fb2-4378-78cb-87f7-d99e299fbcec/reports",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/reports",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/reports/01a26fb2-47db-7df0-ab9c-d254ab69e315",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/captures/01a26fb2-440e-7a23-883c-54e13468c461/reports",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/reports",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/reports",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/captures/01a26fb2-440e-7a23-883c-54e13468c461/reports",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/reports/01a26fb2-491f-7329-8595-3804b4ad56a1/export",
+      "status": 409
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 204
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 204
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/reports/01a26fb2-4897-7e65-945f-9ba5a5e35e2c",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/reports/01a26fb2-491f-7329-8595-3804b4ad56a1/export",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    }
+  ],
+  "inputs": [
+    {
+      "selector": "#schedule-timezone",
+      "expected": "UTC",
+      "actual": "UTC"
+    },
+    {
+      "selector": "#schedule-first-from",
+      "expected": "2026-12-28",
+      "actual": "2026-12-28"
+    },
+    {
+      "selector": "#schedule-id",
+      "expected": "01a26fb2-42f6-7c72-9e4f-6127a05aceb0",
+      "actual": "01a26fb2-42f6-7c72-9e4f-6127a05aceb0"
+    },
+    {
+      "selector": "#capture-id",
+      "expected": "01a26fb2-4378-78cb-87f7-d99e299fbcec",
+      "actual": "01a26fb2-4378-78cb-87f7-d99e299fbcec"
+    },
+    {
+      "selector": "#report-id",
+      "expected": "01a26fb2-47db-7df0-ab9c-d254ab69e315",
+      "actual": "01a26fb2-47db-7df0-ab9c-d254ab69e315"
+    },
+    {
+      "selector": "#capture-id",
+      "expected": "01a26fb2-440e-7a23-883c-54e13468c461",
+      "actual": "01a26fb2-440e-7a23-883c-54e13468c461"
+    },
+    {
+      "selector": "#report-previous-sha256",
+      "expected": "8e13187a325bdb2aa93786381c079d98d6512fc4acad0ccd177e4c96f12cf8fa",
+      "actual": "8e13187a325bdb2aa93786381c079d98d6512fc4acad0ccd177e4c96f12cf8fa"
+    },
+    {
+      "selector": "#report-reason",
+      "expected": "=explicit fresh-input amendment",
+      "actual": "=explicit fresh-input amendment"
+    },
+    {
+      "selector": "#report-export-id",
+      "expected": "01a26fb2-491f-7329-8595-3804b4ad56a1",
+      "actual": "01a26fb2-491f-7329-8595-3804b4ad56a1"
+    },
+    {
+      "selector": "#report-id",
+      "expected": "01a26fb2-4897-7e65-945f-9ba5a5e35e2c",
+      "actual": "01a26fb2-4897-7e65-945f-9ba5a5e35e2c"
+    },
+    {
+      "selector": "#report-export-id",
+      "expected": "01a26fb2-491f-7329-8595-3804b4ad56a1",
+      "actual": "01a26fb2-491f-7329-8595-3804b4ad56a1"
+    }
+  ],
+  "consoleRuntimeExceptions": [],
+  "page": {
+    "url": "http://127.0.0.1:51782/#reports",
+    "body": "Skip to content\na\np\nauditproof\nINTEGRITY CONSOLE\n\nWORKSPACE\n\n◫\nOverview\n≡\nEvent ledger\n↥\nImports\n⇄\nReconciliation\n▤\nReports\n◇\nVerify & export\n⌑\nSecurity model\nPostgreSQL + Go\n\nEvidence you can verify.\nHistory you can inspect.\n\nSign out\nWorkspace / Reports\nSELF-HOSTED\nsynthetic-pipeline / report-ui-auditor / auditor\nAP\nFROZEN FINANCIAL HISTORY\nReports\n\nRegister immutable schedules, capture closed periods, and issue historical report versions.\n\nEach schedule is an independent immutable series; registering another does not retire older series. Periods are half-open [from, to), with an exclusive payment cutoff. No background worker or polling starts here.\n\nHistorical evidence downloaded. Verify JSON offline with independently pinned public trust. CSV is a derived view, not proof.\nLedger publication status\n\nPublication status not checked.\n\nRefresh publication status\n\nCommitment and downloads do not establish report approval, source truth, latest state, or independent custody.\n\nRegister an independent series\nSchedule and capture history\nLoad schedule history\nKnown schedule ID\nLoad capture history\n\nTicks advance bounded work and cannot replay an earlier batch. If the outcome is unknown, inspect durable history before deliberately advancing again.\n\nCapture report history\nKnown capture ID\nLoad report history\n\nKnown IDs remain usable beyond the visible history slice. Report ancestry is bounded to 20 versions.\n\nLoad a historical report\nKnown report ID\nLoad report detail\n\nIssue-due only creates initial versions. It does not automatically amend. On an ambiguous tick, inspect history before advancing again.\n\nReport ID\n01a26fb2-4897-7e65-945f-9ba5a5e35e2c\nCapture ID\n01a26fb2-440e-7a23-883c-54e13468c461\nVersion\n1\nManifest SHA256\n8e13187a325bdb2aa93786381c079d98d6512fc4acad0ccd177e4c96f12cf8fa\nPrevious report\nNone · initial report\nPrevious SHA256\nNone\nAmendment reason\nNone · initial report\nIssued at\n2026-12-13T13:58:04.695717Z\nIssued by\nreport-ui-reviewer\nPeriod [from, to)\n2001-01-01 → 2002-01-01\nPeriod kind / timezone\nyear / UTC\nPayments before (exclusive)\n2002-01-01\nNominal close\n2002-01-01T00:00:00Z\nActually captured at\n2026-12-13T13:58:03.534435Z\nWatermark sequence\n4\nWatermark hash\nv2:RJHtpUYN2Nu3W3FvMa6jXSerm-kZIv7P3mJxeaXqtFg\nInvoice source / SHA256\n01a26fb2-4399-70ee-89a5-59ee665fc007 / d6628e73f612d69b844ff1b4cee9b471a3d5aa1d2d23ae5266586f6b29974173\nPayment source / SHA256\n01a26fb2-43d8-7e24-b44e-8f55cc6ba73c / 8cc07bbbf632e4366362853c7b0dfb9e50c3556500b0cf4b86c79aea7096f2eb\nComputation status\nunapproved\nBusiness approval\nUnapproved · independent of run approval and publication\nReview status\nnot_assessed\nExceptions\n0\ndue_paise\n0.00 INR (0 paise)\napplied_paise\n0.00 INR (0 paise)\nvariance_paise\n0.00 INR (0 paise)\npositive_variance_paise\n0.00 INR (0 paise)\noverpayment_paise\n0.00 INR (0 paise)\nFrozen report rows\n\n0 shown / 0 total\n\nSource\tOrdinal\tStatus\tDue\tApplied\tVariance\tFlags\nNo rows.\nRetained historical evidence\n\nReport versions remain unapproved and not assessed independently of reconciliation run approval. Pending publication can make evidence unavailable. Downloading is not independent verification.\n\nKnown report ID for export\nReport evidence format\nJSON · offline evidence\nCSV · derived spreadsheet view\nDownload report evidence\nKnown reconciliation run ID\nRun evidence format\nJSON · offline evidence\nCSV · derived spreadsheet view\nDownload run evidence\n\nNo source or run catalog is available. JSON preserves the original response bytes. Verify JSON offline against independently pinned public trust, expected tenant/report or run ID, and checkpoint floor. CSV is not proof. Evidence describes the selected historical version, not latest state or live custody.\n\nAuditproof / Verifiable history\nTenant synthetic-pipeline",
+    "active": "report-export",
+    "inputs": [
+      {
+        "id": "schedule-kind",
+        "value": "week",
+        "disabled": true
+      },
+      {
+        "id": "schedule-timezone",
+        "value": "",
+        "disabled": true
+      },
+      {
+        "id": "schedule-anchor",
+        "value": "",
+        "disabled": true
+      },
+      {
+        "id": "schedule-first-from",
+        "value": "",
+        "disabled": true
+      },
+      {
+        "id": "schedule-id",
+        "value": "",
+        "disabled": false
+      },
+      {
+        "id": "capture-limit",
+        "value": "1",
+        "disabled": true
+      },
+      {
+        "id": "capture-id",
+        "value": "01a26fb2-440e-7a23-883c-54e13468c461",
+        "disabled": false
+      },
+      {
+        "id": "report-mode",
+        "value": "initial",
+        "disabled": true
+      },
+      {
+        "id": "report-previous-sha256",
+        "value": "8e13187a325bdb2aa93786381c079d98d6512fc4acad0ccd177e4c96f12cf8fa",
+        "disabled": true
+      },
+      {
+        "id": "report-reason",
+        "value": "",
+        "disabled": true
+      },
+      {
+        "id": "report-id",
+        "value": "01a26fb2-4897-7e65-945f-9ba5a5e35e2c",
+        "disabled": false
+      },
+      {
+        "id": "issue-limit",
+        "value": "1",
+        "disabled": true
+      },
+      {
+        "id": "report-export-id",
+        "value": "01a26fb2-491f-7329-8595-3804b4ad56a1",
+        "disabled": false
+      },
+      {
+        "id": "report-export-format",
+        "value": "csv",
+        "disabled": false
+      },
+      {
+        "id": "report-run-id",
+        "value": "",
+        "disabled": false
+      },
+      {
+        "id": "run-export-format",
+        "value": "json",
+        "disabled": false
+      }
+    ]
+  }
+}

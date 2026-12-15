@@ -1,0 +1,406 @@
+{
+  "error": "native select keyboard value\n\n'week' !== '30_day'\n",
+  "focus": [
+    {
+      "label": "login after Tab",
+      "tag": "BUTTON",
+      "id": "",
+      "type": "submit",
+      "loginSubmit": true
+    },
+    {
+      "label": "login submit before Enter",
+      "tag": "BUTTON",
+      "id": "",
+      "type": "submit",
+      "loginSubmit": true
+    },
+    {
+      "label": "failure",
+      "tag": "INPUT",
+      "id": "schedule-timezone",
+      "type": "text",
+      "loginSubmit": false
+    }
+  ],
+  "network": [
+    {
+      "event": "request",
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "event": "response",
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "event": "request",
+      "path": "/api/session",
+      "method": "POST"
+    },
+    {
+      "event": "response",
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "event": "response",
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "event": "response",
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "path": "/api/status",
+      "method": "GET"
+    },
+    {
+      "event": "request",
+      "path": "/api/events",
+      "method": "GET"
+    },
+    {
+      "event": "response",
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "path": "/api/events",
+      "method": "GET"
+    },
+    {
+      "event": "response",
+      "path": "/api/events",
+      "status": 200
+    }
+  ],
+  "keyEvents": [
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Enter",
+      "code": "Enter",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Enter",
+      "code": "Enter",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Enter",
+      "code": "Enter",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Enter",
+      "code": "Enter",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    },
+    {
+      "key": "Home",
+      "code": "Home",
+      "modifiers": 0
+    },
+    {
+      "key": "ArrowDown",
+      "code": "ArrowDown",
+      "modifiers": 0
+    },
+    {
+      "key": "Tab",
+      "code": "Tab",
+      "modifiers": 0
+    }
+  ],
+  "state": {
+    "loginError": "",
+    "tokenLength": 0,
+    "connectionHidden": true,
+    "route": "#reports"
+  }
+}

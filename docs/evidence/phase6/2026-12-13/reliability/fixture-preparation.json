@@ -1,0 +1,7 @@
+{
+  "empty_owned_container_replaced_before_tests": true,
+  "same_labelled_volume_reused": true,
+  "allocated_random_localhost_port_pinned_explicitly_before_tests": true,
+  "reason": "Coordinator requires restart-stable mapping, no credential/URL rewrite",
+  "existing_resources_untouched": true
+}

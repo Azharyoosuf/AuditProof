@@ -1,0 +1,22 @@
+test_restart_endpoint_is_published_before_restart_signal (test_reliability_recovery.CoordinatorOutcomeTests.test_restart_endpoint_is_published_before_restart_signal) ... FAIL
+
+======================================================================
+FAIL: test_restart_endpoint_is_published_before_restart_signal (test_reliability_recovery.CoordinatorOutcomeTests.test_restart_endpoint_is_published_before_restart_signal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[WORKSPACE]/scripts/test_reliability_recovery.py", line 174, in test_restart_endpoint_is_published_before_restart_signal
+    self.assertEqual(writes, [{'port': '15432'}], 'restart signal preceded validated endpoint metadata')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [None] != [{'port': '15432'}]
+
+First differing element 0:
+None
+{'port': '15432'}
+
+- [None]
++ [{'port': '15432'}] : restart signal preceded validated endpoint metadata
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

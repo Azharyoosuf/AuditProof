@@ -1,0 +1,23 @@
+{
+  "baseline_commit": "2580373af990639638a7d046b12924be4598f7cd",
+  "scope": "pre6.1 dirty tree vs current source, no signed attestation",
+  "baseline_count": 263,
+  "current_count": 273,
+  "preserved_count": 261,
+  "changed_existing": [
+    "cmd/auditproof/main.go",
+    "internal/httpapi/server.go"
+  ],
+  "new_files": [
+    "cmd/auditproof/deployment.go",
+    "cmd/auditproof/deployment_owner_other.go",
+    "cmd/auditproof/deployment_owner_unix.go",
+    "cmd/auditproof/deployment_owner_unix_test.go",
+    "cmd/auditproof/deployment_test.go",
+    "cmd/auditproof/probe.go",
+    "cmd/auditproof/probe_test.go",
+    "deploy/systemd/auditproof-api.service.example",
+    "internal/httpapi/readiness.go",
+    "internal/integration/deployment_acceptance_test.go"
+  ]
+}

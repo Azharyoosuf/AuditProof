@@ -1,0 +1,22 @@
+{
+  "archive": "[WORKSPACE]/.local/phase64b/AuditProof-calibration-handoff.zip",
+  "files": 232,
+  "bytes": 606216,
+  "sha256": "70c045c778e38d076b8516ea1ca1ba3ef4cf1211c1977ae7989cd960f9d4369e",
+  "exclusions": [
+    ".git",
+    ".local",
+    ".aws",
+    ".agents",
+    ".codex",
+    "docs",
+    "private planning",
+    "runtime credentials",
+    "customer exports"
+  ],
+  "limitations": [
+    "Source-only allowlist, not blanket intellectual-property publication clearance.",
+    "Contains deliberately public synthetic cryptographic test vectors, not live keys.",
+    "Windows/WSL execution not verified on this Mac."
+  ]
+}

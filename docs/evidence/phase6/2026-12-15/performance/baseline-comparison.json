@@ -1,0 +1,25 @@
+{
+  "baseline": 294,
+  "current": 308,
+  "preserved": 293,
+  "changed": [
+    "Makefile"
+  ],
+  "added": [
+    "handoff/windows-calibration/HANDOFF.md",
+    "handoff/windows-calibration/PROMPT.md",
+    "handoff/windows-calibration/RUN_COMMANDS.txt",
+    "handoff/windows-calibration/sample-event.json",
+    "handoff/windows-calibration/sample-financial-oracle.json",
+    "handoff/windows-calibration/sample-invoices.csv",
+    "handoff/windows-calibration/sample-payments.csv",
+    "internal/integration/performance_calibration_test.go",
+    "scripts/build_calibration_handoff.py",
+    "scripts/run_calibration_fixture.py",
+    "scripts/test_calibration_fixture.py",
+    "scripts/test_calibration_handoff.py",
+    "scripts/test_performance_calibration.py",
+    "scripts/verify_performance_calibration.py"
+  ],
+  "unsigned_dirty_tree": true
+}

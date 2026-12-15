@@ -1,0 +1,6 @@
+FAIL	github.com/azharyoosuf/auditproof/internal/integration [build failed]
+FAIL
+# github.com/azharyoosuf/auditproof/internal/integration_test [github.com/azharyoosuf/auditproof/internal/integration.test]
+internal/integration/backup_restore_acceptance_test.go:15:2: "time" imported and not used
+internal/integration/backup_restore_acceptance_test.go:153:19: undefined: pgx.PgError
+internal/integration/backup_restore_acceptance_test.go:191:38: bundle.Report undefined (type reportevidence.Bundle has no field or method Report)

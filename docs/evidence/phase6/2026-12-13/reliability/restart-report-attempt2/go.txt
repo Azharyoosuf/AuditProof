@@ -1,0 +1,5 @@
+=== RUN   TestReportDatabaseRestart
+    report_database_restart_test.go:233: R62-D1: same-volume PostgreSQL SIGKILL/restart preserves exact schema8 committed state, rolls back tentative report, replays amendment, resumes original frozen publication and independently verifies original/amended reports
+--- PASS: TestReportDatabaseRestart (7.29s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	8.757s

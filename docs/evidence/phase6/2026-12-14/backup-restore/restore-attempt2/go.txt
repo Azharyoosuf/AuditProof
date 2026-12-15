@@ -1,0 +1,5 @@
+=== RUN   TestBackupRestoreAcceptance
+    backup_restore_acceptance_test.go:294: BACKUP63: exact fresh-database logical restore, new restricted logins, original retries, protected artifact/key recovery and new signing, frozen publication, report/financial source CLI verification; valid old/foreign and partial corrupt archives rejected. Same cluster/global roles retained; no encrypted-key custody or PITR claim.
+--- PASS: TestBackupRestoreAcceptance (7.49s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	8.976s

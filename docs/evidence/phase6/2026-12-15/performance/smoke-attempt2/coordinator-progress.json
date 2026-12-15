@@ -1,0 +1,33 @@
+{
+  "status": "FAIL",
+  "seconds_requested": 2,
+  "fixture_image_id": "sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280",
+  "resource_samples": [
+    {
+      "elapsed_seconds": 0.002,
+      "combined_go_rss_bytes": 32768,
+      "combined_go_ps_cpu_percent": 0.0,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "10.98%",
+        "MemUsage": "52.06MiB / 768MiB",
+        "MemPerc": "6.78%",
+        "BlockIO": "34.1MB / 221kB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 1,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2161768,
+        "offered_so_far": 1
+      }
+    }
+  ],
+  "limits": [
+    "Single tenant1event/s calibration; not60minB1/24hB4 acceptance.",
+    "Go API/driver/signer/worker share one process. PG sampled separately.",
+    "Local synthetic custody; no AWS performance or independent anchoring claim."
+  ]
+}

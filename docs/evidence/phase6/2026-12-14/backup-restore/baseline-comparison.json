@@ -1,0 +1,16 @@
+{
+  "baseline_files": 278,
+  "current_files": 282,
+  "preserved": 277,
+  "changed": [
+    "Makefile"
+  ],
+  "added": [
+    "internal/integration/backup_restore_acceptance_test.go",
+    "internal/integration/backup_restore_support_test.go",
+    "scripts/test_backup_restore.py",
+    "scripts/verify_backup_restore.py"
+  ],
+  "production_application_schema_crypto_finance_frontend_unchanged": true,
+  "identity": "SHA256 local dirty-tree bytes, not signed release attestation"
+}

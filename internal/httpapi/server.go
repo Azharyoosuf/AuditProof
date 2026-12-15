@@ -120,6 +120,7 @@ func New(cfg Config) (*Server, error) {
 	s.mux.HandleFunc("GET /api/events", s.events)
 	s.mux.HandleFunc("POST /api/events", s.append)
 	s.mux.HandleFunc("GET /api/status", s.inspect)
+	s.mux.HandleFunc("GET /api/readiness", s.readiness)
 	s.mux.HandleFunc("GET /api/verify", s.inspect)
 	s.mux.HandleFunc("GET /api/export", s.export)
 	s.mux.HandleFunc("POST /api/verify-bundle", s.verifyBundle)

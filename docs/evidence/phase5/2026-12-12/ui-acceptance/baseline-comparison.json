@@ -1,0 +1,22 @@
+{
+  "baseline_commit": "2580373",
+  "source_files": 262,
+  "baseline_files": 256,
+  "preserved_count": 250,
+  "changed_existing": [
+    "internal/integration/report_ui_browser_test.go",
+    "scripts/verify_report_ui_browser.mjs",
+    "web/app_test.mjs",
+    "web/public/app.js",
+    "web/public/index.html",
+    "web/public/styles.css"
+  ],
+  "new_files": [
+    "internal/integration/financial_recomputation_acceptance_test.go",
+    "internal/integration/safari_console_browser_test.go",
+    "internal/integration/ui_acceptance_browser_test.go",
+    "scripts/verify_safari_console.py",
+    "scripts/verify_ui_acceptance_browser.mjs",
+    "scripts/verify_ui_acceptance_browser.py"
+  ]
+}

@@ -1,0 +1,4830 @@
+{
+  "accepted": 600,
+  "acknowledged_history_and_local_trust_verified": true,
+  "attempted": 600,
+  "committed_events": 600,
+  "completions": 600,
+  "data_bytes_per_event": 1024,
+  "duration_requested_seconds": 600,
+  "elapsed_seconds": 600.059586417,
+  "initial_events": 0,
+  "latency_scope": "all attempted requests, including errors; unsent arrivals are counted as failures separately",
+  "limits": [
+    "Short single-tenant1/s calibration, not B1/B4/million-event acceptance.",
+    "API/signer/worker/driver share one Go test process; combined resource samples cannot isolate service overhead.",
+    "Custody transport is synthetic local storage, not independently administered AWS.",
+    "No race instrumentation in timed lane; correctness checks run separately."
+  ],
+  "not_accepted": 0,
+  "offered": 600,
+  "p50_scheduled_commit_ms": 18.835334,
+  "p95_scheduled_commit_ms": 26.107709,
+  "p99_scheduled_commit_ms": 28.580042,
+  "pending": 0,
+  "rate_events_per_second": 1,
+  "retry_and_conflict_verified": true,
+  "samples": [
+    {
+      "index": 0,
+      "status": 201,
+      "scheduled_commit_ms": 15.807459,
+      "local_publish_ms": 107.460042,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 1,
+      "status": 201,
+      "scheduled_commit_ms": 10.986125,
+      "local_publish_ms": 100.144042,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 2,
+      "status": 201,
+      "scheduled_commit_ms": 17.264125,
+      "local_publish_ms": 123.935125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 3,
+      "status": 201,
+      "scheduled_commit_ms": 14.739792,
+      "local_publish_ms": 120.000542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 4,
+      "status": 201,
+      "scheduled_commit_ms": 13.08025,
+      "local_publish_ms": 118.805083,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 5,
+      "status": 201,
+      "scheduled_commit_ms": 9.608459,
+      "local_publish_ms": 94.51975,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 6,
+      "status": 201,
+      "scheduled_commit_ms": 13.051709,
+      "local_publish_ms": 118.093625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 7,
+      "status": 201,
+      "scheduled_commit_ms": 13.028,
+      "local_publish_ms": 108.380292,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 8,
+      "status": 201,
+      "scheduled_commit_ms": 12.718292,
+      "local_publish_ms": 113.671334,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 9,
+      "status": 201,
+      "scheduled_commit_ms": 11.869042,
+      "local_publish_ms": 111.362834,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 10,
+      "status": 201,
+      "scheduled_commit_ms": 11.256917,
+      "local_publish_ms": 95.887,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 11,
+      "status": 201,
+      "scheduled_commit_ms": 10.591959,
+      "local_publish_ms": 115.81625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 12,
+      "status": 201,
+      "scheduled_commit_ms": 11.284417,
+      "local_publish_ms": 107.467084,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 13,
+      "status": 201,
+      "scheduled_commit_ms": 14.132625,
+      "local_publish_ms": 94.623791,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 14,
+      "status": 201,
+      "scheduled_commit_ms": 9.88275,
+      "local_publish_ms": 82.934042,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 15,
+      "status": 201,
+      "scheduled_commit_ms": 5.974875,
+      "local_publish_ms": 93.383,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 16,
+      "status": 201,
+      "scheduled_commit_ms": 11.001875,
+      "local_publish_ms": 95.904375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 17,
+      "status": 201,
+      "scheduled_commit_ms": 14.204209,
+      "local_publish_ms": 125.791375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 18,
+      "status": 201,
+      "scheduled_commit_ms": 12.431292,
+      "local_publish_ms": 118.838417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 19,
+      "status": 201,
+      "scheduled_commit_ms": 14.397917,
+      "local_publish_ms": 114.009167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 20,
+      "status": 201,
+      "scheduled_commit_ms": 18.254584,
+      "local_publish_ms": 96.623666,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 21,
+      "status": 201,
+      "scheduled_commit_ms": 13.760125,
+      "local_publish_ms": 111.429208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 22,
+      "status": 201,
+      "scheduled_commit_ms": 14.561917,
+      "local_publish_ms": 119.349333,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 23,
+      "status": 201,
+      "scheduled_commit_ms": 14.601042,
+      "local_publish_ms": 121.219,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 24,
+      "status": 201,
+      "scheduled_commit_ms": 15.467125,
+      "local_publish_ms": 110.70075,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 25,
+      "status": 201,
+      "scheduled_commit_ms": 18.417667,
+      "local_publish_ms": 117.424125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 26,
+      "status": 201,
+      "scheduled_commit_ms": 14.444542,
+      "local_publish_ms": 111.965292,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 27,
+      "status": 201,
+      "scheduled_commit_ms": 15.201209,
+      "local_publish_ms": 116.867208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 28,
+      "status": 201,
+      "scheduled_commit_ms": 13.780167,
+      "local_publish_ms": 116.820792,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 29,
+      "status": 201,
+      "scheduled_commit_ms": 17.486292,
+      "local_publish_ms": 110.032167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 30,
+      "status": 201,
+      "scheduled_commit_ms": 14.292959,
+      "local_publish_ms": 111.384166,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 31,
+      "status": 201,
+      "scheduled_commit_ms": 13.41575,
+      "local_publish_ms": 118.089958,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 32,
+      "status": 201,
+      "scheduled_commit_ms": 15.962875,
+      "local_publish_ms": 109.851167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 33,
+      "status": 201,
+      "scheduled_commit_ms": 16.733917,
+      "local_publish_ms": 121.242167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 34,
+      "status": 201,
+      "scheduled_commit_ms": 14.532375,
+      "local_publish_ms": 121.772792,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 35,
+      "status": 201,
+      "scheduled_commit_ms": 13.89675,
+      "local_publish_ms": 126.237042,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 36,
+      "status": 201,
+      "scheduled_commit_ms": 13.551959,
+      "local_publish_ms": 119.733792,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 37,
+      "status": 201,
+      "scheduled_commit_ms": 13.158125,
+      "local_publish_ms": 112.817083,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 38,
+      "status": 201,
+      "scheduled_commit_ms": 12.956042,
+      "local_publish_ms": 99.088584,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 39,
+      "status": 201,
+      "scheduled_commit_ms": 17.276334,
+      "local_publish_ms": 119.966041,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 40,
+      "status": 201,
+      "scheduled_commit_ms": 15.002084,
+      "local_publish_ms": 123.617084,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 41,
+      "status": 201,
+      "scheduled_commit_ms": 13.779875,
+      "local_publish_ms": 116.295208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 42,
+      "status": 201,
+      "scheduled_commit_ms": 13.657,
+      "local_publish_ms": 114.928708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 43,
+      "status": 201,
+      "scheduled_commit_ms": 14.705417,
+      "local_publish_ms": 93.7795,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 44,
+      "status": 201,
+      "scheduled_commit_ms": 17.909667,
+      "local_publish_ms": 120.176458,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 45,
+      "status": 201,
+      "scheduled_commit_ms": 15.525792,
+      "local_publish_ms": 132.110916,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 46,
+      "status": 201,
+      "scheduled_commit_ms": 14.168125,
+      "local_publish_ms": 118.790375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 47,
+      "status": 201,
+      "scheduled_commit_ms": 16.283417,
+      "local_publish_ms": 124.256875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 48,
+      "status": 201,
+      "scheduled_commit_ms": 11.715292,
+      "local_publish_ms": 98.68875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 49,
+      "status": 201,
+      "scheduled_commit_ms": 15.535334,
+      "local_publish_ms": 126.907,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 50,
+      "status": 201,
+      "scheduled_commit_ms": 17.066917,
+      "local_publish_ms": 114.664375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 51,
+      "status": 201,
+      "scheduled_commit_ms": 13.913,
+      "local_publish_ms": 119.807583,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 52,
+      "status": 201,
+      "scheduled_commit_ms": 14.82575,
+      "local_publish_ms": 118.808958,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 53,
+      "status": 201,
+      "scheduled_commit_ms": 11.62375,
+      "local_publish_ms": 94.93275,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 54,
+      "status": 201,
+      "scheduled_commit_ms": 19.083334,
+      "local_publish_ms": 119.102833,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 55,
+      "status": 201,
+      "scheduled_commit_ms": 15.204334,
+      "local_publish_ms": 120.428459,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 56,
+      "status": 201,
+      "scheduled_commit_ms": 11.801542,
+      "local_publish_ms": 110.448167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 57,
+      "status": 201,
+      "scheduled_commit_ms": 15.646917,
+      "local_publish_ms": 125.160208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 58,
+      "status": 201,
+      "scheduled_commit_ms": 14.805667,
+      "local_publish_ms": 98.175417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 59,
+      "status": 201,
+      "scheduled_commit_ms": 21.546042,
+      "local_publish_ms": 122.112917,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 60,
+      "status": 201,
+      "scheduled_commit_ms": 13.50275,
+      "local_publish_ms": 126.761083,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 61,
+      "status": 201,
+      "scheduled_commit_ms": 10.48475,
+      "local_publish_ms": 103.638458,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 62,
+      "status": 201,
+      "scheduled_commit_ms": 14.889042,
+      "local_publish_ms": 126.056958,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 63,
+      "status": 201,
+      "scheduled_commit_ms": 15.682792,
+      "local_publish_ms": 118.835791,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 64,
+      "status": 201,
+      "scheduled_commit_ms": 19.337459,
+      "local_publish_ms": 124.720542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 65,
+      "status": 201,
+      "scheduled_commit_ms": 14.96525,
+      "local_publish_ms": 129.338708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 66,
+      "status": 201,
+      "scheduled_commit_ms": 10.455125,
+      "local_publish_ms": 112.74375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 67,
+      "status": 201,
+      "scheduled_commit_ms": 16.023,
+      "local_publish_ms": 127.609083,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 68,
+      "status": 201,
+      "scheduled_commit_ms": 14.310709,
+      "local_publish_ms": 118.655709,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 69,
+      "status": 201,
+      "scheduled_commit_ms": 18.359667,
+      "local_publish_ms": 125.527625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 70,
+      "status": 201,
+      "scheduled_commit_ms": 13.100667,
+      "local_publish_ms": 118.701834,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 71,
+      "status": 201,
+      "scheduled_commit_ms": 11.797459,
+      "local_publish_ms": 101.399459,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 72,
+      "status": 201,
+      "scheduled_commit_ms": 15.367375,
+      "local_publish_ms": 117.463583,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 73,
+      "status": 201,
+      "scheduled_commit_ms": 14.797625,
+      "local_publish_ms": 127.892625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 74,
+      "status": 201,
+      "scheduled_commit_ms": 15.549709,
+      "local_publish_ms": 118.076541,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 75,
+      "status": 201,
+      "scheduled_commit_ms": 18.20975,
+      "local_publish_ms": 119.213917,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 76,
+      "status": 201,
+      "scheduled_commit_ms": 12.630084,
+      "local_publish_ms": 105.960209,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 77,
+      "status": 201,
+      "scheduled_commit_ms": 15.107167,
+      "local_publish_ms": 122.416708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 78,
+      "status": 201,
+      "scheduled_commit_ms": 13.991792,
+      "local_publish_ms": 125.191959,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 79,
+      "status": 201,
+      "scheduled_commit_ms": 13.341834,
+      "local_publish_ms": 115.235959,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 80,
+      "status": 201,
+      "scheduled_commit_ms": 19.545959,
+      "local_publish_ms": 118.129833,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 81,
+      "status": 201,
+      "scheduled_commit_ms": 13.878,
+      "local_publish_ms": 121.984084,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 82,
+      "status": 201,
+      "scheduled_commit_ms": 14.82125,
+      "local_publish_ms": 123.631333,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 83,
+      "status": 201,
+      "scheduled_commit_ms": 14.66575,
+      "local_publish_ms": 127.147291,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 84,
+      "status": 201,
+      "scheduled_commit_ms": 14.976875,
+      "local_publish_ms": 130.435208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 85,
+      "status": 201,
+      "scheduled_commit_ms": 13.571542,
+      "local_publish_ms": 116.332042,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 86,
+      "status": 201,
+      "scheduled_commit_ms": 19.031417,
+      "local_publish_ms": 124.64375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 87,
+      "status": 201,
+      "scheduled_commit_ms": 14.86125,
+      "local_publish_ms": 112.684167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 88,
+      "status": 201,
+      "scheduled_commit_ms": 13.763917,
+      "local_publish_ms": 110.327583,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 89,
+      "status": 201,
+      "scheduled_commit_ms": 9.32925,
+      "local_publish_ms": 93.251375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 90,
+      "status": 201,
+      "scheduled_commit_ms": 20.688167,
+      "local_publish_ms": 116.288667,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 91,
+      "status": 201,
+      "scheduled_commit_ms": 10.06475,
+      "local_publish_ms": 97.500583,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 92,
+      "status": 201,
+      "scheduled_commit_ms": 9.990584,
+      "local_publish_ms": 100.033917,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 93,
+      "status": 201,
+      "scheduled_commit_ms": 17.963125,
+      "local_publish_ms": 131.108542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 94,
+      "status": 201,
+      "scheduled_commit_ms": 10.235584,
+      "local_publish_ms": 96.277208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 95,
+      "status": 201,
+      "scheduled_commit_ms": 18.8995,
+      "local_publish_ms": 122.586,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 96,
+      "status": 201,
+      "scheduled_commit_ms": 14.369417,
+      "local_publish_ms": 117.363583,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 97,
+      "status": 201,
+      "scheduled_commit_ms": 11.847375,
+      "local_publish_ms": 113.145667,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 98,
+      "status": 201,
+      "scheduled_commit_ms": 13.216792,
+      "local_publish_ms": 121.950209,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 99,
+      "status": 201,
+      "scheduled_commit_ms": 13.859125,
+      "local_publish_ms": 100.067458,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 100,
+      "status": 201,
+      "scheduled_commit_ms": 18.68225,
+      "local_publish_ms": 118.383041,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 101,
+      "status": 201,
+      "scheduled_commit_ms": 15.0125,
+      "local_publish_ms": 124.095916,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 102,
+      "status": 201,
+      "scheduled_commit_ms": 13.948209,
+      "local_publish_ms": 117.240166,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 103,
+      "status": 201,
+      "scheduled_commit_ms": 13.718125,
+      "local_publish_ms": 121.725417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 104,
+      "status": 201,
+      "scheduled_commit_ms": 14.351584,
+      "local_publish_ms": 105.100584,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 105,
+      "status": 201,
+      "scheduled_commit_ms": 19.200542,
+      "local_publish_ms": 114.933292,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 106,
+      "status": 201,
+      "scheduled_commit_ms": 14.088959,
+      "local_publish_ms": 113.0715,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 107,
+      "status": 201,
+      "scheduled_commit_ms": 8.490125,
+      "local_publish_ms": 96.465958,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 108,
+      "status": 201,
+      "scheduled_commit_ms": 14.150542,
+      "local_publish_ms": 113.228333,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 109,
+      "status": 201,
+      "scheduled_commit_ms": 16.493375,
+      "local_publish_ms": 117.5605,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 110,
+      "status": 201,
+      "scheduled_commit_ms": 14.592167,
+      "local_publish_ms": 117.855583,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 111,
+      "status": 201,
+      "scheduled_commit_ms": 17.659584,
+      "local_publish_ms": 118.69425,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 112,
+      "status": 201,
+      "scheduled_commit_ms": 14.808542,
+      "local_publish_ms": 115.434541,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 113,
+      "status": 201,
+      "scheduled_commit_ms": 13.826625,
+      "local_publish_ms": 113.763042,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 114,
+      "status": 201,
+      "scheduled_commit_ms": 14.816209,
+      "local_publish_ms": 112.08375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 115,
+      "status": 201,
+      "scheduled_commit_ms": 18.177209,
+      "local_publish_ms": 115.065416,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 116,
+      "status": 201,
+      "scheduled_commit_ms": 13.075875,
+      "local_publish_ms": 116.637417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 117,
+      "status": 201,
+      "scheduled_commit_ms": 14.407625,
+      "local_publish_ms": 111.843708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 118,
+      "status": 201,
+      "scheduled_commit_ms": 14.385875,
+      "local_publish_ms": 115.792291,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 119,
+      "status": 201,
+      "scheduled_commit_ms": 14.698125,
+      "local_publish_ms": 113.828625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 120,
+      "status": 201,
+      "scheduled_commit_ms": 19.330959,
+      "local_publish_ms": 122.606417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 121,
+      "status": 201,
+      "scheduled_commit_ms": 13.939667,
+      "local_publish_ms": 123.747083,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 122,
+      "status": 201,
+      "scheduled_commit_ms": 14.192209,
+      "local_publish_ms": 131.356625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 123,
+      "status": 201,
+      "scheduled_commit_ms": 14.616584,
+      "local_publish_ms": 118.69125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 124,
+      "status": 201,
+      "scheduled_commit_ms": 14.489834,
+      "local_publish_ms": 111.040542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 125,
+      "status": 201,
+      "scheduled_commit_ms": 17.565875,
+      "local_publish_ms": 113.035625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 126,
+      "status": 201,
+      "scheduled_commit_ms": 14.733125,
+      "local_publish_ms": 123.135042,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 127,
+      "status": 201,
+      "scheduled_commit_ms": 13.984542,
+      "local_publish_ms": 114.665292,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 128,
+      "status": 201,
+      "scheduled_commit_ms": 14.384375,
+      "local_publish_ms": 108.803208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 129,
+      "status": 201,
+      "scheduled_commit_ms": 19.456667,
+      "local_publish_ms": 112.710125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 130,
+      "status": 201,
+      "scheduled_commit_ms": 14.8125,
+      "local_publish_ms": 121.656583,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 131,
+      "status": 201,
+      "scheduled_commit_ms": 13.804875,
+      "local_publish_ms": 117.0235,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 132,
+      "status": 201,
+      "scheduled_commit_ms": 14.448667,
+      "local_publish_ms": 124.967917,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 133,
+      "status": 201,
+      "scheduled_commit_ms": 14.1085,
+      "local_publish_ms": 111.682,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 134,
+      "status": 201,
+      "scheduled_commit_ms": 19.973167,
+      "local_publish_ms": 115.323458,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 135,
+      "status": 201,
+      "scheduled_commit_ms": 17.4075,
+      "local_publish_ms": 110.229125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 136,
+      "status": 201,
+      "scheduled_commit_ms": 15.606584,
+      "local_publish_ms": 116.366417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 137,
+      "status": 201,
+      "scheduled_commit_ms": 14.521542,
+      "local_publish_ms": 123.920584,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 138,
+      "status": 201,
+      "scheduled_commit_ms": 9.169917,
+      "local_publish_ms": 92.132083,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 139,
+      "status": 201,
+      "scheduled_commit_ms": 19.536417,
+      "local_publish_ms": 104.855084,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 140,
+      "status": 201,
+      "scheduled_commit_ms": 15.191667,
+      "local_publish_ms": 120.931959,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 141,
+      "status": 201,
+      "scheduled_commit_ms": 14.865959,
+      "local_publish_ms": 116.602916,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 142,
+      "status": 201,
+      "scheduled_commit_ms": 14.93275,
+      "local_publish_ms": 113.217292,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 143,
+      "status": 201,
+      "scheduled_commit_ms": 14.598542,
+      "local_publish_ms": 93.98175,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 144,
+      "status": 201,
+      "scheduled_commit_ms": 18.828625,
+      "local_publish_ms": 108.783167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 145,
+      "status": 201,
+      "scheduled_commit_ms": 14.894167,
+      "local_publish_ms": 119.558166,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 146,
+      "status": 201,
+      "scheduled_commit_ms": 15.163625,
+      "local_publish_ms": 121.074833,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 147,
+      "status": 201,
+      "scheduled_commit_ms": 15.30375,
+      "local_publish_ms": 112.209792,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 148,
+      "status": 201,
+      "scheduled_commit_ms": 18.891875,
+      "local_publish_ms": 113.782333,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 149,
+      "status": 201,
+      "scheduled_commit_ms": 14.622417,
+      "local_publish_ms": 111.976541,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 150,
+      "status": 201,
+      "scheduled_commit_ms": 15.664,
+      "local_publish_ms": 119.689125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 151,
+      "status": 201,
+      "scheduled_commit_ms": 15.382042,
+      "local_publish_ms": 117.031708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 152,
+      "status": 201,
+      "scheduled_commit_ms": 15.223417,
+      "local_publish_ms": 112.920583,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 153,
+      "status": 201,
+      "scheduled_commit_ms": 15.129959,
+      "local_publish_ms": 115.750208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 154,
+      "status": 201,
+      "scheduled_commit_ms": 18.187625,
+      "local_publish_ms": 118.86225,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 155,
+      "status": 201,
+      "scheduled_commit_ms": 16.755292,
+      "local_publish_ms": 121.398542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 156,
+      "status": 201,
+      "scheduled_commit_ms": 16.338959,
+      "local_publish_ms": 121.491708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 157,
+      "status": 201,
+      "scheduled_commit_ms": 14.776875,
+      "local_publish_ms": 120.592375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 158,
+      "status": 201,
+      "scheduled_commit_ms": 15.682125,
+      "local_publish_ms": 115.457291,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 159,
+      "status": 201,
+      "scheduled_commit_ms": 19.453459,
+      "local_publish_ms": 116.3,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 160,
+      "status": 201,
+      "scheduled_commit_ms": 13.308959,
+      "local_publish_ms": 113.534208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 161,
+      "status": 201,
+      "scheduled_commit_ms": 15.565042,
+      "local_publish_ms": 108.818458,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 162,
+      "status": 201,
+      "scheduled_commit_ms": 15.410375,
+      "local_publish_ms": 118.654708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 163,
+      "status": 201,
+      "scheduled_commit_ms": 15.07625,
+      "local_publish_ms": 125.610292,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 164,
+      "status": 201,
+      "scheduled_commit_ms": 13.397167,
+      "local_publish_ms": 121.169375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 165,
+      "status": 201,
+      "scheduled_commit_ms": 16.082459,
+      "local_publish_ms": 100.739833,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 166,
+      "status": 201,
+      "scheduled_commit_ms": 20.243709,
+      "local_publish_ms": 119.643333,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 167,
+      "status": 201,
+      "scheduled_commit_ms": 15.138542,
+      "local_publish_ms": 120.051125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 168,
+      "status": 201,
+      "scheduled_commit_ms": 15.28325,
+      "local_publish_ms": 119.697708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 169,
+      "status": 201,
+      "scheduled_commit_ms": 8.722084,
+      "local_publish_ms": 96.167958,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 170,
+      "status": 201,
+      "scheduled_commit_ms": 19.19125,
+      "local_publish_ms": 109.525375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 171,
+      "status": 201,
+      "scheduled_commit_ms": 16.038917,
+      "local_publish_ms": 121.133708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 172,
+      "status": 201,
+      "scheduled_commit_ms": 15.386917,
+      "local_publish_ms": 116.745542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 173,
+      "status": 201,
+      "scheduled_commit_ms": 14.540375,
+      "local_publish_ms": 116.262333,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 174,
+      "status": 201,
+      "scheduled_commit_ms": 18.794625,
+      "local_publish_ms": 114.724792,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 175,
+      "status": 201,
+      "scheduled_commit_ms": 13.162792,
+      "local_publish_ms": 111.93525,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 176,
+      "status": 201,
+      "scheduled_commit_ms": 15.409625,
+      "local_publish_ms": 128.172125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 177,
+      "status": 201,
+      "scheduled_commit_ms": 15.251542,
+      "local_publish_ms": 123.034542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 178,
+      "status": 201,
+      "scheduled_commit_ms": 15.565875,
+      "local_publish_ms": 105.319292,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 179,
+      "status": 201,
+      "scheduled_commit_ms": 19.916792,
+      "local_publish_ms": 117.886834,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 180,
+      "status": 201,
+      "scheduled_commit_ms": 11.089417,
+      "local_publish_ms": 103.390542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 181,
+      "status": 201,
+      "scheduled_commit_ms": 15.061709,
+      "local_publish_ms": 116.441459,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 182,
+      "status": 201,
+      "scheduled_commit_ms": 16.208334,
+      "local_publish_ms": 123.801417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 183,
+      "status": 201,
+      "scheduled_commit_ms": 17.251417,
+      "local_publish_ms": 119.951334,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 184,
+      "status": 201,
+      "scheduled_commit_ms": 19.31775,
+      "local_publish_ms": 117.893584,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 185,
+      "status": 201,
+      "scheduled_commit_ms": 12.631167,
+      "local_publish_ms": 109.987625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 186,
+      "status": 201,
+      "scheduled_commit_ms": 15.860209,
+      "local_publish_ms": 118.344875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 187,
+      "status": 201,
+      "scheduled_commit_ms": 15.535084,
+      "local_publish_ms": 114.114458,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 188,
+      "status": 201,
+      "scheduled_commit_ms": 19.459292,
+      "local_publish_ms": 121.94125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 189,
+      "status": 201,
+      "scheduled_commit_ms": 16.081167,
+      "local_publish_ms": 125.925334,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 190,
+      "status": 201,
+      "scheduled_commit_ms": 10.644834,
+      "local_publish_ms": 104.833291,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 191,
+      "status": 201,
+      "scheduled_commit_ms": 15.733334,
+      "local_publish_ms": 126.646625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 192,
+      "status": 201,
+      "scheduled_commit_ms": 15.402042,
+      "local_publish_ms": 115.646583,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 193,
+      "status": 201,
+      "scheduled_commit_ms": 24.576,
+      "local_publish_ms": 126.861333,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 194,
+      "status": 201,
+      "scheduled_commit_ms": 16.026417,
+      "local_publish_ms": 121.190625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 195,
+      "status": 201,
+      "scheduled_commit_ms": 15.710125,
+      "local_publish_ms": 111.4815,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 196,
+      "status": 201,
+      "scheduled_commit_ms": 16.589834,
+      "local_publish_ms": 118.51925,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 197,
+      "status": 201,
+      "scheduled_commit_ms": 15.585875,
+      "local_publish_ms": 114.22275,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 198,
+      "status": 201,
+      "scheduled_commit_ms": 20.68075,
+      "local_publish_ms": 122.774958,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 199,
+      "status": 201,
+      "scheduled_commit_ms": 17.461834,
+      "local_publish_ms": 129.217542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 200,
+      "status": 201,
+      "scheduled_commit_ms": 13.211334,
+      "local_publish_ms": 109.869167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 201,
+      "status": 201,
+      "scheduled_commit_ms": 17.020875,
+      "local_publish_ms": 122.045125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 202,
+      "status": 201,
+      "scheduled_commit_ms": 17.205125,
+      "local_publish_ms": 109.935458,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 203,
+      "status": 201,
+      "scheduled_commit_ms": 20.529709,
+      "local_publish_ms": 130.25125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 204,
+      "status": 201,
+      "scheduled_commit_ms": 16.10125,
+      "local_publish_ms": 127.68125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 205,
+      "status": 201,
+      "scheduled_commit_ms": 10.262417,
+      "local_publish_ms": 103.691167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 206,
+      "status": 201,
+      "scheduled_commit_ms": 17.152834,
+      "local_publish_ms": 124.195708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 207,
+      "status": 201,
+      "scheduled_commit_ms": 16.308459,
+      "local_publish_ms": 118.416166,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 208,
+      "status": 201,
+      "scheduled_commit_ms": 28.505834,
+      "local_publish_ms": 132.455042,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 209,
+      "status": 201,
+      "scheduled_commit_ms": 16.384167,
+      "local_publish_ms": 119.472375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 210,
+      "status": 201,
+      "scheduled_commit_ms": 18.798292,
+      "local_publish_ms": 122.568625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 211,
+      "status": 201,
+      "scheduled_commit_ms": 18.09,
+      "local_publish_ms": 114.745083,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 212,
+      "status": 201,
+      "scheduled_commit_ms": 20.925292,
+      "local_publish_ms": 117.737916,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 213,
+      "status": 201,
+      "scheduled_commit_ms": 17.512542,
+      "local_publish_ms": 129.692667,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 214,
+      "status": 201,
+      "scheduled_commit_ms": 17.424125,
+      "local_publish_ms": 125.507167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 215,
+      "status": 201,
+      "scheduled_commit_ms": 19.278667,
+      "local_publish_ms": 120.418416,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 216,
+      "status": 201,
+      "scheduled_commit_ms": 19.235584,
+      "local_publish_ms": 97.107792,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 217,
+      "status": 201,
+      "scheduled_commit_ms": 23.766709,
+      "local_publish_ms": 118.479166,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 218,
+      "status": 201,
+      "scheduled_commit_ms": 17.821542,
+      "local_publish_ms": 133.531541,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 219,
+      "status": 201,
+      "scheduled_commit_ms": 16.91,
+      "local_publish_ms": 120.3965,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 220,
+      "status": 201,
+      "scheduled_commit_ms": 17.881084,
+      "local_publish_ms": 110.07125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 221,
+      "status": 201,
+      "scheduled_commit_ms": 20.68575,
+      "local_publish_ms": 129.210625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 222,
+      "status": 201,
+      "scheduled_commit_ms": 17.681125,
+      "local_publish_ms": 117.86825,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 223,
+      "status": 201,
+      "scheduled_commit_ms": 17.634667,
+      "local_publish_ms": 107.701708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 224,
+      "status": 201,
+      "scheduled_commit_ms": 17.225375,
+      "local_publish_ms": 114.570917,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 225,
+      "status": 201,
+      "scheduled_commit_ms": 18.159292,
+      "local_publish_ms": 111.364667,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 226,
+      "status": 201,
+      "scheduled_commit_ms": 21.693584,
+      "local_publish_ms": 127.110875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 227,
+      "status": 201,
+      "scheduled_commit_ms": 17.709625,
+      "local_publish_ms": 124.795292,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 228,
+      "status": 201,
+      "scheduled_commit_ms": 17.322709,
+      "local_publish_ms": 116.635875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 229,
+      "status": 201,
+      "scheduled_commit_ms": 19.663209,
+      "local_publish_ms": 128.946125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 230,
+      "status": 201,
+      "scheduled_commit_ms": 19.062875,
+      "local_publish_ms": 118.146959,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 231,
+      "status": 201,
+      "scheduled_commit_ms": 22.328375,
+      "local_publish_ms": 123.588166,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 232,
+      "status": 201,
+      "scheduled_commit_ms": 18.559667,
+      "local_publish_ms": 117.975375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 233,
+      "status": 201,
+      "scheduled_commit_ms": 18.447209,
+      "local_publish_ms": 124.8845,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 234,
+      "status": 201,
+      "scheduled_commit_ms": 18.276584,
+      "local_publish_ms": 119.226416,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 235,
+      "status": 201,
+      "scheduled_commit_ms": 22.314334,
+      "local_publish_ms": 120.475625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 236,
+      "status": 201,
+      "scheduled_commit_ms": 18.061625,
+      "local_publish_ms": 125.243875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 237,
+      "status": 201,
+      "scheduled_commit_ms": 18.200167,
+      "local_publish_ms": 125.298584,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 238,
+      "status": 201,
+      "scheduled_commit_ms": 19.24325,
+      "local_publish_ms": 122.295584,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 239,
+      "status": 201,
+      "scheduled_commit_ms": 22.467084,
+      "local_publish_ms": 122.815875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 240,
+      "status": 201,
+      "scheduled_commit_ms": 19.110834,
+      "local_publish_ms": 123.283458,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 241,
+      "status": 201,
+      "scheduled_commit_ms": 13.005542,
+      "local_publish_ms": 106.591541,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 242,
+      "status": 201,
+      "scheduled_commit_ms": 15.2505,
+      "local_publish_ms": 123.329583,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 243,
+      "status": 201,
+      "scheduled_commit_ms": 17.662834,
+      "local_publish_ms": 118.391875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 244,
+      "status": 201,
+      "scheduled_commit_ms": 22.055792,
+      "local_publish_ms": 120.661417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 245,
+      "status": 201,
+      "scheduled_commit_ms": 19.289917,
+      "local_publish_ms": 122.142042,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 246,
+      "status": 201,
+      "scheduled_commit_ms": 21.484334,
+      "local_publish_ms": 113.695167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 247,
+      "status": 201,
+      "scheduled_commit_ms": 18.638542,
+      "local_publish_ms": 123.184917,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 248,
+      "status": 201,
+      "scheduled_commit_ms": 18.517959,
+      "local_publish_ms": 109.347875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 249,
+      "status": 201,
+      "scheduled_commit_ms": 22.404417,
+      "local_publish_ms": 126.312041,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 250,
+      "status": 201,
+      "scheduled_commit_ms": 18.531209,
+      "local_publish_ms": 121.565875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 251,
+      "status": 201,
+      "scheduled_commit_ms": 18.796042,
+      "local_publish_ms": 125.254417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 252,
+      "status": 201,
+      "scheduled_commit_ms": 18.393084,
+      "local_publish_ms": 115.558083,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 253,
+      "status": 201,
+      "scheduled_commit_ms": 21.377,
+      "local_publish_ms": 110.195583,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 254,
+      "status": 201,
+      "scheduled_commit_ms": 18.733792,
+      "local_publish_ms": 119.673833,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 255,
+      "status": 201,
+      "scheduled_commit_ms": 18.09275,
+      "local_publish_ms": 117.161,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 256,
+      "status": 201,
+      "scheduled_commit_ms": 18.288209,
+      "local_publish_ms": 109.910625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 257,
+      "status": 201,
+      "scheduled_commit_ms": 21.86825,
+      "local_publish_ms": 123.088125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 258,
+      "status": 201,
+      "scheduled_commit_ms": 17.355459,
+      "local_publish_ms": 119.848083,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 259,
+      "status": 201,
+      "scheduled_commit_ms": 17.598959,
+      "local_publish_ms": 133.933459,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 260,
+      "status": 201,
+      "scheduled_commit_ms": 15.840334,
+      "local_publish_ms": 119.217959,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 261,
+      "status": 201,
+      "scheduled_commit_ms": 14.40825,
+      "local_publish_ms": 112.254125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 262,
+      "status": 201,
+      "scheduled_commit_ms": 17.371375,
+      "local_publish_ms": 93.923,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 263,
+      "status": 201,
+      "scheduled_commit_ms": 13.029417,
+      "local_publish_ms": 109.541375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 264,
+      "status": 201,
+      "scheduled_commit_ms": 9.363875,
+      "local_publish_ms": 102.387917,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 265,
+      "status": 201,
+      "scheduled_commit_ms": 14.668584,
+      "local_publish_ms": 121.512792,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 266,
+      "status": 201,
+      "scheduled_commit_ms": 13.352959,
+      "local_publish_ms": 126.483125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 267,
+      "status": 201,
+      "scheduled_commit_ms": 17.484709,
+      "local_publish_ms": 112.106834,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 268,
+      "status": 201,
+      "scheduled_commit_ms": 21.528167,
+      "local_publish_ms": 115.125292,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 269,
+      "status": 201,
+      "scheduled_commit_ms": 18.055792,
+      "local_publish_ms": 119.573542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 270,
+      "status": 201,
+      "scheduled_commit_ms": 19.338459,
+      "local_publish_ms": 121.08425,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 271,
+      "status": 201,
+      "scheduled_commit_ms": 17.114542,
+      "local_publish_ms": 126.727542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 272,
+      "status": 201,
+      "scheduled_commit_ms": 18.501625,
+      "local_publish_ms": 116.408041,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 273,
+      "status": 201,
+      "scheduled_commit_ms": 22.280292,
+      "local_publish_ms": 121.07175,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 274,
+      "status": 201,
+      "scheduled_commit_ms": 18.683667,
+      "local_publish_ms": 122.771416,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 275,
+      "status": 201,
+      "scheduled_commit_ms": 17.667959,
+      "local_publish_ms": 125.3865,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 276,
+      "status": 201,
+      "scheduled_commit_ms": 15.02025,
+      "local_publish_ms": 124.333542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 277,
+      "status": 201,
+      "scheduled_commit_ms": 23.280959,
+      "local_publish_ms": 117.470416,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 278,
+      "status": 201,
+      "scheduled_commit_ms": 20.108,
+      "local_publish_ms": 131.34125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 279,
+      "status": 201,
+      "scheduled_commit_ms": 18.843167,
+      "local_publish_ms": 119.339708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 280,
+      "status": 201,
+      "scheduled_commit_ms": 17.792125,
+      "local_publish_ms": 118.382125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 281,
+      "status": 201,
+      "scheduled_commit_ms": 17.527292,
+      "local_publish_ms": 101.66525,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 282,
+      "status": 201,
+      "scheduled_commit_ms": 14.773167,
+      "local_publish_ms": 120.771625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 283,
+      "status": 201,
+      "scheduled_commit_ms": 13.239917,
+      "local_publish_ms": 116.859542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 284,
+      "status": 201,
+      "scheduled_commit_ms": 19.400959,
+      "local_publish_ms": 120.712167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 285,
+      "status": 201,
+      "scheduled_commit_ms": 17.752292,
+      "local_publish_ms": 109.379666,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 286,
+      "status": 201,
+      "scheduled_commit_ms": 17.086334,
+      "local_publish_ms": 110.92575,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 287,
+      "status": 201,
+      "scheduled_commit_ms": 22.852834,
+      "local_publish_ms": 110.013958,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 288,
+      "status": 201,
+      "scheduled_commit_ms": 19.621542,
+      "local_publish_ms": 127.295541,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 289,
+      "status": 201,
+      "scheduled_commit_ms": 20.38275,
+      "local_publish_ms": 122.952708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 290,
+      "status": 201,
+      "scheduled_commit_ms": 21.334167,
+      "local_publish_ms": 116.83725,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 291,
+      "status": 201,
+      "scheduled_commit_ms": 14.231375,
+      "local_publish_ms": 103.29225,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 292,
+      "status": 201,
+      "scheduled_commit_ms": 21.643292,
+      "local_publish_ms": 123.397417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 293,
+      "status": 201,
+      "scheduled_commit_ms": 18.551959,
+      "local_publish_ms": 122.442084,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 294,
+      "status": 201,
+      "scheduled_commit_ms": 18.643834,
+      "local_publish_ms": 114.504625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 295,
+      "status": 201,
+      "scheduled_commit_ms": 18.4505,
+      "local_publish_ms": 109.8005,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 296,
+      "status": 201,
+      "scheduled_commit_ms": 20.500375,
+      "local_publish_ms": 105.830625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 297,
+      "status": 201,
+      "scheduled_commit_ms": 19.765292,
+      "local_publish_ms": 116.399583,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 298,
+      "status": 201,
+      "scheduled_commit_ms": 19.057584,
+      "local_publish_ms": 116.57225,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 299,
+      "status": 201,
+      "scheduled_commit_ms": 18.788709,
+      "local_publish_ms": 115.53325,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 300,
+      "status": 201,
+      "scheduled_commit_ms": 29.062709,
+      "local_publish_ms": 113.162417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 301,
+      "status": 201,
+      "scheduled_commit_ms": 18.207834,
+      "local_publish_ms": 122.975417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 302,
+      "status": 201,
+      "scheduled_commit_ms": 18.616625,
+      "local_publish_ms": 115.834292,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 303,
+      "status": 201,
+      "scheduled_commit_ms": 17.295125,
+      "local_publish_ms": 129.926458,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 304,
+      "status": 201,
+      "scheduled_commit_ms": 19.89825,
+      "local_publish_ms": 118.594667,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 305,
+      "status": 201,
+      "scheduled_commit_ms": 26.107709,
+      "local_publish_ms": 123.554375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 306,
+      "status": 201,
+      "scheduled_commit_ms": 18.660042,
+      "local_publish_ms": 117.812417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 307,
+      "status": 201,
+      "scheduled_commit_ms": 22.245042,
+      "local_publish_ms": 127.876542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 308,
+      "status": 201,
+      "scheduled_commit_ms": 16.053334,
+      "local_publish_ms": 121.730333,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 309,
+      "status": 201,
+      "scheduled_commit_ms": 16.626334,
+      "local_publish_ms": 117.142708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 310,
+      "status": 201,
+      "scheduled_commit_ms": 22.649542,
+      "local_publish_ms": 118.115166,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 311,
+      "status": 201,
+      "scheduled_commit_ms": 17.578542,
+      "local_publish_ms": 117.174125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 312,
+      "status": 201,
+      "scheduled_commit_ms": 17.4555,
+      "local_publish_ms": 116.121584,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 313,
+      "status": 201,
+      "scheduled_commit_ms": 19.542625,
+      "local_publish_ms": 109.286708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 314,
+      "status": 201,
+      "scheduled_commit_ms": 22.371875,
+      "local_publish_ms": 111.618292,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 315,
+      "status": 201,
+      "scheduled_commit_ms": 17.879417,
+      "local_publish_ms": 121.71675,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 316,
+      "status": 201,
+      "scheduled_commit_ms": 18.918292,
+      "local_publish_ms": 115.728334,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 317,
+      "status": 201,
+      "scheduled_commit_ms": 22.683667,
+      "local_publish_ms": 128.150959,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 318,
+      "status": 201,
+      "scheduled_commit_ms": 17.839959,
+      "local_publish_ms": 112.202166,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 319,
+      "status": 201,
+      "scheduled_commit_ms": 22.640334,
+      "local_publish_ms": 121.143042,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 320,
+      "status": 201,
+      "scheduled_commit_ms": 17.809375,
+      "local_publish_ms": 125.786875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 321,
+      "status": 201,
+      "scheduled_commit_ms": 16.948292,
+      "local_publish_ms": 117.770458,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 322,
+      "status": 201,
+      "scheduled_commit_ms": 17.526459,
+      "local_publish_ms": 114.888,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 323,
+      "status": 201,
+      "scheduled_commit_ms": 22.489375,
+      "local_publish_ms": 118.825375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 324,
+      "status": 201,
+      "scheduled_commit_ms": 19.329417,
+      "local_publish_ms": 122.353584,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 325,
+      "status": 201,
+      "scheduled_commit_ms": 16.967375,
+      "local_publish_ms": 120.985208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 326,
+      "status": 201,
+      "scheduled_commit_ms": 17.734334,
+      "local_publish_ms": 125.451584,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 327,
+      "status": 201,
+      "scheduled_commit_ms": 17.841709,
+      "local_publish_ms": 116.949542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 328,
+      "status": 201,
+      "scheduled_commit_ms": 22.238292,
+      "local_publish_ms": 133.369291,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 329,
+      "status": 201,
+      "scheduled_commit_ms": 17.132042,
+      "local_publish_ms": 124.891584,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 330,
+      "status": 201,
+      "scheduled_commit_ms": 23.736667,
+      "local_publish_ms": 126.0085,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 331,
+      "status": 201,
+      "scheduled_commit_ms": 17.194542,
+      "local_publish_ms": 125.186708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 332,
+      "status": 201,
+      "scheduled_commit_ms": 19.281042,
+      "local_publish_ms": 121.373333,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 333,
+      "status": 201,
+      "scheduled_commit_ms": 21.470417,
+      "local_publish_ms": 121.386041,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 334,
+      "status": 201,
+      "scheduled_commit_ms": 18.04175,
+      "local_publish_ms": 123.335666,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 335,
+      "status": 201,
+      "scheduled_commit_ms": 19.203792,
+      "local_publish_ms": 114.142542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 336,
+      "status": 201,
+      "scheduled_commit_ms": 15.733,
+      "local_publish_ms": 125.585584,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 337,
+      "status": 201,
+      "scheduled_commit_ms": 21.8655,
+      "local_publish_ms": 113.438959,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 338,
+      "status": 201,
+      "scheduled_commit_ms": 19.8035,
+      "local_publish_ms": 128.060334,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 339,
+      "status": 201,
+      "scheduled_commit_ms": 23.136417,
+      "local_publish_ms": 125.621792,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 340,
+      "status": 201,
+      "scheduled_commit_ms": 19.035625,
+      "local_publish_ms": 121.575292,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 341,
+      "status": 201,
+      "scheduled_commit_ms": 17.932125,
+      "local_publish_ms": 119.899792,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 342,
+      "status": 201,
+      "scheduled_commit_ms": 17.753084,
+      "local_publish_ms": 116.939542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 343,
+      "status": 201,
+      "scheduled_commit_ms": 26.960959,
+      "local_publish_ms": 130.46125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 344,
+      "status": 201,
+      "scheduled_commit_ms": 19.702042,
+      "local_publish_ms": 120.377375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 345,
+      "status": 201,
+      "scheduled_commit_ms": 18.771625,
+      "local_publish_ms": 118.89025,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 346,
+      "status": 201,
+      "scheduled_commit_ms": 18.40875,
+      "local_publish_ms": 114.1885,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 347,
+      "status": 201,
+      "scheduled_commit_ms": 27.477,
+      "local_publish_ms": 118.324459,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 348,
+      "status": 201,
+      "scheduled_commit_ms": 17.889459,
+      "local_publish_ms": 124.312084,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 349,
+      "status": 201,
+      "scheduled_commit_ms": 19.775292,
+      "local_publish_ms": 140.314208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 350,
+      "status": 201,
+      "scheduled_commit_ms": 20.4875,
+      "local_publish_ms": 120.899083,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 351,
+      "status": 201,
+      "scheduled_commit_ms": 19.744459,
+      "local_publish_ms": 115.56975,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 352,
+      "status": 201,
+      "scheduled_commit_ms": 21.910625,
+      "local_publish_ms": 126.128084,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 353,
+      "status": 201,
+      "scheduled_commit_ms": 28.1825,
+      "local_publish_ms": 123.449459,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 354,
+      "status": 201,
+      "scheduled_commit_ms": 14.274209,
+      "local_publish_ms": 111.364166,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 355,
+      "status": 201,
+      "scheduled_commit_ms": 18.935042,
+      "local_publish_ms": 129.5785,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 356,
+      "status": 201,
+      "scheduled_commit_ms": 19.588417,
+      "local_publish_ms": 121.960791,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 357,
+      "status": 201,
+      "scheduled_commit_ms": 19.577667,
+      "local_publish_ms": 116.688791,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 358,
+      "status": 201,
+      "scheduled_commit_ms": 19.930209,
+      "local_publish_ms": 118.300875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 359,
+      "status": 201,
+      "scheduled_commit_ms": 15.713042,
+      "local_publish_ms": 113.27125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 360,
+      "status": 201,
+      "scheduled_commit_ms": 23.683709,
+      "local_publish_ms": 127.937041,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 361,
+      "status": 201,
+      "scheduled_commit_ms": 15.510375,
+      "local_publish_ms": 126.230959,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 362,
+      "status": 201,
+      "scheduled_commit_ms": 15.649459,
+      "local_publish_ms": 115.793333,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 363,
+      "status": 201,
+      "scheduled_commit_ms": 24.682542,
+      "local_publish_ms": 120.225,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 364,
+      "status": 201,
+      "scheduled_commit_ms": 17.458625,
+      "local_publish_ms": 121.161791,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 365,
+      "status": 201,
+      "scheduled_commit_ms": 11.93075,
+      "local_publish_ms": 110.923208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 366,
+      "status": 201,
+      "scheduled_commit_ms": 22.171459,
+      "local_publish_ms": 129.666375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 367,
+      "status": 201,
+      "scheduled_commit_ms": 12.694459,
+      "local_publish_ms": 101.097833,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 368,
+      "status": 201,
+      "scheduled_commit_ms": 20.416459,
+      "local_publish_ms": 113.247084,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 369,
+      "status": 201,
+      "scheduled_commit_ms": 25.503167,
+      "local_publish_ms": 119.805083,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 370,
+      "status": 201,
+      "scheduled_commit_ms": 21.68475,
+      "local_publish_ms": 124.872084,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 371,
+      "status": 201,
+      "scheduled_commit_ms": 14.60875,
+      "local_publish_ms": 124.0825,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 372,
+      "status": 201,
+      "scheduled_commit_ms": 12.757084,
+      "local_publish_ms": 111.090584,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 373,
+      "status": 201,
+      "scheduled_commit_ms": 28.43625,
+      "local_publish_ms": 131.969875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 374,
+      "status": 201,
+      "scheduled_commit_ms": 19.538834,
+      "local_publish_ms": 117.899583,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 375,
+      "status": 201,
+      "scheduled_commit_ms": 18.319792,
+      "local_publish_ms": 123.964417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 376,
+      "status": 201,
+      "scheduled_commit_ms": 24.958417,
+      "local_publish_ms": 121.26575,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 377,
+      "status": 201,
+      "scheduled_commit_ms": 17.673667,
+      "local_publish_ms": 112.132833,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 378,
+      "status": 201,
+      "scheduled_commit_ms": 26.424834,
+      "local_publish_ms": 117.398417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 379,
+      "status": 201,
+      "scheduled_commit_ms": 20.4385,
+      "local_publish_ms": 126.182,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 380,
+      "status": 201,
+      "scheduled_commit_ms": 22.584209,
+      "local_publish_ms": 130.946208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 381,
+      "status": 201,
+      "scheduled_commit_ms": 21.082459,
+      "local_publish_ms": 122.096667,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 382,
+      "status": 201,
+      "scheduled_commit_ms": 15.719917,
+      "local_publish_ms": 114.031042,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 383,
+      "status": 201,
+      "scheduled_commit_ms": 24.641375,
+      "local_publish_ms": 116.447792,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 384,
+      "status": 201,
+      "scheduled_commit_ms": 19.931875,
+      "local_publish_ms": 120.236209,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 385,
+      "status": 201,
+      "scheduled_commit_ms": 16.223334,
+      "local_publish_ms": 130.844542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 386,
+      "status": 201,
+      "scheduled_commit_ms": 23.983542,
+      "local_publish_ms": 112.066542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 387,
+      "status": 201,
+      "scheduled_commit_ms": 23.472334,
+      "local_publish_ms": 115.030708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 388,
+      "status": 201,
+      "scheduled_commit_ms": 20.929209,
+      "local_publish_ms": 119.263834,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 389,
+      "status": 201,
+      "scheduled_commit_ms": 17.328834,
+      "local_publish_ms": 126.933667,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 390,
+      "status": 201,
+      "scheduled_commit_ms": 15.223917,
+      "local_publish_ms": 121.944292,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 391,
+      "status": 201,
+      "scheduled_commit_ms": 23.954292,
+      "local_publish_ms": 122.732042,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 392,
+      "status": 201,
+      "scheduled_commit_ms": 18.89425,
+      "local_publish_ms": 126.825708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 393,
+      "status": 201,
+      "scheduled_commit_ms": 20.659459,
+      "local_publish_ms": 124.098792,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 394,
+      "status": 201,
+      "scheduled_commit_ms": 18.587209,
+      "local_publish_ms": 118.320167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 395,
+      "status": 201,
+      "scheduled_commit_ms": 22.655042,
+      "local_publish_ms": 113.629208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 396,
+      "status": 201,
+      "scheduled_commit_ms": 22.18225,
+      "local_publish_ms": 129.281875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 397,
+      "status": 201,
+      "scheduled_commit_ms": 20.826709,
+      "local_publish_ms": 118.808833,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 398,
+      "status": 201,
+      "scheduled_commit_ms": 25.965459,
+      "local_publish_ms": 119.438916,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 399,
+      "status": 201,
+      "scheduled_commit_ms": 21.431834,
+      "local_publish_ms": 120.642833,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 400,
+      "status": 201,
+      "scheduled_commit_ms": 24.337459,
+      "local_publish_ms": 119.366583,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 401,
+      "status": 201,
+      "scheduled_commit_ms": 23.249584,
+      "local_publish_ms": 126.707792,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 402,
+      "status": 201,
+      "scheduled_commit_ms": 20.284625,
+      "local_publish_ms": 126.862541,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 403,
+      "status": 201,
+      "scheduled_commit_ms": 20.887959,
+      "local_publish_ms": 121.627417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 404,
+      "status": 201,
+      "scheduled_commit_ms": 21.632084,
+      "local_publish_ms": 114.9485,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 405,
+      "status": 201,
+      "scheduled_commit_ms": 26.556375,
+      "local_publish_ms": 122.611,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 406,
+      "status": 201,
+      "scheduled_commit_ms": 19.513417,
+      "local_publish_ms": 123.338417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 407,
+      "status": 201,
+      "scheduled_commit_ms": 20.701125,
+      "local_publish_ms": 122.062417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 408,
+      "status": 201,
+      "scheduled_commit_ms": 20.407834,
+      "local_publish_ms": 125.61575,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 409,
+      "status": 201,
+      "scheduled_commit_ms": 21.350459,
+      "local_publish_ms": 124.64,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 410,
+      "status": 201,
+      "scheduled_commit_ms": 24.159167,
+      "local_publish_ms": 124.479084,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 411,
+      "status": 201,
+      "scheduled_commit_ms": 22.727125,
+      "local_publish_ms": 125.827208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 412,
+      "status": 201,
+      "scheduled_commit_ms": 21.89,
+      "local_publish_ms": 127.646041,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 413,
+      "status": 201,
+      "scheduled_commit_ms": 21.535334,
+      "local_publish_ms": 132.117875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 414,
+      "status": 201,
+      "scheduled_commit_ms": 19.298792,
+      "local_publish_ms": 118.964458,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 415,
+      "status": 201,
+      "scheduled_commit_ms": 24.495792,
+      "local_publish_ms": 119.182375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 416,
+      "status": 201,
+      "scheduled_commit_ms": 22.769084,
+      "local_publish_ms": 135.294667,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 417,
+      "status": 201,
+      "scheduled_commit_ms": 21.087167,
+      "local_publish_ms": 123.412333,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 418,
+      "status": 201,
+      "scheduled_commit_ms": 14.255167,
+      "local_publish_ms": 107.069083,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 419,
+      "status": 201,
+      "scheduled_commit_ms": 24.242834,
+      "local_publish_ms": 123.364167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 420,
+      "status": 201,
+      "scheduled_commit_ms": 21.133292,
+      "local_publish_ms": 121.105167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 421,
+      "status": 201,
+      "scheduled_commit_ms": 19.723542,
+      "local_publish_ms": 129.196833,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 422,
+      "status": 201,
+      "scheduled_commit_ms": 20.536709,
+      "local_publish_ms": 118.588709,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 423,
+      "status": 201,
+      "scheduled_commit_ms": 21.872709,
+      "local_publish_ms": 117.455542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 424,
+      "status": 201,
+      "scheduled_commit_ms": 19.48675,
+      "local_publish_ms": 125.299125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 425,
+      "status": 201,
+      "scheduled_commit_ms": 19.750042,
+      "local_publish_ms": 125.387,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 426,
+      "status": 201,
+      "scheduled_commit_ms": 16.656334,
+      "local_publish_ms": 128.4065,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 427,
+      "status": 201,
+      "scheduled_commit_ms": 23.8085,
+      "local_publish_ms": 122.333375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 428,
+      "status": 201,
+      "scheduled_commit_ms": 19.401167,
+      "local_publish_ms": 125.144833,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 429,
+      "status": 201,
+      "scheduled_commit_ms": 23.075292,
+      "local_publish_ms": 125.656708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 430,
+      "status": 201,
+      "scheduled_commit_ms": 20.2905,
+      "local_publish_ms": 131.655875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 431,
+      "status": 201,
+      "scheduled_commit_ms": 22.066917,
+      "local_publish_ms": 114.589458,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 432,
+      "status": 201,
+      "scheduled_commit_ms": 26.908042,
+      "local_publish_ms": 126.718292,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 433,
+      "status": 201,
+      "scheduled_commit_ms": 21.756,
+      "local_publish_ms": 126.735583,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 434,
+      "status": 201,
+      "scheduled_commit_ms": 21.440959,
+      "local_publish_ms": 122.808042,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 435,
+      "status": 201,
+      "scheduled_commit_ms": 19.548625,
+      "local_publish_ms": 128.347458,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 436,
+      "status": 201,
+      "scheduled_commit_ms": 21.173625,
+      "local_publish_ms": 122.76325,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 437,
+      "status": 201,
+      "scheduled_commit_ms": 24.509417,
+      "local_publish_ms": 118.812292,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 438,
+      "status": 201,
+      "scheduled_commit_ms": 20.75725,
+      "local_publish_ms": 124.378459,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 439,
+      "status": 201,
+      "scheduled_commit_ms": 21.499834,
+      "local_publish_ms": 126.477791,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 440,
+      "status": 201,
+      "scheduled_commit_ms": 21.702125,
+      "local_publish_ms": 132.018042,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 441,
+      "status": 201,
+      "scheduled_commit_ms": 19.591417,
+      "local_publish_ms": 126.018417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 442,
+      "status": 201,
+      "scheduled_commit_ms": 27.026875,
+      "local_publish_ms": 127.379083,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 443,
+      "status": 201,
+      "scheduled_commit_ms": 22.000042,
+      "local_publish_ms": 134.700292,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 444,
+      "status": 201,
+      "scheduled_commit_ms": 18.835334,
+      "local_publish_ms": 126.550708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 445,
+      "status": 201,
+      "scheduled_commit_ms": 20.894625,
+      "local_publish_ms": 121.48825,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 446,
+      "status": 201,
+      "scheduled_commit_ms": 24.204917,
+      "local_publish_ms": 119.714125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 447,
+      "status": 201,
+      "scheduled_commit_ms": 21.451292,
+      "local_publish_ms": 121.581917,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 448,
+      "status": 201,
+      "scheduled_commit_ms": 20.961959,
+      "local_publish_ms": 126.124708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 449,
+      "status": 201,
+      "scheduled_commit_ms": 12.121709,
+      "local_publish_ms": 108.903917,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 450,
+      "status": 201,
+      "scheduled_commit_ms": 24.670167,
+      "local_publish_ms": 128.0105,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 451,
+      "status": 201,
+      "scheduled_commit_ms": 21.19525,
+      "local_publish_ms": 131.822584,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 452,
+      "status": 201,
+      "scheduled_commit_ms": 20.917167,
+      "local_publish_ms": 127.430333,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 453,
+      "status": 201,
+      "scheduled_commit_ms": 22.580125,
+      "local_publish_ms": 124.360291,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 454,
+      "status": 201,
+      "scheduled_commit_ms": 20.924834,
+      "local_publish_ms": 113.779875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 455,
+      "status": 201,
+      "scheduled_commit_ms": 24.377959,
+      "local_publish_ms": 127.760042,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 456,
+      "status": 201,
+      "scheduled_commit_ms": 21.148459,
+      "local_publish_ms": 126.120167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 457,
+      "status": 201,
+      "scheduled_commit_ms": 20.296667,
+      "local_publish_ms": 130.007083,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 458,
+      "status": 201,
+      "scheduled_commit_ms": 21.507,
+      "local_publish_ms": 127.031208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 459,
+      "status": 201,
+      "scheduled_commit_ms": 18.172584,
+      "local_publish_ms": 110.464,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 460,
+      "status": 201,
+      "scheduled_commit_ms": 24.171125,
+      "local_publish_ms": 116.989125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 461,
+      "status": 201,
+      "scheduled_commit_ms": 21.567209,
+      "local_publish_ms": 131.216125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 462,
+      "status": 201,
+      "scheduled_commit_ms": 20.767084,
+      "local_publish_ms": 133.753584,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 463,
+      "status": 201,
+      "scheduled_commit_ms": 20.317125,
+      "local_publish_ms": 127.172166,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 464,
+      "status": 201,
+      "scheduled_commit_ms": 24.671667,
+      "local_publish_ms": 116.137916,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 465,
+      "status": 201,
+      "scheduled_commit_ms": 21.606417,
+      "local_publish_ms": 122.89775,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 466,
+      "status": 201,
+      "scheduled_commit_ms": 23.7595,
+      "local_publish_ms": 133.51775,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 467,
+      "status": 201,
+      "scheduled_commit_ms": 19.69825,
+      "local_publish_ms": 113.231167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 468,
+      "status": 201,
+      "scheduled_commit_ms": 26.970459,
+      "local_publish_ms": 125.076334,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 469,
+      "status": 201,
+      "scheduled_commit_ms": 14.072917,
+      "local_publish_ms": 113.069458,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 470,
+      "status": 201,
+      "scheduled_commit_ms": 22.303167,
+      "local_publish_ms": 129.771333,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 471,
+      "status": 201,
+      "scheduled_commit_ms": 22.151917,
+      "local_publish_ms": 131.710834,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 472,
+      "status": 201,
+      "scheduled_commit_ms": 20.872917,
+      "local_publish_ms": 125.007333,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 473,
+      "status": 201,
+      "scheduled_commit_ms": 25.661792,
+      "local_publish_ms": 124.665875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 474,
+      "status": 201,
+      "scheduled_commit_ms": 23.328542,
+      "local_publish_ms": 130.726958,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 475,
+      "status": 201,
+      "scheduled_commit_ms": 20.501584,
+      "local_publish_ms": 129.051917,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 476,
+      "status": 201,
+      "scheduled_commit_ms": 22.310709,
+      "local_publish_ms": 118.715458,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 477,
+      "status": 201,
+      "scheduled_commit_ms": 25.503542,
+      "local_publish_ms": 119.625042,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 478,
+      "status": 201,
+      "scheduled_commit_ms": 22.956667,
+      "local_publish_ms": 126.157208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 479,
+      "status": 201,
+      "scheduled_commit_ms": 21.912875,
+      "local_publish_ms": 125.21575,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 480,
+      "status": 201,
+      "scheduled_commit_ms": 24.667584,
+      "local_publish_ms": 137.886666,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 481,
+      "status": 201,
+      "scheduled_commit_ms": 23.651959,
+      "local_publish_ms": 131.045083,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 482,
+      "status": 201,
+      "scheduled_commit_ms": 26.797084,
+      "local_publish_ms": 131.681208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 483,
+      "status": 201,
+      "scheduled_commit_ms": 22.890167,
+      "local_publish_ms": 133.606166,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 484,
+      "status": 201,
+      "scheduled_commit_ms": 22.737209,
+      "local_publish_ms": 133.025791,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 485,
+      "status": 201,
+      "scheduled_commit_ms": 15.804917,
+      "local_publish_ms": 113.804875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 486,
+      "status": 201,
+      "scheduled_commit_ms": 27.57825,
+      "local_publish_ms": 129.118709,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 487,
+      "status": 201,
+      "scheduled_commit_ms": 20.024834,
+      "local_publish_ms": 130.465458,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 488,
+      "status": 201,
+      "scheduled_commit_ms": 15.570584,
+      "local_publish_ms": 126.544125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 489,
+      "status": 201,
+      "scheduled_commit_ms": 22.543375,
+      "local_publish_ms": 132.244125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 490,
+      "status": 201,
+      "scheduled_commit_ms": 9.144042,
+      "local_publish_ms": 100.924,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 491,
+      "status": 201,
+      "scheduled_commit_ms": 22.541709,
+      "local_publish_ms": 130.351667,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 492,
+      "status": 201,
+      "scheduled_commit_ms": 27.274667,
+      "local_publish_ms": 128.2685,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 493,
+      "status": 201,
+      "scheduled_commit_ms": 19.593709,
+      "local_publish_ms": 112.053833,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 494,
+      "status": 201,
+      "scheduled_commit_ms": 22.165667,
+      "local_publish_ms": 133.029583,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 495,
+      "status": 201,
+      "scheduled_commit_ms": 22.764917,
+      "local_publish_ms": 118.134625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 496,
+      "status": 201,
+      "scheduled_commit_ms": 22.478417,
+      "local_publish_ms": 133.50225,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 497,
+      "status": 201,
+      "scheduled_commit_ms": 21.754292,
+      "local_publish_ms": 127.613375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 498,
+      "status": 201,
+      "scheduled_commit_ms": 26.04175,
+      "local_publish_ms": 127.514459,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 499,
+      "status": 201,
+      "scheduled_commit_ms": 21.09225,
+      "local_publish_ms": 126.477583,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 500,
+      "status": 201,
+      "scheduled_commit_ms": 17.975,
+      "local_publish_ms": 128.415916,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 501,
+      "status": 201,
+      "scheduled_commit_ms": 22.956209,
+      "local_publish_ms": 137.833333,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 502,
+      "status": 201,
+      "scheduled_commit_ms": 18.278,
+      "local_publish_ms": 119.921666,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 503,
+      "status": 201,
+      "scheduled_commit_ms": 27.911625,
+      "local_publish_ms": 130.221125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 504,
+      "status": 201,
+      "scheduled_commit_ms": 21.262375,
+      "local_publish_ms": 133.494667,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 505,
+      "status": 201,
+      "scheduled_commit_ms": 22.758667,
+      "local_publish_ms": 132.027416,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 506,
+      "status": 201,
+      "scheduled_commit_ms": 22.415917,
+      "local_publish_ms": 130.192791,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 507,
+      "status": 201,
+      "scheduled_commit_ms": 26.764917,
+      "local_publish_ms": 124.727125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 508,
+      "status": 201,
+      "scheduled_commit_ms": 22.3075,
+      "local_publish_ms": 127.908791,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 509,
+      "status": 201,
+      "scheduled_commit_ms": 22.302875,
+      "local_publish_ms": 130.089709,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 510,
+      "status": 201,
+      "scheduled_commit_ms": 10.20225,
+      "local_publish_ms": 103.043625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 511,
+      "status": 201,
+      "scheduled_commit_ms": 21.379917,
+      "local_publish_ms": 120.891541,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 512,
+      "status": 201,
+      "scheduled_commit_ms": 26.907959,
+      "local_publish_ms": 123.669917,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 513,
+      "status": 201,
+      "scheduled_commit_ms": 22.210959,
+      "local_publish_ms": 132.153375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 514,
+      "status": 201,
+      "scheduled_commit_ms": 22.422167,
+      "local_publish_ms": 139.150708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 515,
+      "status": 201,
+      "scheduled_commit_ms": 21.442125,
+      "local_publish_ms": 118.545,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 516,
+      "status": 201,
+      "scheduled_commit_ms": 27.254542,
+      "local_publish_ms": 162.354042,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 517,
+      "status": 201,
+      "scheduled_commit_ms": 23.348959,
+      "local_publish_ms": 132.11325,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 518,
+      "status": 201,
+      "scheduled_commit_ms": 20.710542,
+      "local_publish_ms": 139.673666,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 519,
+      "status": 201,
+      "scheduled_commit_ms": 21.00675,
+      "local_publish_ms": 127.161708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 520,
+      "status": 201,
+      "scheduled_commit_ms": 20.10975,
+      "local_publish_ms": 128.193291,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 521,
+      "status": 201,
+      "scheduled_commit_ms": 26.9635,
+      "local_publish_ms": 131.86,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 522,
+      "status": 201,
+      "scheduled_commit_ms": 23.657875,
+      "local_publish_ms": 126.557167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 523,
+      "status": 201,
+      "scheduled_commit_ms": 25.325709,
+      "local_publish_ms": 135.250125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 524,
+      "status": 201,
+      "scheduled_commit_ms": 18.537417,
+      "local_publish_ms": 122.041292,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 525,
+      "status": 201,
+      "scheduled_commit_ms": 30.774625,
+      "local_publish_ms": 130.744666,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 526,
+      "status": 201,
+      "scheduled_commit_ms": 21.723542,
+      "local_publish_ms": 131.848417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 527,
+      "status": 201,
+      "scheduled_commit_ms": 22.392375,
+      "local_publish_ms": 135.375292,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 528,
+      "status": 201,
+      "scheduled_commit_ms": 22.851625,
+      "local_publish_ms": 133.113708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 529,
+      "status": 201,
+      "scheduled_commit_ms": 13.586792,
+      "local_publish_ms": 114.887708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 530,
+      "status": 201,
+      "scheduled_commit_ms": 28.580042,
+      "local_publish_ms": 128.532667,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 531,
+      "status": 201,
+      "scheduled_commit_ms": 23.220542,
+      "local_publish_ms": 129.038542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 532,
+      "status": 201,
+      "scheduled_commit_ms": 22.036334,
+      "local_publish_ms": 130.853459,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 533,
+      "status": 201,
+      "scheduled_commit_ms": 22.383709,
+      "local_publish_ms": 129.354209,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 534,
+      "status": 201,
+      "scheduled_commit_ms": 25.287459,
+      "local_publish_ms": 132.143375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 535,
+      "status": 201,
+      "scheduled_commit_ms": 19.259417,
+      "local_publish_ms": 130.613792,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 536,
+      "status": 201,
+      "scheduled_commit_ms": 23.256542,
+      "local_publish_ms": 134.458708,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 537,
+      "status": 201,
+      "scheduled_commit_ms": 23.909,
+      "local_publish_ms": 132.408125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 538,
+      "status": 201,
+      "scheduled_commit_ms": 22.37525,
+      "local_publish_ms": 126.790625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 539,
+      "status": 201,
+      "scheduled_commit_ms": 29.027834,
+      "local_publish_ms": 135.522375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 540,
+      "status": 201,
+      "scheduled_commit_ms": 20.764292,
+      "local_publish_ms": 132.838917,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 541,
+      "status": 201,
+      "scheduled_commit_ms": 22.203,
+      "local_publish_ms": 136.136291,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 542,
+      "status": 201,
+      "scheduled_commit_ms": 22.612792,
+      "local_publish_ms": 135.178542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 543,
+      "status": 201,
+      "scheduled_commit_ms": 29.209334,
+      "local_publish_ms": 132.541,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 544,
+      "status": 201,
+      "scheduled_commit_ms": 22.0225,
+      "local_publish_ms": 129.121,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 545,
+      "status": 201,
+      "scheduled_commit_ms": 21.664584,
+      "local_publish_ms": 137.252875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 546,
+      "status": 201,
+      "scheduled_commit_ms": 19.883959,
+      "local_publish_ms": 130.556333,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 547,
+      "status": 201,
+      "scheduled_commit_ms": 25.263959,
+      "local_publish_ms": 133.019041,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 548,
+      "status": 201,
+      "scheduled_commit_ms": 22.113959,
+      "local_publish_ms": 138.249542,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 549,
+      "status": 201,
+      "scheduled_commit_ms": 22.525125,
+      "local_publish_ms": 141.275333,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 550,
+      "status": 201,
+      "scheduled_commit_ms": 19.490375,
+      "local_publish_ms": 138.020792,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 551,
+      "status": 201,
+      "scheduled_commit_ms": 26.149584,
+      "local_publish_ms": 142.113916,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 552,
+      "status": 201,
+      "scheduled_commit_ms": 22.539334,
+      "local_publish_ms": 139.038375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 553,
+      "status": 201,
+      "scheduled_commit_ms": 22.771959,
+      "local_publish_ms": 137.224833,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 554,
+      "status": 201,
+      "scheduled_commit_ms": 23.641959,
+      "local_publish_ms": 133.44975,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 555,
+      "status": 201,
+      "scheduled_commit_ms": 24.9285,
+      "local_publish_ms": 133.790875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 556,
+      "status": 201,
+      "scheduled_commit_ms": 22.191167,
+      "local_publish_ms": 137.100833,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 557,
+      "status": 201,
+      "scheduled_commit_ms": 22.400459,
+      "local_publish_ms": 136.979291,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 558,
+      "status": 201,
+      "scheduled_commit_ms": 24.24275,
+      "local_publish_ms": 129.302417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 559,
+      "status": 201,
+      "scheduled_commit_ms": 26.800625,
+      "local_publish_ms": 132.655958,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 560,
+      "status": 201,
+      "scheduled_commit_ms": 15.528875,
+      "local_publish_ms": 114.657416,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 561,
+      "status": 201,
+      "scheduled_commit_ms": 19.442209,
+      "local_publish_ms": 134.082709,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 562,
+      "status": 201,
+      "scheduled_commit_ms": 22.6725,
+      "local_publish_ms": 139.023917,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 563,
+      "status": 201,
+      "scheduled_commit_ms": 22.512209,
+      "local_publish_ms": 136.373083,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 564,
+      "status": 201,
+      "scheduled_commit_ms": 25.491959,
+      "local_publish_ms": 132.685959,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 565,
+      "status": 201,
+      "scheduled_commit_ms": 23.967042,
+      "local_publish_ms": 137.423792,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 566,
+      "status": 201,
+      "scheduled_commit_ms": 22.536125,
+      "local_publish_ms": 138.348709,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 567,
+      "status": 201,
+      "scheduled_commit_ms": 22.157167,
+      "local_publish_ms": 135.509875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 568,
+      "status": 201,
+      "scheduled_commit_ms": 27.299084,
+      "local_publish_ms": 135.61025,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 569,
+      "status": 201,
+      "scheduled_commit_ms": 22.527917,
+      "local_publish_ms": 138.572875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 570,
+      "status": 201,
+      "scheduled_commit_ms": 22.596084,
+      "local_publish_ms": 140.076167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 571,
+      "status": 201,
+      "scheduled_commit_ms": 20.156792,
+      "local_publish_ms": 137.20825,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 572,
+      "status": 201,
+      "scheduled_commit_ms": 25.985375,
+      "local_publish_ms": 135.188917,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 573,
+      "status": 201,
+      "scheduled_commit_ms": 22.022417,
+      "local_publish_ms": 140.337,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 574,
+      "status": 201,
+      "scheduled_commit_ms": 23.444917,
+      "local_publish_ms": 137.868667,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 575,
+      "status": 201,
+      "scheduled_commit_ms": 22.766334,
+      "local_publish_ms": 128.798167,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 576,
+      "status": 201,
+      "scheduled_commit_ms": 22.763417,
+      "local_publish_ms": 126.226125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 577,
+      "status": 201,
+      "scheduled_commit_ms": 27.42075,
+      "local_publish_ms": 131.241584,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 578,
+      "status": 201,
+      "scheduled_commit_ms": 24.342917,
+      "local_publish_ms": 135.201875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 579,
+      "status": 201,
+      "scheduled_commit_ms": 22.369709,
+      "local_publish_ms": 139.201417,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 580,
+      "status": 201,
+      "scheduled_commit_ms": 25.877959,
+      "local_publish_ms": 128.412209,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 581,
+      "status": 201,
+      "scheduled_commit_ms": 21.238334,
+      "local_publish_ms": 113.493125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 582,
+      "status": 201,
+      "scheduled_commit_ms": 30.126125,
+      "local_publish_ms": 134.6255,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 583,
+      "status": 201,
+      "scheduled_commit_ms": 24.736,
+      "local_publish_ms": 144.715709,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 584,
+      "status": 201,
+      "scheduled_commit_ms": 25.540125,
+      "local_publish_ms": 137.871083,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 585,
+      "status": 201,
+      "scheduled_commit_ms": 22.679334,
+      "local_publish_ms": 132.528083,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 586,
+      "status": 201,
+      "scheduled_commit_ms": 23.416042,
+      "local_publish_ms": 113.334083,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 587,
+      "status": 201,
+      "scheduled_commit_ms": 30.009834,
+      "local_publish_ms": 135.913041,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 588,
+      "status": 201,
+      "scheduled_commit_ms": 22.009459,
+      "local_publish_ms": 141.82125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 589,
+      "status": 201,
+      "scheduled_commit_ms": 24.963875,
+      "local_publish_ms": 138.633709,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 590,
+      "status": 201,
+      "scheduled_commit_ms": 22.217959,
+      "local_publish_ms": 132.729125,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 591,
+      "status": 201,
+      "scheduled_commit_ms": 20.673375,
+      "local_publish_ms": 116.25975,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 592,
+      "status": 201,
+      "scheduled_commit_ms": 17.813334,
+      "local_publish_ms": 141.561208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 593,
+      "status": 201,
+      "scheduled_commit_ms": 23.2655,
+      "local_publish_ms": 137.828375,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 594,
+      "status": 201,
+      "scheduled_commit_ms": 24.050625,
+      "local_publish_ms": 140.724208,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 595,
+      "status": 201,
+      "scheduled_commit_ms": 22.939625,
+      "local_publish_ms": 137.196833,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 596,
+      "status": 201,
+      "scheduled_commit_ms": 21.770375,
+      "local_publish_ms": 117.718042,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 597,
+      "status": 201,
+      "scheduled_commit_ms": 27.29025,
+      "local_publish_ms": 136.781958,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 598,
+      "status": 201,
+      "scheduled_commit_ms": 21.973959,
+      "local_publish_ms": 138.821875,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 599,
+      "status": 201,
+      "scheduled_commit_ms": 23.371542,
+      "local_publish_ms": 142.960417,
+      "skipped": false,
+      "transport_error": false
+    }
+  ],
+  "status": "PASS_CALIBRATION_ONLY",
+  "tenants": 1
+}

@@ -27,6 +27,13 @@ compatibility-test:
 tooling-test:
 	PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_signer_build_context.py
 	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_codex_finish_check.py -v
+	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_reliability_recovery.py -v
+	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_backup_restore.py -v
+	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_fresh_cluster_restore.py -v
+	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_physical_recovery.py -v
+	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_storage_failure.py -v
+	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_performance_calibration.py -v
+	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p 'test_calibration_*.py' -v
 
 finish-check:
 	python3 scripts/codex_finish_check.py --check

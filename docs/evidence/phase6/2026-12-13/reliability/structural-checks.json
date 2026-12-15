@@ -1,0 +1,17 @@
+{
+  "source_count": 278,
+  "source_hash_mismatches": [],
+  "missing_local_links": [],
+  "targeted_evidence_secret_scan_hits": [],
+  "python_syntax": "PASS",
+  "javascript_syntax_exit": 0,
+  "gofmt_exit": 0,
+  "gofmt_files": [],
+  "diff_check_exit": 0,
+  "diff_check_output": "",
+  "final_gates": 14,
+  "all_gates_exit_zero": true,
+  "case_oracles": "10process+4crossprocess+3DBrestartPASS",
+  "fixture_cleanup": "fixture-cleanup.json",
+  "scan_limits": "Targeted evidence patterns only, no universal security/secrets certification"
+}

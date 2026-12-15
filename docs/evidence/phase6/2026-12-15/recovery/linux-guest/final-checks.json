@@ -1,0 +1,54 @@
+[
+  {
+    "name": "format",
+    "command": [
+      "gofmt",
+      "-l",
+      "internal/integration/linux_deployment_fixture_test.go"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "fixture-safety",
+    "command": [
+      "go",
+      "test",
+      "-p",
+      "1",
+      "-race",
+      "-count=1",
+      "-v",
+      "-run",
+      "^TestLinuxDeploymentFixtureRootSafety$",
+      "./internal/integration"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "vet",
+    "command": [
+      "go",
+      "vet",
+      "./..."
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "build",
+    "command": [
+      "go",
+      "build",
+      "./..."
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "shell-syntax",
+    "command": [
+      "sh",
+      "-n",
+      "scripts/verify_linux_service.sh"
+    ],
+    "exit_code": 0
+  }
+]

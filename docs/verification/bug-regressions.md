@@ -204,3 +204,132 @@ Current fix evidence: [2026-12-07 five-finding increment](../evidence/reviews/20
 - Fix: the current sessionChanged scope branch renders a specific permission-change/disabled/reload message while invalidating actionable selection and stale callbacks.
 - Regression: web/reports_test.mjs `scope revocation during precommand refresh sends no POST and replaces Working with a permission message` checks zero POST, explicit message and hidden/disabled mutation controls. Source-confirmed before fix, final actual-controller regression and independent final appsec/correctness review pass.
 - Status: fixed in the same final report-controller revision; source identity/results/remaining limits recorded in [5.4 evidence](../evidence/phase5/2026-12-12/report-ui/README.md).
+
+
+## BUG-029 — Skip link changed the current financial view
+
+- Scenario/cause: href #main triggered the SPA hash router, which treated main as an unknown view and selected overview. Keyboard users lost their current Reports view instead of skipping navigation.
+- Fix: the skip link explicitly focuses main and prevents route mutation; navigation remains unchanged.
+- Protection: web/app_test.mjs `skip link focuses main without changing the financial route`; real Chrome native Enter probe checks current Reports plus main focus. [Actual before probes](../evidence/phase5/2026-12-12/ui-acceptance/browser-before2/acceptance-probes.json), [final acceptance](../evidence/phase5/2026-12-12/ui-acceptance/README.md).
+- Status: fixed and independently reviewed; no blanket assistive-technology certification.
+
+## BUG-030 — Mobile layout hid the only sign-out control
+
+- Scenario/cause: max-width820 CSS hid sidebar-bottom containing the sole logout button, preventing normal visible mobile sign-out.
+- Fix: hide only sidebar metadata/copy at narrow widths; retain the authenticated sign-out button.
+- Protection: actual browser keyboard/visibility probes at320/390/768/1440 and ordinary authenticated logout/session clearing, plus existing Node lifecycle checks. Source-confirmed before change; final rendered checks pass.
+- Status: fixed; [evidence and samples](../evidence/phase5/2026-12-12/ui-acceptance/README.md).
+
+## BUG-031 — Delayed ledger export could download after logout or revoked authority
+
+- Scenario/cause: the older generic ledger-export handler lacked the generation/body-await/scope guards already used by financial/report exports. Deferred old-session responses could still create a file after logout.
+- Fix: fence before and after fetch/body, then refresh current session policy and recheck generation/export scope before creating a download; suppress stale errors/feedback.
+- Protection: web/app_test.mjs `ledger export cannot download after logout during fetch or response body` and `ledger export rechecks permission after body and preserves ordinary authorized downloads`. Actual Node failure-before and final49passes are retained under [5.5 evidence](../evidence/phase5/2026-12-12/ui-acceptance/README.md); independent reviewer reproduced old handler downloadClicks1 after logout.
+- Status: fixed/independently verified. Already delivered authorized bytes cannot be recalled from memory; this prevents stale file creation, not network time travel.
+
+## BUG-032 — Logout intent left browser authority active until DELETE completed
+
+- Scenario/cause: local generation/session stayed active while waiting for server sign-out, allowing old callbacks to act during that interval. An overlapping new login also risks a late old cookie-clearing response.
+- Fix: start DELETE with the current CSRF header, clear local authority immediately, block login until it settles and report unconfirmed server sign-out truthfully on failure.
+- Protection: web/app_test.mjs `logout intent clears browser authority and blocks login until server reply settles`; deferred DELETE proves immediate local clear/zero overlapping login requests. Before failure and final pass retained.
+- Status: fixed/independently reviewed; backend logout failure is not falsely presented as confirmed server-session termination.
+
+## BUG-033 — Old append completion restored stale UI feedback after logout
+
+- Scenario/cause: append success/error callbacks reset dialogs, displayed the old sequence and refreshed after the originating session ended.
+- Fix: fence append result/error handling by captured application generation; do not try to reverse an already accepted transaction.
+- Protection: web/app_test.mjs `old append completion after logout cannot restore dialog feedback or refresh a session`; actual before failure sent extra refresh requests and final case suppresses stale feedback/requests.
+- Status: fixed, final-source review passed; no cross-tenant backend write is claimed from this frontend race.
+
+## BUG-034 — Long tenant context overflowed desktop header
+
+- Scenario/cause: desktop flex account/tenant content retained automatic minimum width; a128character tenant stress value pushed the avatar/header outside the1440viewport (document scroll1444). Narrow-only wrapping rules did not cover desktop.
+- Fix: global shrinking/wrapping account and tenant bounds, flexible header height and a fixed-size avatar.
+- Protection: actual populated7view×4width browser probes with long tenant labels, document width and screenshots. [Before](../evidence/phase5/2026-12-12/ui-acceptance/browser-after1/acceptance-probes.json) and final source-linked acceptance retained.
+- Status: fixed; no clipping/overflow hiding used.
+
+## BUG-035 — Recent activity layout overflowed at320CSSpixels
+
+- Scenario/cause: narrow recent-activity rows kept icon/text/nowrap timestamp columns and unbreakable resource IDs, widening the page to323. An initial single-column metrics experiment did not fix the failure and was reverted.
+- Fix: allow resource text to wrap; use a narrow two-column activity layout with timestamp on its own line. Keep the original metric arrangement.
+- Protection: actual320overview before width323/scroll323 and final width320/scroll320; all populated7view×4width probes and local table scrolling remain asserted.
+- Status: fixed after measured failure; failed metric hypothesis is not recorded as a successful fix.
+
+## BUG-036 — Reduced-motion preference disabled unrelated financial styles
+
+- Scenario/cause: missing closing brace after reveal keyframes left typography, financial forms/layout/focus rules inside prefers-reduced-motion:no-preference. Under reduce, focused export selects fell back to auto1px outline/default19px height despite real focus-visible=true.
+- Fix: close only the animation media block before print/shared rules; reduced motion still suppresses transitions while retaining form/layout/focus styling.
+- Protection: actual reduced-motion browser focus checks initially failed four times with computed style/screenshot evidence in browser-diagnostics, then passed after the one-brace fix. Independent reviewer confirmed baseline unmatched media depth1 versus final0.
+- Status: fixed/independently reviewed; final rendered accessibility/reflow/download proof and explicit remaining limits in [5.5 evidence](../evidence/phase5/2026-12-12/ui-acceptance/README.md).
+
+## BUG-037 — Contrast sampling excluded animated main content (test harness)
+
+- Scenario/cause: audit ran40ms into a200ms reveal animation; nonunit-opacity exclusion removed most core content despite a passing contrast result. Reports sampled16 nodes and excluded231.
+- Fix: await finite animations with a bounded wait, independently require visible view opacity1, retain before/after settlement diagnostics and original contrast thresholds/exclusions.
+- Protection: actual settled seven-view/four-width run samples247–250 report nodes and276–279 reconciliation nodes with zero exclusions in those views; each audit records counts and fails on low contrast. Reviewer independently checks coverage rather than treating zero failures as sufficient.
+- Status: sampling corrected; [preserved attempts and final acceptance](../evidence/phase5/2026-12-12/ui-acceptance/README.md). No production change for this issue.
+
+## BUG-038 — Chrome profile cleanup raced owned process shutdown (test harness)
+
+- Scenario/cause: after successful browser probes, immediate recursive profile removal raised ENOTEMPTY while Chrome was still exiting; coordinator and Go acceptance correctly failed.
+- Fix: observe actual owned-child exit after bounded TERM, escalate only that child to KILL if needed, refuse deletion before exit and retry transient removal failures on the unique owned profile. Always record cleanup outcome and fail completion if cleanup fails.
+- Protection: the full actual acceptance rerun asserts successful coordinator/Go exit and recorded child-exited/profile-removed results. The original failure remains in browser-settled/driver.txt; no filesystem mock substitutes for runtime cleanup proof.
+- Status: fixed and independently reviewed; actual final coordinator/Go exit0 and cleanup records child exit/profile removal, TERM only/no KILL. [Final run and limits](../evidence/phase5/2026-12-12/ui-acceptance/README.md).
+
+## BUG-039 — New deployment secret loader omitted file-owner validation
+
+- Scenario/cause: initial6.1 loader checked trusted parents and0400/0600 file permissions but did not verify the file owner. A foreign-owned file readable through privileged access/ACL could remain mutable by that owner. Independent review identified the missing check; no full foreign-owner filesystem exploit was reproduced.
+- Fix: Linux/macOS require root/currentEUID ownership before opening, on the opened descriptor and in final metadata checks. Other platforms fail closed for private deployment files.
+- Protection: TestDeploymentFileOwnershipPolicy covers root/current/foreign/missing ownership metadata without chown; existing unsafe path, permission, symlink, size and key tests remain.
+- Status: implemented and independently reviewed. [Evidence and limits](../evidence/phase6/2026-12-13/deployment/README.md).
+
+## BUG-040 — New probe CA loader allowed replaceable trust paths
+
+- Scenario/cause: initial probe read CA files using public-file rules that did not validate parent trust. An actor able to replace a configured trust anchor could cause the probe to trust an unintended endpoint. CA certificates are public data but their integrity is security-sensitive.
+- Fix: use the same trusted private path, owner and0400/0600 mode policy as deployment secrets for optional CA files. Document the intentionally restrictive configuration.
+- Protection: actual valid-CA probe positive plus TestProbeRejectsReplaceableCATrust publicfile/writabledirectory/symlink negatives. Controlled isolated prior-policy copy fails specifically on publicfile/writabledirectory; finalcode passes. No realcredential exfiltration attempted.
+- Status: fixed and independently reviewed. [Before](../evidence/phase6/2026-12-13/deployment/ca-regression-before.txt), [after](../evidence/phase6/2026-12-13/deployment/extra-security-regressions.txt).
+
+## BUG-041 — Recovery coordinator dropped blank database URL options
+
+- Scenario/cause: new6.2 fixture URL parser used parse_qs without keep_blank_values. Unknown blank options such as host= disappeared before exact-query validation, allowing unexpected connection options to reach fixture inspection. This was a coordinator safety defect, not an application mutation endpoint.
+- Fix: retain blank values and require exactly one sslmode=disable option. Reject unknown, blank and duplicate options before Docker inspection or mutation.
+- Protection: test_wrong_target_urls_never_inspect_or_mutate covers blank host/unknown/sslmode and duplicates. Independent pure reproduction and before-fail/after-pass logs retained. No foreign database or container was touched.
+- Status: fixed and independently reviewed. [Evidence](../evidence/phase6/2026-12-13/reliability/README.md).
+
+## BUG-042 — New restart coordinator omitted legacy endpoint handshake
+
+- Scenario/cause: financial database restart test recovered PostgreSQL but failed because the coordinator signalled restarted without the existing harness's required restarted.json endpoint file.
+- Fix: write the validated pinned port as endpoint metadata before signalling restart. The coordinator still rejects changed bindings and never accepts target instructions from markers.
+- Protection: test_restart_endpoint_is_published_before_restart_signal checks the file content at signal time. Actual financial restart attempt1 fails at the missing endpoint; attempt2 passes.
+- Status: fixed and independently reviewed. [Before/after and limits](../evidence/phase6/2026-12-13/reliability/README.md).
+
+## BUG-043 — New report restart fixture published an already published event
+
+- Scenario/cause: root added fin55Publish after h.upload, overlooking upload's existing automatic publication. The synthetic signing helper indexed a nonexistent next event and the test failed before authorizing a database kill.
+- Fix: remove the redundant test setup call. No production signer or validation changes.
+- Protection: TestReportDatabaseRestart now completes real crash/recovery with exact8committed/9afterretry event expectations, pending work and original frozen-result verification. The original panic and passing retry are preserved.
+- Status: test-only fix, independently reviewed. [Attempt1/2](../evidence/phase6/2026-12-13/reliability/README.md).
+
+## BUG-044 — New restore fixture tried to remove a persistent identity
+
+- Scenario/cause: the new Phase6.3 acceptance test deleted checker from its policy and called UpdatePolicyFile. Existing identity history deliberately prohibits removal, so the actual restore test failed with "identity records cannot be removed" after reaching restored financial verification.
+- Fix: retain the identity with Revoked=true, assert401 for its command and never reactivate it. No production authorization change.
+- Protection: TestBackupRestoreAcceptance now exercises persistent revocation on the recovered service and completes the remaining old/foreign/corrupt archive negatives. Attempt1 fails for the intended policy violation; attempts2/3 pass with the corrected fixture.
+- Status: test-only fix; independent final review recorded in the [Phase6.3 evidence](../evidence/phase6/2026-12-14/backup-restore/README.md).
+
+## BUG-045 — Physical recovery log state omitted required counters
+
+New coordinator passed empty log counters, causing capture_log to fail on its first ordinary line; actual physical attempt1 did not produce valid recovery proof. Initialize counters, join pump before closing log, preserve primary failure and fail cleanup/log errors. Regression checks ordinary first-line capture and cleanup error propagation. Actual attempt3 passes. Test-tool defect only.
+
+## BUG-046 — PITR sentinel reused an accepted source
+
+New physical test reused original invoice CSV and expected201; actual attempt2 correctly returned idempotent replay200. Use distinct PART300 versus original200/postbackup250. Preserve201/new ninth-event and sentinel-exclusion assertions. Actual attempt3 proves selected8-event recovery excludes9. No production change.
+
+## BUG-047 — Recovery reset lacked cross-cluster volume exclusion
+
+Independent review found labelled source/target could alias a volume, making destructive target reset unsafe. Require distinct ports/identities and disjoint owned volume sets before process/mutation; validate reset mode/WAL name before removal. Pure fresh/physical safety regressions reject shared volumes before Go or mutation. No actual source deletion observed. Fixed before live physical restore.
+
+## BUG-048 — Storage helper timeout cleanup could interrupt result/restart
+
+New bounded tmpfs helper initially lacked invocation-owned timeout cleanup; review caught possible surviving helper. Unique name, label-checked removal, independent restart attempt and explicit cleanup/restart failure reporting now protect timeout paths. Nine pure tests include cleanup inspection timeout and restart timeout with persisted FAIL results. Actual storage2 passes normal OS fault recovery; no PostgreSQL fsync claim.

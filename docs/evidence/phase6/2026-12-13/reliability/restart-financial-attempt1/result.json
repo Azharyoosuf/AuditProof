@@ -1,0 +1,41 @@
+{
+  "lane": "financial",
+  "test": "TestFinancialDatabaseRestart",
+  "status": "FAIL",
+  "go_exit": 1,
+  "events": [
+    "ready",
+    "postgres_sigkill",
+    "outage_checked",
+    "postgres_restarted_same_binding_volume"
+  ],
+  "log_capture": {
+    "redacted_lines": 0,
+    "oversized_lines": 0
+  },
+  "limits": [
+    "Owned container SIGKILL with the same volume is not host power-loss proof.",
+    "Coordinator does not create, delete or restore containers, volumes or databases."
+  ],
+  "fixture": {
+    "image_id": "sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280",
+    "volume_name": "auditproof-phase62-f7ce3fa3-data",
+    "postgres_major": 18,
+    "fixed_localhost_port": 32768
+  },
+  "command": [
+    "go",
+    "test",
+    "-p",
+    "1",
+    "-race",
+    "-count=1",
+    "-v",
+    "-timeout",
+    "240s",
+    "-run",
+    "^TestFinancialDatabaseRestart$",
+    "./internal/integration"
+  ],
+  "error": "recovery test failed; see redacted go.txt"
+}

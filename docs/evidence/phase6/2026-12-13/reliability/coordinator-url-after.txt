@@ -1,0 +1,18 @@
+test_complete_handshake_and_go_success_required (test_reliability_recovery.CoordinatorOutcomeTests.test_complete_handshake_and_go_success_required) ... ok
+test_early_child_exit_never_kills_postgres (test_reliability_recovery.CoordinatorOutcomeTests.test_early_child_exit_never_kills_postgres) ... ok
+test_existing_evidence_is_preserved (test_reliability_recovery.CoordinatorOutcomeTests.test_existing_evidence_is_preserved) ... ok
+test_failed_handshake_after_kill_recovers_only_owned_fixture (test_reliability_recovery.CoordinatorOutcomeTests.test_failed_handshake_after_kill_recovers_only_owned_fixture) ... ok
+test_nonzero_go_never_becomes_coordinator_pass (test_reliability_recovery.CoordinatorOutcomeTests.test_nonzero_go_never_becomes_coordinator_pass) ... ok
+test_completed_child_cannot_authorize_ready_marker (test_reliability_recovery.FixtureSafetyTests.test_completed_child_cannot_authorize_ready_marker) ... ok
+test_foreign_or_changed_fixture_is_rejected (test_reliability_recovery.FixtureSafetyTests.test_foreign_or_changed_fixture_is_rejected) ... ok
+test_log_redacts_fixture_and_other_database_urls (test_reliability_recovery.FixtureSafetyTests.test_log_redacts_fixture_and_other_database_urls) ... ok
+test_missing_marker_has_bounded_wait (test_reliability_recovery.FixtureSafetyTests.test_missing_marker_has_bounded_wait) ... ok
+test_short_id_never_invokes_docker (test_reliability_recovery.FixtureSafetyTests.test_short_id_never_invokes_docker) ... ok
+test_symlink_marker_refused (test_reliability_recovery.FixtureSafetyTests.test_symlink_marker_refused) ... ok
+test_valid_running_and_stopped_fixed_binding (test_reliability_recovery.FixtureSafetyTests.test_valid_running_and_stopped_fixed_binding) ... ok
+test_wrong_target_urls_never_inspect_or_mutate (test_reliability_recovery.FixtureSafetyTests.test_wrong_target_urls_never_inspect_or_mutate) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.008s
+
+OK

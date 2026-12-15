@@ -1,0 +1,6 @@
+{
+  "postgresql": "18.6 (Debian 18.6-1.pgdg13+2)",
+  "fixture": "isolated cached postgres18,2CPUs,768MiB,512MiB tmpfs,random localhost port",
+  "baseline_containers": 9,
+  "baseline_volumes": 9
+}

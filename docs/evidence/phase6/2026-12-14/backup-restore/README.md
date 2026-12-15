@@ -1,0 +1,32 @@
+# Phase 6.3 — logical backup and restore acceptance
+
+2026-12-14, Asia/Kolkata. [Pre-code contract](../../../../PHASE6_BACKUP_CONTRACT.md), [repeat procedure and recovery asset matrix](../../../../BACKUP_RESTORE_OPERATIONS.md). This increment adds repeatable verification tooling, tests and documentation. It changes no production application, schema, cryptographic format, finance or frontend bytes. Full disaster-recovery/release acceptance remains open.
+
+## Actual recovery demonstration
+
+The final [real PostgreSQL acceptance](restore-attempt3/result.json) passed with the [race-enabled Go oracle](restore-attempt3/go.txt). PostgreSQL/pg_dump/pg_restore18.6 came from the already cached postgres:18 image; the owned fixture had2 CPUs,768MiB and a private random localhost port. [Environment](environment.json).
+
+- Three consistent custom-format archives: early182266bytes, current184150bytes and genuine foreign-tenant172400bytes. Manifests bind tenant/source database/size/SHA256; expected manifest hashes are held separately in coordinator memory. These are local test pins, not independently administered production attestations.
+- Current archive restored into a fresh database and compared exactly across schema8 application tables. Fresh restricted logins reconnect to restored data; original commands replay without new identities/rows. No source database fallback.
+- Independently retained public policy, accepted/signer journals, custody and authentication artifacts were copied into fresh private directories. The API uses the copies. The pending frozen result publishes once; original report manifests remain immutable.
+- A separately protected synthetic private-key backup was recovered into a fresh0700 directory/0600 file and checked against the independently held public key. Missing/wrong/publicly readable/symlink keys reject; actual subsequent signing and verification succeed. The test key backup is **not encrypted** and proves neither off-host recovery nor independent key custody.
+- Source-built offline CLIs verify the original64000paise due/applied50000/variance14000 run/report and amended69000due/variance19000 report. Restored policy authorization, revocation and direct-DML42501 denial remain effective.
+- A valid older chain restores exactly but fails readiness/export against the latest retained floor. A genuine valid foreign history restores but fails expected-tenant trust/readiness/export. Altered manifest, wrong-tenant manifest, modified archive and truncated archive reject before normal restoration. A deliberately truncated controlled archive also fails real pg_restore into its own negative target; incomplete state cannot pass recovered-service acceptance. Schema-startup rejection and authenticated readiness rejection are alternative branches; this does not claim every corrupt schema shape was exercised.
+
+Final acknowledged/recovered sequence8 and timestamp2026-12-14T08:06:59.536634Z match, with zero lost records in that snapshot cohort. Incident-to-verified duration was **3.672692seconds**, ending after restored trust, key signing and financial/report CLI checks. The fixture pauses writes after backup. These small same-cluster numbers do **not** establish operational15-minute RPO, million-event60-minute RTO or production performance.
+
+## Changes, failures and independent review
+
+Two new Go test files and two Python coordinator/safety-test files; Makefile adds the pure coordinator tests to tooling-test. [Source inventory](source-hashes.json) identifies282 files:277 of278 baseline files preserved, only Makefile changed among existing inventoried files. [Comparison](baseline-comparison.json). Base Git revision2580373af990639638a7d046b12924be4598f7cd plus the preserved dirty tree; this is unsigned local source identity.
+
+[Attempt notes](attempt-notes.txt) retain compilation failures and the actual restore-attempt1 identity-removal failure. Existing policy correctly refused deletion; the test now persists revocation and asserts401 (BUG-044). Attempts2/3 pass. Reviewed false-pass risks in corrupt-readiness credentials, typed privilege errors, terminal-marker ordering and cleanup reporting were corrected during drafting. No production validation was relaxed. [Independent review](independent-review.txt).
+
+Root owned requirements, runbook, fixture execution, Makefile, final Go corrections, gates, evidence and cleanup. backup_acceptance authored the Go acceptance/helper files before root took ownership. backup_coordinator authored the Python coordinator and16 no-service safety tests. backup_review performed read-only independent requirements/source/oracle/result review. Review delegation followed review-fix-verify; no claim of a separate provider/model or built-in security service. No new MCP/plugin/install needed.
+
+## Final regression and cleanup
+
+[Final commands/results](final/checks.json), [coverage and limits](coverage.json), [skip classification](skips.json), [fixture cleanup](fixture-cleanup.json), [structural checks](structural-checks.json). All14 final gates passed: formatting, vet, full serial-package real PostgreSQL race tests, build/modules,49 frontend tests, compatibility, tooling (including16 backup safety tests), vault template, finish hook and all4 binary builds, plus current financial/report/layout browser lanes. All25 full-suite skips are classified; four opt-in lanes ran separately, seven child helpers run through their parents, and the remaining optional lanes are explicitly unverified this increment. The owned container and volume were removed; all9 prior containers and9 volumes and the shared tool cache remain. Cleanup comparison initially mixed12hex and64hex container IDs; the failed comparison is preserved and the exact unique-prefix correction is documented. Historical failures are preserved.
+
+## Remaining requirements
+
+Global roles/settings remain present in the same cluster; newly restricted logins do not prove clean-host role restoration. Physical base backup/WAL/PITR, encrypted/off-host archives and key recovery, independent AWS/customer administration/custody, host-loss/power-loss and million-event disaster recovery remain unverified. Full integrated R5/R6, production readiness, load/soak and security acceptance remain open. No AWS operation, downloads, global installation/settings, customer database access, commit or push. Next6.4 requires owner instruction and its own scoped test authorization.

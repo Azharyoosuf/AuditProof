@@ -1,0 +1,28 @@
+# /etc/systemd/system/auditproof-canary.service
+[Service]
+User=auditproof-api
+ExecStart=/bin/sleep 120
+PrivateNetwork=yes
+ProtectSystem=strict
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+LoadCredential=test:/etc/auditproof-fixture/password
+
+# /run/systemd/system/service.d/zzz-lxc-service.conf
+[Service]
+ProcSubset=all
+ProtectProc=default
+ProtectControlGroups=no
+ProtectKernelTunables=no
+NoNewPrivileges=no
+LoadCredential=
+PrivateNetwork=no
+ProtectHome=no
+ProtectSystem=no
+PrivateDevices=no
+PrivateTmp=no
+ProtectKernelLogs=no
+ProtectKernelModules=no
+ReadWritePaths=
+ReadOnlyPaths=
+ImportCredential=

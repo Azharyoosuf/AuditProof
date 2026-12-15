@@ -1,0 +1,24 @@
+{
+  "owned_container_removed": true,
+  "owned_volume_removed": true,
+  "prior_resources": {
+    "containers": {
+      "before": 9,
+      "after": 9,
+      "missing": [],
+      "extra": []
+    },
+    "volumes": {
+      "before": 9,
+      "after": 9,
+      "missing": [],
+      "extra": []
+    }
+  },
+  "private_planning_preserved": true,
+  "shared_tool_cache_preserved": true,
+  "private_connection_metadata_removed": true,
+  "previous_anonymous_volume_present_in_baseline": false,
+  "anonymous_volume_not_targeted": true,
+  "note": "Previously unidentified volume was absent from this run baseline; cause not investigated or attributed. Only the new labelled calibration fixture was removed."
+}

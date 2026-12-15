@@ -1,0 +1,23 @@
+{
+  "owned_container_removed": true,
+  "owned_volume_removed": true,
+  "labels_verified": "auditproof.fixture=phase63 on both; single owned volume mount verified",
+  "prior_resources": {
+    "containers": {
+      "before": 9,
+      "after": 9,
+      "missing": [],
+      "extra": []
+    },
+    "volumes": {
+      "before": 9,
+      "after": 9,
+      "missing": [],
+      "extra": []
+    }
+  },
+  "private_connection_metadata_removed": true,
+  "shared_tool_cache_preserved": true,
+  "startup_and_restore_authorization_consumed": true,
+  "comparison_note": "Baseline Docker container IDs were abbreviated12hex; initial comparison used full64hex and failed on representation only. All9 unique baseline prefixes match exactly the9 remaining full IDs. Original failed comparison preserved."
+}

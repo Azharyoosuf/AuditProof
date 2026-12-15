@@ -1,0 +1,39 @@
+{
+  "owned_container_removed": true,
+  "fixture_label": "auditproof.fixture=phase55",
+  "storage": "isolated tmpfs; no persistent fixture volume",
+  "comparisons": {
+    "prior-resources.json": {
+      "containers": {
+        "before": 9,
+        "after": 9,
+        "missing": [],
+        "extra": []
+      },
+      "volumes": {
+        "before": 9,
+        "after": 9,
+        "missing": [],
+        "extra": []
+      }
+    },
+    "resume-prior-resources.json": {
+      "containers": {
+        "before": 9,
+        "after": 9,
+        "missing": [],
+        "extra": []
+      },
+      "volumes": {
+        "before": 9,
+        "after": 9,
+        "missing": [],
+        "extra": []
+      }
+    }
+  },
+  "scratch_cache_cleanup": "scratch-cache-cleanup.json",
+  "shared_tool_cache_preserved": true,
+  "startup_authorization_consumed": true,
+  "no_cloud_operations": true
+}

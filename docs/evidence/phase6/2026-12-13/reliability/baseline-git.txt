@@ -1,0 +1,43 @@
+ M cmd/auditproof/main.go
+ M docs/APPLICATION_SECURITY_PLAN.md
+ M docs/BUILD_EVIDENCE.md
+ M docs/DEFERRED_SECURITY_VALIDATION.md
+ M docs/PHASE_PLAN.md
+ M docs/PROJECT_STATE.md
+ M docs/evidence/ACTIVITY_LOG.md
+ M docs/evidence/CODEX_USAGE.md
+ M docs/evidence/CONTRIBUTIONS.md
+ M docs/evidence/LIFECYCLE.md
+ M docs/evidence/SOURCE_SNAPSHOT.json
+ M docs/evidence/VALIDATION.md
+ M docs/verification/bug-regressions.md
+ M internal/httpapi/server.go
+ M internal/integration/report_ui_browser_test.go
+ M scripts/verify_report_ui_browser.mjs
+ M web/app_test.mjs
+ M web/public/app.js
+ M web/public/index.html
+ M web/public/styles.css
+?? cmd/auditproof/deployment.go
+?? cmd/auditproof/deployment_owner_other.go
+?? cmd/auditproof/deployment_owner_unix.go
+?? cmd/auditproof/deployment_owner_unix_test.go
+?? cmd/auditproof/deployment_test.go
+?? cmd/auditproof/probe.go
+?? cmd/auditproof/probe_test.go
+?? deploy/systemd/
+?? docs/DEPLOYMENT_OPERATIONS.md
+?? docs/FUTURE_INTAKE_SECURITY_REQUIREMENTS.md
+?? docs/PHASE5_UI_ACCEPTANCE_CONTRACT.md
+?? docs/PHASE6_DEPLOYMENT_CONTRACT.md
+?? docs/UI_ACCEPTANCE_OPERATIONS.md
+?? docs/evidence/phase5/2026-12-12/ui-acceptance/
+?? docs/evidence/phase6/
+?? internal/httpapi/readiness.go
+?? internal/integration/deployment_acceptance_test.go
+?? internal/integration/financial_recomputation_acceptance_test.go
+?? internal/integration/safari_console_browser_test.go
+?? internal/integration/ui_acceptance_browser_test.go
+?? scripts/verify_safari_console.py
+?? scripts/verify_ui_acceptance_browser.mjs
+?? scripts/verify_ui_acceptance_browser.py

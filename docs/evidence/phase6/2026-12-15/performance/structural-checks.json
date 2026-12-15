@@ -1,0 +1,16 @@
+{
+  "source_count": 308,
+  "hash_mismatches": [],
+  "broken_links": [],
+  "python_syntax": "PASS",
+  "targeted_secret_matches": [],
+  "secret_scan_limit": "Pattern scan only; synthetic public testvector seeds intentional",
+  "git_diff_check_exit": 0,
+  "archive_hash_matches": true,
+  "calibration": "PASS_CALIBRATION_ONLY",
+  "full6.4b": "OPEN",
+  "independent_performance_review": "NOT RUN",
+  "windows_runtime": "NOT RUN",
+  "full_regression_this_increment": "NOT RUN",
+  "fixture_removed": true
+}

@@ -1,0 +1,15 @@
+{
+  "status": "FAIL",
+  "limits": [
+    "Local same-host synthetic custody; not physical power-loss proof.",
+    "No million-event RPO/RTO claim."
+  ],
+  "base_backup_bytes": 35676160,
+  "base_backup_sha256": "ddd505d5de9ff8bab89656c85c8ebe8c3f2b3119c4ad30b983d1b49d74ad603c",
+  "encrypted_roundtrips": [
+    "physical-base"
+  ],
+  "error": "test log capture did not finish",
+  "target_container_id": "0cbd8754c5aa470129dcc52c25b18e610cf0a0bef27f46aa55ac6381a4da6bd7",
+  "private_archives_removed": true
+}

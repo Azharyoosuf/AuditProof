@@ -1,0 +1,68 @@
+{
+  "status": "FAIL",
+  "go_exit": 1,
+  "limitations": [
+    "No Safari downloads, native Save dialog, human screen reader or global preference changes.",
+    "WebDriver session owns its automation window; personal Safari windows are not accessed."
+  ],
+  "capabilities": {
+    "safari:platformVersion": "27.2.1",
+    "safari:automaticInspection": false,
+    "webkit:WebRTC": {
+      "DisableICECandidateFiltering": false,
+      "DisableInsecureMediaCapture": false
+    },
+    "webkit:alwaysAllowAutoplay": false,
+    "browserVersion": "27.2",
+    "strictFileInteractability": false,
+    "browserName": "Safari",
+    "safari:useSimulator": false,
+    "safari:automaticProfiling": false,
+    "setWindowRect": true,
+    "acceptInsecureCerts": false,
+    "safari:platformBuildVersion": "26B131",
+    "safari:experimentalWebSocketUrl": false,
+    "platformName": "macOS",
+    "safari:diagnose": false
+  },
+  "checks": [],
+  "error": "unknown command: The command 'GET /session/BE6A2CF3-4397-44B6-B102-2E17F2D1CBDB/element/node-F53C773E-6EEE-4DA3-8E55-40D5DD790CDA/displayed' was not found.",
+  "commands": [
+    {
+      "method": "GET",
+      "path": "/status"
+    },
+    {
+      "method": "GET",
+      "path": "/status"
+    },
+    {
+      "method": "POST",
+      "path": "/session"
+    },
+    {
+      "method": "POST",
+      "path": "/session/BE6A2CF3-4397-44B6-B102-2E17F2D1CBDB/timeouts"
+    },
+    {
+      "method": "POST",
+      "path": "/session/BE6A2CF3-4397-44B6-B102-2E17F2D1CBDB/url"
+    },
+    {
+      "method": "POST",
+      "path": "/session/BE6A2CF3-4397-44B6-B102-2E17F2D1CBDB/element"
+    },
+    {
+      "method": "GET",
+      "path": "/session/BE6A2CF3-4397-44B6-B102-2E17F2D1CBDB/element/node-F53C773E-6EEE-4DA3-8E55-40D5DD790CDA/displayed"
+    },
+    {
+      "method": "GET",
+      "path": "/session/BE6A2CF3-4397-44B6-B102-2E17F2D1CBDB/screenshot"
+    },
+    {
+      "method": "DELETE",
+      "path": "/session/BE6A2CF3-4397-44B6-B102-2E17F2D1CBDB"
+    }
+  ]
+}

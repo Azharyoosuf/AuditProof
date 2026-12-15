@@ -1,0 +1,11 @@
+{
+  "new_source_hash_mismatches": [],
+  "broken_links": [],
+  "targeted_secret_matches": [],
+  "scan_limit": "Targeted patterns, not universal secrets certification",
+  "git_diff_check_exit": 0,
+  "guest_removed": true,
+  "unattributed_volume": "retained; ownership not proven",
+  "remaining_runtime_assertions": "clean-exit status and explicit signer baseline existence not rerun",
+  "review_limit": "findings received; final reviewer turn ended at usage limit"
+}

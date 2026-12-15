@@ -1,0 +1,113 @@
+{
+  "status": "FAIL",
+  "go_exit": 1,
+  "limitations": [
+    "No Safari downloads, native Save dialog, human screen reader or global preference changes.",
+    "WebDriver session owns its automation window; personal Safari windows are not accessed."
+  ],
+  "capabilities": {
+    "safari:platformVersion": "27.2.1",
+    "safari:automaticInspection": false,
+    "webkit:WebRTC": {
+      "DisableICECandidateFiltering": false,
+      "DisableInsecureMediaCapture": false
+    },
+    "webkit:alwaysAllowAutoplay": false,
+    "browserVersion": "27.2",
+    "strictFileInteractability": false,
+    "browserName": "Safari",
+    "safari:useSimulator": false,
+    "safari:automaticProfiling": false,
+    "setWindowRect": true,
+    "acceptInsecureCerts": false,
+    "safari:platformBuildVersion": "26B131",
+    "safari:experimentalWebSocketUrl": false,
+    "platformName": "macOS",
+    "safari:diagnose": false
+  },
+  "checks": [
+    {
+      "label": "native Tab reaches login submit",
+      "passed": false
+    }
+  ],
+  "error": "native Tab reaches login submit",
+  "commands": [
+    {
+      "method": "GET",
+      "path": "/status"
+    },
+    {
+      "method": "GET",
+      "path": "/status"
+    },
+    {
+      "method": "POST",
+      "path": "/session"
+    },
+    {
+      "method": "POST",
+      "path": "/session/5356F635-C0C7-4180-A8AD-62762D434449/timeouts"
+    },
+    {
+      "method": "POST",
+      "path": "/session/5356F635-C0C7-4180-A8AD-62762D434449/url"
+    },
+    {
+      "method": "POST",
+      "path": "/session/5356F635-C0C7-4180-A8AD-62762D434449/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/5356F635-C0C7-4180-A8AD-62762D434449/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/5356F635-C0C7-4180-A8AD-62762D434449/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/5356F635-C0C7-4180-A8AD-62762D434449/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/5356F635-C0C7-4180-A8AD-62762D434449/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/5356F635-C0C7-4180-A8AD-62762D434449/element/node-3EFB0557-B9C5-49D5-BA1F-F96FFEDED893/click"
+    },
+    {
+      "method": "POST",
+      "path": "/session/5356F635-C0C7-4180-A8AD-62762D434449/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/5356F635-C0C7-4180-A8AD-62762D434449/element/node-3EFB0557-B9C5-49D5-BA1F-F96FFEDED893/value"
+    },
+    {
+      "method": "POST",
+      "path": "/session/5356F635-C0C7-4180-A8AD-62762D434449/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/5356F635-C0C7-4180-A8AD-62762D434449/element/node-3EFB0557-B9C5-49D5-BA1F-F96FFEDED893/value"
+    },
+    {
+      "method": "GET",
+      "path": "/session/5356F635-C0C7-4180-A8AD-62762D434449/element/active"
+    },
+    {
+      "method": "POST",
+      "path": "/session/5356F635-C0C7-4180-A8AD-62762D434449/element"
+    },
+    {
+      "method": "GET",
+      "path": "/session/5356F635-C0C7-4180-A8AD-62762D434449/screenshot"
+    },
+    {
+      "method": "DELETE",
+      "path": "/session/5356F635-C0C7-4180-A8AD-62762D434449"
+    }
+  ]
+}

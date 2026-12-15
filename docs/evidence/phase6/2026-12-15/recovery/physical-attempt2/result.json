@@ -1,0 +1,19 @@
+{
+  "status": "FAIL",
+  "limits": [
+    "Local same-host synthetic custody; not physical power-loss proof.",
+    "No million-event RPO/RTO claim."
+  ],
+  "log_capture": {
+    "redacted_lines": 0,
+    "oversized_lines": 0
+  },
+  "base_backup_bytes": 35686400,
+  "base_backup_sha256": "3b069b4e8428a8ffeef34c93a9511e004873e81ecb9061bdb4565420c7bd8ee0",
+  "encrypted_roundtrips": [
+    "physical-base"
+  ],
+  "error": "test ended before required handshake",
+  "target_container_id": "49ac49a9ba104bfd65c7ec6bbbaf5693aca80195a3e2815cacce4154e52e2228",
+  "private_archives_removed": true
+}

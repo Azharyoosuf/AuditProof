@@ -1,0 +1,22 @@
+{
+  "baseline_files": 282,
+  "current_files": 291,
+  "preserved": 279,
+  "changed": [
+    "Makefile",
+    "internal/integration/backup_restore_acceptance_test.go",
+    "internal/integration/backup_restore_support_test.go"
+  ],
+  "added": [
+    "internal/integration/physical_recovery_acceptance_test.go",
+    "scripts/fixturecrypt/main.go",
+    "scripts/fixturecrypt/main_test.go",
+    "scripts/test_fresh_cluster_restore.py",
+    "scripts/test_physical_recovery.py",
+    "scripts/test_storage_failure.py",
+    "scripts/verify_fresh_cluster_restore.py",
+    "scripts/verify_physical_recovery.py",
+    "scripts/verify_storage_failure.py"
+  ],
+  "unsigned_dirty_tree": true
+}

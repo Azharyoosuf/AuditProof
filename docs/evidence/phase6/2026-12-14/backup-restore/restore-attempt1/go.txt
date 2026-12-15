@@ -1,0 +1,6 @@
+=== RUN   TestBackupRestoreAcceptance
+    backup_restore_acceptance_test.go:221: identity records cannot be removed
+--- FAIL: TestBackupRestoreAcceptance (8.32s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	8.811s
+FAIL

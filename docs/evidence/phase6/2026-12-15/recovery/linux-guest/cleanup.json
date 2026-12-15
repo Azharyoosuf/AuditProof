@@ -1,0 +1,38 @@
+{
+  "guest_deleted": true,
+  "owned_host_files_removed": [
+    "pg18-rootfs.tar",
+    "auditproof",
+    "integration.test",
+    "auditproof-api.service",
+    "drive-linux.sh",
+    "fixture-go.txt",
+    "fixture-go-attempt2.txt",
+    "guest-package-install.txt",
+    "guest-package-install-attempt2.txt",
+    "readonly-denial.txt",
+    "effective-api.service",
+    "effective-api-required.conf",
+    "effective-api-unit.txt"
+  ],
+  "host_temp_directory_removed": true,
+  "private_runtime_metadata_removed": true,
+  "shared_cache_preserved": true,
+  "private_planning_preserved": true,
+  "prior_docker_resources": {
+    "containers": {
+      "before": 9,
+      "after": 9,
+      "missing": [],
+      "extra": []
+    },
+    "volumes": {
+      "before": 9,
+      "after": 10,
+      "missing": [],
+      "extra": [
+        "bdd33717595a1b70fe8326e1822414ff1de7f71bda52951fa3c90f4a3440f2ed"
+      ]
+    }
+  }
+}

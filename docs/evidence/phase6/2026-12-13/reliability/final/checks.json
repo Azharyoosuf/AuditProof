@@ -1,0 +1,147 @@
+[
+  {
+    "name": "gofmt",
+    "command": [
+      "gofmt",
+      "-l",
+      "all source Go files"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.03
+  },
+  {
+    "name": "vet",
+    "command": [
+      "go",
+      "vet",
+      "./..."
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.229
+  },
+  {
+    "name": "financial-ui",
+    "command": [
+      "python3",
+      "scripts/verify_financial_ui_browser.py",
+      "--output",
+      "[WORKSPACE]/docs/evidence/phase6/2026-12-13/reliability/final/financial-ui"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 7.02
+  },
+  {
+    "name": "layout",
+    "command": [
+      "python3",
+      "scripts/verify_layout_browser.py",
+      "--output",
+      "[WORKSPACE]/docs/evidence/phase6/2026-12-13/reliability/final/layout"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 4.947
+  },
+  {
+    "name": "race-postgres",
+    "command": [
+      "go",
+      "test",
+      "-p",
+      "1",
+      "-race",
+      "-count=1",
+      "-v",
+      "./..."
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 200.487
+  },
+  {
+    "name": "build",
+    "command": [
+      "go",
+      "build",
+      "./..."
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.547
+  },
+  {
+    "name": "modules",
+    "command": [
+      "go",
+      "mod",
+      "verify"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.198
+  },
+  {
+    "name": "frontend",
+    "command": [
+      "make",
+      "frontend-test"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.25
+  },
+  {
+    "name": "compatibility",
+    "command": [
+      "make",
+      "compatibility-test"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 39.353
+  },
+  {
+    "name": "tooling",
+    "command": [
+      "make",
+      "tooling-test"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 1.741
+  },
+  {
+    "name": "vault-template",
+    "command": [
+      "make",
+      "vault-template-test"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.042
+  },
+  {
+    "name": "finish",
+    "command": [
+      "make",
+      "finish-check"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.082
+  },
+  {
+    "name": "binaries",
+    "command": [
+      "make",
+      "build",
+      "signer-build",
+      "vault-build",
+      "publisher-build"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.371
+  },
+  {
+    "name": "report-ui",
+    "command": [
+      "python3",
+      "scripts/verify_report_ui_browser.py",
+      "--output",
+      "[WORKSPACE]/docs/evidence/phase6/2026-12-13/reliability/final/report-ui-attempt2"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 7.355
+  }
+]

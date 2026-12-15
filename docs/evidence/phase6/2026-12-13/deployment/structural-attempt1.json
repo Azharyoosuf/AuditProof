@@ -1,0 +1,7 @@
+{
+  "result": "checker failed before completion",
+  "error": "configparser.DuplicateOptionError for repeated LoadCredential at line17",
+  "cause": "Python strict INI checker disallowed a repeatable systemd directive",
+  "correction": "Use nonstrict INI inspection plus explicit count of LoadCredential entries; do not alter valid systemd template",
+  "native_systemd_validation": "not executed"
+}

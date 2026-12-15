@@ -25,7 +25,7 @@ Start with [current project state](PROJECT_STATE.md), then open only evidence re
 | [Financial market assessment](FINANCIAL_MARKET_RESEARCH.md) | Customer-side adoption, forum pain, incumbent alternatives, unvalidated buyer/value hypotheses and bounded validation plan |
 | [Functional and non-functional requirements](REQUIREMENTS.md) | Traceable behaviours, proposed numeric targets, SLIs/SLOs and honest availability claim language |
 | [Implementation contract](IMPLEMENTATION_CONTRACT.md) | Proposed environment, event/idempotency/transaction/publication/access/report/evidence behaviour |
-| [Measurement plan](MEASUREMENT_PLAN.md) | Named workloads, reference hardware, requirement-to-test mapping and target-versus-actual register; no runtime measurements yet |
+| [Measurement plan](MEASUREMENT_PLAN.md) | Named workloads, reference hardware, requirement-to-test mapping and target-versus-actual register; small recovery measurements do not establish production targets |
 | [Phase 1 baseline](PHASE1_BASELINE.md) | Five-part execution status, real tool/database checks, source gaps and cleanup |
 | [Phase 1 contract decisions](PHASE1_CONTRACT_DECISIONS.md) | Review corrections: receipt/checkpoint identities, trust state, transactional admission and test backlog |
 | [Phase 1 raw evidence](evidence/phase1/2026-12-01/README.md) | Sanitized check logs, environment/result metadata and tested-source fingerprints |
@@ -47,6 +47,10 @@ Owner's deferred security-validation decision and resumption criteria: [tracking
 
 | Increment | Actual results and limits |
 | --- | --- |
+| [6.4b short calibration](evidence/phase6/2026-12-15/performance/README.md) |600seconds1Hz/600events andhistory/publication/replay pass; originalhigh-load/financial/large/soak targets andindependentreview remainopen. PrivateWSLhandoff prepared, notWindowsruntimeproof. |
+| [6.4a Linux continuation](evidence/phase6/2026-12-15/recovery/linux-guest/README.md) | Actual hardened service isolation/TLS/outage503/process restart passed; clean-exit status and healthy AWS acceptance remain open; unknown-volume ownership unresolved. |
+| [6.4a recovery](evidence/phase6/2026-12-15/recovery/README.md) | Fresh-cluster encrypted recovery/PITR/storage simulations pass; full phase OPEN for actual Linux systemd/hardened deployment. |
+| [Phase6.3 backup/restore](evidence/phase6/2026-12-14/backup-restore/README.md) | Fresh logical schema8 restore, restricted replay/authorization, key recovery/new signing, financial/report CLIs and stale/foreign/corrupt negatives;14 final gates and independent review pass. Small8-event snapshot only; full disaster recovery/R5/R6 remain open. |
 | [Phase 1](evidence/phase1/2026-12-01/README.md) | Baseline checks and approved cached PG18 fixture; original skips/failures preserved |
 | [Financial design](evidence/finance/README.md) | Literal synthetic cases and arithmetic, not engine execution |
 | [Phase 2 start](evidence/phase2/2026-12-02/README.md) | Literal event vectors, pinned UI skills, synthetic Chrome smoke; initial DB skip |
@@ -103,3 +107,10 @@ Organizer requirements versus general OpenAI guidance are mapped in [guidance cr
 
 
 [Phase5.4 reports/history/status/evidence UI](evidence/phase5/2026-12-12/report-ui/README.md),2026-12-12: ownerstart+separatefixtureapproval, pre-codecontract, bounded embedded report UI, malformed-success retry and permission-refresh fixes, independent appsec/correctness review, actualChrome-PG-fourrawexport-bytechecks-sourcebuiltCLI acceptance,13finalgates/44frontend/sourcehashes/19skipdispositions/cleanup. Prior financial and layout browser regressions rerun; native controls/OS save/accessibility/crossbrowser remain5.5. Independentcustody/deployment/load/fullrelease remain open. No commit/push.
+
+
+[Phase5.5 UI and recomputation acceptance](evidence/phase5/2026-12-12/ui-acceptance/README.md),2026-12-12: pre-codecontract, eightproduction fixes BUG029–036 and twoharness regressions BUG037–038; actualChrome nativekeyboard/28reflow/settledcontrast/four real-manager savedexports/independentCLI, Safari17corechecks with native-dropdown limitation, literal nonempty/amendment and authentic-false recomputation, final13gates/frontend49/fullrealPGrace, source/skips/reviews/cleanup. Phases6–7/deferredcustody/formalaccessibility/fullplatform and ownerpostdevelopment deferrals remain open. No commit/push.
+
+[Phase6.1 secure deployment and monitoring](evidence/phase6/2026-12-13/deployment/README.md),2026-12-13. DirectTLS/privateDSN/hardenedretainedstartupguards, authenticatedreadiness, boundedlocalprobe andsystemdoperator example. Actualsourcebuiltserve/probeHTTPS andrealPGverify-full/typednegativeproof,14finalgates/fullrealPGrace/frontend49/current3browserlanes, BUG039–040andindependentreview/source/skips/cleanup. Linuxruntime/hardenedretainedCLI-liveAWS/independentcustody andlaterreleasegatesremainexplicit. No commit/push.
+
+[Phase6.2 reliability demonstrations](evidence/phase6/2026-12-13/reliability/README.md),2026-12-13.10actualreport/scheduleSIGKILLcases,4crossprocesscases and3currentPGsamevolumecrash/restartlanes with exactschema8/frozenpublication/originalreport/amendment/CLIoracles. Strictlabel/volume/URLcoordinator with14repeatablesafetytests, BUG041–043/failures, strengthenedpublicationtenantoracle,14finalgates/frontend49/source/24skips/reviews/cleanup. Reportbrowserrerun verifieskeyboardexportsubmission; originalpointertimeoutcauseunproven. Applicationproductioncodeunchanged, laterR5/R6/custody/load/deployment remainopen. No commit/push.

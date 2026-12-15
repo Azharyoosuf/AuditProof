@@ -1,0 +1,6 @@
+=== RUN   TestReportUIBrowser
+    report_ui_browser_test.go:180: browser journey failed; see coordinator evidence
+--- FAIL: TestReportUIBrowser (15.27s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	15.483s
+FAIL

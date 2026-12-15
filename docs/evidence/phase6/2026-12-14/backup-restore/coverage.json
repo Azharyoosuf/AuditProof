@@ -1,0 +1,38 @@
+{
+  "scope": "Phase6.3 logical fresh-database restore, not complete R5/NFR disaster recovery",
+  "passed": {
+    "focused_final": "restore-attempt3/result.json",
+    "final_gates": 14,
+    "frontend_tests": 49,
+    "coordinator_safety_tests": 16,
+    "full_serial_real_postgres_race": "final/race-postgres.txt",
+    "current_browser_lanes": [
+      "financial-ui",
+      "report-ui",
+      "layout"
+    ],
+    "all_schema8_state": true,
+    "idempotent_replay": true,
+    "restricted_roles_and_revocation": true,
+    "private_key_recovery_and_new_signing": true,
+    "original_amended_financial_and_report_cli": true,
+    "stale_foreign_corrupt_negatives": true
+  },
+  "measured": {
+    "acknowledged_sequence": 8,
+    "recovered_sequence": 8,
+    "lost_snapshot_cohort_records": 0,
+    "incident_to_verified_seconds": 3.672692,
+    "current_archive_bytes": 184150
+  },
+  "limits": [
+    "Same cluster; global roles already present.",
+    "Positive fixture pauses writes after snapshot; no operational RPO proof.",
+    "Private test key backup protected by modes but not encrypted.",
+    "No physical base backup/WAL/PITR/clean-host recovery.",
+    "No independent AWS/admin/off-host custody/key recovery.",
+    "No million-event RTO/load/soak/power-loss proof.",
+    "No new TLS database/Safari/legacy optional browser pass; see25 classified full-suite skips.",
+    "Full integrated R5/R6 and release/security acceptance remain open."
+  ]
+}

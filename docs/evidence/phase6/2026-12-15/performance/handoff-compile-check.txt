@@ -1,0 +1,1 @@
+ok  	github.com/azharyoosuf/auditproof/internal/integration	0.555s

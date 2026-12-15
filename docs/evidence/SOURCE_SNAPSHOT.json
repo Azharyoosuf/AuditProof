@@ -338,6 +338,48 @@
       "date": "2026-12-12",
       "path": "phase5/2026-12-12/report-ui/source-hashes.json",
       "scope": "225 source/config/test/instruction hashes; existing backend/schema/primitive and5.3finance bytes preserved; unsigned dirty-tree identity"
+    },
+    {
+      "phase": "5.5-ui-acceptance",
+      "date": "2026-12-12",
+      "path": "phase5/2026-12-12/ui-acceptance/source-hashes.json",
+      "scope": "262 source/config/test/instruction hashes,250 baseline files preserved; unsigned uncommitted working-tree identity; backend/schema/core/finance/report production unchanged"
+    },
+    {
+      "phase": "6.1-deployment",
+      "date": "2026-12-13",
+      "path": "phase6/2026-12-13/deployment/source-hashes.json",
+      "scope": "273 source/config/test/instruction/template hashes;261pre6.1dirtytreebaselinefilespreserved; unsignedlocalidentity"
+    },
+    {
+      "phase": "6.2-reliability",
+      "date": "2026-12-13",
+      "path": "phase6/2026-12-13/reliability/source-hashes.json",
+      "scope": "278source/config/test/tooling hashes;271pre6.2dirtytreebaselinefilespreserved; applicationproductionunchanged; unsignedlocalidentity"
+    },
+    {
+      "phase": "6.3-backup-restore",
+      "date": "2026-12-14",
+      "path": "phase6/2026-12-14/backup-restore/source-hashes.json",
+      "scope": "282 source/config/test/tooling hashes;277 pre6.3 baseline paths preserved; production unchanged; unsigned local identity"
+    },
+    {
+      "phase": "6.4a-recovery",
+      "date": "2026-12-15",
+      "path": "phase6/2026-12-15/recovery/source-hashes.json",
+      "scope": "291 unsigned local source hashes; recovery demonstrated, deployment phase gate open"
+    },
+    {
+      "phase": "6.4a-linux-guest",
+      "date": "2026-12-15",
+      "path": "phase6/2026-12-15/recovery/linux-guest/source-hashes.json",
+      "scope": "Three added fixture/driver/optional drop-in hashes supplement earlier291; runtime evidence predates final safety guards, with separate focused verification; unsigned local identity"
+    },
+    {
+      "phase": "6.4b-short-calibration",
+      "date": "2026-12-15",
+      "path": "phase6/2026-12-15/performance/source-hashes.json",
+      "scope": "308 unsigned local hashes,293 baselinepaths unchanged; onlytest/tool/handoff+Makefile changes, notfullperformanceacceptance"
     }
   ]
 }

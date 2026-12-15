@@ -37,13 +37,15 @@ func main() {
 }
 func run(args []string) error {
 	if len(args) == 0 {
-		return errors.New("usage: auditproof <serve|migrate|init|identity|checkpoint|verify|verify-retained|verify-financial|verify-report|schedule-worker> [flags]")
+		return errors.New("usage: auditproof <serve|migrate|init|identity|checkpoint|verify|verify-retained|verify-financial|verify-report|schedule-worker|probe> [flags]")
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	switch args[0] {
 	case "serve":
 		return serve(ctx, args[1:])
+	case "probe":
+		return runProbe(ctx, args[1:], os.Stdout)
 	case "schedule-worker":
 		return runScheduleWorker(ctx, args[1:], os.Stdout)
 	case "identity":
@@ -190,12 +192,22 @@ func serve(ctx context.Context, args []string) error {
 	anchors := f.String("checkpoints", ".local/checkpoints", "legacy read-only checkpoint reference")
 	retainedConfig := f.String("retained-config", "", "operator retained trust configuration; no legacy fallback")
 	maxAge := f.Duration("max-checkpoint-age", 24*time.Hour, "maximum trusted checkpoint age")
+	mode := f.String("deployment-mode", "reference", "reference or hardened deployment")
+	databaseFile := f.String("database-url-file", "", "private database URL file, exclusive with AUDITPROOF_DATABASE_URL")
+	certificateFile := f.String("tls-cert", "", "direct TLS certificate PEM file")
+	keyFile := f.String("tls-key", "", "private direct TLS key PEM file")
 	if e := f.Parse(args); e != nil {
+		return e
+	}
+	if f.NArg() != 0 {
+		return errors.New("unexpected serve arguments")
+	}
+	dsn, transport, e := prepareDeployment(deploymentOptions{mode: *mode, origin: *origin, retainedConfig: *retainedConfig, databaseFile: *databaseFile, certificateFile: *certificateFile, keyFile: *keyFile}, os.Getenv("AUDITPROOF_DATABASE_URL"))
+	if e != nil {
 		return e
 	}
 	var pub ed25519.PublicKey
 	var retained httpapi.RetainedTrust
-	var e error
 	if *retainedConfig != "" {
 		cfg, err := publication.LoadConfig(*retainedConfig)
 		if err != nil {
@@ -217,23 +229,25 @@ func serve(ctx context.Context, args []string) error {
 	if e != nil {
 		return e
 	}
-	dsn := os.Getenv("AUDITPROOF_DATABASE_URL")
-	if dsn == "" {
-		return errors.New("AUDITPROOF_DATABASE_URL is required")
-	}
 	store, e := ledger.New(ctx, dsn)
 	if e != nil {
-		return e
+		return errors.New("database startup failed; verify connectivity, schema and restricted role")
 	}
 	defer store.Close()
 	handler, e := httpapi.New(httpapi.Config{Store: store, Retained: retained, PolicySource: policy, PublicKey: pub, Checkpoints: evidence.Directory{Path: *anchors}, Origin: *origin, MaxCheckpointAge: *maxAge, Static: web.Handler()})
 	if e != nil {
 		return e
 	}
-	server := &http.Server{Addr: *addr, Handler: handler, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 30 * time.Second, WriteTimeout: 30 * time.Second, IdleTimeout: 60 * time.Second, MaxHeaderBytes: 16384}
+	server := &http.Server{Addr: *addr, Handler: handler, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 30 * time.Second, WriteTimeout: 30 * time.Second, IdleTimeout: 60 * time.Second, MaxHeaderBytes: 16384, TLSConfig: transport}
 	errs := make(chan error, 1)
-	go func() { errs <- server.ListenAndServe() }()
-	slog.Info("Auditproof listening", "origin", *origin)
+	go func() {
+		if transport != nil {
+			errs <- server.ListenAndServeTLS("", "")
+		} else {
+			errs <- server.ListenAndServe()
+		}
+	}()
+	slog.Info("Auditproof starting", "origin", *origin, "deployment_mode", *mode, "direct_tls", transport != nil)
 	select {
 	case e = <-errs:
 		if errors.Is(e, http.ErrServerClosed) {

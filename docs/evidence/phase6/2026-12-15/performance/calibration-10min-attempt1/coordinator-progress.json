@@ -1,0 +1,2469 @@
+{
+  "status": "FAIL",
+  "seconds_requested": 600,
+  "fixture_image_id": "sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280",
+  "resource_samples": [
+    {
+      "elapsed_seconds": 0.002,
+      "combined_go_rss_bytes": 32768,
+      "combined_go_ps_cpu_percent": 0.2,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "9.79%",
+        "MemUsage": "52.29MiB / 768MiB",
+        "MemPerc": "6.81%",
+        "BlockIO": "36.7MB / 23.1MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 1,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2227904,
+        "offered_so_far": 1
+      }
+    },
+    {
+      "elapsed_seconds": 5.177,
+      "combined_go_rss_bytes": 23805952,
+      "combined_go_ps_cpu_percent": 0.4,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.05%",
+        "MemUsage": "52.84MiB / 768MiB",
+        "MemPerc": "6.88%",
+        "BlockIO": "36.7MB / 27MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 1,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2227904,
+        "offered_so_far": 1
+      }
+    },
+    {
+      "elapsed_seconds": 10.196,
+      "combined_go_rss_bytes": 24379392,
+      "combined_go_ps_cpu_percent": 0.8,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.72%",
+        "MemUsage": "52.74MiB / 768MiB",
+        "MemPerc": "6.87%",
+        "BlockIO": "36.7MB / 27.2MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 11,
+        "goroutines": 9,
+        "heap_alloc_bytes": 1898064,
+        "offered_so_far": 11
+      }
+    },
+    {
+      "elapsed_seconds": 15.201,
+      "combined_go_rss_bytes": 24510464,
+      "combined_go_ps_cpu_percent": 0.1,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.60%",
+        "MemUsage": "52.95MiB / 768MiB",
+        "MemPerc": "6.89%",
+        "BlockIO": "36.7MB / 27.4MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 11,
+        "goroutines": 9,
+        "heap_alloc_bytes": 1898064,
+        "offered_so_far": 11
+      }
+    },
+    {
+      "elapsed_seconds": 20.384,
+      "combined_go_rss_bytes": 24690688,
+      "combined_go_ps_cpu_percent": 6.8,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.79%",
+        "MemUsage": "52.91MiB / 768MiB",
+        "MemPerc": "6.89%",
+        "BlockIO": "36.7MB / 27.6MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 21,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2507616,
+        "offered_so_far": 21
+      }
+    },
+    {
+      "elapsed_seconds": 25.573,
+      "combined_go_rss_bytes": 24854528,
+      "combined_go_ps_cpu_percent": 10.6,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.78%",
+        "MemUsage": "52.91MiB / 768MiB",
+        "MemPerc": "6.89%",
+        "BlockIO": "36.7MB / 27.9MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 21,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2507616,
+        "offered_so_far": 21
+      }
+    },
+    {
+      "elapsed_seconds": 30.774,
+      "combined_go_rss_bytes": 25100288,
+      "combined_go_ps_cpu_percent": 3.1,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.85%",
+        "MemUsage": "53.16MiB / 768MiB",
+        "MemPerc": "6.92%",
+        "BlockIO": "41.3MB / 28.2MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 31,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3282016,
+        "offered_so_far": 31
+      }
+    },
+    {
+      "elapsed_seconds": 35.97,
+      "combined_go_rss_bytes": 25149440,
+      "combined_go_ps_cpu_percent": 2.1,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.90%",
+        "MemUsage": "53.12MiB / 768MiB",
+        "MemPerc": "6.92%",
+        "BlockIO": "41.3MB / 28.4MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 31,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3282016,
+        "offered_so_far": 31
+      }
+    },
+    {
+      "elapsed_seconds": 40.973,
+      "combined_go_rss_bytes": 25182208,
+      "combined_go_ps_cpu_percent": 2.0,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.81%",
+        "MemUsage": "53.34MiB / 768MiB",
+        "MemPerc": "6.94%",
+        "BlockIO": "41.3MB / 28.6MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 41,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2375928,
+        "offered_so_far": 41
+      }
+    },
+    {
+      "elapsed_seconds": 45.978,
+      "combined_go_rss_bytes": 25214976,
+      "combined_go_ps_cpu_percent": 1.9,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.80%",
+        "MemUsage": "53.59MiB / 768MiB",
+        "MemPerc": "6.98%",
+        "BlockIO": "41.3MB / 28.8MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 41,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2375928,
+        "offered_so_far": 41
+      }
+    },
+    {
+      "elapsed_seconds": 50.98,
+      "combined_go_rss_bytes": 25247744,
+      "combined_go_ps_cpu_percent": 3.0,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.84%",
+        "MemUsage": "53.49MiB / 768MiB",
+        "MemPerc": "6.96%",
+        "BlockIO": "41.5MB / 29.4MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 51,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2991000,
+        "offered_so_far": 51
+      }
+    },
+    {
+      "elapsed_seconds": 56.165,
+      "combined_go_rss_bytes": 25296896,
+      "combined_go_ps_cpu_percent": 0.8,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.93%",
+        "MemUsage": "53.48MiB / 768MiB",
+        "MemPerc": "6.96%",
+        "BlockIO": "41.5MB / 29.6MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 51,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2991000,
+        "offered_so_far": 51
+      }
+    },
+    {
+      "elapsed_seconds": 61.17,
+      "combined_go_rss_bytes": 25853952,
+      "combined_go_ps_cpu_percent": 0.9,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.75%",
+        "MemUsage": "53.69MiB / 768MiB",
+        "MemPerc": "6.99%",
+        "BlockIO": "41.5MB / 29.8MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 61,
+        "goroutines": 9,
+        "heap_alloc_bytes": 1666944,
+        "offered_so_far": 61
+      }
+    },
+    {
+      "elapsed_seconds": 66.178,
+      "combined_go_rss_bytes": 25903104,
+      "combined_go_ps_cpu_percent": 0.9,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.95%",
+        "MemUsage": "53.61MiB / 768MiB",
+        "MemPerc": "6.98%",
+        "BlockIO": "41.5MB / 30.1MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 61,
+        "goroutines": 9,
+        "heap_alloc_bytes": 1666944,
+        "offered_so_far": 61
+      }
+    },
+    {
+      "elapsed_seconds": 71.371,
+      "combined_go_rss_bytes": 25968640,
+      "combined_go_ps_cpu_percent": 0.4,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.85%",
+        "MemUsage": "53.55MiB / 768MiB",
+        "MemPerc": "6.97%",
+        "BlockIO": "41.6MB / 30.3MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 71,
+        "goroutines": 9,
+        "heap_alloc_bytes": 1592592,
+        "offered_so_far": 71
+      }
+    },
+    {
+      "elapsed_seconds": 76.529,
+      "combined_go_rss_bytes": 26017792,
+      "combined_go_ps_cpu_percent": 8.2,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.96%",
+        "MemUsage": "53.5MiB / 768MiB",
+        "MemPerc": "6.97%",
+        "BlockIO": "41.6MB / 30.5MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 71,
+        "goroutines": 9,
+        "heap_alloc_bytes": 1592592,
+        "offered_so_far": 71
+      }
+    },
+    {
+      "elapsed_seconds": 81.708,
+      "combined_go_rss_bytes": 26034176,
+      "combined_go_ps_cpu_percent": 4.9,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.02%",
+        "MemUsage": "53.71MiB / 768MiB",
+        "MemPerc": "6.99%",
+        "BlockIO": "41.6MB / 30.7MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 81,
+        "goroutines": 9,
+        "heap_alloc_bytes": 1825320,
+        "offered_so_far": 81
+      }
+    },
+    {
+      "elapsed_seconds": 86.904,
+      "combined_go_rss_bytes": 26050560,
+      "combined_go_ps_cpu_percent": 3.1,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.03%",
+        "MemUsage": "53.92MiB / 768MiB",
+        "MemPerc": "7.02%",
+        "BlockIO": "41.6MB / 30.9MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 81,
+        "goroutines": 9,
+        "heap_alloc_bytes": 1825320,
+        "offered_so_far": 81
+      }
+    },
+    {
+      "elapsed_seconds": 92.098,
+      "combined_go_rss_bytes": 26066944,
+      "combined_go_ps_cpu_percent": 0.7,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.52%",
+        "MemUsage": "53.37MiB / 768MiB",
+        "MemPerc": "6.95%",
+        "BlockIO": "41.7MB / 31.2MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 91,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2067672,
+        "offered_so_far": 91
+      }
+    },
+    {
+      "elapsed_seconds": 97.103,
+      "combined_go_rss_bytes": 26083328,
+      "combined_go_ps_cpu_percent": 1.5,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.74%",
+        "MemUsage": "53.23MiB / 768MiB",
+        "MemPerc": "6.93%",
+        "BlockIO": "41.7MB / 31.6MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 91,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2067672,
+        "offered_so_far": 91
+      }
+    },
+    {
+      "elapsed_seconds": 102.103,
+      "combined_go_rss_bytes": 26116096,
+      "combined_go_ps_cpu_percent": 1.5,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.79%",
+        "MemUsage": "53.21MiB / 768MiB",
+        "MemPerc": "6.93%",
+        "BlockIO": "41.7MB / 31.8MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 101,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2296088,
+        "offered_so_far": 101
+      }
+    },
+    {
+      "elapsed_seconds": 107.298,
+      "combined_go_rss_bytes": 26624000,
+      "combined_go_ps_cpu_percent": 0.4,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.77%",
+        "MemUsage": "53.42MiB / 768MiB",
+        "MemPerc": "6.96%",
+        "BlockIO": "41.7MB / 32MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 101,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2296088,
+        "offered_so_far": 101
+      }
+    },
+    {
+      "elapsed_seconds": 112.481,
+      "combined_go_rss_bytes": 26689536,
+      "combined_go_ps_cpu_percent": 12.5,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.77%",
+        "MemUsage": "53.36MiB / 768MiB",
+        "MemPerc": "6.95%",
+        "BlockIO": "42.3MB / 32.6MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 111,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3293672,
+        "offered_so_far": 111
+      }
+    },
+    {
+      "elapsed_seconds": 117.684,
+      "combined_go_rss_bytes": 26722304,
+      "combined_go_ps_cpu_percent": 5.6,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.76%",
+        "MemUsage": "53.31MiB / 768MiB",
+        "MemPerc": "6.94%",
+        "BlockIO": "42.3MB / 32.8MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 111,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3293672,
+        "offered_so_far": 111
+      }
+    },
+    {
+      "elapsed_seconds": 122.876,
+      "combined_go_rss_bytes": 26755072,
+      "combined_go_ps_cpu_percent": 3.4,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.78%",
+        "MemUsage": "53.52MiB / 768MiB",
+        "MemPerc": "6.97%",
+        "BlockIO": "42.3MB / 33.1MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 121,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3630808,
+        "offered_so_far": 121
+      }
+    },
+    {
+      "elapsed_seconds": 128.078,
+      "combined_go_rss_bytes": 26771456,
+      "combined_go_ps_cpu_percent": 1.3,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.38%",
+        "MemUsage": "53.55MiB / 768MiB",
+        "MemPerc": "6.97%",
+        "BlockIO": "42.3MB / 33.3MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 121,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3630808,
+        "offered_so_far": 121
+      }
+    },
+    {
+      "elapsed_seconds": 133.079,
+      "combined_go_rss_bytes": 26787840,
+      "combined_go_ps_cpu_percent": 1.2,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.79%",
+        "MemUsage": "53.52MiB / 768MiB",
+        "MemPerc": "6.97%",
+        "BlockIO": "42.3MB / 33.5MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 131,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3737016,
+        "offered_so_far": 131
+      }
+    },
+    {
+      "elapsed_seconds": 138.278,
+      "combined_go_rss_bytes": 26836992,
+      "combined_go_ps_cpu_percent": 0.7,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.72%",
+        "MemUsage": "53.48MiB / 768MiB",
+        "MemPerc": "6.96%",
+        "BlockIO": "42.3MB / 34MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 131,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3737016,
+        "offered_so_far": 131
+      }
+    },
+    {
+      "elapsed_seconds": 143.313,
+      "combined_go_rss_bytes": 27377664,
+      "combined_go_ps_cpu_percent": 0.6,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.83%",
+        "MemUsage": "53.48MiB / 768MiB",
+        "MemPerc": "6.96%",
+        "BlockIO": "42.3MB / 34.3MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 141,
+        "goroutines": 9,
+        "heap_alloc_bytes": 1740976,
+        "offered_so_far": 141
+      }
+    },
+    {
+      "elapsed_seconds": 148.5,
+      "combined_go_rss_bytes": 27394048,
+      "combined_go_ps_cpu_percent": 14.0,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.88%",
+        "MemUsage": "53.63MiB / 768MiB",
+        "MemPerc": "6.98%",
+        "BlockIO": "71.6MB / 34.5MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 141,
+        "goroutines": 9,
+        "heap_alloc_bytes": 1740976,
+        "offered_so_far": 141
+      }
+    },
+    {
+      "elapsed_seconds": 153.703,
+      "combined_go_rss_bytes": 27459584,
+      "combined_go_ps_cpu_percent": 7.1,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.78%",
+        "MemUsage": "53.61MiB / 768MiB",
+        "MemPerc": "6.98%",
+        "BlockIO": "71.6MB / 34.7MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 151,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3057688,
+        "offered_so_far": 151
+      }
+    },
+    {
+      "elapsed_seconds": 158.897,
+      "combined_go_rss_bytes": 27475968,
+      "combined_go_ps_cpu_percent": 2.5,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.75%",
+        "MemUsage": "54.08MiB / 768MiB",
+        "MemPerc": "7.04%",
+        "BlockIO": "71.6MB / 34.9MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 151,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3057688,
+        "offered_so_far": 151
+      }
+    },
+    {
+      "elapsed_seconds": 164.087,
+      "combined_go_rss_bytes": 27492352,
+      "combined_go_ps_cpu_percent": 1.3,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.79%",
+        "MemUsage": "54.02MiB / 768MiB",
+        "MemPerc": "7.03%",
+        "BlockIO": "71.6MB / 35.1MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 161,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3101928,
+        "offered_so_far": 161
+      }
+    },
+    {
+      "elapsed_seconds": 169.291,
+      "combined_go_rss_bytes": 27918336,
+      "combined_go_ps_cpu_percent": 0.6,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.06%",
+        "MemUsage": "53.85MiB / 768MiB",
+        "MemPerc": "7.01%",
+        "BlockIO": "71.6MB / 35.4MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 161,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3101928,
+        "offered_so_far": 161
+      }
+    },
+    {
+      "elapsed_seconds": 174.49,
+      "combined_go_rss_bytes": 27934720,
+      "combined_go_ps_cpu_percent": 12.8,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.15%",
+        "MemUsage": "54.09MiB / 768MiB",
+        "MemPerc": "7.04%",
+        "BlockIO": "71.6MB / 35.7MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 171,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2141568,
+        "offered_so_far": 171
+      }
+    },
+    {
+      "elapsed_seconds": 179.693,
+      "combined_go_rss_bytes": 28508160,
+      "combined_go_ps_cpu_percent": 6.7,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.68%",
+        "MemUsage": "54.05MiB / 768MiB",
+        "MemPerc": "7.04%",
+        "BlockIO": "71.6MB / 35.9MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 181,
+        "goroutines": 9,
+        "heap_alloc_bytes": 1951472,
+        "offered_so_far": 181
+      }
+    },
+    {
+      "elapsed_seconds": 184.693,
+      "combined_go_rss_bytes": 28557312,
+      "combined_go_ps_cpu_percent": 5.6,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.91%",
+        "MemUsage": "55.96MiB / 768MiB",
+        "MemPerc": "7.29%",
+        "BlockIO": "71.6MB / 36.2MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 181,
+        "goroutines": 9,
+        "heap_alloc_bytes": 1951472,
+        "offered_so_far": 181
+      }
+    },
+    {
+      "elapsed_seconds": 189.697,
+      "combined_go_rss_bytes": 28557312,
+      "combined_go_ps_cpu_percent": 8.5,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.83%",
+        "MemUsage": "56.04MiB / 768MiB",
+        "MemPerc": "7.30%",
+        "BlockIO": "93.3MB / 36.4MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 191,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2114272,
+        "offered_so_far": 191
+      }
+    },
+    {
+      "elapsed_seconds": 194.899,
+      "combined_go_rss_bytes": 28573696,
+      "combined_go_ps_cpu_percent": 2.6,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.93%",
+        "MemUsage": "56MiB / 768MiB",
+        "MemPerc": "7.29%",
+        "BlockIO": "93.3MB / 36.6MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 191,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2114272,
+        "offered_so_far": 191
+      }
+    },
+    {
+      "elapsed_seconds": 200.085,
+      "combined_go_rss_bytes": 28590080,
+      "combined_go_ps_cpu_percent": 1.7,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.65%",
+        "MemUsage": "55.98MiB / 768MiB",
+        "MemPerc": "7.29%",
+        "BlockIO": "93.3MB / 36.9MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 201,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2890408,
+        "offered_so_far": 201
+      }
+    },
+    {
+      "elapsed_seconds": 205.287,
+      "combined_go_rss_bytes": 28590080,
+      "combined_go_ps_cpu_percent": 0.4,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.83%",
+        "MemUsage": "56.2MiB / 768MiB",
+        "MemPerc": "7.32%",
+        "BlockIO": "93.3MB / 37.1MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 201,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2890408,
+        "offered_so_far": 201
+      }
+    },
+    {
+      "elapsed_seconds": 210.487,
+      "combined_go_rss_bytes": 28606464,
+      "combined_go_ps_cpu_percent": 15.6,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.86%",
+        "MemUsage": "56.2MiB / 768MiB",
+        "MemPerc": "7.32%",
+        "BlockIO": "93.5MB / 37.3MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 211,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2938672,
+        "offered_so_far": 211
+      }
+    },
+    {
+      "elapsed_seconds": 215.493,
+      "combined_go_rss_bytes": 28622848,
+      "combined_go_ps_cpu_percent": 15.3,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.09%",
+        "MemUsage": "56.25MiB / 768MiB",
+        "MemPerc": "7.32%",
+        "BlockIO": "93.5MB / 37.6MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 211,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2938672,
+        "offered_so_far": 211
+      }
+    },
+    {
+      "elapsed_seconds": 220.687,
+      "combined_go_rss_bytes": 28639232,
+      "combined_go_ps_cpu_percent": 7.6,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.02%",
+        "MemUsage": "56.05MiB / 768MiB",
+        "MemPerc": "7.30%",
+        "BlockIO": "93.5MB / 37.8MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 221,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3255472,
+        "offered_so_far": 221
+      }
+    },
+    {
+      "elapsed_seconds": 225.866,
+      "combined_go_rss_bytes": 28639232,
+      "combined_go_ps_cpu_percent": 4.5,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.04%",
+        "MemUsage": "54.05MiB / 768MiB",
+        "MemPerc": "7.04%",
+        "BlockIO": "93.5MB / 38MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 221,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3255472,
+        "offered_so_far": 221
+      }
+    },
+    {
+      "elapsed_seconds": 231.053,
+      "combined_go_rss_bytes": 29196288,
+      "combined_go_ps_cpu_percent": 1.8,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.07%",
+        "MemUsage": "54.06MiB / 768MiB",
+        "MemPerc": "7.04%",
+        "BlockIO": "124MB / 38.5MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 231,
+        "goroutines": 9,
+        "heap_alloc_bytes": 4037552,
+        "offered_so_far": 231
+      }
+    },
+    {
+      "elapsed_seconds": 236.064,
+      "combined_go_rss_bytes": 29196288,
+      "combined_go_ps_cpu_percent": 1.7,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.03%",
+        "MemUsage": "53.95MiB / 768MiB",
+        "MemPerc": "7.02%",
+        "BlockIO": "124MB / 38.7MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 231,
+        "goroutines": 9,
+        "heap_alloc_bytes": 4037552,
+        "offered_so_far": 231
+      }
+    },
+    {
+      "elapsed_seconds": 241.242,
+      "combined_go_rss_bytes": 29212672,
+      "combined_go_ps_cpu_percent": 0.9,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.00%",
+        "MemUsage": "54.14MiB / 768MiB",
+        "MemPerc": "7.05%",
+        "BlockIO": "124MB / 38.9MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 241,
+        "goroutines": 9,
+        "heap_alloc_bytes": 4238512,
+        "offered_so_far": 241
+      }
+    },
+    {
+      "elapsed_seconds": 246.442,
+      "combined_go_rss_bytes": 29229056,
+      "combined_go_ps_cpu_percent": 13.8,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.93%",
+        "MemUsage": "54.05MiB / 768MiB",
+        "MemPerc": "7.04%",
+        "BlockIO": "124MB / 39.2MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 241,
+        "goroutines": 9,
+        "heap_alloc_bytes": 4238512,
+        "offered_so_far": 241
+      }
+    },
+    {
+      "elapsed_seconds": 251.616,
+      "combined_go_rss_bytes": 30294016,
+      "combined_go_ps_cpu_percent": 10.3,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.16%",
+        "MemUsage": "54.04MiB / 768MiB",
+        "MemPerc": "7.04%",
+        "BlockIO": "124MB / 39.4MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 251,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3668816,
+        "offered_so_far": 251
+      }
+    },
+    {
+      "elapsed_seconds": 256.807,
+      "combined_go_rss_bytes": 30294016,
+      "combined_go_ps_cpu_percent": 5.2,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.08%",
+        "MemUsage": "53.91MiB / 768MiB",
+        "MemPerc": "7.02%",
+        "BlockIO": "124MB / 39.6MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 251,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3668816,
+        "offered_so_far": 251
+      }
+    },
+    {
+      "elapsed_seconds": 261.988,
+      "combined_go_rss_bytes": 30310400,
+      "combined_go_ps_cpu_percent": 1.3,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.67%",
+        "MemUsage": "53.93MiB / 768MiB",
+        "MemPerc": "7.02%",
+        "BlockIO": "124MB / 39.8MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 261,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2500960,
+        "offered_so_far": 261
+      }
+    },
+    {
+      "elapsed_seconds": 266.993,
+      "combined_go_rss_bytes": 30310400,
+      "combined_go_ps_cpu_percent": 1.2,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.72%",
+        "MemUsage": "53.95MiB / 768MiB",
+        "MemPerc": "7.03%",
+        "BlockIO": "124MB / 40.1MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 261,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2500960,
+        "offered_so_far": 261
+      }
+    },
+    {
+      "elapsed_seconds": 271.998,
+      "combined_go_rss_bytes": 30326784,
+      "combined_go_ps_cpu_percent": 1.2,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.04%",
+        "MemUsage": "55.74MiB / 768MiB",
+        "MemPerc": "7.26%",
+        "BlockIO": "124MB / 40.3MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 271,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2580848,
+        "offered_so_far": 271
+      }
+    },
+    {
+      "elapsed_seconds": 277.018,
+      "combined_go_rss_bytes": 30326784,
+      "combined_go_ps_cpu_percent": 1.0,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.10%",
+        "MemUsage": "56MiB / 768MiB",
+        "MemPerc": "7.29%",
+        "BlockIO": "128MB / 40.9MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 271,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2580848,
+        "offered_so_far": 271
+      }
+    },
+    {
+      "elapsed_seconds": 282.22,
+      "combined_go_rss_bytes": 30343168,
+      "combined_go_ps_cpu_percent": 0.4,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.34%",
+        "MemUsage": "55.92MiB / 768MiB",
+        "MemPerc": "7.28%",
+        "BlockIO": "128MB / 41.4MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 281,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2511216,
+        "offered_so_far": 281
+      }
+    },
+    {
+      "elapsed_seconds": 287.422,
+      "combined_go_rss_bytes": 30359552,
+      "combined_go_ps_cpu_percent": 13.5,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.23%",
+        "MemUsage": "55.95MiB / 768MiB",
+        "MemPerc": "7.29%",
+        "BlockIO": "128MB / 42.2MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 281,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2511216,
+        "offered_so_far": 281
+      }
+    },
+    {
+      "elapsed_seconds": 292.608,
+      "combined_go_rss_bytes": 30375936,
+      "combined_go_ps_cpu_percent": 10.9,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.15%",
+        "MemUsage": "56.55MiB / 768MiB",
+        "MemPerc": "7.36%",
+        "BlockIO": "150MB / 43.2MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 291,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2441216,
+        "offered_so_far": 291
+      }
+    },
+    {
+      "elapsed_seconds": 297.81,
+      "combined_go_rss_bytes": 30392320,
+      "combined_go_ps_cpu_percent": 3.5,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.16%",
+        "MemUsage": "56.57MiB / 768MiB",
+        "MemPerc": "7.37%",
+        "BlockIO": "150MB / 43.6MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 291,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2441216,
+        "offered_so_far": 291
+      }
+    },
+    {
+      "elapsed_seconds": 303.01,
+      "combined_go_rss_bytes": 30392320,
+      "combined_go_ps_cpu_percent": 1.8,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.86%",
+        "MemUsage": "56.62MiB / 768MiB",
+        "MemPerc": "7.37%",
+        "BlockIO": "150MB / 44.4MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 301,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2627200,
+        "offered_so_far": 301
+      }
+    },
+    {
+      "elapsed_seconds": 308.208,
+      "combined_go_rss_bytes": 30408704,
+      "combined_go_ps_cpu_percent": 1.2,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "2.17%",
+        "MemUsage": "57.13MiB / 768MiB",
+        "MemPerc": "7.44%",
+        "BlockIO": "150MB / 45MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 301,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2627200,
+        "offered_so_far": 301
+      }
+    },
+    {
+      "elapsed_seconds": 313.404,
+      "combined_go_rss_bytes": 30408704,
+      "combined_go_ps_cpu_percent": 9.7,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.11%",
+        "MemUsage": "57.11MiB / 768MiB",
+        "MemPerc": "7.44%",
+        "BlockIO": "150MB / 45.8MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 311,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2759952,
+        "offered_so_far": 311
+      }
+    },
+    {
+      "elapsed_seconds": 318.585,
+      "combined_go_rss_bytes": 30425088,
+      "combined_go_ps_cpu_percent": 11.3,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.24%",
+        "MemUsage": "55.9MiB / 768MiB",
+        "MemPerc": "7.28%",
+        "BlockIO": "150MB / 46.2MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 311,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2759952,
+        "offered_so_far": 311
+      }
+    },
+    {
+      "elapsed_seconds": 323.605,
+      "combined_go_rss_bytes": 30425088,
+      "combined_go_ps_cpu_percent": 11.9,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.08%",
+        "MemUsage": "56.07MiB / 768MiB",
+        "MemPerc": "7.30%",
+        "BlockIO": "151MB / 47.1MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 321,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3949312,
+        "offered_so_far": 321
+      }
+    },
+    {
+      "elapsed_seconds": 328.614,
+      "combined_go_rss_bytes": 30441472,
+      "combined_go_ps_cpu_percent": 13.6,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.01%",
+        "MemUsage": "55.43MiB / 768MiB",
+        "MemPerc": "7.22%",
+        "BlockIO": "184MB / 47.5MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 321,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3949312,
+        "offered_so_far": 321
+      }
+    },
+    {
+      "elapsed_seconds": 333.629,
+      "combined_go_rss_bytes": 30507008,
+      "combined_go_ps_cpu_percent": 10.5,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.08%",
+        "MemUsage": "55.57MiB / 768MiB",
+        "MemPerc": "7.24%",
+        "BlockIO": "184MB / 48.3MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 331,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3680344,
+        "offered_so_far": 331
+      }
+    },
+    {
+      "elapsed_seconds": 338.778,
+      "combined_go_rss_bytes": 30507008,
+      "combined_go_ps_cpu_percent": 6.2,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.07%",
+        "MemUsage": "55.43MiB / 768MiB",
+        "MemPerc": "7.22%",
+        "BlockIO": "184MB / 48.8MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 331,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3680344,
+        "offered_so_far": 331
+      }
+    },
+    {
+      "elapsed_seconds": 343.981,
+      "combined_go_rss_bytes": 30523392,
+      "combined_go_ps_cpu_percent": 2.3,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.10%",
+        "MemUsage": "55.53MiB / 768MiB",
+        "MemPerc": "7.23%",
+        "BlockIO": "184MB / 49.5MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 341,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3068832,
+        "offered_so_far": 341
+      }
+    },
+    {
+      "elapsed_seconds": 349.171,
+      "combined_go_rss_bytes": 30523392,
+      "combined_go_ps_cpu_percent": 1.2,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "2.37%",
+        "MemUsage": "55.73MiB / 768MiB",
+        "MemPerc": "7.26%",
+        "BlockIO": "184MB / 50.4MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 341,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3068832,
+        "offered_so_far": 341
+      }
+    },
+    {
+      "elapsed_seconds": 354.358,
+      "combined_go_rss_bytes": 30539776,
+      "combined_go_ps_cpu_percent": 0.9,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.11%",
+        "MemUsage": "55.93MiB / 768MiB",
+        "MemPerc": "7.28%",
+        "BlockIO": "184MB / 50.9MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 351,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2577664,
+        "offered_so_far": 351
+      }
+    },
+    {
+      "elapsed_seconds": 359.361,
+      "combined_go_rss_bytes": 30654464,
+      "combined_go_ps_cpu_percent": 0.4,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.20%",
+        "MemUsage": "55.79MiB / 768MiB",
+        "MemPerc": "7.26%",
+        "BlockIO": "184MB / 51.6MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 351,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2577664,
+        "offered_so_far": 351
+      }
+    },
+    {
+      "elapsed_seconds": 364.556,
+      "combined_go_rss_bytes": 30670848,
+      "combined_go_ps_cpu_percent": 10.3,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.04%",
+        "MemUsage": "56.61MiB / 768MiB",
+        "MemPerc": "7.37%",
+        "BlockIO": "184MB / 52.1MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 361,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3245136,
+        "offered_so_far": 361
+      }
+    },
+    {
+      "elapsed_seconds": 369.571,
+      "combined_go_rss_bytes": 30687232,
+      "combined_go_ps_cpu_percent": 11.5,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.81%",
+        "MemUsage": "56.52MiB / 768MiB",
+        "MemPerc": "7.36%",
+        "BlockIO": "199MB / 53MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 371,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3994288,
+        "offered_so_far": 371
+      }
+    },
+    {
+      "elapsed_seconds": 374.77,
+      "combined_go_rss_bytes": 30687232,
+      "combined_go_ps_cpu_percent": 5.9,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.03%",
+        "MemUsage": "56.7MiB / 768MiB",
+        "MemPerc": "7.38%",
+        "BlockIO": "199MB / 53.4MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 371,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3994288,
+        "offered_so_far": 371
+      }
+    },
+    {
+      "elapsed_seconds": 379.971,
+      "combined_go_rss_bytes": 31244288,
+      "combined_go_ps_cpu_percent": 2.4,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.24%",
+        "MemUsage": "56.75MiB / 768MiB",
+        "MemPerc": "7.39%",
+        "BlockIO": "199MB / 54.2MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 381,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2548416,
+        "offered_so_far": 381
+      }
+    },
+    {
+      "elapsed_seconds": 385.173,
+      "combined_go_rss_bytes": 31260672,
+      "combined_go_ps_cpu_percent": 1.2,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.45%",
+        "MemUsage": "56.77MiB / 768MiB",
+        "MemPerc": "7.39%",
+        "BlockIO": "199MB / 54.8MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 381,
+        "goroutines": 9,
+        "heap_alloc_bytes": 2548416,
+        "offered_so_far": 381
+      }
+    },
+    {
+      "elapsed_seconds": 390.185,
+      "combined_go_rss_bytes": 31260672,
+      "combined_go_ps_cpu_percent": 1.2,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.53%",
+        "MemUsage": "56.56MiB / 768MiB",
+        "MemPerc": "7.36%",
+        "BlockIO": "199MB / 55.6MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 391,
+        "goroutines": 9,
+        "heap_alloc_bytes": 4244960,
+        "offered_so_far": 391
+      }
+    },
+    {
+      "elapsed_seconds": 395.379,
+      "combined_go_rss_bytes": 31784960,
+      "combined_go_ps_cpu_percent": 9.2,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.58%",
+        "MemUsage": "56.82MiB / 768MiB",
+        "MemPerc": "7.40%",
+        "BlockIO": "199MB / 56.3MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 391,
+        "goroutines": 9,
+        "heap_alloc_bytes": 4244960,
+        "offered_so_far": 391
+      }
+    },
+    {
+      "elapsed_seconds": 400.568,
+      "combined_go_rss_bytes": 31801344,
+      "combined_go_ps_cpu_percent": 12.9,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.13%",
+        "MemUsage": "56.43MiB / 768MiB",
+        "MemPerc": "7.35%",
+        "BlockIO": "200MB / 57.1MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 401,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3324840,
+        "offered_so_far": 401
+      }
+    },
+    {
+      "elapsed_seconds": 405.765,
+      "combined_go_rss_bytes": 31817728,
+      "combined_go_ps_cpu_percent": 6.9,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.87%",
+        "MemUsage": "55.41MiB / 768MiB",
+        "MemPerc": "7.22%",
+        "BlockIO": "200MB / 57.3MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 401,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3324840,
+        "offered_so_far": 401
+      }
+    },
+    {
+      "elapsed_seconds": 410.789,
+      "combined_go_rss_bytes": 32325632,
+      "combined_go_ps_cpu_percent": 4.6,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.03%",
+        "MemUsage": "55.63MiB / 768MiB",
+        "MemPerc": "7.24%",
+        "BlockIO": "215MB / 57.5MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 411,
+        "goroutines": 9,
+        "heap_alloc_bytes": 4257424,
+        "offered_so_far": 411
+      }
+    },
+    {
+      "elapsed_seconds": 415.794,
+      "combined_go_rss_bytes": 32342016,
+      "combined_go_ps_cpu_percent": 6.0,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.86%",
+        "MemUsage": "55.61MiB / 768MiB",
+        "MemPerc": "7.24%",
+        "BlockIO": "215MB / 57.8MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 411,
+        "goroutines": 9,
+        "heap_alloc_bytes": 4257424,
+        "offered_so_far": 411
+      }
+    },
+    {
+      "elapsed_seconds": 420.981,
+      "combined_go_rss_bytes": 34979840,
+      "combined_go_ps_cpu_percent": 2.3,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.89%",
+        "MemUsage": "55.62MiB / 768MiB",
+        "MemPerc": "7.24%",
+        "BlockIO": "215MB / 58MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 421,
+        "goroutines": 9,
+        "heap_alloc_bytes": 4264528,
+        "offered_so_far": 421
+      }
+    },
+    {
+      "elapsed_seconds": 426.182,
+      "combined_go_rss_bytes": 34979840,
+      "combined_go_ps_cpu_percent": 1.2,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.43%",
+        "MemUsage": "55.79MiB / 768MiB",
+        "MemPerc": "7.26%",
+        "BlockIO": "215MB / 58.2MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 421,
+        "goroutines": 9,
+        "heap_alloc_bytes": 4264528,
+        "offered_so_far": 421
+      }
+    },
+    {
+      "elapsed_seconds": 431.378,
+      "combined_go_rss_bytes": 34979840,
+      "combined_go_ps_cpu_percent": 9.6,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.05%",
+        "MemUsage": "55.96MiB / 768MiB",
+        "MemPerc": "7.29%",
+        "BlockIO": "215MB / 58.5MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 431,
+        "goroutines": 9,
+        "heap_alloc_bytes": 4393440,
+        "offered_so_far": 431
+      }
+    },
+    {
+      "elapsed_seconds": 436.563,
+      "combined_go_rss_bytes": 34996224,
+      "combined_go_ps_cpu_percent": 13.7,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.89%",
+        "MemUsage": "55.73MiB / 768MiB",
+        "MemPerc": "7.26%",
+        "BlockIO": "215MB / 58.7MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 431,
+        "goroutines": 9,
+        "heap_alloc_bytes": 4393440,
+        "offered_so_far": 431
+      }
+    },
+    {
+      "elapsed_seconds": 441.763,
+      "combined_go_rss_bytes": 35012608,
+      "combined_go_ps_cpu_percent": 5.0,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.94%",
+        "MemUsage": "55.73MiB / 768MiB",
+        "MemPerc": "7.26%",
+        "BlockIO": "215MB / 58.9MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 441,
+        "goroutines": 9,
+        "heap_alloc_bytes": 5641472,
+        "offered_so_far": 441
+      }
+    },
+    {
+      "elapsed_seconds": 446.966,
+      "combined_go_rss_bytes": 35012608,
+      "combined_go_ps_cpu_percent": 2.9,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.84%",
+        "MemUsage": "55.76MiB / 768MiB",
+        "MemPerc": "7.26%",
+        "BlockIO": "215MB / 59.1MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 441,
+        "goroutines": 9,
+        "heap_alloc_bytes": 5641472,
+        "offered_so_far": 441
+      }
+    },
+    {
+      "elapsed_seconds": 451.968,
+      "combined_go_rss_bytes": 35028992,
+      "combined_go_ps_cpu_percent": 2.8,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.94%",
+        "MemUsage": "56.25MiB / 768MiB",
+        "MemPerc": "7.32%",
+        "BlockIO": "215MB / 59.3MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 451,
+        "goroutines": 9,
+        "heap_alloc_bytes": 5622000,
+        "offered_so_far": 451
+      }
+    },
+    {
+      "elapsed_seconds": 456.973,
+      "combined_go_rss_bytes": 35028992,
+      "combined_go_ps_cpu_percent": 2.4,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.91%",
+        "MemUsage": "56.44MiB / 768MiB",
+        "MemPerc": "7.35%",
+        "BlockIO": "215MB / 59.6MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 451,
+        "goroutines": 9,
+        "heap_alloc_bytes": 5622000,
+        "offered_so_far": 451
+      }
+    },
+    {
+      "elapsed_seconds": 462.164,
+      "combined_go_rss_bytes": 35045376,
+      "combined_go_ps_cpu_percent": 1.3,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.39%",
+        "MemUsage": "56.67MiB / 768MiB",
+        "MemPerc": "7.38%",
+        "BlockIO": "215MB / 59.9MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 461,
+        "goroutines": 9,
+        "heap_alloc_bytes": 5913200,
+        "offered_so_far": 461
+      }
+    },
+    {
+      "elapsed_seconds": 467.365,
+      "combined_go_rss_bytes": 35061760,
+      "combined_go_ps_cpu_percent": 9.2,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.01%",
+        "MemUsage": "56.68MiB / 768MiB",
+        "MemPerc": "7.38%",
+        "BlockIO": "215MB / 60.1MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 461,
+        "goroutines": 9,
+        "heap_alloc_bytes": 5913200,
+        "offered_so_far": 461
+      }
+    },
+    {
+      "elapsed_seconds": 472.556,
+      "combined_go_rss_bytes": 35061760,
+      "combined_go_ps_cpu_percent": 14.8,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.99%",
+        "MemUsage": "57.71MiB / 768MiB",
+        "MemPerc": "7.51%",
+        "BlockIO": "249MB / 60.5MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 471,
+        "goroutines": 9,
+        "heap_alloc_bytes": 6560856,
+        "offered_so_far": 471
+      }
+    },
+    {
+      "elapsed_seconds": 477.752,
+      "combined_go_rss_bytes": 35061760,
+      "combined_go_ps_cpu_percent": 5.3,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.99%",
+        "MemUsage": "57.74MiB / 768MiB",
+        "MemPerc": "7.52%",
+        "BlockIO": "249MB / 60.7MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 471,
+        "goroutines": 9,
+        "heap_alloc_bytes": 6560856,
+        "offered_so_far": 471
+      }
+    },
+    {
+      "elapsed_seconds": 482.954,
+      "combined_go_rss_bytes": 35127296,
+      "combined_go_ps_cpu_percent": 3.2,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.96%",
+        "MemUsage": "57.76MiB / 768MiB",
+        "MemPerc": "7.52%",
+        "BlockIO": "249MB / 60.9MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 481,
+        "goroutines": 9,
+        "heap_alloc_bytes": 5116048,
+        "offered_so_far": 481
+      }
+    },
+    {
+      "elapsed_seconds": 488.152,
+      "combined_go_rss_bytes": 35143680,
+      "combined_go_ps_cpu_percent": 1.7,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.85%",
+        "MemUsage": "58.3MiB / 768MiB",
+        "MemPerc": "7.59%",
+        "BlockIO": "250MB / 61.1MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 481,
+        "goroutines": 9,
+        "heap_alloc_bytes": 5116048,
+        "offered_so_far": 481
+      }
+    },
+    {
+      "elapsed_seconds": 493.347,
+      "combined_go_rss_bytes": 35143680,
+      "combined_go_ps_cpu_percent": 3.1,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.00%",
+        "MemUsage": "57.98MiB / 768MiB",
+        "MemPerc": "7.55%",
+        "BlockIO": "250MB / 61.5MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 491,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3131072,
+        "offered_so_far": 491
+      }
+    },
+    {
+      "elapsed_seconds": 498.538,
+      "combined_go_rss_bytes": 35192832,
+      "combined_go_ps_cpu_percent": 17.7,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.89%",
+        "MemUsage": "57.04MiB / 768MiB",
+        "MemPerc": "7.43%",
+        "BlockIO": "250MB / 61.7MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 491,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3131072,
+        "offered_so_far": 491
+      }
+    },
+    {
+      "elapsed_seconds": 503.568,
+      "combined_go_rss_bytes": 35209216,
+      "combined_go_ps_cpu_percent": 10.7,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.97%",
+        "MemUsage": "57.54MiB / 768MiB",
+        "MemPerc": "7.49%",
+        "BlockIO": "250MB / 61.9MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 501,
+        "goroutines": 9,
+        "heap_alloc_bytes": 5066464,
+        "offered_so_far": 501
+      }
+    },
+    {
+      "elapsed_seconds": 508.571,
+      "combined_go_rss_bytes": 35209216,
+      "combined_go_ps_cpu_percent": 15.6,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.98%",
+        "MemUsage": "57.2MiB / 768MiB",
+        "MemPerc": "7.45%",
+        "BlockIO": "283MB / 62.2MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 501,
+        "goroutines": 9,
+        "heap_alloc_bytes": 5066464,
+        "offered_so_far": 501
+      }
+    },
+    {
+      "elapsed_seconds": 513.763,
+      "combined_go_rss_bytes": 35241984,
+      "combined_go_ps_cpu_percent": 5.7,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.03%",
+        "MemUsage": "57.17MiB / 768MiB",
+        "MemPerc": "7.44%",
+        "BlockIO": "283MB / 62.4MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 511,
+        "goroutines": 9,
+        "heap_alloc_bytes": 6056928,
+        "offered_so_far": 511
+      }
+    },
+    {
+      "elapsed_seconds": 518.958,
+      "combined_go_rss_bytes": 35258368,
+      "combined_go_ps_cpu_percent": 3.6,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.88%",
+        "MemUsage": "57.21MiB / 768MiB",
+        "MemPerc": "7.45%",
+        "BlockIO": "283MB / 62.6MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 511,
+        "goroutines": 9,
+        "heap_alloc_bytes": 6056928,
+        "offered_so_far": 511
+      }
+    },
+    {
+      "elapsed_seconds": 524.15,
+      "combined_go_rss_bytes": 35258368,
+      "combined_go_ps_cpu_percent": 1.2,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.27%",
+        "MemUsage": "57.2MiB / 768MiB",
+        "MemPerc": "7.45%",
+        "BlockIO": "283MB / 62.8MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 521,
+        "goroutines": 9,
+        "heap_alloc_bytes": 7084920,
+        "offered_so_far": 521
+      }
+    },
+    {
+      "elapsed_seconds": 529.343,
+      "combined_go_rss_bytes": 35274752,
+      "combined_go_ps_cpu_percent": 0.7,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.85%",
+        "MemUsage": "56.95MiB / 768MiB",
+        "MemPerc": "7.42%",
+        "BlockIO": "283MB / 63.1MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 521,
+        "goroutines": 9,
+        "heap_alloc_bytes": 7084920,
+        "offered_so_far": 521
+      }
+    },
+    {
+      "elapsed_seconds": 534.536,
+      "combined_go_rss_bytes": 35291136,
+      "combined_go_ps_cpu_percent": 12.4,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.95%",
+        "MemUsage": "56.97MiB / 768MiB",
+        "MemPerc": "7.42%",
+        "BlockIO": "283MB / 63.3MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 531,
+        "goroutines": 9,
+        "heap_alloc_bytes": 7114976,
+        "offered_so_far": 531
+      }
+    },
+    {
+      "elapsed_seconds": 539.702,
+      "combined_go_rss_bytes": 35307520,
+      "combined_go_ps_cpu_percent": 8.8,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.09%",
+        "MemUsage": "57.21MiB / 768MiB",
+        "MemPerc": "7.45%",
+        "BlockIO": "283MB / 63.6MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 541,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3963416,
+        "offered_so_far": 541
+      }
+    },
+    {
+      "elapsed_seconds": 544.702,
+      "combined_go_rss_bytes": 35323904,
+      "combined_go_ps_cpu_percent": 7.8,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.95%",
+        "MemUsage": "57.28MiB / 768MiB",
+        "MemPerc": "7.46%",
+        "BlockIO": "283MB / 63.9MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 541,
+        "goroutines": 9,
+        "heap_alloc_bytes": 3963416,
+        "offered_so_far": 541
+      }
+    },
+    {
+      "elapsed_seconds": 549.899,
+      "combined_go_rss_bytes": 35323904,
+      "combined_go_ps_cpu_percent": 4.8,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.00%",
+        "MemUsage": "57.67MiB / 768MiB",
+        "MemPerc": "7.51%",
+        "BlockIO": "316MB / 64.1MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 551,
+        "goroutines": 9,
+        "heap_alloc_bytes": 6557408,
+        "offered_so_far": 551
+      }
+    },
+    {
+      "elapsed_seconds": 555.086,
+      "combined_go_rss_bytes": 35340288,
+      "combined_go_ps_cpu_percent": 1.8,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.99%",
+        "MemUsage": "57.66MiB / 768MiB",
+        "MemPerc": "7.51%",
+        "BlockIO": "316MB / 64.3MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 551,
+        "goroutines": 9,
+        "heap_alloc_bytes": 6557408,
+        "offered_so_far": 551
+      }
+    },
+    {
+      "elapsed_seconds": 560.279,
+      "combined_go_rss_bytes": 35340288,
+      "combined_go_ps_cpu_percent": 1.0,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.58%",
+        "MemUsage": "58.16MiB / 768MiB",
+        "MemPerc": "7.57%",
+        "BlockIO": "316MB / 64.5MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 561,
+        "goroutines": 9,
+        "heap_alloc_bytes": 6842576,
+        "offered_so_far": 561
+      }
+    },
+    {
+      "elapsed_seconds": 565.471,
+      "combined_go_rss_bytes": 35356672,
+      "combined_go_ps_cpu_percent": 9.9,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.14%",
+        "MemUsage": "57.75MiB / 768MiB",
+        "MemPerc": "7.52%",
+        "BlockIO": "316MB / 64.8MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 561,
+        "goroutines": 9,
+        "heap_alloc_bytes": 6842576,
+        "offered_so_far": 561
+      }
+    },
+    {
+      "elapsed_seconds": 570.648,
+      "combined_go_rss_bytes": 35373056,
+      "combined_go_ps_cpu_percent": 9.7,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.44%",
+        "MemUsage": "57.53MiB / 768MiB",
+        "MemPerc": "7.49%",
+        "BlockIO": "317MB / 65MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 571,
+        "goroutines": 9,
+        "heap_alloc_bytes": 5173792,
+        "offered_so_far": 571
+      }
+    },
+    {
+      "elapsed_seconds": 575.669,
+      "combined_go_rss_bytes": 35373056,
+      "combined_go_ps_cpu_percent": 9.3,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.81%",
+        "MemUsage": "57.73MiB / 768MiB",
+        "MemPerc": "7.52%",
+        "BlockIO": "317MB / 65.3MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 571,
+        "goroutines": 9,
+        "heap_alloc_bytes": 5173792,
+        "offered_so_far": 571
+      }
+    },
+    {
+      "elapsed_seconds": 580.862,
+      "combined_go_rss_bytes": 35389440,
+      "combined_go_ps_cpu_percent": 5.8,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.34%",
+        "MemUsage": "57.78MiB / 768MiB",
+        "MemPerc": "7.52%",
+        "BlockIO": "317MB / 66MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 581,
+        "goroutines": 9,
+        "heap_alloc_bytes": 7584128,
+        "offered_so_far": 581
+      }
+    },
+    {
+      "elapsed_seconds": 586.053,
+      "combined_go_rss_bytes": 35389440,
+      "combined_go_ps_cpu_percent": 1.9,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.63%",
+        "MemUsage": "56.19MiB / 768MiB",
+        "MemPerc": "7.32%",
+        "BlockIO": "317MB / 66.8MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 581,
+        "goroutines": 9,
+        "heap_alloc_bytes": 7584128,
+        "offered_so_far": 581
+      }
+    },
+    {
+      "elapsed_seconds": 591.253,
+      "combined_go_rss_bytes": 35438592,
+      "combined_go_ps_cpu_percent": 1.2,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "1.49%",
+        "MemUsage": "56.97MiB / 768MiB",
+        "MemPerc": "7.42%",
+        "BlockIO": "351MB / 67.9MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 591,
+        "goroutines": 9,
+        "heap_alloc_bytes": 5196544,
+        "offered_so_far": 591
+      }
+    },
+    {
+      "elapsed_seconds": 596.442,
+      "combined_go_rss_bytes": 35454976,
+      "combined_go_ps_cpu_percent": 12.0,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "0.86%",
+        "MemUsage": "56.74MiB / 768MiB",
+        "MemPerc": "7.39%",
+        "BlockIO": "351MB / 68.2MB",
+        "PIDs": "13"
+      },
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 591,
+        "goroutines": 9,
+        "heap_alloc_bytes": 5196544,
+        "offered_so_far": 591
+      }
+    }
+  ],
+  "limits": [
+    "Single tenant1event/s calibration; not60minB1/24hB4 acceptance.",
+    "Go API/driver/signer/worker share one process. PG sampled separately.",
+    "Local synthetic custody; no AWS performance or independent anchoring claim."
+  ]
+}

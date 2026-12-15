@@ -1,0 +1,46 @@
+{
+  "accepted": 2,
+  "acknowledged_history_and_local_trust_verified": true,
+  "attempted": 2,
+  "committed_events": 2,
+  "completions": 2,
+  "data_bytes_per_event": 1024,
+  "duration_requested_seconds": 2,
+  "elapsed_seconds": 2.021027833,
+  "initial_events": 0,
+  "latency_scope": "all attempted requests, including errors; unsent arrivals are counted as failures separately",
+  "limits": [
+    "Short single-tenant1/s calibration, not B1/B4/million-event acceptance.",
+    "API/signer/worker/driver share one Go test process; combined resource samples cannot isolate service overhead.",
+    "Custody transport is synthetic local storage, not independently administered AWS.",
+    "No race instrumentation in timed lane; correctness checks run separately."
+  ],
+  "not_accepted": 0,
+  "offered": 2,
+  "p50_scheduled_commit_ms": 7.547333,
+  "p95_scheduled_commit_ms": 18.431667,
+  "p99_scheduled_commit_ms": 18.431667,
+  "pending": 0,
+  "rate_events_per_second": 1,
+  "retry_and_conflict_verified": true,
+  "samples": [
+    {
+      "index": 0,
+      "status": 201,
+      "scheduled_commit_ms": 7.547333,
+      "local_publish_ms": 98.33625,
+      "skipped": false,
+      "transport_error": false
+    },
+    {
+      "index": 1,
+      "status": 201,
+      "scheduled_commit_ms": 18.431667,
+      "local_publish_ms": 110.066333,
+      "skipped": false,
+      "transport_error": false
+    }
+  ],
+  "status": "PASS_CALIBRATION_ONLY",
+  "tenants": 1
+}

@@ -1,0 +1,37 @@
+{
+  "checks": [
+    {
+      "message": "signed out AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "signed out rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #token",
+      "passed": true
+    }
+  ],
+  "samples": [
+    {
+      "label": "signed out",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 24,
+        "excluded": [
+          "H2",
+          "P",
+          "LABEL",
+          "token",
+          "BUTTON",
+          "SMALL"
+        ],
+        "fails": []
+      }
+    }
+  ],
+  "downloads": [],
+  "failures": [],
+  "exceptions": []
+}

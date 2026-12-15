@@ -1,0 +1,5 @@
+=== RUN   TestFreshClusterRestoreAcceptance
+    backup_restore_acceptance_test.go:316: BACKUP64: fresh cluster with recovered global roles and authenticated encrypted database/artifact/key backups; remaining same-host custody/systemd/PITR limits remain explicit
+--- PASS: TestFreshClusterRestoreAcceptance (8.74s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	10.185s

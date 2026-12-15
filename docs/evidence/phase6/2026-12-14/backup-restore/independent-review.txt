@@ -1,0 +1,12 @@
+Independent read-only review: /root/backup_review, release-reliability-reviewer
+2026-12-14. Separate agent judgment, same available model family; no claim of independent organization, provider, external security certification or unobservable effort.
+
+Scope: Phase6.3 contract/runbook, two new Go tests, Python coordinator/safety tests and Makefile integration; current trust/authorization/recovery helpers and actual final restore evidence. No services, Docker mutation or private .local metadata reads by reviewer.
+
+During drafting, reviewer challenged the corrupt-target readiness token (must authenticate as actual auditor, not get401), typed direct-DML42501, marker-before-process-exit ordering and truthful archive cleanup. Authors/root corrected these and strengthened missing-key and partial-schema reason checks. Existing policy's identity removal rejection was a test setup defect; persistent revocation and401 preserve policy history.
+
+Reviewer independently executed all16 pure coordinator tests: PASS,0.010seconds reported. Final source review found no remaining actionable source/oracle blocker. Reviewed final restore-attempt3 evidence:8/8events, current184150B,3.672692seconds, all5archive negatives, valid stale/foreign and partial rejection, recovered signing and actual financial/report CLI checks.
+
+Limits accepted as explicit: samecluster/globalroles remain, unencrypted protectedtestkey, paused snapshotcohort0loss, noPITR or operational NFR proof. Broader final regression/source/cleanup acceptance is recorded separately after those gates complete.
+
+Root final integration verification: all14 gates exit0 in final/checks.json;282 source hashes match final files,277 baseline paths preserved and only Makefile plus4 new test/tooling files differ.25 skips classified. Structural documentation/safety check passes after recorded link correction. Fixture and volume removed; all9 prior containers/9 volumes preserved. These are root-executed final gate facts; independent reviewer source/oracle and16 pure-test conclusions are attributed above.

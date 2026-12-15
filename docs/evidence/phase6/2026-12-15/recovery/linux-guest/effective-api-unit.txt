@@ -1,0 +1,87 @@
+# /etc/systemd/system/auditproof-api.service
+# Operator-reviewed example. Never installed or enabled automatically.
+# Requires Linux systemd with LoadCredential support (v247+).
+[Unit]
+Description=AuditProof retained API with direct TLS
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=auditproof-api
+Group=auditproof-api
+UMask=0077
+WorkingDirectory=/var/lib/auditproof-api
+LoadCredential=database-url:/var/lib/auditproof-api/private/database-url
+LoadCredential=tls-key:/var/lib/auditproof-api/private/tls-key.pem
+ExecStart=/opt/auditproof/bin/auditproof serve --deployment-mode hardened --addr 127.0.0.1:8443 --origin https://127.0.0.1:8443 --config /var/lib/auditproof-api/auth --retained-config /var/lib/auditproof-api/runtime-trust.json --database-url-file ${CREDENTIALS_DIRECTORY}/database-url --tls-cert /var/lib/auditproof-api/server-cert.pem --tls-key ${CREDENTIALS_DIRECTORY}/tls-key
+Restart=on-failure
+RestartSec=10s
+TimeoutStopSec=15s
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LockPersonality=true
+LimitNOFILE=4096
+TasksMax=128
+MemoryMax=512M
+ReadOnlyPaths=/var/lib/auditproof-api /var/lib/auditproof-api
+InaccessiblePaths=-/var/lib/auditproof-signer -/etc/auditproof-signer -/var/lib/auditproof-publisher -/etc/auditproof-publisher
+StandardOutput=journal
+StandardError=journal
+
+PrivateNetwork=true
+InaccessiblePaths=/var/lib/auditproof-api/separate-signer
+Environment=AWS_CONFIG_FILE=/var/lib/auditproof-api/aws/config
+Environment=AWS_SHARED_CREDENTIALS_FILE=/var/lib/auditproof-api/aws/credentials
+Environment=AWS_EC2_METADATA_DISABLED=true
+
+[Install]
+WantedBy=multi-user.target
+
+# /run/systemd/system/service.d/zzz-lxc-service.conf
+[Service]
+ProcSubset=all
+ProtectProc=default
+ProtectControlGroups=no
+ProtectKernelTunables=no
+NoNewPrivileges=no
+LoadCredential=
+PrivateNetwork=no
+ProtectHome=no
+ProtectSystem=no
+PrivateDevices=no
+PrivateTmp=no
+ProtectKernelLogs=no
+ProtectKernelModules=no
+ReadWritePaths=
+ReadOnlyPaths=
+ImportCredential=
+
+# /etc/systemd/system/auditproof-api.service.d/zzzz-required.conf
+[Service]
+NoNewPrivileges=yes
+LoadCredential=
+LoadCredential=database-url:/var/lib/auditproof-api/private/database-url
+LoadCredential=tls-key:/var/lib/auditproof-api/private/tls-key.pem
+PrivateNetwork=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ReadOnlyPaths=/var/lib/auditproof-api
+InaccessiblePaths=/var/lib/auditproof-api/separate-signer

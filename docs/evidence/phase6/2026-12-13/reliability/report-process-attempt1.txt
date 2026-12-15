@@ -1,0 +1,44 @@
+=== RUN   TestReportCommandProcessRecovery
+=== RUN   TestReportCommandProcessRecovery/schedule/precommit
+    report_command_recovery_test.go:230: actual restricted API subprocess SIGKILL schedule precommit; all-table rollback/commit and fresh-child retry checked
+=== RUN   TestReportCommandProcessRecovery/schedule/postcommit
+    report_command_recovery_test.go:230: actual restricted API subprocess SIGKILL schedule postcommit; all-table rollback/commit and fresh-child retry checked
+=== RUN   TestReportCommandProcessRecovery/capture/precommit
+    report_command_recovery_test.go:230: actual restricted API subprocess SIGKILL capture precommit; all-table rollback/commit and fresh-child retry checked
+=== RUN   TestReportCommandProcessRecovery/capture/postcommit
+    report_command_recovery_test.go:230: actual restricted API subprocess SIGKILL capture postcommit; all-table rollback/commit and fresh-child retry checked
+=== RUN   TestReportCommandProcessRecovery/initial/precommit
+    report_command_recovery_test.go:230: actual restricted API subprocess SIGKILL initial precommit; all-table rollback/commit and fresh-child retry checked
+=== RUN   TestReportCommandProcessRecovery/initial/postcommit
+    report_command_recovery_test.go:230: actual restricted API subprocess SIGKILL initial postcommit; all-table rollback/commit and fresh-child retry checked
+=== RUN   TestReportCommandProcessRecovery/amend/precommit
+    report_command_recovery_test.go:230: actual restricted API subprocess SIGKILL amend precommit; all-table rollback/commit and fresh-child retry checked
+=== RUN   TestReportCommandProcessRecovery/amend/postcommit
+    report_command_recovery_test.go:230: actual restricted API subprocess SIGKILL amend postcommit; all-table rollback/commit and fresh-child retry checked
+=== RUN   TestReportCommandProcessRecovery/issue-due/precommit
+    report_command_recovery_test.go:230: actual restricted API subprocess SIGKILL issue-due precommit; all-table rollback/commit and fresh-child retry checked
+=== RUN   TestReportCommandProcessRecovery/issue-due/postcommit
+    report_command_recovery_test.go:230: actual restricted API subprocess SIGKILL issue-due postcommit; all-table rollback/commit and fresh-child retry checked
+--- PASS: TestReportCommandProcessRecovery (18.68s)
+    --- PASS: TestReportCommandProcessRecovery/schedule/precommit (1.61s)
+    --- PASS: TestReportCommandProcessRecovery/schedule/postcommit (1.53s)
+    --- PASS: TestReportCommandProcessRecovery/capture/precommit (1.73s)
+    --- PASS: TestReportCommandProcessRecovery/capture/postcommit (1.76s)
+    --- PASS: TestReportCommandProcessRecovery/initial/precommit (1.90s)
+    --- PASS: TestReportCommandProcessRecovery/initial/postcommit (1.90s)
+    --- PASS: TestReportCommandProcessRecovery/amend/precommit (2.13s)
+    --- PASS: TestReportCommandProcessRecovery/amend/postcommit (2.16s)
+    --- PASS: TestReportCommandProcessRecovery/issue-due/precommit (1.98s)
+    --- PASS: TestReportCommandProcessRecovery/issue-due/postcommit (1.96s)
+=== RUN   TestReportCommandCrossProcessConcurrency
+=== RUN   TestReportCommandCrossProcessConcurrency/initial-replay-conflict
+=== RUN   TestReportCommandCrossProcessConcurrency/amend-predecessor-CAS
+=== RUN   TestReportCommandCrossProcessConcurrency/capture-ticks
+=== RUN   TestReportCommandCrossProcessConcurrency/issue-due-ticks
+--- PASS: TestReportCommandCrossProcessConcurrency (8.66s)
+    --- PASS: TestReportCommandCrossProcessConcurrency/initial-replay-conflict (3.02s)
+    --- PASS: TestReportCommandCrossProcessConcurrency/amend-predecessor-CAS (2.07s)
+    --- PASS: TestReportCommandCrossProcessConcurrency/capture-ticks (1.69s)
+    --- PASS: TestReportCommandCrossProcessConcurrency/issue-due-ticks (1.88s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	28.767s

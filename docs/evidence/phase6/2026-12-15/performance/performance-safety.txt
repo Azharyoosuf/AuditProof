@@ -1,0 +1,10 @@
+test_bad_endpoints_never_inspect (test_performance_calibration.PerformanceSafety.test_bad_endpoints_never_inspect) ... ok
+test_duration_rejected_before_fixture_or_output (test_performance_calibration.PerformanceSafety.test_duration_rejected_before_fixture_or_output) ... ok
+test_exact_owned_fixture_accepted (test_performance_calibration.PerformanceSafety.test_exact_owned_fixture_accepted) ... ok
+test_foreign_label_version_binding_and_mount_rejected (test_performance_calibration.PerformanceSafety.test_foreign_label_version_binding_and_mount_rejected) ... ok
+test_unowned_volume_rejected (test_performance_calibration.PerformanceSafety.test_unowned_volume_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

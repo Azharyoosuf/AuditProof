@@ -1,0 +1,6 @@
+=== RUN   TestPhysicalRecoveryAcceptance
+    physical_recovery_acceptance_test.go:112: status 200 want 201 body {"id":"01a277e1-2991-705e-a99c-18f08db64fed","event":{"tenant_id":"synthetic-pipeline","sequence":2,"id":"finance:source:4997ae41378c88b31da1795f01c12d09f6c8f5404791b3121046cb8ce847d658","actor":"maker","action":"finance.source.accepted","resource":"01a277e1-2991-705e-a99c-18f08db64fed","occurred_at":"2026-12-15T04:06:14.71272Z","data":{"finance_format":"auditproof-finance-event-v1","id":"01a277e1-2991-705e-a99c-18f08db64fed","kind":"source","manifest_sha256":"b9bc64fc48384d7df6e3620bdbba0aab9abc7694dfb818be64eac03eca69c0dc","principal_id":"maker"},"hash_chain":"v2:JZtg1aORgy72xbgG2z29K7UnhMZ4aq2cPEHdmX5oQS4"},"replay":true,"status":"committed","publication_status":"not_checked"}
+--- FAIL: TestPhysicalRecoveryAcceptance (5.33s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	5.515s
+FAIL

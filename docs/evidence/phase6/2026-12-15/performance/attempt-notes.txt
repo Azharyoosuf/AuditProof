@@ -1,0 +1,9 @@
+Owner limited the current fanless laptop to a10-minute1event/s calibration, with a separate future machine for longer runs. Original B1/B2/F1/B3/B4 targets are not reduced or passed by this experiment. PostgreSQL fixture1CPU/768MiB, GoGOMAXPROCS1. Timed lane intentionally has no race instrumentation; focused correctness/safety checks run separately.
+
+Initial smoke preflight refused Docker's unstable ephemeral HostConfig binding. No benchmark executed. Root recreated only the owned container with the same actual random localhost port explicitly pinned. Two-second smoke attempt2 passed. Guard was preserved, not relaxed. No existing or anonymous volume touched.
+
+Handoff privacy-unit test initially omitted its own required-script fixtures; corrected test setup, no relaxation of allowlist. Fixture wrapper mocks initially attempted a real socket bind, denied by sandbox, so tests failed at setup rather than ownership branch. Mocked the local socket in pure tests; ownership/no-delete branches then passed. No additional real listener/container from these unit tests.
+
+The timed harness is real HTTP/PostgreSQL/crypto/publication with test-only local custody, one tenant and initially empty history. API, signer, worker and driver share one process. Percentiles cover attempted requests including errors; unsent scheduled slots count as failures separately. Returned completion stats and final exact event/trust/replay/conflict/queue oracles determine success. No AWS, source truth, full resource envelope, million-event,24hour,10event/s or Windows runtime claim.
+
+No independent performance reviewer executed this increment: prior reviewer session hit usage limit. Root self-review and focused guards are evidence, not independent acceptance. Helper-machine handoff requires operator authorization and actual WSL testing before compatibility claims. No push/commit/external message/upload.

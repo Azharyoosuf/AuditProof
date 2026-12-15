@@ -1,0 +1,60 @@
+file://[WORKSPACE]/scripts/verify_ui_acceptance_browser.mjs:39
+  throw new Error(`Timed out: ${label}; DOM: ${await evaluate('document.body.innerText')}`);
+        ^
+
+Error: Timed out: signed in; DOM: Skip to content
+a
+p
+auditproof
+INTEGRITY CONSOLE
+
+WORKSPACE
+
+◫
+Overview
+≡
+Event ledger
+↥
+Imports
+⇄
+Reconciliation
+▤
+Reports
+◇
+Verify & export
+⌑
+Security model
+PostgreSQL + Go
+
+Evidence you can verify.
+History you can inspect.
+
+Workspace / Overview
+SELF-HOSTED
+Not connected
+AP
+YOUR HISTORY. YOUR INFRASTRUCTURE.
+A clear view of
+what stayed true.
+
+Connect to your tenant’s audit ledger to inspect events, verify commitments, and export evidence.
+
+Append-only records
+Signed checkpoints
+Independent verification
+◇
+Connect to your ledger
+
+Use a credential issued by your Auditproof operator. It is exchanged for a session cookie and is never saved in browser storage.
+
+Access credential
+Connect securely
+
+Need access? Ask the person who operates this instance.
+Auditproof / Verifiable history
+No ledger connection
+    at until (file://[WORKSPACE]/scripts/verify_ui_acceptance_browser.mjs:39:9)
+    at async login (file://[WORKSPACE]/scripts/verify_ui_acceptance_browser.mjs:64:233)
+    at async file://[WORKSPACE]/scripts/verify_ui_acceptance_browser.mjs:83:2
+
+Node.js v26.14.0

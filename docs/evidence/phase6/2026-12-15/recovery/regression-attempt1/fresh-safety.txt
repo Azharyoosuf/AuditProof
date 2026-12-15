@@ -1,0 +1,13 @@
+test_bootstrap_only_empty_cluster_accepted (test_fresh_cluster_restore.FreshGuards.test_bootstrap_only_empty_cluster_accepted) ... ok
+test_exact_fixture_mounts_and_owned_labels (test_fresh_cluster_restore.FreshGuards.test_exact_fixture_mounts_and_owned_labels) ... ok
+test_preexisting_roles_or_databases_refused (test_fresh_cluster_restore.FreshGuards.test_preexisting_roles_or_databases_refused) ... ok
+test_same_container_or_port_refused_before_inspection (test_fresh_cluster_restore.FreshGuards.test_same_container_or_port_refused_before_inspection) ... ok
+test_unauthenticated_output_is_not_allowed (test_fresh_cluster_restore.FreshGuards.test_unauthenticated_output_is_not_allowed) ... ok
+test_unowned_mount_refused (test_fresh_cluster_restore.FreshGuards.test_unowned_mount_refused) ... ok
+test_unsafe_endpoint_never_inspects (test_fresh_cluster_restore.FreshGuards.test_unsafe_endpoint_never_inspects) ... ok
+test_wrong_label_port_version_or_mount_refused (test_fresh_cluster_restore.FreshGuards.test_wrong_label_port_version_or_mount_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK

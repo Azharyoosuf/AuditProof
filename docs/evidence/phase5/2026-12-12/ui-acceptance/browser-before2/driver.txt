@@ -1,0 +1,19 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: native select keyboard value
+
+'week' !== '30_day'
+
+    at nativeSelect (file://[WORKSPACE]/scripts/verify_ui_acceptance_browser.mjs:70:326)
+    at async file://[WORKSPACE]/scripts/verify_ui_acceptance_browser.mjs:105:42 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'week',
+  expected: '30_day',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.14.0

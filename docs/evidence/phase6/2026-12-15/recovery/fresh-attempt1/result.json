@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "go_exit": 0,
+  "events": [
+    "early_backup",
+    "current_and_foreign_backups",
+    "manifest_negative_checks",
+    "fresh_database_restores",
+    "truncated_restore_rejected",
+    "verified_service_and_evidence"
+  ],
+  "archives": {
+    "early": {
+      "archive_bytes": 182264,
+      "archive_sha256": "d1e9c019836b4d01285f59edb56e2dae53e29f9b164225967633161ef3e0e6aa",
+      "format": "auditproof-logical-backup-v1",
+      "source_db": "ap_recovery_cf09bd7b6e960a75139b",
+      "tenant_id": "synthetic-pipeline",
+      "manifest_sha256": "139a966aef77503799500efb399938de182f77b3f742242904fd706704b86b62"
+    },
+    "current": {
+      "archive_bytes": 184161,
+      "archive_sha256": "9434a379183d24130055fd3b9449aaca1c6f4d2ad27d781ea106d715c93fe70a",
+      "format": "auditproof-logical-backup-v1",
+      "source_db": "ap_recovery_cf09bd7b6e960a75139b",
+      "tenant_id": "synthetic-pipeline",
+      "manifest_sha256": "d5fdc3400a2c201360520e086be61d295b505eb0cf33f2f51c3cf32584f98615"
+    },
+    "foreign": {
+      "archive_bytes": 172397,
+      "archive_sha256": "f7523a2fc5980763fc7e38802cb996f96d199decb430c235a4dd799fc0ce2d6a",
+      "format": "auditproof-logical-backup-v1",
+      "source_db": "ap_recovery_aed718880275119c9389",
+      "tenant_id": "foreign-backup63",
+      "manifest_sha256": "ce8cc0fabcf012eb18f826377e37ddb3108b3b6b31be416be89e382d1fae3543"
+    }
+  },
+  "log_capture": {
+    "redacted_lines": 0,
+    "oversized_lines": 0
+  },
+  "limits": [
+    "Fresh cluster globals are explicitly recovered; same host is not independent custody.",
+    "Logical archives do not establish WAL/PITR or million-event disaster recovery.",
+    "Only controlled synthetic archives may be restored."
+  ],
+  "fixture": {
+    "postgres_major": 18,
+    "image_id": "sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280",
+    "fixed_localhost_port": 32768
+  },
+  "target_fixture": {
+    "postgres_major": 18,
+    "image_id": "sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280",
+    "fixed_localhost_port": 32769
+  },
+  "command": [
+    "go",
+    "test",
+    "-p",
+    "1",
+    "-race",
+    "-count=1",
+    "-v",
+    "-timeout",
+    "600s",
+    "-run",
+    "^TestFreshClusterRestoreAcceptance$",
+    "./internal/integration"
+  ],
+  "encrypted_roundtrips": [
+    "early",
+    "current",
+    "foreign",
+    "globals"
+  ],
+  "encrypted_negatives": [
+    "ciphertext",
+    "header",
+    "truncated",
+    "wrong-key"
+  ],
+  "snapshot_sha256": "bc180e571c5c2364701b780ea2cc9fdfb7bd9c27b0754517606af8db2f58e49f",
+  "fresh_globals_restored": true,
+  "incident_started_at": "2026-12-15T03:59:35Z",
+  "archive_checks": {
+    "modified_manifest_rejected": true,
+    "foreign_manifest_rejected_for_expected_tenant": true,
+    "modified_archive_rejected": true,
+    "truncated_archive_rejected": true,
+    "raw_truncated_restore_failed": true
+  },
+  "incident_to_verified_seconds": 4.747768,
+  "verification": {
+    "acknowledged_at": "2026-12-15T03:59:34.012908Z",
+    "acknowledged_sequence": 8,
+    "corrupt_partial_rejected": true,
+    "fresh_cluster": true,
+    "key_backup_encrypted": true,
+    "lost_count": 0,
+    "new_signature_verified": true,
+    "old_backup_rejected": true,
+    "private_key_recovered": true,
+    "recovered_at": "2026-12-15T03:59:34.012908Z",
+    "recovered_sequence": 8,
+    "snapshot_cohort_only": true,
+    "snapshot_sha256": "bc180e571c5c2364701b780ea2cc9fdfb7bd9c27b0754517606af8db2f58e49f",
+    "wrong_tenant_rejected": true
+  },
+  "target_cleanup": [
+    {
+      "database": "ap_recovery_cf09bd7b6e960a75139b_corrupt",
+      "removed": true
+    },
+    {
+      "database": "ap_recovery_cf09bd7b6e960a75139b_foreign",
+      "removed": true
+    },
+    {
+      "database": "ap_recovery_cf09bd7b6e960a75139b_restore",
+      "removed": true
+    },
+    {
+      "database": "ap_recovery_cf09bd7b6e960a75139b_old",
+      "removed": true
+    }
+  ],
+  "private_archives_removed": true
+}

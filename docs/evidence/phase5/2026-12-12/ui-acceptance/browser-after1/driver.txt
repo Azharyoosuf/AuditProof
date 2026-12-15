@@ -1,0 +1,10 @@
+file://[WORKSPACE]/scripts/verify_ui_acceptance_browser.mjs:68
+async function tabTo(selector,reverse=false){for(let n=0;n<160;n++){if(await evaluate(`document.activeElement===document.querySelector(${JSON.stringify(selector)})`)){if(n>0)check(await evaluate(`(()=>{const s=getComputedStyle(document.activeElement);return s.outlineStyle!=='none'&&parseFloat(s.outlineWidth)>=2})()`),'visible keyboard focus '+selector);return;}await key('Tab','Tab',9,reverse?8:0);}throw Error('Native focus traversal could not reach '+selector);}
+                                                                                                                                                                                                                                                                                                                                                                                                                       ^
+
+Error: Native focus traversal could not reach #report-status-refresh
+    at tabTo (file://[WORKSPACE]/scripts/verify_ui_acceptance_browser.mjs:68:408)
+    at async activate (file://[WORKSPACE]/scripts/verify_ui_acceptance_browser.mjs:69:47)
+    at async file://[WORKSPACE]/scripts/verify_ui_acceptance_browser.mjs:142:2
+
+Node.js v26.14.0

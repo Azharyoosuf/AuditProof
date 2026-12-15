@@ -1,0 +1,20 @@
+{
+  "source_count": 262,
+  "source_hash_mismatches": [],
+  "new_document_missing_local_links": [],
+  "targeted_secret_scan_hits": [],
+  "required_missing_artifacts": [],
+  "commands": {
+    "diff_whitespace": {
+      "exit_code": 0,
+      "output": ""
+    },
+    "driver_syntax": {
+      "exit_code": 0,
+      "output": ""
+    }
+  },
+  "python_syntax": "PASS",
+  "scan_limit": "Targeted evidence text patterns only; not universal secrets certification",
+  "source_preservation": "baseline-comparison.json"
+}

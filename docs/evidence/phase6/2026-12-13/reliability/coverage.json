@@ -1,0 +1,39 @@
+{
+  "report_process_cases": [
+    "TestReportCommandProcessRecovery/schedule/precommit",
+    "TestReportCommandProcessRecovery/schedule/postcommit",
+    "TestReportCommandProcessRecovery/capture/precommit",
+    "TestReportCommandProcessRecovery/capture/postcommit",
+    "TestReportCommandProcessRecovery/initial/precommit",
+    "TestReportCommandProcessRecovery/initial/postcommit",
+    "TestReportCommandProcessRecovery/amend/precommit",
+    "TestReportCommandProcessRecovery/amend/postcommit",
+    "TestReportCommandProcessRecovery/issue-due/precommit",
+    "TestReportCommandProcessRecovery/issue-due/postcommit"
+  ],
+  "cross_process_cases": [
+    "TestReportCommandCrossProcessConcurrency/initial-replay-conflict",
+    "TestReportCommandCrossProcessConcurrency/amend-predecessor-CAS",
+    "TestReportCommandCrossProcessConcurrency/capture-ticks",
+    "TestReportCommandCrossProcessConcurrency/issue-due-ticks"
+  ],
+  "database_restarts": {
+    "publication": "PASS",
+    "financial": "PASS",
+    "report": "PASS"
+  },
+  "oracles": [
+    "fullschema8exactrows",
+    "reportandcommandidentities",
+    "contiguoustentanthashchain",
+    "task/work/admission/completionbinding",
+    "originalmanifest/frozensignerbytes",
+    "actualCLIrecomputationwithcheckpointmatchedtolocalprotectedjournal"
+  ],
+  "limits": [
+    "not hostpowerloss",
+    "not independentAWS custody",
+    "not completeR5/R6releaseacceptance",
+    "advancingticks differfromcommandreplays"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "limits": [
+    "Local same-host synthetic custody; not physical power-loss proof.",
+    "No million-event RPO/RTO claim."
+  ],
+  "log_capture": {
+    "redacted_lines": 0,
+    "oversized_lines": 0
+  },
+  "base_backup_bytes": 35686400,
+  "base_backup_sha256": "b1fc9052611f592b410b58d8f32408955159cd7bf513e6b0aff2b82420156849",
+  "encrypted_roundtrips": [
+    "physical-base",
+    "physical-wal"
+  ],
+  "first_wal": "000000010000000000000028",
+  "last_wal": "00000001000000000000002A",
+  "required_wal": "000000010000000000000029",
+  "wal_bytes": 50331648,
+  "wal_segments": 3,
+  "restore_point_lsn": "0/29022448",
+  "verification": {
+    "acknowledged_at": "2026-12-15T04:07:03.463271Z",
+    "acknowledged_sequence": 8,
+    "base_sequence": 6,
+    "financial_report_cli_verified": true,
+    "frozen_result_preserved": true,
+    "key_backup_encrypted": true,
+    "lost_target_cohort_records": 0,
+    "new_signature_verified": true,
+    "newer_floor_rejected": true,
+    "physical_power_loss_proven": false,
+    "post_basebackup_events_recovered": 2,
+    "private_key_recovered": true,
+    "recovered_at": "2026-12-15T04:07:03.463271Z",
+    "recovered_sequence": 8,
+    "restricted_roles_recovered": true,
+    "sentinel_excluded": true,
+    "sentinel_sequence": 9,
+    "snapshot_sha256": "fc54e8df2f4cf679ba87c12796fe7a0c1065f044fdabc8cb3a25d9dd0051f030",
+    "source_unavailable_during_verification": true
+  },
+  "incident_to_verified_seconds": 3.582717,
+  "go_exit": 0,
+  "wal_negatives": {
+    "missing_required_wal_rejected": true,
+    "corrupt_required_wal_rejected": true
+  },
+  "target_container_id": "216da74cbb21e737009856ae513036d7056c5f11afd3cee7b8bd80754af7d117",
+  "private_archives_removed": true
+}

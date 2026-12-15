@@ -1,0 +1,21 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: visible keyboard focus #report-export-format
+visible keyboard focus #report-export-format
+visible keyboard focus #run-export-format
+visible keyboard focus #run-export-format
+
+4 !== 0
+
+    at file://[WORKSPACE]/scripts/verify_ui_acceptance_browser.mjs:195:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 4,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.14.0

@@ -1,0 +1,110 @@
+{
+  "count": 21,
+  "skips": [
+    {
+      "test": "TestMerkleExtremeTreeSizesChild",
+      "classification": "child helper exercised by parent",
+      "evidence": null
+    },
+    {
+      "test": "TestSignerCommandWorker",
+      "classification": "child helper exercised by parent",
+      "evidence": null
+    },
+    {
+      "test": "TestWriteSyntheticFixture",
+      "classification": "optional fixture generator",
+      "evidence": null
+    },
+    {
+      "test": "TestAccessBrowser",
+      "classification": "not enabled in this final suite; historical evidence is not a fresh pass",
+      "evidence": null
+    },
+    {
+      "test": "TestDashboardBrowser",
+      "classification": "not enabled in this final suite; historical evidence is not a fresh pass",
+      "evidence": null
+    },
+    {
+      "test": "TestFinancialExportBrowser",
+      "classification": "not enabled in this final suite; historical evidence is not a fresh pass",
+      "evidence": null
+    },
+    {
+      "test": "TestFinancialCommandChild",
+      "classification": "child helper exercised by parent",
+      "evidence": null
+    },
+    {
+      "test": "TestFinancialDatabaseRestart",
+      "classification": "not enabled in this final suite; historical evidence is not a fresh pass",
+      "evidence": null
+    },
+    {
+      "test": "TestFinancialUIBrowser",
+      "classification": "separate current opt-in execution",
+      "evidence": "final/financial-ui-browser/result.json"
+    },
+    {
+      "test": "TestImportBrowser",
+      "classification": "not enabled in this final suite; historical evidence is not a fresh pass",
+      "evidence": null
+    },
+    {
+      "test": "TestReconciliationBrowser",
+      "classification": "not enabled in this final suite; historical evidence is not a fresh pass",
+      "evidence": null
+    },
+    {
+      "test": "TestRecoveryProcessChild",
+      "classification": "child helper exercised by parent",
+      "evidence": null
+    },
+    {
+      "test": "TestPublicationDatabaseRestart",
+      "classification": "not enabled in this final suite; historical evidence is not a fresh pass",
+      "evidence": null
+    },
+    {
+      "test": "TestReportUIBrowser",
+      "classification": "separate current opt-in execution",
+      "evidence": "report-controls/result.json"
+    },
+    {
+      "test": "TestSafariConsoleBrowser",
+      "classification": "separate current opt-in execution",
+      "evidence": "safari-after2/result.json"
+    },
+    {
+      "test": "TestSystemUserBrowser",
+      "classification": "not enabled in this final suite; historical evidence is not a fresh pass",
+      "evidence": null
+    },
+    {
+      "test": "TestSystemLayoutBrowser",
+      "classification": "separate current opt-in execution",
+      "evidence": "final/existing-layout-browser/result.json"
+    },
+    {
+      "test": "TestSystemReportRecovery",
+      "classification": "not enabled in this final suite; historical evidence is not a fresh pass",
+      "evidence": null
+    },
+    {
+      "test": "TestUIAcceptanceBrowser",
+      "classification": "separate current opt-in execution",
+      "evidence": "browser-settled/result.json"
+    },
+    {
+      "test": "TestAppendProcessWorker",
+      "classification": "child helper exercised by parent",
+      "evidence": null
+    },
+    {
+      "test": "TestPublicationQueueChild",
+      "classification": "child helper exercised by parent",
+      "evidence": null
+    }
+  ]
+}

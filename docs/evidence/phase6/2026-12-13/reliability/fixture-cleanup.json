@@ -1,0 +1,22 @@
+{
+  "owned_container_removed": true,
+  "owned_volume_removed": true,
+  "labels_verified": "auditproof.fixture=phase62 onboth",
+  "prior_resources": {
+    "containers": {
+      "before": 9,
+      "after": 9,
+      "missing": [],
+      "extra": []
+    },
+    "volumes": {
+      "before": 9,
+      "after": 9,
+      "missing": [],
+      "extra": []
+    }
+  },
+  "private_connection_metadata_removed": true,
+  "shared_tool_cache_preserved": true,
+  "startup_and_crash_authorization_consumed": true
+}

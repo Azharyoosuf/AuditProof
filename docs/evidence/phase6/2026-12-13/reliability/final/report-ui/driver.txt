@@ -1,0 +1,156 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+Error: Timed out: raw Blob download; DOM: Skip to content
+a
+p
+auditproof
+INTEGRITY CONSOLE
+
+WORKSPACE
+
+◫
+Overview
+≡
+Event ledger
+↥
+Imports
+⇄
+Reconciliation
+▤
+Reports
+◇
+Verify & export
+⌑
+Security model
+PostgreSQL + Go
+
+Evidence you can verify.
+History you can inspect.
+
+Sign out
+Workspace / Reports
+SELF-HOSTED
+synthetic-pipeline / report-ui-auditor / auditor
+AP
+FROZEN FINANCIAL HISTORY
+Reports
+
+Register immutable schedules, capture closed periods, and issue historical report versions.
+
+Each schedule is an independent immutable series; registering another does not retire older series. Periods are half-open [from, to), with an exclusive payment cutoff. No background worker or polling starts here.
+
+Historical evidence downloaded. Verify JSON offline with independently pinned public trust. CSV is a derived view, not proof.
+Ledger publication status
+
+Publication status not checked.
+
+Refresh publication status
+
+Commitment and downloads do not establish report approval, source truth, latest state, or independent custody.
+
+Register an independent series
+Schedule and capture history
+Load schedule history
+Known schedule ID
+Load capture history
+
+Ticks advance bounded work and cannot replay an earlier batch. If the outcome is unknown, inspect durable history before deliberately advancing again.
+
+Capture report history
+Known capture ID
+Load report history
+
+Known IDs remain usable beyond the visible history slice. Report ancestry is bounded to 20 versions.
+
+Load a historical report
+Known report ID
+Load report detail
+
+Issue-due only creates initial versions. It does not automatically amend. On an ambiguous tick, inspect history before advancing again.
+
+Report ID
+01a26fb2-4897-7e65-945f-9ba5a5e35e2c
+Capture ID
+01a26fb2-440e-7a23-883c-54e13468c461
+Version
+1
+Manifest SHA256
+8e13187a325bdb2aa93786381c079d98d6512fc4acad0ccd177e4c96f12cf8fa
+Previous report
+None · initial report
+Previous SHA256
+None
+Amendment reason
+None · initial report
+Issued at
+2026-12-13T13:58:04.695717Z
+Issued by
+report-ui-reviewer
+Period [from, to)
+2001-01-01 → 2002-01-01
+Period kind / timezone
+year / UTC
+Payments before (exclusive)
+2002-01-01
+Nominal close
+2002-01-01T00:00:00Z
+Actually captured at
+2026-12-13T13:58:03.534435Z
+Watermark sequence
+4
+Watermark hash
+v2:RJHtpUYN2Nu3W3FvMa6jXSerm-kZIv7P3mJxeaXqtFg
+Invoice source / SHA256
+01a26fb2-4399-70ee-89a5-59ee665fc007 / d6628e73f612d69b844ff1b4cee9b471a3d5aa1d2d23ae5266586f6b29974173
+Payment source / SHA256
+01a26fb2-43d8-7e24-b44e-8f55cc6ba73c / 8cc07bbbf632e4366362853c7b0dfb9e50c3556500b0cf4b86c79aea7096f2eb
+Computation status
+unapproved
+Business approval
+Unapproved · independent of run approval and publication
+Review status
+not_assessed
+Exceptions
+0
+due_paise
+0.00 INR (0 paise)
+applied_paise
+0.00 INR (0 paise)
+variance_paise
+0.00 INR (0 paise)
+positive_variance_paise
+0.00 INR (0 paise)
+overpayment_paise
+0.00 INR (0 paise)
+Frozen report rows
+
+0 shown / 0 total
+
+Source	Ordinal	Status	Due	Applied	Variance	Flags
+No rows.
+Retained historical evidence
+
+Report versions remain unapproved and not assessed independently of reconciliation run approval. Pending publication can make evidence unavailable. Downloading is not independent verification.
+
+Known report ID for export
+Report evidence format
+JSON · offline evidence
+CSV · derived spreadsheet view
+Download report evidence
+Known reconciliation run ID
+Run evidence format
+JSON · offline evidence
+CSV · derived spreadsheet view
+Download run evidence
+
+No source or run catalog is available. JSON preserves the original response bytes. Verify JSON offline against independently pinned public trust, expected tenant/report or run ID, and checkpoint floor. CSV is not proof. Evidence describes the selected historical version, not latest state or live custody.
+
+Auditproof / Verifiable history
+Tenant synthetic-pipeline
+    at until (file://[WORKSPACE]/scripts/verify_report_ui_browser.mjs:41:9)
+    at async download (file://[WORKSPACE]/scripts/verify_report_ui_browser.mjs:104:2)
+    at async file://[WORKSPACE]/scripts/verify_report_ui_browser.mjs:254:98
+
+Node.js v26.14.0

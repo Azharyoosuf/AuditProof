@@ -1,0 +1,5 @@
+{
+  "internal/integration/linux_deployment_fixture_test.go": "7795ba16553316074599124fc8285c8ce7dc6082b57b1e9baa6ef505a718cad4",
+  "scripts/verify_linux_service.sh": "75994e7b8af5e79880032a21a3462dceb07a5f1c8d72f03e442c226b2cb4ed44",
+  "deploy/systemd/auditproof-api.service.d/zzzz-required.conf.example": "41dec5251308fa63b18ea78a1e0ab4309966c4c10b905e4e28564844856b2b77"
+}

@@ -1,0 +1,29 @@
+# Phase 6.4a — fresh cluster, encrypted recovery and PITR
+
+2026-12-15 Asia/Kolkata. **Recovery demonstrations pass; full6.4a remains open for actual Linux systemd/deployment execution.** [Contract](../../../../PHASE6_RECOVERY_EXTENSION_CONTRACT.md). No production/schema/crypto/finance/frontend changes; reusable verification tools/tests and Makefile only. No release, physical power-loss or independent custody certification.
+
+## Actual results
+
+- [Fresh attempt2](fresh-attempt2/result.json): new cluster initially without application roles/data; globals recovered with explicit bootstrap-postgres exception. Original app/reader/publisher credentials reconnect before new restricted logins. Exact schema8 snapshot,8/8 events, replay, authorization/revocation, pending frozen publication, recovered signing and financial/report offline CLI pass. AES256-GCM encrypted globals/database/artifact/key copies recover. Wrong key/ciphertext/header/truncation reject; old/foreign/corrupt archives reject.4.628569seconds incident-to-verified for this small paused snapshot cohort; not operational RPO/RTO proof.
+- [Physical attempt3](physical-attempt3/result.json):35,686,400-byte physical base,50,331,648 bytes/3 archived WAL segments.6 base events become8 recovered events, including2 acknowledged after the base backup; later sentinel9 excluded at explicit restore point. Source unavailable during verification. Restored restricted credentials, exact schema8 state, replay, matching trust/newer-floor rejection, encrypted artifact/key recovery/new signing, frozen publication and original64000/amended69000 financial/report CLI pass. Missing/corrupt required WAL reject.3.582717seconds incident-to-verified for this small target cohort,0 target-cohort loss; intentional PITR excludes later acknowledged sentinel, so this is not continuous/latest-state RPO proof.
+- [Storage attempt2](storage-attempt2/result.json):4MiB isolated tmpfs produces actual ENOSPC and EACCES, then permits writes after fault removal. This tests bounded OS errors only, not PostgreSQL fsync or physical disk durability. Helper is named uniquely, label-checked and cleaned even after timeout; cleanup/restart failures force failure.
+
+## Verification and source
+
+[Broader regression milestone](regression-attempt1/checks.json):10 gates exit0, including fullserial realPG race, frontend49, compatibility, build/modules/tooling/template/binaries. It preceded final test-only sentinel/log/credential-oracle changes; those changes have final real focused runs and pure regressions, not retroactive full-suite claims. [Final7gates](final/checks.json): gofmt/vet/build/crypto-race/tooling/finish/modules pass. Fresh9 and physical15 safety tests pass; final storage9 pass separately in [timeout regression log](final/storage-timeout-regressions.txt), after tooling's earlier7-case storage run. AES-GCM test groups pass under race. Unchanged browser journeys not rerun; optional full-suite skips classified separately. [Independent review](independent-review.txt).
+
+[291 source fingerprints](source-hashes.json), [comparison](baseline-comparison.json):279/282 baseline paths unchanged; Makefile and2 Go test/helper files changed plus9 new test/tool files. Source identity is unsigned local dirty-tree hashes, not release attestation. Current application/core/schema/finance/frontend bytes preserved.
+
+## Failures and corrections
+
+[Physical attempt1](physical-attempt1/result.json) failed because new log state omitted counters required by capture_log; fixed counters, first-line regression, primary-error preservation and pump shutdown before log close. [Attempt2](physical-attempt2/go.txt) failed because sentinel reused original CSV; production correctly returned replay200. Changed sentinel to genuinely different PART300 source while retaining201/9-event assertions. Attempt3 passes. Independent review caught shared-volume destructive-reset risk, unsafe reset validation ordering, cleanup/log false passes and missing original-credential coverage; guarded before mutation and regressed. No production validation weakened. [Bug register](../../../../verification/bug-regressions.md).
+
+## Ownership, safety and cleanup
+
+Root owned contract/fixture lifecycle, actual runs, final credential/shared-volume/storage safety changes, gates, records and cleanup. Prior fresh_cluster64 agent authored fresh/crypto/shared helpers before interruption. physical64_resume authored physical coordinator/Go encrypted-key change and safety tests, then test-only fresh/storage regressions. review64_resume independently reviewed read-only and executed pure checks. review-fix-verify used; no external provider/security-certification claim.
+
+[Cleanup](fixture-cleanup.json):2 owned containers and3 volumes removed, all9 prior containers and9 volumes preserved; shared tool cache/private plans preserved and fixture connection metadata removed. Network count stayed5 but one baseline ID differs across the interruption; no network creation/deletion was performed by this increment, and the change is unattributed. Do not claim identical network inventory. No AWS, downloads, global installs/settings, existing DB access, commit or push.
+
+## Still required
+
+Actual Linux systemd service/UID/mount isolation and complete hardened retained deployment are NOT VERIFIED: no disposable Linux VM was available. Actual host/power/controller failure and database fsync failure were not tested; tmpfs is not a substitute. Independently administered off-host/archive/decryption-key recovery, deferred3.3 AWS custody, production scale/continuous RPO/RTO and integrated R5/R6 remain open. Encryption keys were customer-local synthetic test material; no independent off-host decryption-key custody proof.6.4b retains load/memory/CPU/backlog/large history/soak;6.5 security remains separate. Full6.4a cannot be marked complete until the mandatory deployment environment and checks are supplied.

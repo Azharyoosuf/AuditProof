@@ -1,0 +1,15 @@
+{
+  "owned_task_scratch_caches": [
+    {
+      "path": "/private/tmp/auditproof-ui-acceptance-gocache",
+      "bytes_before": 281967333,
+      "absent_after": true
+    },
+    {
+      "path": "/private/tmp/auditproof-fin55-go-cache",
+      "bytes_before": 276413328,
+      "absent_after": true
+    }
+  ],
+  "shared_tool_cache_preserved": true
+}

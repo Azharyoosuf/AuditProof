@@ -1,0 +1,4 @@
+python3 scripts/run_calibration_fixture.py --approved-fixture --seconds 600 --output results/pilot
+
+# Only after pilot review and explicit operator approval:
+python3 scripts/run_calibration_fixture.py --approved-fixture --seconds 3600 --output results/one-hour

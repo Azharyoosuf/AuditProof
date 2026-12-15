@@ -1,0 +1,24 @@
+{
+  "status": "PASS_CALIBRATION_ONLY",
+  "window_seconds": 600,
+  "offered": 600,
+  "accepted": 600,
+  "not_accepted": 0,
+  "committed": 600,
+  "publication_completions": 600,
+  "pending": 0,
+  "p50_scheduled_commit_ms": 18.835334,
+  "p95_scheduled_commit_ms": 26.107709,
+  "p99_scheduled_commit_ms": 28.580042,
+  "peak_combined_go_rss_MiB": 33.812,
+  "max_sampled_postgres_docker_MiB": 58.3,
+  "thermal_warning_samples": 0,
+  "sampling_count": 117,
+  "limitations": [
+    "1event/s singletenant initiallyempty, notoriginal10/s60minB1.",
+    "CombinedGoRSS includesAPI,signer,worker,driver;PGDockerstatnotfullRSSaccounting.",
+    "Thermalwarningtelemetry only,notactualtemperaturemeasurement.",
+    "NoAWSperformance,Windowsruntime,fullregression,24hsoak,million-eventorF1acceptance.",
+    "Independent performance review not executed; earlierreviewerusage limit."
+  ]
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "width": 390,
+    "scroll": 390,
+    "tables": [
+      {
+        "client": 308,
+        "scroll": 680,
+        "accessible": true
+      },
+      {
+        "client": 308,
+        "scroll": 915,
+        "accessible": true
+      },
+      {
+        "client": 308,
+        "scroll": 680,
+        "accessible": true
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "scroll": 768,
+    "tables": [
+      {
+        "client": 678,
+        "scroll": 680,
+        "accessible": true
+      },
+      {
+        "client": 678,
+        "scroll": 915,
+        "accessible": true
+      },
+      {
+        "client": 678,
+        "scroll": 680,
+        "accessible": true
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "scroll": 1440,
+    "tables": [
+      {
+        "client": 1052,
+        "scroll": 1052,
+        "accessible": true
+      },
+      {
+        "client": 1052,
+        "scroll": 1052,
+        "accessible": true
+      },
+      {
+        "client": 1052,
+        "scroll": 1052,
+        "accessible": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "go_exit": 0,
+  "events": [
+    "early_backup",
+    "current_and_foreign_backups",
+    "manifest_negative_checks",
+    "fresh_database_restores",
+    "truncated_restore_rejected",
+    "verified_service_and_evidence"
+  ],
+  "archives": {
+    "early": {
+      "archive_bytes": 182253,
+      "archive_sha256": "b45ee0e59f4365237068682a6bf1ac3d87371a66843c351efffbf26583f2dba7",
+      "format": "auditproof-logical-backup-v1",
+      "source_db": "ap_recovery_26ee191094ec900fec41",
+      "tenant_id": "synthetic-pipeline",
+      "manifest_sha256": "f12eb3b1e6d30baaba6f31687f7e74906970f8b1a507f65933ac326689ecfdab"
+    },
+    "current": {
+      "archive_bytes": 184140,
+      "archive_sha256": "36ccdde05bb1f12525b4dab53cc3d821c0bf4912dac147ad1eedd2ce9c2552a2",
+      "format": "auditproof-logical-backup-v1",
+      "source_db": "ap_recovery_26ee191094ec900fec41",
+      "tenant_id": "synthetic-pipeline",
+      "manifest_sha256": "f21456fdc157351481eb6f6e54f82e12588cae414d1cf0d16cbb80b186969d3b"
+    },
+    "foreign": {
+      "archive_bytes": 172400,
+      "archive_sha256": "be21d90650a319500f7608b18f3d81d3b40bce76744b44112a0b570f2ae0202a",
+      "format": "auditproof-logical-backup-v1",
+      "source_db": "ap_recovery_5240f3af98384d36a47b",
+      "tenant_id": "foreign-backup63",
+      "manifest_sha256": "a921c23659e22dc9127065af850654afcd33e9de0d439f8a35b3c4e92fa6c1ca"
+    }
+  },
+  "log_capture": {
+    "redacted_lines": 0,
+    "oversized_lines": 0
+  },
+  "limits": [
+    "Fresh databases share the existing cluster roles.",
+    "Logical archives do not establish WAL/PITR or million-event disaster recovery.",
+    "Only controlled synthetic archives may be restored."
+  ],
+  "fixture": {
+    "image_id": "sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280",
+    "volume_name": "auditproof-phase63-472c1ed9-data",
+    "postgres_major": 18,
+    "fixed_localhost_port": 49499
+  },
+  "command": [
+    "go",
+    "test",
+    "-p",
+    "1",
+    "-race",
+    "-count=1",
+    "-v",
+    "-timeout",
+    "360s",
+    "-run",
+    "^TestBackupRestoreAcceptance$",
+    "./internal/integration"
+  ],
+  "snapshot_sha256": "c54e01722c08ed81d6b4fb76b8e4b5c735c114d461b6b8a541bef45c7f908b3d",
+  "incident_started_at": "2026-12-14T08:04:32Z",
+  "archive_checks": {
+    "modified_manifest_rejected": true,
+    "foreign_manifest_rejected_for_expected_tenant": true,
+    "modified_archive_rejected": true,
+    "truncated_archive_rejected": true,
+    "raw_truncated_restore_failed": true
+  },
+  "incident_to_verified_seconds": 3.676102,
+  "verification": {
+    "acknowledged_at": "2026-12-14T08:04:31.928166Z",
+    "acknowledged_sequence": 8,
+    "corrupt_partial_rejected": true,
+    "key_backup_encrypted": false,
+    "lost_count": 0,
+    "new_signature_verified": true,
+    "old_backup_rejected": true,
+    "private_key_recovered": true,
+    "recovered_at": "2026-12-14T08:04:31.928166Z",
+    "recovered_sequence": 8,
+    "snapshot_cohort_only": true,
+    "snapshot_sha256": "c54e01722c08ed81d6b4fb76b8e4b5c735c114d461b6b8a541bef45c7f908b3d",
+    "wrong_tenant_rejected": true
+  },
+  "target_cleanup": [
+    {
+      "database": "ap_recovery_26ee191094ec900fec41_corrupt",
+      "removed": true
+    },
+    {
+      "database": "ap_recovery_26ee191094ec900fec41_foreign",
+      "removed": true
+    },
+    {
+      "database": "ap_recovery_26ee191094ec900fec41_restore",
+      "removed": true
+    },
+    {
+      "database": "ap_recovery_26ee191094ec900fec41_old",
+      "removed": true
+    }
+  ],
+  "private_archives_removed": true
+}

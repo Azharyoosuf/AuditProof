@@ -1,0 +1,6 @@
+=== RUN   TestSafariConsoleBrowser
+    safari_console_browser_test.go:63: Safari acceptance not passed; see coordinator evidence <nil>
+--- FAIL: TestSafariConsoleBrowser (2.58s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	2.806s
+FAIL

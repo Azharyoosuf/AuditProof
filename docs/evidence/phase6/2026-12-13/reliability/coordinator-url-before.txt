@@ -1,0 +1,20 @@
+test_wrong_target_urls_never_inspect_or_mutate (test_reliability_recovery.FixtureSafetyTests.test_wrong_target_urls_never_inspect_or_mutate) ... FAIL
+
+======================================================================
+FAIL: test_wrong_target_urls_never_inspect_or_mutate (test_reliability_recovery.FixtureSafetyTests.test_wrong_target_urls_never_inspect_or_mutate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[WORKSPACE]/scripts/test_reliability_recovery.py", line 73, in test_wrong_target_urls_never_inspect_or_mutate
+    inspect.assert_not_called()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 947, in assert_not_called
+    raise AssertionError(msg)
+AssertionError: Expected 'docker_json' to not have been called. Called 3 times.
+Calls: [call(['inspect', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa']),
+ call(['inspect', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa']),
+ call(['inspect', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'])].
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

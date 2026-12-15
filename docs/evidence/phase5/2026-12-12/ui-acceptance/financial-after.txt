@@ -1,0 +1,5 @@
+=== RUN   TestFinancialRecomputationNonemptyReportAmendmentAcceptance
+    financial_recomputation_acceptance_test.go:283: Literal nonempty rows/buckets, frozen capture/v1 and accepted run, explicit late-input amendment, source-built historical CLI/context negatives, and authentic false financial assertion; synthetic custody, no source-truth/latest-state claim
+--- PASS: TestFinancialRecomputationNonemptyReportAmendmentAcceptance (5.40s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	6.887s

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "limits": [
+    "OS tmpfs error/recovery only, not actual database fsync, disk failure or power loss."
+  ],
+  "tmpfs_bytes": 4194304,
+  "enospc_observed": true,
+  "eacces_observed": true,
+  "writes_recovered": true,
+  "target_restarted": true
+}

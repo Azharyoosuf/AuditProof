@@ -1,0 +1,19 @@
+Phase 6.3 attempts, 2026-12-14
+
+compile-attempt1.txt: failed while drafting the new Go acceptance test (unused time import, pgx.PgError instead of pgconn.PgError, nonexistent bundle.Report field). Author corrected these to the actual interfaces. compile-attempt2.txt passed. No production change.
+
+restore-attempt1/: real database archives and fresh restores ran, including protected key recovery and offline financial/report verification. The test then failed with "identity records cannot be removed" because the fixture deleted checker from the current policy. This correctly enforced the existing monotonic identity-history rule. Root replaced deletion with persistent Revoked=true and asserts HTTP401. It never restores/unrevokes that identity. BUG-044 records the test-only correction. No production policy relaxation.
+
+restore-attempt2/: full real logical-restore acceptance passed after the identity fixture fix.
+
+restore-attempt3/: final strengthened acceptance passed after adding a missing-key negative and narrowing partial-schema startup failure to intended migration/schema/privilege failures. Exact recovered acknowledged cohort: 8 events, zero loss, 3.672692 seconds from incident declaration to verified marker. Positive fixture pauses writes after backup. This is not operational RPO/RTO proof.
+
+Independent review while drafting caught two additional false-pass risks: unauthenticated corrupt-target readiness could be rejected for authorization instead of trust; this now uses the actual auditor credential and requires409/503 (or narrowly classified schema startup failure). Direct-DML denial now requires PostgreSQL42501. These were reviewed oracle corrections, not observed acceptance of corrupted production history.
+
+Coordinator review caught terminal marker/process-exit ordering and unconditional archive-cleanup success reporting. Author corrected both before live execution. Pure safety regressions cover completed-marker/nonzero-child exits and cleanup failure. Actual final live run confirms archive removal and all four created restore-target removals.
+
+No container kill/restart, AWS operation, image download, global installation, customer database access, commit or push in this increment. Raw failures remain preserved. Final broad checks and independent review are recorded separately.
+
+Cleanup comparison attempt1 failed because baseline IDs were12hex and current IDs64hex. No resource was missing: all9 unique prefixes matched exactly. Preserved initial JSON and corrected only representation comparison; no repeated Docker mutation. Final cleanup JSON records9/9containers and9/9volumes preserved.
+
+Final documentation check caught two README parent-path links and its not-yet-written structural-result link. Corrected the two paths and wrote the result before checking its self-reference. Original structural attempt preserved; no runtime/source changes.

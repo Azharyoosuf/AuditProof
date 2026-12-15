@@ -1,0 +1,33 @@
+SYSTEMD_VERSION
+systemd 255 (255.4-1ubuntu8.19)
+VIRTUALIZATION
+lxc
+KERNEL
+Linux 7.2.12-orbstack-00394-gbecdd6130068
+POSTGRESQL
+postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)
+REQUESTED_SETTINGS
+User=auditproof-api
+LoadCredential=[unprintable]
+PrivateNetwork=no
+ProtectSystem=no
+NoNewPrivileges=no
+PID1_NETWORK=net:[4026532403]
+SERVICE_NETWORK=net:[4026532403]
+SERVICE_STATUS
+Uid:	999	999	999	999
+Gid:	990	990	990	990
+CapEff:	0000000000000000
+NoNewPrivs:	0
+CREDENTIAL_ENV
+SERVICE_ROOT_MOUNT
+rw,noatime,nodatasum,nodatacow,ssd,discard,space_cache=v2,subvolid=259,subvol=/scon/containers/01M9VZCY63K3HA6EFCJXC9ZDJD
+API_FAILURE
+Dec 15 10:06:03 auditproof-64a-verification (ditproof)[4941]: auditproof-api.service: Referenced but unset environment variable evaluates to an empty string: CREDENTIALS_DIRECTORY
+Dec 15 10:06:03 auditproof-64a-verification auditproof[4941]: 2026/12/15 10:06:03 ERROR auditproof stopped error="TLS private key unavailable or unsafe"
+Dec 15 10:06:03 auditproof-64a-verification systemd[1]: auditproof-api.service: Main process exited, code=exited, status=1/FAILURE
+Dec 15 10:06:03 auditproof-64a-verification systemd[1]: auditproof-api.service: Failed with result 'exit-code'.
+Dec 15 10:06:14 auditproof-64a-verification systemd[1]: auditproof-api.service: Scheduled restart job, restart counter is at 5.
+Dec 15 10:06:14 auditproof-64a-verification systemd[1]: auditproof-api.service: Start request repeated too quickly.
+Dec 15 10:06:14 auditproof-64a-verification systemd[1]: auditproof-api.service: Failed with result 'exit-code'.
+Dec 15 10:06:14 auditproof-64a-verification systemd[1]: Failed to start auditproof-api.service - AuditProof retained API with direct TLS.

@@ -1,0 +1,14 @@
+=== RUN   TestLinuxDeploymentFixtureRootSafety
+=== RUN   TestLinuxDeploymentFixtureRootSafety/empty_private_directory
+=== RUN   TestLinuxDeploymentFixtureRootSafety/symlink_does_not_access_target
+=== RUN   TestLinuxDeploymentFixtureRootSafety/existing_data_preserved
+=== RUN   TestLinuxDeploymentFixtureRootSafety/unsafe_permissions_preserved
+=== RUN   TestLinuxDeploymentFixtureRootSafety/missing_relative_or_file_roots_refused
+--- PASS: TestLinuxDeploymentFixtureRootSafety (0.00s)
+    --- PASS: TestLinuxDeploymentFixtureRootSafety/empty_private_directory (0.00s)
+    --- PASS: TestLinuxDeploymentFixtureRootSafety/symlink_does_not_access_target (0.00s)
+    --- PASS: TestLinuxDeploymentFixtureRootSafety/existing_data_preserved (0.00s)
+    --- PASS: TestLinuxDeploymentFixtureRootSafety/unsafe_permissions_preserved (0.00s)
+    --- PASS: TestLinuxDeploymentFixtureRootSafety/missing_relative_or_file_roots_refused (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	1.589s

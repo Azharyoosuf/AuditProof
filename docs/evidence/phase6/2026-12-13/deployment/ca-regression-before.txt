@@ -1,0 +1,13 @@
+=== RUN   TestProbeRejectsReplaceableCATrust
+=== RUN   TestProbeRejectsReplaceableCATrust/public-file
+    probe_test.go:125: replaceable trust anchor not rejected before use
+=== RUN   TestProbeRejectsReplaceableCATrust/writable-directory
+    probe_test.go:125: replaceable trust anchor not rejected before use
+=== RUN   TestProbeRejectsReplaceableCATrust/symlink
+--- FAIL: TestProbeRejectsReplaceableCATrust (0.01s)
+    --- FAIL: TestProbeRejectsReplaceableCATrust/public-file (0.00s)
+    --- FAIL: TestProbeRejectsReplaceableCATrust/writable-directory (0.00s)
+    --- PASS: TestProbeRejectsReplaceableCATrust/symlink (0.00s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/.local/phase61/probe-before	0.418s
+FAIL

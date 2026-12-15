@@ -1,0 +1,15 @@
+{
+  "scope": "existing synthetic literal fixture, not bank reconciliation or professional audit",
+  "currency": "INR",
+  "minor_unit": "paise",
+  "invoice_from": "2000-01-01",
+  "invoice_to": "2001-01-01",
+  "payments_before": "2001-01-01",
+  "due_paise": "64000",
+  "applied_paise": "50000",
+  "net_variance_paise": "14000",
+  "positive_outstanding_paise": "19000",
+  "overpayment_paise": "5000",
+  "expected_exceptions": 8,
+  "note": "Duplicate assertions, party mismatch and period exclusions are intentional; these CSVs are illustrative correctness samples, not the running append calibration or F1 performance evidence."
+}
