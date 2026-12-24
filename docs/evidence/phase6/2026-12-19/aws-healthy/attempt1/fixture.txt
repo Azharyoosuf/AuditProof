@@ -1,0 +1,4 @@
+=== RUN   TestAWSHealthyDeploymentFixture
+    aws_healthy_fixture_test.go:187: real AWS event publication publication lease is lost or expired
+--- FAIL: TestAWSHealthyDeploymentFixture (80.14s)
+FAIL

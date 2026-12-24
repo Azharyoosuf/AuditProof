@@ -12,7 +12,7 @@ func (s *Server) readiness(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
+	ctx, cancel := context.WithTimeout(r.Context(), 15*time.Second)
 	defer cancel()
 	if s.cfg.Retained == nil {
 		writeJSON(w, http.StatusServiceUnavailable, map[string]any{
@@ -20,7 +20,7 @@ func (s *Server) readiness(w http.ResponseWriter, r *http.Request) {
 		})
 		return
 	}
-	st, _, err := s.retainedSnapshot(ctx, who.TenantID)
+	st, err := s.retainedStatusSummary(ctx, who.TenantID)
 	if err != nil {
 		problem(w, http.StatusServiceUnavailable, "readiness_unavailable")
 		return

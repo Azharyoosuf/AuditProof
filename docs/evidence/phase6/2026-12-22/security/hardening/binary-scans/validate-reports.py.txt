@@ -1,0 +1,51 @@
+import json,sys,copy,hashlib
+from pathlib import Path
+sys.path.insert(0,str(Path.cwd()/'scripts'))
+from check_govulncheck_report import unique_object
+
+def messages(raw):
+ d=json.JSONDecoder(object_pairs_hook=unique_object);i=0;out=[]
+ while i<len(raw):
+  if raw[i].isspace():i+=1;continue
+  item,i=d.raw_decode(raw,i);out.append(item)
+ return out
+
+def validate(items,exitcode):
+ if exitcode!=0:raise ValueError('incomplete scanner execution')
+ meta={};findings=[]
+ for item in items:
+  if not isinstance(item,dict) or len(item)!=1:raise ValueError('invalid envelope')
+  k,v=next(iter(item.items()))
+  if k not in ('config','SBOM','progress','osv','finding') or not isinstance(v,dict):raise ValueError('unsupported message')
+  if k in ('config','SBOM'):
+   if k in meta:raise ValueError('duplicate metadata')
+   meta[k]=v
+  if k=='finding':
+   if not isinstance(v.get('osv'),str) or not v['osv']:raise ValueError('invalid finding')
+   findings.append(v['osv'])
+ c=meta.get('config',{});b=meta.get('SBOM',{})
+ expected={'protocol_version':'v1.0.0','scanner_name':'govulncheck','db':'https://vuln.go.dev','scan_mode':'binary','scan_level':'symbol'}
+ if any(c.get(k)!=v for k,v in expected.items()) or not c.get('db_last_modified'):raise ValueError('unsupported/missing metadata')
+ if b.get('go_version')!='go1.26.12' or not isinstance(b.get('modules'),list) or not any(m.get('path')=='stdlib' and m.get('version')=='go1.26.12' for m in b['modules']):raise ValueError('missing expected binary toolchain/SBOM')
+ if findings:raise ValueError('affected findings require review')
+ return {'mode':'binary','scan_level':'symbol','go_version':b['go_version'],'db_last_modified':c['db_last_modified'],'affected_findings':0,'scanner_version':c.get('scanner_version')}
+
+out=Path('docs/evidence/phase6/2026-12-22/security/hardening/binary-scans');execution=json.loads((out/'execution.json').read_text());results=[];last=None
+for row in execution['checks']:
+ if not row['name'].startswith('binary-'):continue
+ name=row['name'];items=messages((out/(name+'.jsonstream')).read_text());summary=validate(items,row['exit']);binary=Path(row['args'][1]);assert hashlib.sha256(binary.read_bytes()).hexdigest()==row['binary_sha256'];(out/(name+'-gate.json')).write_text(json.dumps(summary,indent=2)+'\n');results.append(name);last=items
+# Synthetic rejection checks protect this evidence parser; no product claims.
+rejects=0
+for kind in ('nonzero','missing-sbom','duplicate-config','wrong-mode','wrong-go','finding'):
+ case=copy.deepcopy(last);code=0
+ if kind=='nonzero':code=1
+ if kind=='missing-sbom':case=[m for m in case if 'SBOM' not in m]
+ if kind=='duplicate-config':case.append(next(m for m in case if 'config' in m))
+ if kind=='wrong-mode':next(m['config'] for m in case if 'config' in m)['scan_mode']='source'
+ if kind=='wrong-go':next(m['SBOM'] for m in case if 'SBOM' in m)['go_version']='go1.27.4'
+ if kind=='finding':case.append({'finding':{'osv':'GO-2099-0001'}})
+ try:validate(case,code)
+ except ValueError:rejects+=1
+ else:raise AssertionError('failed negative: '+kind)
+assert rejects==6
+(out/'binary-validation.json').write_text(json.dumps({'actual_reports_validated':results,'synthetic_rejections':rejects,'binary_hashes_match':True},indent=2)+'\n');print('Four actual binary reports validated; six synthetic rejection cases passed')

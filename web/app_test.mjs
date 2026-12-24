@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import * as helpers from './public/helpers.mjs';
+import { connectWithMFA, mfaError } from './public/mfa.mjs';
 
 const source = await readFile(process.env.AUDITPROOF_APP_TEST_SOURCE || new URL('./public/app.js', import.meta.url), 'utf8');
 const event = sequence => ({ sequence, id: `event-${sequence}`, actor: 'actor', action: `action-${sequence}`, resource: 'resource', data: {}, occurred_at: '2026-12-04T00:00:00Z', hash_chain: 'hash' });
@@ -42,7 +43,7 @@ async function harness() {
   }
   const app = { count: 205, failRecent: false, failStatus: false, pendingRecent: null, pendingStatus: null, verifyResponse: response({ title: 'verification unavailable' }, 503), session: null };
   const context = vm.createContext({
-    helpers, Headers, Date, URL: BrowserURL, console,
+    helpers, connectWithMFA, mfaError, Headers, Date, URL: BrowserURL, console,
     createFinanceConsole: config => {
       app.financeConfig = config;
       return { sessionChanged() {}, clear() {}, suspend(message) { financeSuspensions.push(message); } };
@@ -58,6 +59,7 @@ async function harness() {
     fetch: async (path, options) => {
       requests.push({ path, options });
       if (path === '/api/session') {
+        if (options.method === 'POST' && app.mfaStart) return response(app.mfaStart, 202);
         if (options.method === 'DELETE' && app.pendingDelete) return app.pendingDelete;
         if (app.sessionFailure && !options.method) return response({ title: 'session service unavailable' }, 503);
         return options.method === 'DELETE' ? response(null, 204) : app.session ? response(app.session) : response({ title: 'unauthorized' }, 401);
@@ -337,4 +339,26 @@ test('old append completion after logout cannot restore dialog feedback or refre
   assert.equal(h.requests.length, before);
   assert.doesNotMatch(h.get('notification').textContent, /999/);
   assert.equal(h.state.session, null);
+});
+
+
+test('MFA finish preserves ceremony CSRF over an existing local session token', async () => {
+  const h = await harness();
+  h.state.session = { tenant_id: 'tenant', csrf_token: 'previous-session-csrf' };
+  h.app.session = { tenant_id: 'tenant', csrf_token: 'final-session-csrf' };
+  h.app.mfaStart = {
+    mfa_required: true, ceremony_id: 'ceremony', csrf_token: 'ceremony-csrf',
+    options: { publicKey: { challenge: 'AQ', userVerification: 'required' } },
+  };
+  const session = await connectWithMFA({
+    api: h.api, token: 'synthetic-token',
+    credentials: { get: async () => ({ toJSON: () => ({ id: 'synthetic-id', type: 'public-key', response: {} }) }) },
+  });
+  const finish = h.requests.find(request => request.path === '/api/session/mfa/finish');
+  assert.ok(finish);
+  assert.equal(finish.options.headers.get('X-CSRF-Token'), 'ceremony-csrf');
+  assert.equal(JSON.parse(finish.options.body).csrf_token, 'ceremony-csrf');
+  assert.equal(session.csrf_token, 'final-session-csrf');
+  await h.api('/api/finance/runs', { method: 'POST', body: '{}' });
+  assert.equal(h.requests.at(-1).options.headers.get('X-CSRF-Token'), 'previous-session-csrf');
 });

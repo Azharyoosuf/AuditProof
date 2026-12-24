@@ -1,0 +1,1 @@
+2026/12/23 15:57:47 ERROR auditproof stopped error="apply migration 009: ERROR: reserved MFA admin role already exists (SQLSTATE P0001)"

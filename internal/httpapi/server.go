@@ -2,6 +2,7 @@
 package httpapi
 
 import (
+	"bytes"
 	"context"
 	"crypto/ed25519"
 	"crypto/sha256"
@@ -21,6 +22,7 @@ import (
 	proof "github.com/azharyoosuf/auditproof"
 	"github.com/azharyoosuf/auditproof/internal/evidence"
 	"github.com/azharyoosuf/auditproof/internal/ledger"
+	"github.com/azharyoosuf/auditproof/internal/mfa"
 	"github.com/azharyoosuf/auditproof/internal/publication"
 )
 
@@ -32,21 +34,26 @@ type Store interface {
 	Ping(context.Context) error
 }
 type Config struct {
-	Retained         RetainedTrust
-	Store            Store
-	Credentials      []Credential
-	PolicySource     PolicySource
-	PublicKey        ed25519.PublicKey
-	Checkpoints      evidence.Directory
-	Origin           string
-	MaxCheckpointAge time.Duration
-	Static           http.Handler
+	MFA                   *mfa.Manager
+	HSTSIncludeSubDomains bool
+	StreamExport          *StreamExportConfig
+	Retained              RetainedTrust
+	Store                 Store
+	Credentials           []Credential
+	PolicySource          PolicySource
+	PublicKey             ed25519.PublicKey
+	Checkpoints           evidence.Directory
+	Origin                string
+	MaxCheckpointAge      time.Duration
+	Static                http.Handler
 }
 type Server struct {
-	cfg    Config
-	auth   auth
-	mux    *http.ServeMux
-	secure bool
+	cfg          Config
+	auth         auth
+	mux          *http.ServeMux
+	secure       bool
+	exportConfig StreamExportConfig
+	exportSlots  chan struct{}
 }
 type status struct {
 	IndependentCustodyVerified bool              `json:"independent_custody_verified"`
@@ -68,12 +75,19 @@ type verification struct {
 }
 
 func New(cfg Config) (*Server, error) {
+	exportConfig, err := streamExportConfig(cfg.StreamExport)
+	if err != nil {
+		return nil, err
+	}
 	u, err := url.Parse(cfg.Origin)
 	if err != nil || u.Host == "" || (u.Scheme != "http" && u.Scheme != "https") || u.Path != "" || u.RawQuery != "" || u.Fragment != "" || u.User != nil {
 		return nil, errors.New("origin must be an exact http(s) origin")
 	}
 	if u.Scheme == "http" && u.Hostname() != "localhost" && u.Hostname() != "127.0.0.1" && u.Hostname() != "::1" {
 		return nil, errors.New("non-loopback origins require HTTPS")
+	}
+	if cfg.HSTSIncludeSubDomains && u.Scheme != "https" {
+		return nil, errors.New("HSTS includeSubDomains requires HTTPS origin")
 	}
 	if cfg.Store == nil || (len(cfg.Credentials) == 0 && cfg.PolicySource == nil) || (len(cfg.Credentials) > 0 && cfg.PolicySource != nil) || cfg.Static == nil || (cfg.Retained == nil && (len(cfg.PublicKey) != ed25519.PublicKeySize || cfg.Checkpoints.Path == "")) {
 		return nil, errors.New("missing required server configuration")
@@ -91,6 +105,9 @@ func New(cfg Config) (*Server, error) {
 	if err := ValidateCredentials(credentials); err != nil {
 		return nil, errors.New("invalid credential policy")
 	}
+	if err := validateMFAConfig(cfg); err != nil {
+		return nil, err
+	}
 	credentials = append([]Credential(nil), credentials...)
 	for i := range credentials {
 		credentials[i].Roles = append([]string(nil), credentials[i].Roles...)
@@ -105,6 +122,8 @@ func New(cfg Config) (*Server, error) {
 		return nil, errors.New("positive checkpoint age required")
 	}
 	s := &Server{cfg: cfg, secure: u.Scheme == "https", mux: http.NewServeMux(), auth: auth{credentials: credentials, source: cfg.PolicySource, sessions: map[[32]byte]session{}, attempts: map[string]attempt{}}}
+	s.exportConfig = exportConfig
+	s.exportSlots = make(chan struct{}, exportConfig.Concurrency)
 	s.mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
 		ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
 		defer cancel()
@@ -115,6 +134,9 @@ func New(cfg Config) (*Server, error) {
 		writeJSON(w, 200, map[string]string{"status": "ok"})
 	})
 	s.mux.HandleFunc("POST /api/session", s.login)
+	s.mux.HandleFunc("POST /api/session/mfa/finish", s.finishMFALogin)
+	s.mux.HandleFunc("POST /api/session/mfa/enroll", s.beginMFAEnrollment)
+	s.mux.HandleFunc("POST /api/session/mfa/enroll/finish", s.finishMFAEnrollment)
 	s.mux.HandleFunc("GET /api/session", s.sessionInfo)
 	s.mux.HandleFunc("DELETE /api/session", s.logout)
 	s.mux.HandleFunc("GET /api/events", s.events)
@@ -155,7 +177,11 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
 	w.Header().Set("Cache-Control", "no-store")
 	if s.secure {
-		w.Header().Set("Strict-Transport-Security", "max-age=31536000")
+		hsts := "max-age=31536000"
+		if s.cfg.HSTSIncludeSubDomains {
+			hsts += "; includeSubDomains"
+		}
+		w.Header().Set("Strict-Transport-Security", hsts)
 	}
 	expected, _ := url.Parse(s.cfg.Origin)
 	if r.Host != expected.Host {
@@ -172,9 +198,21 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	ctx, cancel := context.WithTimeout(r.Context(), 20*time.Second)
+	budget := 20 * time.Second
+	if r.Method == http.MethodGet && r.URL.Path == "/api/export" && s.cfg.Retained != nil {
+		// Retained exports validate trust before and after reading the snapshot.
+		budget = 25 * time.Second
+	}
+	ctx, cancel := context.WithTimeout(r.Context(), budget)
 	defer cancel()
 	s.mux.ServeHTTP(w, r.WithContext(ctx))
+}
+
+func (s *Server) sessionCookieName() string {
+	if s.secure {
+		return "__Host-auditproof_session"
+	}
+	return "auditproof_session"
 }
 
 func (s *Server) login(w http.ResponseWriter, r *http.Request) {
@@ -203,6 +241,19 @@ func (s *Server) login(w http.ResponseWriter, r *http.Request) {
 		problem(w, 403, "browser_login_forbidden")
 		return
 	}
+	required, err := s.requiredMFA(r.Context())
+	if err != nil {
+		problem(w, 503, "mfa_unavailable")
+		return
+	}
+	if required {
+		if who.Kind != KindHuman || who.PrincipalID == "" {
+			problem(w, 403, "named_human_required")
+			return
+		}
+		s.beginMFA(w, r, who, mfa.Login, "")
+		return
+	}
 	token, err := s.auth.newSession(who)
 	if err != nil {
 		problem(w, 503, "session_unavailable")
@@ -220,7 +271,7 @@ func (s *Server) login(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
-	http.SetCookie(w, &http.Cookie{Name: "auditproof_session", Value: token, Path: "/", HttpOnly: true, Secure: s.secure, SameSite: http.SameSiteStrictMode, MaxAge: 8 * 3600})
+	http.SetCookie(w, &http.Cookie{Name: s.sessionCookieName(), Value: token, Path: "/", HttpOnly: true, Secure: s.secure, SameSite: http.SameSiteStrictMode, MaxAge: 8 * 3600})
 	writeJSON(w, 200, who)
 }
 
@@ -235,6 +286,13 @@ func (s *Server) resolveIdentity(r *http.Request, mutate bool) (identity, *authe
 	fail := func(code int, name string) (identity, *authenticationFailure) {
 		return identity{}, &authenticationFailure{code, name}
 	}
+	required, err := s.requiredMFA(r.Context())
+	if err != nil {
+		return fail(503, "mfa_unavailable")
+	}
+	if required && mutate && r.Header.Get("Authorization") == "" && r.Header.Get("Origin") != s.cfg.Origin {
+		return fail(403, "cross_origin_request")
+	}
 	if h := r.Header.Get("Authorization"); h != "" {
 		if !strings.HasPrefix(h, "Bearer ") {
 			return fail(401, "unauthorized")
@@ -246,9 +304,12 @@ func (s *Server) resolveIdentity(r *http.Request, mutate bool) (identity, *authe
 		if !ok {
 			return fail(401, "unauthorized")
 		}
+		if required && (who.Kind != KindMachine || who.PrincipalID == "") {
+			return fail(403, "mfa_required")
+		}
 		return who, nil
 	}
-	c, err := r.Cookie("auditproof_session")
+	c, err := r.Cookie(s.sessionCookieName())
 	if err != nil {
 		return fail(401, "unauthorized")
 	}
@@ -259,8 +320,26 @@ func (s *Server) resolveIdentity(r *http.Request, mutate bool) (identity, *authe
 	if !ok {
 		return fail(401, "session_expired")
 	}
+	if required {
+		if who.Kind != KindHuman || !who.MFAVerified || s.cfg.MFA == nil {
+			s.auth.deleteSession(c.Value)
+			return fail(401, "mfa_required")
+		}
+		if err := s.cfg.MFA.CheckBinding(r.Context(), mfaSubject(who), who.mfaBinding); err != nil {
+			s.auth.deleteSession(c.Value)
+			if errors.Is(err, mfa.ErrDenied) {
+				return fail(401, "session_expired")
+			}
+			return fail(503, "mfa_unavailable")
+		}
+	}
 	if mutate && subtle.ConstantTimeCompare([]byte(r.Header.Get("X-CSRF-Token")), []byte(who.CSRF)) != 1 {
 		return fail(403, "csrf_invalid")
+	}
+	if ok, err := s.auth.touchSession(r.Context(), c.Value); err != nil {
+		return fail(503, "credential_policy_unavailable")
+	} else if !ok {
+		return fail(401, "session_expired")
 	}
 	return who, nil
 }
@@ -318,12 +397,12 @@ func (s *Server) logout(w http.ResponseWriter, r *http.Request) {
 		problem(w, 403, "browser_login_forbidden")
 		return
 	}
-	if c, e := r.Cookie("auditproof_session"); e == nil {
+	if c, e := r.Cookie(s.sessionCookieName()); e == nil {
 		s.auth.mu.Lock()
 		delete(s.auth.sessions, sha256.Sum256([]byte(c.Value)))
 		s.auth.mu.Unlock()
 	}
-	http.SetCookie(w, &http.Cookie{Name: "auditproof_session", Value: "", Path: "/", HttpOnly: true, Secure: s.secure, SameSite: http.SameSiteStrictMode, MaxAge: -1})
+	http.SetCookie(w, &http.Cookie{Name: s.sessionCookieName(), Value: "", Path: "/", HttpOnly: true, Secure: s.secure, SameSite: http.SameSiteStrictMode, MaxAge: -1})
 	w.WriteHeader(204)
 }
 
@@ -364,7 +443,62 @@ func (s *Server) events(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, 200, map[string]any{"events": events, "next_after": next})
 }
 
-func (s *Server) snapshot(ctx context.Context, tenant string) (status, []ledger.Event, error) {
+func (s *Server) statusSummary(ctx context.Context, tenant string) (status, error) {
+	if s.cfg.Retained != nil {
+		return s.retainedStatusSummary(ctx, tenant)
+	}
+	st := status{TenantID: tenant, Mode: "postgresql", CheckpointStatus: "missing", TrustMode: "legacy_checkpoint", CustodyStatus: "local_reference_not_independent"}
+	cp, cpErr := s.cfg.Checkpoints.Latest(tenant)
+	if ss, ok := s.cfg.Store.(streamingStore); ok {
+		opts := ledger.StreamOptions{
+			ValidateEventMetadata: true,
+			MaxEvents:             ledger.DefaultStreamMaxEvents,
+			MaxBytes:              ledger.DefaultStreamMaxBytes,
+		}
+		if cpErr == nil && cp.RecordCount >= 0 {
+			opts.PrefixTargets = []int64{cp.RecordCount}
+		}
+		summary, err := ss.StreamVerify(ctx, tenant, opts)
+		if err != nil {
+			if errors.Is(err, ledger.ErrIntegrity) {
+				if cpErr == nil {
+					st.Checkpoint = &cp
+				}
+				st.CheckpointStatus = "invalid"
+				st.Verification.ErrorMessage = err.Error()
+				return st, nil
+			}
+			return st, err
+		}
+		st.RecordCount = int(summary.VerifiedCount())
+		st.HeadHash = summary.HeadHash()
+		if cpErr != nil {
+			st.Verification.ErrorMessage = "No trusted checkpoint is available"
+			if !errors.Is(cpErr, evidence.ErrMissing) {
+				st.CheckpointStatus = "invalid"
+				st.Verification.ErrorMessage = "Checkpoint storage is invalid or unavailable"
+			}
+			return st, nil
+		}
+		st.Checkpoint = &cp
+		st.UnanchoredCount = summary.VerifiedCount() - cp.RecordCount
+		if err = evidence.VerifySummary(tenant, summary, cp, s.cfg.PublicKey, s.cfg.MaxCheckpointAge, time.Now().UTC()); err != nil {
+			st.CheckpointStatus = "invalid"
+			if time.Since(cp.IssuedAt) > s.cfg.MaxCheckpointAge {
+				st.CheckpointStatus = "stale"
+			}
+			st.Verification.ErrorMessage = err.Error()
+			return st, nil
+		}
+		st.CheckpointStatus = "verified"
+		st.Verification = verification{Valid: true, VerifiedCount: int(summary.VerifiedCount())}
+		return st, nil
+	}
+	st, _, err := s.exportSnapshot(ctx, tenant)
+	return st, err
+}
+
+func (s *Server) exportSnapshot(ctx context.Context, tenant string) (status, []ledger.Event, error) {
 	if s.cfg.Retained != nil {
 		return s.retainedSnapshot(ctx, tenant)
 	}
@@ -407,8 +541,12 @@ func (s *Server) inspect(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	st, _, err := s.snapshot(r.Context(), who.TenantID)
+	st, err := s.statusSummary(r.Context(), who.TenantID)
 	if err != nil {
+		if errors.Is(err, ledger.ErrSnapshotLimit) {
+			problem(w, http.StatusServiceUnavailable, "history_snapshot_limit")
+			return
+		}
 		s.internal(w, err)
 		return
 	}
@@ -438,25 +576,68 @@ func (s *Server) append(w http.ResponseWriter, r *http.Request) {
 		problem(w, 400, "invalid_event")
 		return
 	}
-	var check func([]ledger.Event) error
+	var event ledger.Event
 	var err error
-	if s.cfg.Retained != nil {
-		check, err = s.retainedCheck(r.Context(), who.TenantID, in)
-	} else {
-		var cp proof.Checkpoint
-		cp, err = s.cfg.Checkpoints.Latest(who.TenantID)
-		check = func(events []ledger.Event) error {
-			if evidence.Verify(who.TenantID, events, cp, s.cfg.PublicKey, s.cfg.MaxCheckpointAge, time.Now().UTC()) != nil {
-				return fmt.Errorf("%w: trusted checkpoint mismatch", ledger.ErrIntegrity)
+	if ss, ok := s.cfg.Store.(streamingStore); ok {
+		var opts ledger.StreamOptions
+		var check func(ledger.HistorySummary) error
+		if s.cfg.Retained != nil {
+			opts, check, err = s.retainedStreamCheck(r.Context(), who.TenantID, in)
+		} else {
+			var cp proof.Checkpoint
+			cp, err = s.cfg.Checkpoints.Latest(who.TenantID)
+			if err == nil {
+				opts = ledger.StreamOptions{
+					MatchEventID:          in.ID,
+					ValidateEventMetadata: true,
+					MaxEvents:             ledger.DefaultStreamMaxEvents,
+					MaxBytes:              ledger.DefaultStreamMaxBytes,
+				}
+				if cp.RecordCount >= 0 {
+					opts.PrefixTargets = []int64{cp.RecordCount}
+				}
+				check = func(summary ledger.HistorySummary) error {
+					if !summary.IsSealed() || summary.TenantID() != who.TenantID || summary.MatchEventID() != in.ID {
+						return fmt.Errorf("%w: unsealed or mismatched stream summary", ledger.ErrIntegrity)
+					}
+					if _, exists := summary.MatchedEvent(); !exists {
+						needed := int64(len(who.TenantID) + len(in.ID) + len(in.Actor) + len(in.Action) + len(in.Resource) + len(in.Data) + 46 + 128)
+						if summary.VerifiedCount() >= ledger.DefaultStreamMaxEvents || needed > ledger.DefaultStreamMaxBytes-summary.TotalBytes() {
+							return ledger.ErrSnapshotLimit
+						}
+					}
+					if evidence.VerifySummary(who.TenantID, summary, cp, s.cfg.PublicKey, s.cfg.MaxCheckpointAge, time.Now().UTC()) != nil {
+						return fmt.Errorf("%w: trusted checkpoint mismatch", ledger.ErrIntegrity)
+					}
+					return nil
+				}
 			}
-			return nil
 		}
+		if err != nil {
+			problem(w, 409, "trusted_history_required")
+			return
+		}
+		event, err = ss.AppendStreamChecked(r.Context(), who.TenantID, in, opts, check)
+	} else {
+		var check func([]ledger.Event) error
+		if s.cfg.Retained != nil {
+			check, err = s.retainedCheck(r.Context(), who.TenantID, in)
+		} else {
+			var cp proof.Checkpoint
+			cp, err = s.cfg.Checkpoints.Latest(who.TenantID)
+			check = func(events []ledger.Event) error {
+				if evidence.Verify(who.TenantID, events, cp, s.cfg.PublicKey, s.cfg.MaxCheckpointAge, time.Now().UTC()) != nil {
+					return fmt.Errorf("%w: trusted checkpoint mismatch", ledger.ErrIntegrity)
+				}
+				return nil
+			}
+		}
+		if err != nil {
+			problem(w, 409, "trusted_history_required")
+			return
+		}
+		event, err = s.cfg.Store.AppendChecked(r.Context(), who.TenantID, in, check)
 	}
-	if err != nil {
-		problem(w, 409, "trusted_history_required")
-		return
-	}
-	event, err := s.cfg.Store.AppendChecked(r.Context(), who.TenantID, in, check)
 	if err != nil {
 		if errors.Is(err, ledger.ErrSnapshotLimit) {
 			problem(w, http.StatusServiceUnavailable, "history_snapshot_limit")
@@ -481,7 +662,16 @@ func (s *Server) export(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	st, events, err := s.snapshot(r.Context(), who.TenantID)
+	formats := r.URL.Query()["format"]
+	if len(formats) > 1 || (len(formats) == 1 && formats[0] != "stream-v1") {
+		problem(w, http.StatusBadRequest, "unsupported_export_format")
+		return
+	}
+	if len(formats) == 1 {
+		s.exportStream(w, r, who.TenantID)
+		return
+	}
+	st, events, err := s.exportSnapshot(r.Context(), who.TenantID)
 	if err != nil {
 		s.internal(w, err)
 		return
@@ -558,7 +748,14 @@ func decode(w http.ResponseWriter, r *http.Request, v any, n int64) error {
 		return errors.New("JSON content type required")
 	}
 	r.Body = http.MaxBytesReader(w, r.Body, n)
-	d := json.NewDecoder(r.Body)
+	body, err := io.ReadAll(r.Body)
+	if err != nil {
+		return err
+	}
+	if err := validateRequestJSON(body, v); err != nil {
+		return err
+	}
+	d := json.NewDecoder(bytes.NewReader(body))
 	d.DisallowUnknownFields()
 	if err := d.Decode(v); err != nil {
 		return err

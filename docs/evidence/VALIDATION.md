@@ -449,3 +449,214 @@ Sanitized logs, results/version/cleanup and source fingerprints: [checked-append
 | V179 | Resources/correctness |CombinedGoRSSpeak33.812MiB/PGDocker58.3MiB,117samples/0reportedthermalwarnings. No actualtemperature/isolatedCPUbudgetproof. Exactackhistory/trust and stable retry/conflict checks pass; custody synthetic. |
 | V180 | Tool/handoff |Goquantiles race/compile,5coordinatorguards/4wrapperguards/2privacytests,format/vet/build/tooling andextractedhandoffcompileMac pass. Windowsexecution/fullregression/independentreview notrun. |
 | V181 | Cleanup/limits |308hashes/293preservedbaseline,productionunchanged; ownedcontainer/volume removed/all9priorcontainers/9volumes preserved. PrivateZIPsource/prompt/samples prepared withoutupload. Originallarge/long/financial/AWS targetsremainopen. [Evidence](phase6/2026-12-15/performance/README.md). |
+
+## Streaming core Slice 1A — 2026-12-15 (Gemini/Antigravity)
+
+| ID | Check | Observed result and limitation |
+| --- | --- | --- |
+| V182 | Root streaming crypto & race | `gofmt`, `go vet ./...`, `go test -v -race -count=1 .` PASS (`4.972s`, 0 skips, `go1.27.4 darwin/arm64`); `N=0..1025` & `2047..4097` RFC 6962 parity, golden vectors, multi-checkpoint, malformed checkpoint/policy, legacy-v1 v2-only vs opt-in, context-binding, overflow/lifecycle. |
+| V183 | Repo build, 32-bit, tooling & sandboxed suite | `go build ./...`, `GOOS=linux GOARCH=386 go vet/build .`, `make finish-check`, `make tooling-test`, and 17/19 packages in `go test -p 1 -race -count=1 ./...` PASS. Two pre-existing loopback-listener packages (`cmd/auditproof`, `internal/vault`) failed solely on sandbox loopback socket denial (`operation not permitted`); PostgreSQL/opt-in/browser tests skipped (`AUDITPROOF_TEST_DATABASE_URL` unset, no fixture started). |
+| V184 | Independent review & scope boundary | Separate read-only subagent (`auditproof-crypto-reviewer`) caught BUG-049, BUG-050, 32-bit clamping, and 8 test gaps; re-review confirmed all resolved with zero new findings (static review only). DB streaming, exports, finance/reports, and heap/RSS profiling remain out of scope / NOT RUN. [Evidence](streaming-core/2026-12-15/slice-1a/README.md). |
+| V185 | Loopback packages & full race suite | With authorized localhost-only `httptest` servers and `GOTOOLCHAIN=local GOPROXY=off` on pre-installed Homebrew `go1.27.4` (`go.mod` unchanged at `go 1.26.0`), `cmd/auditproof` and `internal/vault` PASS (`0` failures, `0` skips) and `go test -p 1 -race -count=1 ./...` PASS across all 19/19 test packages (`51s`, `0` failures; `internal/evidence` no test files). |
+| V186 | Explicit skip & process audit | 89 tests/subtests skipped (`internal/ledger` 12, `internal/integration` 69, `migrations` 4, `cmd/auditproof-signer` 2, root child helper `TestMerkleExtremeTreeSizesChild` 1, opt-in fixture generator `TestWriteSyntheticFixture` 1); DB/browser/recovery/heap-RSS remain unverified (whole system not fully tested). Confirmed 0 leftover background tasks/processes. |
+
+## Streaming core Slice 1B — 2026-12-15 (Gemini/Antigravity)
+
+| ID | Check | Observed result and limitation |
+| --- | --- | --- |
+| V187 | Slice 1A package-count correction | Corrected prior V185/Slice 1A wording: repository had 20 test packages + 1 no-test package (`internal/evidence`) = 21 total packages (not 19/19). In Slice 1B, adding `internal/evidence/evidence_stream_test.go` brings test coverage to 21/21 packages. |
+| V188 | Real PG18.6 full race suite | Against isolated cached `postgres:18` (`4ef4dbc939d6`, PG `18.6`, 2 CPUs / 768 MiB, `127.0.0.1:32768`) on pre-installed Homebrew `go1.27.4` (`GOTOOLCHAIN=local GOPROXY=off`, `go.mod` unchanged at `1.26.0`), `go test -p 1 -race -count=1 -json ./...` PASS across **21/21 packages** (`1,145` passed tests/subtests, `0` failures, `3m43s`), including `TestStreamVerifyAndAppendStreamPostgres` (`0.51s`), `TestSignerPostgres` (`4.16s`), `internal/ledger` (`238` pass), `internal/integration` (`85` pass), and `migrations` (`21` pass). |
+| V189 | Skip classification, vet/build & independent reviews | `29` skips classified: `7` exercised child helpers (parent tests ran & passed), `1` opt-in fixture generator (`TestWriteSyntheticFixture`), and `21` genuinely unverified suites in `internal/integration` (12 browser/Safari/report-UI, 6 coordinated restart/restore/PITR, 3 DB-TLS/Linux/calibration). `go vet ./...`, `go build ./...`, `make finish-check`, and `make tooling-test` PASS. Two separate read-only reviewers caught/closed BUG-051/052/053 plus hardening/test gaps; re-reviews confirmed 0 remaining blockers. |
+| V190 | Fixture cleanup & scope limits | Owned container `374ccc64bd56e2d75301c92bcc6425c608942fb7d5a5c9bb1f7cfbc33f9060be`, volume `auditproof-slice1b-pg-vol-20261215`, and temporary DSN file verified removed; exact 9 prior containers and 9 prior volumes preserved. Core caps (`10,000`/`16 MiB`/`8 MiB`), finance/report bounds, Slice 2 streaming export, incremental trust, and heap/RSS profiling remain unchanged/open. [Evidence](streaming-core/2026-12-15/slice-1b/README.md). |
+
+
+## Slice2 retained streaming export — 2026-12-16 (Codex and bounded agents)
+
+| ID | Check | Observed result and limitation |
+| --- | --- | --- |
+| V191 | Final PG18 race and repository gates | 21 packages/1211 test-subtest passes, zero failures, 29 skips; vet/build/module verification/tooling/finish pass. Final source includes BUG055/056 fixes; preliminary run preserved separately. |
+| V192 | Protocol, HTTP, CLI and compatibility | Trusted pinned prefix, trailer/EOF negatives, authentic signed inconsistent commitments, realPG ingestion/sign/publication/HTTP/sourceCLI, concurrent append exclusion, actual report-domain byte preservation and9.2MiB signed codec pass. Two independent review scopes no remaining actionable findings. |
+| V193 | Limits and cleanup | Owned cached PG18 fixture/volume/DSN removed, exact baseline inventory restored, new agent caches removed/existing cache preserved. Seven exercised helpers +one optional generator +21 genuinely unverified suites. No HTTP2/real slow-client/heap-RSS/load/AWS/whole-release claim. [Evidence](streaming-core/2026-12-16/slice-2/README.md). |
+
+
+## Phase6.4b streaming-baseline bounded rerun —2026-12-17
+
+| ID | Check | Observed outcome |
+| --- | --- | --- |
+| V194 | Approved2s+600s1Hz realPG18 calibration | PASS_CALIBRATION_ONLY;600offered/accepted/committed/locally retained,0errors/unsent/pending. Exact acknowledged history/chain/local trust/replay/conflict oracles pass. p95/p99commit22.423/24.589ms; peak sampled combinedGoRSS30.453MiB/120samples/0reported thermalwarnings. Local synthetic custody, notB1 or AWS. |
+| V195 | Harness review, regressions and final correctness | Independent static review no material scoped finding. BUG057/058 protections; final explicit non-crash race subset21packages/1112passes/18skips,vet/build/tooling/format pass. Initial unfiltered suite was stopped after out-of-scope default process-kill tests; interruption retained, never called a full pass. Exact exclusions/skips in evidence. |
+| V196 | Handoff and cleanup | Private source-only archive hashes/exclusions checked; extracted compile/pure race passes on Mac only. Windows/WSL unverified. Ownedcontainer+volume+DSN removed/all9priorcontainers+9priorvolumes preserved. B1/B2/F1/separate-resource/independentAWS/million-event/24h gates remain open. [Evidence](phase6/2026-12-17/performance/README.md). |
+
+
+## Phase6.5 offline security increment —2026-12-17
+
+| ID | Check | Observed outcome |
+| --- | --- | --- |
+| V197 | Independent internal appsec/crypto/DB-deployment review | Three nonoverlapping specialists; one low genericJSON finding, BUG059 reproduced/fixed/regressed; no auth bypass demonstrated. Other two reviews no confirmed scoped defect. Not external certification. |
+| V198 | Frozen BUG059 offline verification | Independent focused race passes; root10selectedpackages/722test-subtest passes/2skips,49frontend units,format/vet/build/modules/tooling/finish pass.2realHTTP tests excluded; DBenv unset. RawMessage and existing canonicalization compatibility protected. |
+| V199 | Limits and remaining work | No freshPG/listener/browser/cloud/crash/load run; runtime approval pending. Vulnerability scanners unavailable, no clean scan/fullASVSL2 claim. Reviewer cache preserved due ownership uncertainty. Full6.4b/R6/custody/release gates remain open. [Evidence](phase6/2026-12-17/security/README.md). |
+
+
+## Phase6.5 approved runtime continuation —2026-12-17
+
+| ID | Check | Observed outcome |
+| --- | --- | --- |
+| V200 | Scoped realPG/HTTP/TLS and safe deployment-config negatives |21packages1126test-subtest passes18skips;0excludedcrash/process/recovery tests executed.44focusedTLS/config/privatefile/readiness passes0skips. ActualcachedPG18.6/1CPU768MiB/GoGOMAXPROCS1; no full deployed stack/DBTLS/browserproductionHTTPS proof. |
+| V201 | Actual Chrome/Safari journeys and diagnostic regression | NativeChromeacceptance196assertions/realdownloads+sourceCLI; financial,phase55reports,layout andSafari17checks passfinalruns. Firstfinancialtimeout retained/causeunproven; no productfix asserted. BUG060diagnostic guard independently reviewed; beforefailure/afterpass protection. Actualscreens inspected. Safari native-select/fullaccessibility/hardwareplatforms unverified. |
+| V202 | Cleanup and remaining gates | Ownedfixture+volume+DSN removed; all9priorcontainers/9volumes restored;0task-profileprocess matches. Runtimeevidence has no fixturepassword. Scanners unavailable/deployedisolation/independentAWS/full6.4b/candidateR1–R6/release open. [Evidence](phase6/2026-12-17/security/runtime/README.md). |
+
+
+## Phase6.5 vulnerability follow-up —2026-12-17
+
+| ID | Check | Observed outcome |
+| --- | --- | --- |
+| V203 | Installedscanner/sourcepackage/platform/test/core-symbol analyses | Existinggovulncheckv1.10.0; DB2026-12-16.6stdlibadvisories onGo1.27.4; staticJSON7038callpath;24selectedthirdpartymodules/no findings. Wholeprojectsymbolscan memory-aborted/incomplete. No clean/exploit claim. |
+| V204 | Deterministic JSON report gate | Sevenunitmethods pass and independentreview. Actualpackage reportJSONexit0 correctly gates3 with6uniqueadvisories. Nonzero/malformed/truncated/duplicate/missingmetadata rejected. |
+| V205 | Patch/deployment readiness | OfficialstableGo1.26.12/1.27.5metadata/checksumsverified; isolated1.26.12installer staged/unexecuted, ownerapproval pending. No global/toolchain/module changes/services. Linuxinventoryempty; deployment/custody/full6.4b/release open. [Evidence](phase6/2026-12-17/security/supply-chain/README.md). |
+
+
+## Fixed-toolchain verification —2026-12-18
+
+| ID | Check | Observed outcome |
+| --- | --- | --- |
+| V206 | Verified install/build/scan closure | Official archiveSHA verified; isolatedGo1.26.12/globalGo1.27.4preserved.4nativebinaries+checkerattest1.26.12; native/Linux/testpackage/core-symbolreports0advisories/gate0. BUG061 closedforrebuiltcandidates. FullSSA RSS-aborted/incomplete. |
+| V207 | Fixed-compiler compatibility and workflows |21packages1126passes18skips;44safeTLScases;5browserlanesfirstpass;49frontendunits/format/vet/build/modules/tooling/template/Linuxcrossbuild/root386vetbuildpass. Same334top-leveltestinventory/exclusions. No crash/load/AWS proof. |
+| V208 | Review/cleanup/limits | Independentreview no scopedblocker. Ownedfixture/volume/DSNremoved/all9priorcontainers+9volumes restored/0test-profilematches. No remoteCI/imagebuild/Linuxhardening/independentcustody/full6.4b/releasecertification. [Evidence](phase6/2026-12-18/toolchain-fix/README.md). |
+
+## Current-candidate Linux deployment —2026-12-19
+
+| ID | Check | Observed outcome |
+| --- | --- | --- |
+| V209 | Linux runtime isolation and restart | Go1.26.12/PG18.7 in2CPU1GiB8GiB shared-kernel guest: TLS200, actualUID/NNP/emptycapabilities/loadedcredentials/signer-mask/EROFS and custody-outage503 pass; actual API SIGKILL rejects as normal exit and systemd restart returns TLS200. |
+| V210 | Normal-exit correction/regressions | Original stop/defaultmetadata failure retained. BUG062 retained-unit single snapshot proves exact restartedPID/nonzerotimestamps/code1/status0/inactive. Six regression methods plus tooling103methods pass; no active-request drain proof. |
+| V211 | Cleanup/review/limits | All3 sequential guests removed; exact9container9volumebaseline restored. Independent read-only review; no AWS/application/globalchanges/commit/push. HealthyAWS/independentcustody/physicalfailure/performance/fullrelease remainopen. [Evidence](phase6/2026-12-19/linux-deployment/README.md). |
+
+| V212 | AWS authentication preparation | Initial read-onlySTS expired-login failure retained; no identity/currentinventory/pass established then. Owner deferred independent administrator access. |
+| V213 | Renewed AWS exact-target preflight |14read-onlycalls pass/expectedaccount; existingstackCREATE_COMPLETE/keyEnabled; versioning/ObjectLock/public-block/ownership/KMSpin/unchangedbucketpolicy/4rolepresence checks pass. No healthydeployment/data-plane/custody pass or cloudwrites/services. [Evidence](phase6/2026-12-19/aws-readiness/README.md#renewed-login-and-target-preflight). |
+
+## Export continuation —2026-12-20
+
+| ID | Check | Observed outcome |
+| --- | --- | --- |
+| V214 | Export local regression and sandbox classification | Prior httptest listener denial retained; authorized HTTP+CLIprobe race suites PASS. Retained GET export25s retains bothtrustloads; explicit shorterparent/canceledparent tests PASS. Vet/native APIbuild PASS. |
+| V215 | Live continuation prerequisites | Read-onlySTS255/expiredlogin. Prior20-objectallowance exhausted; genuinefreshcheckpoint4 needs separately approved2additionalobjects/22total<=2MiB and renewedlogin. No uploads/newservices/commits/pushes; independentcustody stilldeferred. [Evidence](phase6/2026-12-20/export-continuation/README.md). |
+
+## Healthy AWS workflow closure —2026-12-20
+
+| ID | Check | Observed outcome |
+| --- | --- | --- |
+| V216 | Live retained backend and hardened API | Fresh checkpoint4; real readiness200/CLIprobe/export200/offline verify, separate verifier-only process and credential/tenant/floor negatives pass. Same-account, shared-kernel guest; no independent custody/EC2 claim. |
+| V217 | Missing/stale trust, recovery, exit | Preserved wrong-status/generic503 harness failures. Final explicit missingjournal503+write409→200; stale/readyfalse+write409→200; exact-PID normal exit and unchanged1event/3completions PASS147.66s. Independent final evidence review accepts scope. |
+| V218 | Regression/cleanup/limits | Native21-package race, focused final helper/contract race, vet/build/tooling/finish pass; opt-ins absent from native suite. Globalcache-denied tooling attempt preserved/localcache pass. Exact22versions25333B and9container9volume baseline preserved; guests/sessionfiles/stagedbinaries removed. FullPhase6/release remains open. [Evidence](phase6/2026-12-20/export-continuation/README.md). |
+
+## Cross-account preparation —2026-12-21
+
+| ID | Check | Observed outcome |
+| --- | --- | --- |
+| V219 | Read-only identity/organization/permission metadata |12calls/10success2denied: bothprofiles authenticated; distinctaccounts andorganizations; IAMmetadata readable. Custodian directbucketread andorganizationrootinspection denied. EffectiveRCP/denialcause/independentadmin unverified; no setup/runtimepass. [Evidence](phase6/2026-12-21/cross-account-preflight/README.md). |
+
+## Bounded6.4b increment —2026-12-21
+
+| ID | Check | Observed outcome |
+| --- | --- | --- |
+| V220 | Harness/safety and final regression | Independentreview;5Python safety methods and Go pure scheduler/finance/race checks pass.21nativepackages racePASS with DB/load/cloud/browser/recovery opt-ins absent; vet/build/tooling pass. Source-only BUG067–069 protections/limits recorded. |
+| V221 | F1 actual financial workflow |1000+1000persisted originals/2000literalresultrows/report unapproved/export/library+twoCLI pass;compute/persist0.23296425s. In-process handlers/syntheticlocalcustody/combinedsampledRSS38.641MiB; no separateworker/referencehost claim. |
+| V222 | Short B1 sharedDB tenants |1200/1200actualHTTP acknowledged/exactverified/locallyretained across10tenants,0pending/rejections/unsent;p9576.857ms/p9996.083ms. Original60min remainsunverified. |
+| V223 | B2 failure and cleanup |3000scheduled=1380ack+1529reject+91unsent;120scontext expiry beforefinaloracle. Exactdenialcause/finalpending/durability/recoveryunverified.259.979saggregatework,54.422MiB observedGopeak,0reportedthermalwarnings. Ownedfixture/volume/binariesremoved/exact9container9volumebaseline. Full6.4bOPEN. [Evidence](phase6/2026-12-21/performance/README.md). |
+
+## Phase7 local preparation —2026-12-21
+
+| ID | Check | Observed outcome |
+| --- | --- | --- |
+| V224 | Candidate build/content checks |12Go1.26.12binaries/3targets;255source/tool/sample hashesunchanged;45per-targetfiles/checksums/compilerplatformmetadata/samplesmatch. Public/runtime/freezeacceptancefalse; no cleaninstallclaim. |
+| V225 | Documentation and syntheticdemo | Actualcommittedsample parser/reconcile/reviewtarget oracle racePASS; frontend49/modulespass; README/demo/releasecontract/checklist locallinksvalid. Organizerpublicpagerechecked; GoogleForminaccessible. UI/reportdemo notrun. |
+| V226 | Privacy/check tooling andreview |4packaging+2format regression methods independentlypass; BUG070syntheticsentineloverlay andactualBUG071makefailure retained. Fixedmakecheck/toolingPASS. Readonly source/artifactreview accepts boundedprep only; no new services/cloud/freeze/publication. [Evidence](phase7/2026-12-21/preparation/README.md). |
+
+## Documentation consolidation — 2026-12-21
+
+| ID | Check | Observed outcome |
+| --- | --- | --- |
+| V227 | Documentation preservation/structure | Eleven exact before-file byte counts/SHA-256 match; selected current local links resolve; finish-check and git diff --check PASS. Current state 54,361 → 7,011 bytes; no token-cost measurement. Runtime/security/release acceptance unchanged. [Evidence](documentation/2026-12-21/README.md). |
+
+## 6.4a bounded active shutdown — 2026-12-22
+
+| ID | Check | Outcome |
+| --- | --- | --- |
+| V228 | Real DB-proven in-flight SIGTERM/process restart | PASS race parent/source-built Go1.26.12 API; one blocked append drains201/exact persistence/new process GET/retry once. Test2.62s; no skips. Reference trust only; remaining recovery/custody/physical gates open. |
+| V229 | Harness failures, cleanup and static checks | Setup attempts1–2 preserved; finalTCP readiness/packagecwd corrected; all ownedfixtures/volumes removed and exact9/9baseline unchanged each attempt. gofmt/vet integration/finish/diff checks PASS. [Evidence](phase6/2026-12-22/shutdown/README.md). |
+
+## Local Linux shutdown — 2026-12-22
+
+| ID | Check | Outcome |
+| --- | --- | --- |
+| V230 | Source-built Linux/systemd normal/deadline tests | FAILED/BLOCKED before health in final run; no drain/deadline oracle reached. Effective property correction observed but subsequent bare assertion unclassified (BUG-073 OPEN). Builds/install not runtime acceptance. |
+| V231 | Bounds, cleanup, source/static checks | Three sequentialguests removed, exactbaseline preserved each. Finalsource hashesmatch; formatting/integrationvet/Pythonsyntax/finish/diffPASS. Independentreview confirms blocked runtime. [Evidence](phase6/2026-12-22/linux-shutdown/README.md). |
+
+## Security continuation — 2026-12-22
+
+| ID | Check | Outcome |
+| --- | --- | --- |
+| V232 | Source/pure/build/lexical checks | Scopedindependentreviews no confirmeddefect;5pure racepackages/makecheck/49Node/native4buildsPASS.2403textfiles/3secretpatterns0matches; nothistory/privacyclearance. |
+| V233 | Refreshed vulnerability scans |2sourcepackageplatforms+4nativebinarysymbolscans exit0/noaffectedfindings; hash/metadata validation/6syntheticrejectioncasesPASS. DBDec16; wholeSSAOPEN. |
+| V234 | ASVS/control and runtime bounds |253pinnedL1/L2IDsvalidated,0controlpasses/5gaps/134needsassessment. No freshPG/HTTP/TLS/browser/serviceapproval; preparedselectoronly. Full6.5OPEN. [Evidence](phase6/2026-12-22/security/README.md). |
+
+## Approved security runtime — 2026-12-22
+
+| ID | Check | Outcome |
+| --- | --- | --- |
+| V235 | Scoped realPG/API/race andTLS |16selectedpackages740test/subtestPASS16skip/0fail,0excludedtestsrun; focused45PASS0skip includespg_stat_ssl/verifyfull/wrongCA+hostname. Ordinaryfixturetrafficplaintext; nofulltransportclaim. |
+| V236 | Chrome/Safari workflows |All5lanesbrowser+GoPASS;196acceptancechecks/4saveddownloads,financialrole/retry/upload andreportlive403 assertions. Safari27.3OptionTab/nativeselect/downloadlimits explicit; rootviewed2PNGsnotfulla11y. |
+| V237 | Fixture/process/source cleanup |247.399s/all7exits0;sourceunchanged;allobservedownedsurvivors0/keyremoved/container+volume removed/exact9/9baseline/nofixturepasswordmatch. BUG074guard2syntheticcasespass; independentreview acceptsboundedscope. [Evidence](phase6/2026-12-22/security/runtime/README.md). |
+
+## Bounded hardening — 2026-12-22
+
+| ID | Check | Outcome |
+| --- | --- | --- |
+| V238 | Cookie/idle/HSTS regressions |Focusedtwo-package andexistingauthpure racesPASS;compatiblebeforeoverlayfailsintended/currentracePASS. Overlappingneweractivity/logout/cancelcovered; independentreviewaccepted. Cachefailurespreserved. |
+| V239 | Static/build/analysis |makecheck/buildPASS. NewfullSSAlowerheapstopped539.7MiB4.601s/exit-15/gate2:INCOMPLETE. Freshruntime/largeranalysisbudgetpending; nofullASVS/custodyclosure. [Evidence](phase6/2026-12-22/security/hardening/README.md). |
+
+## Final bounded hardening verification — 2026-12-22
+
+| ID | Check | Outcome |
+| --- | --- | --- |
+| V240 | NativefullsourceSSA and currentbinaryscans |./...source-symbol21roots,scanner0/gate0/0affectedfindings,6.674s/888.8MiB. DBDec16/native-target limits explicit;allsourcehashesmatch.4freshnativebinarysymbolscans/gatesPASS. |
+| V241 | Revisedsource runtime |16racepackages761test/subtestpasses16skips/0forbidden;46focusedTLSchecks inclactualHTTPS hostcookie/HSTS;5browserlanesPASS. No browserHTTPS-prefix/HSTSenforcement claim. |
+| V242 | Cleanup/evidence acceptance |247.308s/all7exits0/sourceunchanged/key+container+volumeremoved/exact9/9baseline/noDBpasswordmatch. Independentrawreviewaccepted. MFA/ASVS/custody/candidate-platformgatesremainopen. [Evidence](phase6/2026-12-22/security/hardening/README.md). |
+
+
+## MFA/ASVS implementation continuation — 2026-12-23
+
+| ID | Check | Outcome |
+| --- | --- | --- |
+| V243 | ASVS source/applicability assessments |134pending assessments integrated;253exact IDs/levels retained.128partial/30gap/81excluded/13blocked_operator/1blocked_runtime/0passed. Assessment is not compliance or final-profile runtime verification. |
+| V244 | MFA pure implementation verification |Go1.26.12 focused HTTP auth/MFA/session race checks PASS; adapter/store/migration28test/subtestpasses7opt-in skips; finalCLI8passes;57Nodepasses. makecheck/build PASS for recorded source; final static continuation recorded in detailed evidence. |
+| V245 | Independent review/fix/regression |BUG076–080 fixed and source re-reviewed. Frontend before/after negative observed by author; CLI real-policy fault injection uses stub initializer. SQL concurrency/privilege/expiry tests remain prepared, not executed. |
+| V246 | Runtime/analysis boundary |Full race/PG/WebAuthn/browser acceptance NOT RUN; broadexisting listener attempts refused by sandbox; offline tidy blocked uncached dependency-test modules. No successfulservices/downloads/cloud/commit/push. Independent custody and30assessed gaps remainopen. [Evidence](phase6/2026-12-23/security/README.md). |
+
+
+## Phase7.1 scope/source identity — 2026-12-23
+
+| ID | Check | Outcome |
+| --- | --- | --- |
+| V247 | Current selected-input identity and scope |301file hashes/canonical digest/HEAD/schema9/Go1.26.12 markers match; intended3platform4commandmatrix recorded; historical build inputs differ17added14changed. Candidate frozen/runtime/public-release flags remainfalse. |
+| V248 | Structural/packaging validation |Existing4synthetic packaging guardsPASS; selected files exclude runtime/private paths; focused document links resolve. No fullGo/PG/browser/build/scanner run for this docs-only increment; mandatory freeze gates stayopen. [Evidence](phase7/2026-12-23/scope/README.md). |
+
+
+## MFA local runtime verification — 2026-12-23
+
+| ID | Check | Outcome |
+| --- | --- | --- |
+| V249 | RealMFA PostgreSQL and upgrade |Initial10fail/14pass retained; BUG081/082fixed/independentlyreviewed. Final34pass4unrelatedskips; observed-lock duplicate/expiry tests, roles/counters/recovery; populated8→9all20business tablesunchanged/registry9. |
+| V250 | Scoped race/static/frontend regression |23packages1204test/subtestpasses26skips; explicit no-crash/load/AWS/deployment selector. makecheck/build/57Node/syntaxPASS. Not unrestricted full-suite or refreshed vulnerability proof. |
+| V251 | RealChrome and live reset |Chrome15933checksPASS: UIenroll201/separatelogin200/mfa_verified; nativepresence-onlyassertionserver401; CSRF/origin/logout/cancel. Samevalidcookie200→401afterreset/epoch4→5active1→0; no retained-finance completion claim. |
+| V252 | Cleanup/source/independent evidence |NoownedAPI/Chrome/profile survivors; syntheticsecrets/container+volumeremoved; exact9/9baseline. Sourcehashesmatch; root/reviewerPNGinspection and rawreviewacceptedboundedoutcome. HTTP-localhostvirtualdevice only; productionTLS/physical/Safari/outage/newscans/custody/finalfreezeopen. [Evidence](phase6/2026-12-23/security/mfa-runtime/README.md). |
+
+
+## Broader browser coverage — 2026-12-24
+
+| ID | Check | Outcome |
+| --- | --- | --- |
+| V253 | Selected browser/signer cases | All 11 reference-mode browser and Go workflows passed across preserved attempts, plus the real signer parent. Original 26 skips: 9 MFA checks previously passed, 11 browser workflows now passed, 5 intentional child helpers, 1 optional generator. |
+| V254 | Failed oracles and resource protection | Four initial login failures, the report interaction failure and the 538.97 MiB RSS stop remain recorded. BUG-086/087 fixes preserve assertions. Retry used a 128 MiB Go heap target and GOGC=40; the same 512 MiB RSS stop applied, with 446.61 MiB peak sampled RSS. |
+| V255 | UI effects and limits | Reports, downloads, offline financial/report verification and the 103-event user oracle passed. Safari 27.3 passed 17 bounded checks; native select remains unverified and Option-Tab limitations apply. Screenshots were inspected. No complete accessibility or MFA-Safari/TLS claim. |
+| V256 | Identity, cleanup and review | Coordinators took 382.462297 seconds combined, within 20 minutes; cache warming was separate. Application source stayed unchanged; the exact tested report helper was promoted afterward. Both fixtures and owned processes/temporary keys were removed; original 9-container/9-volume baseline preserved. Independent review accepted this bounded result. [Evidence](phase7/2026-12-24/browser-regression/README.md). |

@@ -1,0 +1,3 @@
+=== RUN   TestPerformanceFinanceWorkflow
+--- PASS: TestPerformanceFinanceWorkflow (3.08s)
+PASS

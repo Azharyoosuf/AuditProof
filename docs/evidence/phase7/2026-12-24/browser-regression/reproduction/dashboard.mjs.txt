@@ -1,0 +1,48 @@
+import {spawn} from 'node:child_process';
+import {mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+const dir=process.argv[2], out=process.argv[3];
+const {url}=JSON.parse(readFileSync(join(dir,'ready.json'),'utf8'));
+const profile=mkdtempSync(join(tmpdir(),'auditproof-browser-'));
+const chrome=spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',['--headless','--remote-debugging-pipe','--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-component-update','--disable-sync','--disable-breakpad','--metrics-recording-only','--use-mock-keychain',`--user-data-dir=${profile}`],{stdio:['ignore','ignore','pipe','pipe','pipe']});
+let buffer='',sequence=0;const pending=new Map(),exceptions=[],responses=[],submitted=[];let stderr='';chrome.stderr.on('data',b=>{stderr+=b.toString()});
+chrome.stdio[4].on('data',b=>{buffer+=b.toString();let i;while((i=buffer.indexOf('\0'))>=0){const raw=buffer.slice(0,i);buffer=buffer.slice(i+1);if(!raw)continue;const m=JSON.parse(raw);if(m.id){const p=pending.get(m.id);if(p){pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(new Error(JSON.stringify(m.error))):p.resolve(m.result)}}else if(m.method==='Runtime.exceptionThrown')exceptions.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);else if(m.method==='Network.responseReceived'&&m.params.response.url.includes('/api/'))responses.push({path:new URL(m.params.response.url).pathname,status:m.params.response.status});else if(m.method==='Network.requestWillBeSent'&&m.params.request.method==='POST'&&m.params.request.url.endsWith('/api/events'))submitted.push(m.params.request.postData)}});
+function send(method,params={},sessionId){return new Promise((resolve,reject)=>{const id=++sequence;pending.set(id,{resolve,reject,timer:setTimeout(()=>{pending.delete(id);reject(new Error('CDP timeout '+method))},45000)});chrome.stdio[3].write(JSON.stringify({id,method,params,...(sessionId?{sessionId}:{})})+'\0')})}
+let passed=false;
+try{
+ const version=await send('Browser.getVersion');const target=await send('Target.createTarget',{url:'about:blank'});const attach=await send('Target.attachToTarget',{targetId:target.targetId,flatten:true});const session=attach.sessionId;
+ await send('Page.enable',{},session);await send('Runtime.enable',{},session);await send('Network.enable',{},session);await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false},session);await send('Page.navigate',{url},session);
+ const expression=`(async()=>{
+ const wait=async(f,label)=>{for(let i=0;i<600;i++){if(f())return;await new Promise(r=>setTimeout(r,25));}throw new Error('browser wait: '+label)};
+ const $=id=>document.getElementById(id);const assert=(ok,message)=>{if(!ok)throw new Error(message)};
+ await wait(()=>$('token')&&document.readyState==='complete','load');
+ // A module script may still be finishing its initial unauthenticated request.
+ await new Promise(r=>setTimeout(r,100));
+ $('token').value='synthetic-integration-writer';$('login-form').querySelector('button[type=submit]').click();
+ await wait(()=>$('record-count').textContent==='101'&&$('recent-events').querySelectorAll('.recent-event').length===5,'login+recent101');
+ const recent=()=>[...$('recent-events').querySelectorAll('.recent-event strong')].map(e=>e.textContent);
+ assert(recent()[0]==='fixture.event-101'&&recent()[4]==='fixture.event-97','recent widget newest five beyond100');
+ const session=await fetch('/api/session').then(r=>r.json());assert(session.role==='writer','writer session');
+ const latest=await fetch('/api/events?after=96&limit=5').then(r=>r.json());assert(latest.events.at(-1).sequence===101,'latest server event');
+ const ledgerFirst=$('events-body').querySelector('td').textContent;assert(ledgerFirst==='#1','ledger stays oldest first');
+ location.hash='events';$('open-append').click();
+ const form=$('append-form');const fill=(name,value)=>{form.elements.namedItem(name).value=value};
+ fill('actor','browser');fill('action','browser.exact');fill('resource','fixture');fill('id','browser-exact');fill('data','{"integer":9007199254740993,"decimal":1.0}');form.querySelector('button[type=submit]').click();
+ await wait(()=>$('record-count').textContent==='102'&&recent()[0]==='browser.exact','append+recent102');
+ $('load-more').click();await wait(()=>$('events-count').textContent.includes('102 loaded'),'pagination');assert(recent()[0]==='browser.exact','pagination preserves recent');
+ $('refresh').click();await wait(()=>$('events-count').textContent.includes('100 loaded'),'refresh');assert(recent()[0]==='browser.exact','refresh preserves recent');
+ $('open-append').click();fill('actor','browser');fill('action','browser.duplicate');fill('resource','fixture');fill('id','browser-duplicate');fill('data','{"n":1,"n":2}');form.querySelector('button[type=submit]').click();
+ await wait(()=>$('append-error').textContent==='invalid event','duplicate server refusal');assert($('append-dialog').open,'error keeps form open');
+ fill('id','browser-exact');fill('action','browser.conflict');fill('data','{}');form.querySelector('button[type=submit]').click();await wait(()=>$('append-error').textContent==='event conflict','problem title');
+ $('cancel-append').click();assert(!$('append-dialog').open,'cancel');location.hash='overview';
+ return {passed:true,initialCount:101,finalCount:102,recentAfterAppend:recent()[0],duplicateRejected:true,conflictTitleShown:true,ledgerPagination:true};
+})()`;
+ const evaluated=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true},session);if(evaluated.exceptionDetails){const diagnostic=await send('Runtime.evaluate',{expression:`JSON.stringify({loginError:document.getElementById('login-error')?.textContent,count:document.getElementById('record-count')?.textContent,recent:document.getElementById('recent-events')?.innerText,session:document.getElementById('tenant-label')?.textContent})`,returnByValue:true},session);writeFileSync(join(out,'browser-failure.json'),JSON.stringify({exception:evaluated.exceptionDetails,diagnostic:diagnostic.result.value,exceptions,responses,submitted},null,2)+'\n');throw new Error(JSON.stringify(evaluated.exceptionDetails));}
+ const screenshot=await send('Page.captureScreenshot',{format:'png'},session);writeFileSync(join(out,'browser-desktop.png'),Buffer.from(screenshot.data,'base64'));
+ const logout=await send('Runtime.evaluate',{expression:`(async()=>{document.getElementById('logout').click();for(let i=0;i<100;i++){if(document.getElementById('tenant-label').textContent==='Not connected')return true;await new Promise(r=>setTimeout(r,25));}return false})()`,awaitPromise:true,returnByValue:true},session);
+ if(logout.result.value!==true)throw new Error('logout failed');if(exceptions.length)throw new Error('runtime exceptions: '+exceptions.join(';'));
+ writeFileSync(join(out,'browser.json'),JSON.stringify({version:version.product,result:evaluated.result.value,logout:true,consoleRuntimeExceptions:exceptions,apiResponses:responses,submittedEventBodies:submitted},null,2)+'\n');passed=true;console.log('Actual Chrome dashboard/API flows passed');
+}finally{
+ writeFileSync(join(out,'browser-stderr.txt'),stderr);for(const p of pending.values()){clearTimeout(p.timer);p.reject(new Error('browser closing'))}pending.clear();chrome.kill();await new Promise(resolve=>{chrome.once('exit',resolve);setTimeout(resolve,2000)});rmSync(profile,{recursive:true,force:true});writeFileSync(join(dir,'done'),passed?'PASS\n':'FAIL\n');
+}

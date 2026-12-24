@@ -1,0 +1,59 @@
+{
+  "source": "DockerHubofficiallibrary/golangtagAPI",
+  "name": "1.26.12-bookworm",
+  "digest": "sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff",
+  "last_updated": "2026-12-08T19:24:11.127689Z",
+  "platforms": [
+    {
+      "architecture": "amd64",
+      "os": "linux",
+      "digest": "sha256:e3f6547f673c938b5f12db74f18a76c619f4c424cdd2939a56fd8b49d18e169c"
+    },
+    {
+      "architecture": "ppc64le",
+      "os": "linux",
+      "digest": "sha256:2e454df96e872134e7eedf6f667882eaa620d976337387d2f5db06a53ebd9508"
+    },
+    {
+      "architecture": "386",
+      "os": "linux",
+      "digest": "sha256:9f18499e2aa217b378dbcc5976c9be09c851053ebb93cfbaababe36342119651"
+    },
+    {
+      "architecture": "arm",
+      "os": "linux",
+      "digest": "sha256:129b4cf404acb80d78c16e983a09dcfa9b076f80998c5a5352a29f3f7acb7b72"
+    },
+    {
+      "architecture": "arm64",
+      "os": "linux",
+      "digest": "sha256:5387a3bc5630d4bfa468eb4e2015f731f1926bf64f6031a65283e4ca82551d84"
+    },
+    {
+      "architecture": "unknown",
+      "os": "unknown",
+      "digest": "sha256:681ec22302cdcf6ddf09b48dc3a5657048042764a8d803ea6a46cacd341bec24"
+    },
+    {
+      "architecture": "unknown",
+      "os": "unknown",
+      "digest": "sha256:ec968da1bc9c8bf9870fa30975d370bfa230789fdd9da46110dd07f0abc8281f"
+    },
+    {
+      "architecture": "unknown",
+      "os": "unknown",
+      "digest": "sha256:577c30a86dfa1de5f2532e0b1e638abda18eef6c467b4d348fadcbfff5ae429e"
+    },
+    {
+      "architecture": "unknown",
+      "os": "unknown",
+      "digest": "sha256:771933214fe31a71e86cd803d38c94c98f62e549ef00fa1fa020a66d9d76a4e4"
+    },
+    {
+      "architecture": "unknown",
+      "os": "unknown",
+      "digest": "sha256:b4b6852465101d9a9eac1837d21c2cbbeec21ab7c98885bdb0c92a8733ddcf14"
+    }
+  ],
+  "image_pulled": false
+}

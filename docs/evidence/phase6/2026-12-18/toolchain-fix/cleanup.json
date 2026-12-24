@@ -1,0 +1,13 @@
+{
+  "owned_pg_container_removed": true,
+  "owned_named_volume_removed": true,
+  "private_dsn_removed": true,
+  "baseline_inventory_restored": true,
+  "preserved_containers": 9,
+  "preserved_volumes": 9,
+  "archive_and_staging_removed": true,
+  "retained_approved_local_toolchain": ".local/toolchains/go1.26.12",
+  "retained_local_checker": ".local/verification-20261218-toolchain/tools/govulncheck",
+  "global_go_unchanged": "go version go1.27.4 darwin/arm64",
+  "browser_profile_process_matches_remaining": 0
+}

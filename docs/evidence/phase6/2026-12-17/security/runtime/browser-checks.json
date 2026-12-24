@@ -1,0 +1,63 @@
+[
+  {
+    "name": "acceptance",
+    "command": [
+      "python3",
+      "scripts/verify_ui_acceptance_browser.py",
+      "--output",
+      "[WORKSPACE]/docs/evidence/phase6/2026-12-17/security/runtime/browser-acceptance"
+    ],
+    "exit": 0,
+    "seconds": 92.328,
+    "output": "docs/evidence/phase6/2026-12-17/security/runtime/browser-acceptance"
+  },
+  {
+    "name": "financial",
+    "command": [
+      "python3",
+      "scripts/verify_financial_ui_browser.py",
+      "--output",
+      "[WORKSPACE]/docs/evidence/phase6/2026-12-17/security/runtime/browser-financial"
+    ],
+    "exit": 1,
+    "seconds": 17.598,
+    "output": "docs/evidence/phase6/2026-12-17/security/runtime/browser-financial"
+  },
+  {
+    "name": "reports",
+    "command": [
+      "python3",
+      "scripts/verify_report_ui_browser.py",
+      "--output",
+      "[WORKSPACE]/docs/evidence/phase6/2026-12-17/security/runtime/browser-reports"
+    ],
+    "exit": 0,
+    "seconds": 8.304,
+    "output": "docs/evidence/phase6/2026-12-17/security/runtime/browser-reports",
+    "mode": "phase55"
+  },
+  {
+    "name": "layout",
+    "command": [
+      "python3",
+      "scripts/verify_layout_browser.py",
+      "--output",
+      "[WORKSPACE]/docs/evidence/phase6/2026-12-17/security/runtime/browser-layout"
+    ],
+    "exit": 0,
+    "seconds": 4.994,
+    "output": "docs/evidence/phase6/2026-12-17/security/runtime/browser-layout"
+  },
+  {
+    "name": "safari",
+    "command": [
+      "python3",
+      "scripts/verify_safari_console.py",
+      "--output",
+      "[WORKSPACE]/docs/evidence/phase6/2026-12-17/security/runtime/browser-safari"
+    ],
+    "exit": 0,
+    "seconds": 6.466,
+    "output": "docs/evidence/phase6/2026-12-17/security/runtime/browser-safari"
+  }
+]

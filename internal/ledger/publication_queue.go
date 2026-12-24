@@ -80,6 +80,15 @@ func (p *PublicationStore) Snapshot(ctx context.Context, tenant string) ([]Event
 	defer cancel()
 	return p.store.ReaderSnapshot(ctx, tenant, 10000, 16<<20)
 }
+func (p *PublicationStore) StreamVerify(ctx context.Context, tenant string, opts StreamOptions) (HistorySummary, error) {
+	if p == nil || p.store == nil {
+		return HistorySummary{}, ErrInvalidInput
+	}
+	if opts.Timeout == 0 {
+		opts.Timeout = DefaultStreamTimeout
+	}
+	return p.store.StreamVerify(ctx, tenant, opts)
+}
 func publicationSHA(s string) bool {
 	if len(s) != 64 {
 		return false

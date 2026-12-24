@@ -1,0 +1,3 @@
+=== RUN   TestPerformanceCalibration
+--- PASS: TestPerformanceCalibration (600.55s)
+PASS

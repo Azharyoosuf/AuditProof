@@ -1,0 +1,229 @@
+{
+  "checks": [
+    "invalid CSV preview disables finalization",
+    "native file upload, hostile filename, exact paise, explicit digest, ambiguous retry, source ID handoff",
+    {
+      "probe": "review typing focus",
+      "focused": true
+    },
+    {
+      "probe": "review typing result",
+      "matches": true
+    },
+    "run creation, exact summary, exception proposal",
+    {
+      "probe": "review typing focus",
+      "focused": true
+    },
+    {
+      "probe": "review typing result",
+      "matches": true
+    },
+    "distinct reviewer disposition and explicit approval retain unresolved variance",
+    "read-only auditor, session clearing, empty browser storage"
+  ],
+  "responses": [
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/imports",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/imports",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/imports/01a29d62-f011-76c3-bb48-66eb6bfd85d5/finalize",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/imports",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/imports/01a29d62-f11b-70c2-9e2c-99945909e590/finalize",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/runs/01a29d62-f215-7330-baec-cae3132fb865",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a29d62-f215-7330-baec-cae3132fb865/reviews",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/runs/01a29d62-f215-7330-baec-cae3132fb865",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 204
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a29d62-f215-7330-baec-cae3132fb865",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a29d62-f215-7330-baec-cae3132fb865/reviews",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/runs/01a29d62-f215-7330-baec-cae3132fb865",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a29d62-f215-7330-baec-cae3132fb865/approvals",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/runs/01a29d62-f215-7330-baec-cae3132fb865",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 204
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a29d62-f215-7330-baec-cae3132fb865",
+      "status": 200
+    }
+  ],
+  "consoleRuntimeExceptions": [],
+  "state": {
+    "active": "",
+    "reasonLength": 0,
+    "probe": {
+      "submit": 2,
+      "invalid": []
+    }
+  },
+  "diagnosticError": null
+}

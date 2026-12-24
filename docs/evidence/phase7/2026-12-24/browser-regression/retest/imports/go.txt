@@ -1,0 +1,5 @@
+=== RUN   TestImportBrowser
+    imports_browser_test.go:74: actual browser FormData upload/preview/finalize/retry and denied requests persisted exactly one accepted source/event
+--- PASS: TestImportBrowser (1.29s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	2.531s

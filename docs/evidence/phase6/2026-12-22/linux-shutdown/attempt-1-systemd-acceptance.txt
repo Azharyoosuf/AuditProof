@@ -1,0 +1,11 @@
+=== RUN   TestDeploymentInFlightShutdownPostgres
+    shutdown_acceptance_test.go:36: Using operator-supplied prebuilt API; SHA256 below binds executable, source provenance is runner-owned
+    shutdown_acceptance_test.go:36: source-built API sha256=a9aec4be6de1dcc391ced2f0bc5848e392ac5889af0cde28ffeaeb7dbaa651d8 test-runtime=go1.26.12 target=linux/arm64
+    shutdown_acceptance_test.go:36: process exited before health
+--- FAIL: TestDeploymentInFlightShutdownPostgres (0.28s)
+=== RUN   TestDeploymentShutdownDeadlinePostgres
+    shutdown_acceptance_test.go:40: Using operator-supplied prebuilt API; SHA256 below binds executable, source provenance is runner-owned
+    shutdown_acceptance_test.go:40: source-built API sha256=a9aec4be6de1dcc391ced2f0bc5848e392ac5889af0cde28ffeaeb7dbaa651d8 test-runtime=go1.26.12 target=linux/arm64
+    shutdown_acceptance_test.go:40: process exited before health
+--- FAIL: TestDeploymentShutdownDeadlinePostgres (0.29s)
+FAIL

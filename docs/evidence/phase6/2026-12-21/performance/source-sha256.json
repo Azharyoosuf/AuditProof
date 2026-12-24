@@ -1,0 +1,12 @@
+{
+  "revision": "05b3a898bcbeab552ff304cfef48803f725c96b9",
+  "source_sha256": {
+    "scripts/verify_performance_increment.py": "e799a2ae7d8890f0bd4a53d6f5bd0f11d64ee6a77f9ecec07499268aff80ca27",
+    "scripts/test_performance_increment.py": "ee31270e9f633390505de209be1cb0bf28a9a5c5b9a7b1135a452402203d4ce7",
+    "internal/integration/performance_load_test.go": "042e98f0694ad4af5fbc5df0883fda61a7e30dba37b946f63b47db5198febb19",
+    "internal/integration/performance_finance_test.go": "79a604b7ff3728613550bc435e292665e88a97c7b7c2261c58d0a7aee307eb8b",
+    "internal/integration/performance_calibration_test.go": "cca5037a820883b67affadf457f7a30d88a4c5ec7f4b09b608e9788079de72f5",
+    "internal/integration/performance_calibration_driver_test.go": "0bf01fc490e09829f78e98e445740769683a6f115597c7535a9ccc08b977789d",
+    "scripts/verify_performance_calibration.py": "e5ae3fbb0268bf07bf87d732c21f7b9cdf87cf415824ff0414ae94843775b693"
+  }
+}

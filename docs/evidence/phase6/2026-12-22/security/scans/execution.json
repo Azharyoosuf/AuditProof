@@ -1,0 +1,94 @@
+{
+  "scanner_sha256": "0c9e031c9f437cca8f7cb0e45bc48462381e864ae7c7fa34ed44f1e315bd723a",
+  "checks": [
+    {
+      "name": "darwin-packages",
+      "args": [
+        "-scan=package",
+        "./..."
+      ],
+      "platform": {},
+      "exit": 0,
+      "seconds": 1.702,
+      "peak_process_tree_rss_bytes": 35110912,
+      "stop": null,
+      "gate_exit": 0
+    },
+    {
+      "name": "linux-packages",
+      "args": [
+        "-scan=package",
+        "./..."
+      ],
+      "platform": {
+        "GOOS": "linux",
+        "GOARCH": "amd64",
+        "CGO_ENABLED": "0"
+      },
+      "exit": 0,
+      "seconds": 1.703,
+      "peak_process_tree_rss_bytes": 35536896,
+      "stop": null,
+      "gate_exit": 0
+    },
+    {
+      "name": "binary-auditproof",
+      "args": [
+        "-mode=binary",
+        "[WORKSPACE]/.local/phase65-20261222/bin/auditproof"
+      ],
+      "platform": {},
+      "exit": 0,
+      "seconds": 1.709,
+      "peak_process_tree_rss_bytes": 62095360,
+      "stop": null,
+      "binary_sha256": "2899a48cf00e8e3bab436773b746353272b65b7a569991752fa11b217d70fdb5"
+    },
+    {
+      "name": "binary-auditproof-signer",
+      "args": [
+        "-mode=binary",
+        "[WORKSPACE]/.local/phase65-20261222/bin/auditproof-signer"
+      ],
+      "platform": {},
+      "exit": 0,
+      "seconds": 1.723,
+      "peak_process_tree_rss_bytes": 46465024,
+      "stop": null,
+      "binary_sha256": "7a763b01209c28f88bdcc46b4d0fa9c251ee46c4983709305249709779f04406"
+    },
+    {
+      "name": "binary-auditproof-publisher",
+      "args": [
+        "-mode=binary",
+        "[WORKSPACE]/.local/phase65-20261222/bin/auditproof-publisher"
+      ],
+      "platform": {},
+      "exit": 0,
+      "seconds": 1.712,
+      "peak_process_tree_rss_bytes": 59981824,
+      "stop": null,
+      "binary_sha256": "d1a694313b2de2f0cdaf7b4a60014568a9d68a794384967f7d88fc227e4eb58e"
+    },
+    {
+      "name": "binary-auditproof-vault",
+      "args": [
+        "-mode=binary",
+        "[WORKSPACE]/.local/phase65-20261222/bin/auditproof-vault"
+      ],
+      "platform": {},
+      "exit": 0,
+      "seconds": 1.726,
+      "peak_process_tree_rss_bytes": 47235072,
+      "stop": null,
+      "binary_sha256": "ab0dec856724d06ce3fd1a928cb9c719c442537e4610295fb8bd68895b163e19"
+    }
+  ],
+  "source_go_sum_before": {
+    "go.mod": "6db68c0c35bdb524911af08c9285a770a4ff07a441b0c056c1d61ed4c07e16c3",
+    "go.sum": "9ee27559b7c56db1d6c886fa42fad1af8261c7fe9a70ffd613b03dfb3f4fd3e0"
+  },
+  "limits": "1 Go thread,384MiB softheap,512MiB observed process-tree RSS stop,180s per scan; no services/install/source upload",
+  "full_source_ssa": "not repeated: prior resource-bound failure remains open; binary symbol analysis is separate",
+  "module_files_unchanged": true
+}

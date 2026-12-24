@@ -1,0 +1,128 @@
+import hashlib,json,os,pathlib,re,secrets,shutil,signal,subprocess,sys,time
+ROOT=pathlib.Path.cwd().resolve();BASE=ROOT/'.local/browser-regression-20261224';OUT=BASE/'results-retry';OUT.mkdir(mode=0o700,exist_ok=False)
+BASE.chmod(0o700);PLAN=json.loads((BASE/'PLAN-retry.json').read_text());GO=ROOT/'.local/toolchains/go1.26.12/bin/go'
+report={'scope':'11 broader browser workflows and restricted signer parent test; reference-mode fixtures, separate MFA evidence','steps':[],'authority':'owner ok to bounded fresh fixture2026-12-24'}
+began=time.monotonic();deadline=began+960;token=secrets.token_hex(8);name='ap-browser-'+token;volume=name+'-data';cid=None;volume_created=False;password=secrets.token_urlsafe(24)
+def save():
+ (BASE/'run-retry.json').write_text(json.dumps(report,indent=2)+'\n');(BASE/'run-retry.json').chmod(0o600)
+def cancel(signum,frame):raise KeyboardInterrupt('owner cancellation')
+signal.signal(signal.SIGTERM,cancel)
+def docker(args,check=True):
+ r=subprocess.run(['docker',*args],capture_output=True,text=True,timeout=30)
+ if check and r.returncode:raise RuntimeError('Docker command failed: '+args[0])
+ return r
+def inventory():return {'containers':sorted(docker(['ps','-aq','--no-trunc']).stdout.split()),'volumes':sorted(docker(['volume','ls','-q']).stdout.split())}
+def snapshot():
+ result=subprocess.run(['ps','-axo','pid=,ppid=,rss=,lstart=,command='],capture_output=True,text=True,timeout=5,check=True);rows={}
+ for line in result.stdout.splitlines():
+  a=line.split(None,8)
+  if len(a)==9 and a[0].isdigit():rows[int(a[0])]={'parent':int(a[1]),'rss_kib':int(a[2]),'birth':' '.join(a[3:8]),'command':a[8]}
+ return rows
+def lane(label,args,timeout,stdin=None):
+ limit=min(timeout,deadline-time.monotonic()-75)
+ if limit<20:report['steps'].append({'label':label,'status':'NOT_RUN','reason':'remaining active budget'});save();return
+ tracked={};start=time.monotonic();code=124;reason=None;peak=0;p=None
+ def observe():
+  rows=snapshot();ids={pid for pid,r in tracked.items() if pid in rows and r['birth']==rows[pid]['birth']}
+  if p.poll() is None:ids.add(p.pid)
+  for _ in range(12):
+   nxt=ids|{pid for pid,r in rows.items() if r['parent'] in ids}
+   if nxt==ids:break
+   ids=nxt
+  for pid in ids:
+   if pid in rows:tracked.setdefault(pid,rows[pid])
+  return {pid:r for pid,r in rows.items() if pid in tracked and r['birth']==tracked[pid]['birth']}
+ def shared_safari(pid):
+  seen=set()
+  while pid in tracked and pid not in seen:
+   seen.add(pid);row=tracked[pid]
+   if '/Safari.app/' in row['command'] or '/com.apple.WebKit' in row['command']:return True
+   pid=row['parent']
+  return False
+ with (OUT/(label+'.txt')).open('w') as log:
+  p=subprocess.Popen(args,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+  try:
+   sample=0
+   while p.poll() is None:
+    alive=observe();rss=sum(r['rss_kib'] for r in alive.values() if re.search(r'(/go|/compile|/link|\.test)(?:\s|$)',r['command']));peak=max(peak,rss)
+    if rss>512*1024:reason='owned Go RSS above512MiB';break
+    if time.monotonic()-start>limit:reason='lane deadline';break
+    if time.monotonic()-sample>5:
+     sample=time.monotonic();thermal=subprocess.run(['pmset','-g','therm'],capture_output=True,text=True,timeout=5)
+     for pattern in [r'CPU_Speed_Limit\s*=\s*(\d+)']:
+      if any(int(v)<80 for v in re.findall(pattern,thermal.stdout)):reason='CPU speed thermal limit';break
+     if re.search(r'Thermal_Level\s*=\s*[1-9]',thermal.stdout):reason='thermal warning'
+     if reason:break
+    time.sleep(.2)
+   if p.poll() is not None:code=p.returncode
+  finally:
+   observe()
+   if p.poll() is None:
+    try:os.kill(p.pid,signal.SIGINT)
+    except ProcessLookupError:pass
+    end=time.monotonic()+15
+    while p.poll() is None and time.monotonic()<end:observe();time.sleep(.2)
+   for sig in [signal.SIGTERM,signal.SIGKILL]:
+    for pid,r in reversed(list(observe().items())):
+     if shared_safari(pid):continue
+     try:os.kill(pid,sig)
+     except ProcessLookupError:pass
+    time.sleep(.3)
+   if p.poll() is None:p.wait(timeout=5)
+   remaining=[{'pid':pid,'birth':r['birth']} for pid,r in observe().items() if not shared_safari(pid)]
+   # Delete only profiles observed in the owned process tree after it stopped.
+   if not remaining:
+    for r in tracked.values():
+     for path in re.findall(r'--user-data-dir=([^\s]+)',r['command']):
+      q=pathlib.Path(path).resolve();tmp=pathlib.Path(env['TMPDIR']).resolve()
+      if q.is_relative_to(tmp) and q.name.startswith(('auditproof-','chrome-profile-')):shutil.rmtree(q,ignore_errors=True)
+ report['steps'].append({'label':label,'exit':code,'seconds':time.monotonic()-start,'stop_reason':reason,'peak_sampled_owned_go_rss_mib':round(peak/1024,2),'observed_processes':len(tracked),'remaining_owned_processes':remaining});save();print(label+': '+str(code),flush=True)
+ if remaining or reason:raise RuntimeError('owned cleanup or resource/deadline stop: '+label)
+try:
+ report['baseline']=inventory();report['label']=token;report['owned_container']=name;report['owned_volume']=volume;save()
+ image=json.loads(docker(['image','inspect','postgres:18']).stdout)[0];assert 'PG_MAJOR=18' in image['Config']['Env'];report['image']=image['Id']
+ paths=subprocess.check_output(['git','ls-files','-co','--exclude-standard','-z']).decode().split('\0');report['source_before']={f:hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest() for f in sorted(set(paths)) if f and pathlib.Path(f).is_file() and (f.endswith(('.go','.sql')) or f in ['go.mod','go.sum'] or f.startswith(('web/','scripts/')))}
+ volume_created=True;docker(['volume','create','--label','auditproof.task='+token,volume])
+ result=subprocess.run(['docker','run','-d','--pull=never','--name',name,'--label','auditproof.task='+token,'--cpus','1','--memory','768m','-e','POSTGRES_PASSWORD','-p','127.0.0.1::5432','-v',volume+':/var/lib/postgresql',image['Id']],env=dict(os.environ,POSTGRES_PASSWORD=password),capture_output=True,text=True,timeout=30)
+ if result.returncode:raise RuntimeError('owned fixture startup failed')
+ cid=result.stdout.strip()
+ for _ in range(80):
+  if docker(['exec',cid,'pg_isready','-h','127.0.0.1','-U','postgres'],False).returncode==0:break
+  time.sleep(.25)
+ else:raise RuntimeError('owned database readiness timeout')
+ port=docker(['port',cid,'5432/tcp']).stdout.strip().rsplit(':',1)[1]
+ report['settings']=docker(['exec',cid,'psql','-U','postgres','-At','-c','SHOW server_version;SHOW fsync;SHOW synchronous_commit;SHOW full_page_writes']).stdout.splitlines();assert report['settings'][1:]==['on']*3
+ env={k:v for k,v in os.environ.items() if not k.startswith(('AUDITPROOF_','AWS_'))}
+ env.update(PATH=str(GO.parent)+':'+os.environ['PATH'],GOTOOLCHAIN='local',GOPROXY='off',GOSUMDB='off',GOMAXPROCS='1',GOMEMLIMIT='128MiB',GOGC='40',GOFLAGS='-p=1',GOCACHE='/private/tmp/auditproof-mfa-go-cache',AUDITPROOF_TEST_DATABASE_URL='postgres://postgres:'+password+'@127.0.0.1:'+port+'/postgres?sslmode=disable',AWS_EC2_METADATA_DISABLED='true',TMPDIR=str(BASE/'tmp')+'/')
+ (BASE/'tmp').mkdir(mode=0o700)
+ # Rerun the real parent once; the standalone child-helper skip is intentional.
+ # Signer parent already passed; rerun only affected browser cases.
+ for i,case in enumerate(PLAN['lanes']):
+  label=case['name'];target=OUT/label
+  if label=='report-ui':env['AUDITPROOF_PHASE55_REPORT_CONTROLS']='1'
+  if case['driver'].endswith('.py'):
+   args=['python3',case['driver'],'--output',str(target)]
+   lane(label,args,320 if label=='ui-acceptance' else 240)
+  else:lane(label,['python3',str(BASE/'legacy_lane_retry.py'),str(i),str(BASE/('markers-retry-'+label)),str(target)],230)
+  env.pop('AUDITPROOF_PHASE55_REPORT_CONTROLS',None)
+ report['outcome']='PASS' if len(report['steps'])==7 and all(x.get('exit')==0 for x in report['steps']) else 'PARTIAL_OR_FAILED'
+except BaseException as e:report['outcome']='FAIL';report['error']=str(e);print('STOP '+str(e),flush=True)
+finally:
+ report['source_unchanged']=all(pathlib.Path(f).is_file() and hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()==h for f,h in report.get('source_before',{}).items())
+ try:
+  r=docker(['inspect',cid or name],False)
+  if r.returncode==0 and json.loads(r.stdout)[0]['Config']['Labels'].get('auditproof.task')==token:report['container_removed']=docker(['rm','-f',cid or name],False).returncode==0
+ except Exception as e:report['container_cleanup_error']=str(e)
+ try:
+  r=docker(['volume','inspect',volume],False) if volume_created else None
+  if r and r.returncode==0 and json.loads(r.stdout)[0]['Labels'].get('auditproof.task')==token:report['volume_removed']=docker(['volume','rm',volume],False).returncode==0
+ except Exception as e:report['volume_cleanup_error']=str(e)
+ try:report['after']=inventory();report['baseline_preserved']=report['after']==report.get('baseline')
+ except Exception as e:report['inventory_error']=str(e)
+ report['redacted_paths']=[]
+ for path in OUT.rglob('*'):
+  if path.is_file() and path.stat().st_size<16*1024*1024 and path.suffix!='.png':
+   data=path.read_bytes()
+   if password.encode() in data:report['redacted_paths'].append(str(path.relative_to(OUT)));path.write_bytes(data.replace(password.encode(),b'[REDACTED_FIXTURE_PASSWORD]'))
+ report['seconds']=time.monotonic()-began;save();print(json.dumps({k:report.get(k) for k in ['outcome','error','seconds','container_removed','volume_removed','baseline_preserved','source_unchanged','redacted_paths']}),flush=True)
+if report.get('outcome')!='PASS' or not report.get('source_unchanged') or not report.get('baseline_preserved') or not report.get('container_removed') or not report.get('volume_removed'):sys.exit(1)

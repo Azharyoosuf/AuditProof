@@ -4,7 +4,7 @@ Consult this catalog when delegating/checking ownership, not for every routine e
 
 ## Runtime enforcement
 
-Codex reads AGENTS.md for durable guidance. Project custom agents are .codex/agents/*.toml; repository workflows are .agents/skills/*/SKILL.md. .codex/config.toml caps spawned concurrency at three; the running client may impose a smaller limit. Role files are behavioral contracts, not OS access-control lists. Per-role sandbox_mode or approval_policy fields are deliberately absent: current official documentation says subagents inherit the parent sandbox, approvals, provider and MCP servers. Read-only reviewers therefore have a read-only mandate, not a separately guaranteed read-only filesystem sandbox. Enforce stronger separation through separate sessions/worktrees and runtime policy when required.
+Codex reads AGENTS.md for durable guidance. Project custom agents are .codex/agents/*.toml; repository workflows are .agents/skills/*/SKILL.md. .codex/config.toml caps spawned concurrency at three; the running client may impose a smaller limit. Role files are behavioral contracts, not OS access-control lists. Per-role sandbox_mode or approval_policy fields are deliberately absent: the November 30 documentation check recorded that subagents inherit the parent sandbox, approvals, provider and MCP servers. Read-only reviewers therefore have a read-only mandate, not a separately guaranteed read-only filesystem sandbox. Enforce stronger separation through separate sessions/worktrees and runtime policy when required.
 
 ## Task authorization and repository rule
 
@@ -46,3 +46,9 @@ PostgreSQL 18 is owner-required; Go 1.26 is the tested target series. Pin suppor
 - https://learn.chatgpt.com/docs/build-skills
 
 Twelve roles exist; only assigned roles run. Spawned threads are capped at three, subject to runtime limits. TOML validation does not prove fresh-client activation or isolated permissions. Prefer minimal-context handoffs for independent work where supported, explicitly including authority/safety context; reuse related context when that avoids rediscovery. No permanent workforce or unnecessary recursive agents. Earlier wording is preserved in [optimization evidence](../docs/evidence/context-optimization/2026-12-02/instructions-before.json), not current authority.
+
+## Acceptance ownership and scoped approvals
+
+The existing twelve roles cover the work; this catalog creates no additional agents. Root owns contracts, the readiness matrix, candidate/source identity and integration evidence. Test engineers own assigned compatibility/performance oracles and raw outcomes. Independent reviewers assess non-sole-authored correctness/security work; release reviewers assess installation, artifacts, privacy and recovery evidence. The owner controls operating/account authority and every publication action.
+
+Record approved resources/actions/tests and retests, duration/resource limits, stop conditions and cleanup. Reuse approval within its actual scope; obtain separate authorization outside it. Documentation cannot grant, renew or expand approval. Current runtime policy determines availability, concurrency and enforced permissions. Build/static, database/browser, failure/recovery and platform-runtime proof remain distinct from final release acceptance.

@@ -1,0 +1,5 @@
+=== RUN   TestSafariConsoleBrowser
+    safari_console_browser_test.go:79: Actual Safari WebDriver reads, named role scopes, keyboard controls and public security; no download/native Save dialog/human screen-reader claim
+--- PASS: TestSafariConsoleBrowser (4.57s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	5.780s

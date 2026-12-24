@@ -1,0 +1,5 @@
+ok  	github.com/azharyoosuf/auditproof	5.017s
+ok  	github.com/azharyoosuf/auditproof/internal/finance	1.610s
+ok  	github.com/azharyoosuf/auditproof/internal/reports	1.389s
+ok  	github.com/azharyoosuf/auditproof/internal/receipts	2.135s
+ok  	github.com/azharyoosuf/auditproof/internal/truststate	2.682s

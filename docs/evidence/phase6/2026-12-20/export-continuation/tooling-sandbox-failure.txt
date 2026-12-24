@@ -1,0 +1,44 @@
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_linux_service_exit.py -v
+test_normal_exit_of_observed_process (test_linux_service_exit.LinuxServiceExitTests.test_normal_exit_of_observed_process) ... ok
+test_observed_default_exit_code_is_not_proof (test_linux_service_exit.LinuxServiceExitTests.test_observed_default_exit_code_is_not_proof) ... ok
+test_rejects_default_reversed_and_invalid_timestamps (test_linux_service_exit.LinuxServiceExitTests.test_rejects_default_reversed_and_invalid_timestamps) ... ok
+test_rejects_duplicate_properties (test_linux_service_exit.LinuxServiceExitTests.test_rejects_duplicate_properties) ... ok
+test_rejects_kill_nonzero_exit_and_running_process (test_linux_service_exit.LinuxServiceExitTests.test_rejects_kill_nonzero_exit_and_running_process) ... ok
+test_rejects_wrong_or_missing_process_identity (test_linux_service_exit.LinuxServiceExitTests.test_rejects_wrong_or_missing_process_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_govulncheck_report.py -v
+test_bad_streams_and_metadata (test_govulncheck_report.GateTests.test_bad_streams_and_metadata) ... ok
+test_deduplicates_and_sorts_advisories (test_govulncheck_report.GateTests.test_deduplicates_and_sorts_advisories) ... ok
+test_exit_code_argument_required (test_govulncheck_report.GateTests.test_exit_code_argument_required) ... ok
+test_exit_zero_with_finding_fails (test_govulncheck_report.GateTests.test_exit_zero_with_finding_fails) ... ok
+test_failed_scanner_rejects_valid_prefix (test_govulncheck_report.GateTests.test_failed_scanner_rejects_valid_prefix) ... ok
+test_invalid_findings (test_govulncheck_report.GateTests.test_invalid_findings) ... ok
+test_synthetic_clean (test_govulncheck_report.GateTests.test_synthetic_clean) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.797s
+
+OK
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_signer_build_context.py
+test_actual_copied_source_closure_builds_offline (__main__.SignerBuildContext.test_actual_copied_source_closure_builds_offline) ... FAIL
+test_ancestor_symlink_cannot_copy_outside_repository (__main__.SignerBuildContext.test_ancestor_symlink_cannot_copy_outside_repository) ... ok
+
+======================================================================
+FAIL: test_actual_copied_source_closure_builds_offline (__main__.SignerBuildContext.test_actual_copied_source_closure_builds_offline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[WORKSPACE]/scripts/test_signer_build_context.py", line 80, in test_actual_copied_source_closure_builds_offline
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : open [USER_HOME]/Library/Caches/go-build/21/219d2cf619b06313a50d8e046d1d861ecc114a42c3706b92763627d015049cff-d: operation not permitted
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.167s
+
+FAILED (failures=1)
+make: *** [tooling-test] Error 1

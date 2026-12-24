@@ -1,0 +1,18 @@
+[
+  {
+    "path": "internal/httpapi/auth.go",
+    "sha256": "7c7bbae94335079da888898d1cb5bb7d3e3f410a453168fc84373867cef7f380"
+  },
+  {
+    "path": "internal/httpapi/server.go",
+    "sha256": "7080107e77dbca5737a3f58af8b3fec01c9c6fe7cd071f8242f86a59ea6f2f73"
+  },
+  {
+    "path": "cmd/auditproof/main.go",
+    "sha256": "10bef8aca130777d49ee61f67ed82873f30b16da4fb3b5ad7d6a23ceed6ee462"
+  },
+  {
+    "path": "internal/integration/deployment_acceptance_test.go",
+    "sha256": "b936e07a5f5705c9483e5cc756d4f545e62e3458fc46bdc8277ef998409f92f1"
+  }
+]

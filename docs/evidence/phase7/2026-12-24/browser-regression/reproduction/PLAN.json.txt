@@ -1,0 +1,109 @@
+{
+  "status": "APPROVED_PREPARED_NOT_RUN",
+  "scope": "11 skipped broader browser workflows; five subprocess helper skips and optional fixture generation are not independent feature failures",
+  "resources": {
+    "containers": 1,
+    "postgres": "cached PostgreSQL18 only",
+    "cpus": 1,
+    "memory_mib": 768,
+    "binding": "random127.0.0.1port",
+    "data": "new temporary labelled volume/synthetic databases",
+    "browsers": "installed Chrome and Safari automated windows only; no global preferences",
+    "execution": "serial lanes;20minute total active ceiling; stop on thermal warning or observed GoRSS>512MiB; cleanup only owned processes/profile/container/volume"
+  },
+  "exclusions": [
+    "no downloads",
+    "noAWS/cloud",
+    "no existing database access",
+    "no crash/load test",
+    "no global setting change",
+    "no commit/tag/push"
+  ],
+  "signer_correction": {
+    "worker": "TestSignerCommandWorker",
+    "kind": "subprocess helper",
+    "parent": "TestSignerPostgres",
+    "observed_previous_result": "PASS2026-12-23elapsed4.33s",
+    "source": "docs/evidence/phase6/2026-12-23/security/mfa-runtime/scoped-regression.txt"
+  },
+  "lanes": [
+    {
+      "name": "access",
+      "test": "TestAccessBrowser",
+      "marker_env": "AUDITPROOF_ACCESS_BROWSER_DIR",
+      "driver": ".local/system_review/access.mjs",
+      "driver_sha256": "c4f43f7c2be8492f267392ca57bda5f4747b4b17e5bac12029b195711ccdedb0"
+    },
+    {
+      "name": "dashboard",
+      "test": "TestDashboardBrowser",
+      "marker_env": "AUDITPROOF_BROWSER_HARNESS_DIR",
+      "driver": ".local/interaction/dashboard-browser.mjs",
+      "driver_sha256": "8ba52691997acb891f2419767926d2e5af5d92f2ffcc447c6756aaad673f4ce3"
+    },
+    {
+      "name": "imports",
+      "test": "TestImportBrowser",
+      "marker_env": "AUDITPROOF_IMPORT_BROWSER_DIR",
+      "driver": ".local/system_review/imports.mjs",
+      "driver_sha256": "2248c261c117bbe1714228bd32554598a1933aec603f97053983b781d13508a2"
+    },
+    {
+      "name": "reconciliation",
+      "test": "TestReconciliationBrowser",
+      "marker_env": "AUDITPROOF_RECONCILIATION_BROWSER_DIR",
+      "driver": ".local/system_review/reconciliation.mjs",
+      "driver_sha256": "831efb19ac4162fb5ee1c7630218fe7783d511be5cd53b509f0bff78f47782b1"
+    },
+    {
+      "name": "financial-export",
+      "test": "TestFinancialExportBrowser",
+      "marker_env": "AUDITPROOF_FINANCIAL_EXPORT_BROWSER_DIR",
+      "driver": ".local/system_review/financial-export.mjs",
+      "driver_sha256": "34f9b131977b05fd165b3c12e5316e939f330a7a55143d78316ac7cec8dba1f3"
+    },
+    {
+      "name": "system-user",
+      "test": "TestSystemUserBrowser",
+      "marker_env": "AUDITPROOF_SYSTEM_BROWSER_DIR",
+      "driver": ".local/system_review/person.mjs",
+      "driver_sha256": "213a35a2497c242257a49ae9a0bdea1090aef6d85c8961eb42cbf160a726bbf9"
+    },
+    {
+      "name": "financial-ui",
+      "test": "TestFinancialUIBrowser",
+      "marker_env": "AUDITPROOF_FINANCIAL_UI_BROWSER_DIR",
+      "driver": "scripts/verify_financial_ui_browser.py",
+      "driver_sha256": "e04a5593a123da265804bfe50e548ac9353d0c9f80339f5e5d9a3ac293720e11"
+    },
+    {
+      "name": "report-ui",
+      "test": "TestReportUIBrowser",
+      "marker_env": "AUDITPROOF_REPORT_UI_BROWSER_DIR",
+      "driver": "scripts/verify_report_ui_browser.py",
+      "driver_sha256": "d97fc67195d9748aac63c12b019980eca1fd302e80260d06f605bf1df94ce874"
+    },
+    {
+      "name": "layout",
+      "test": "TestSystemLayoutBrowser",
+      "marker_env": "AUDITPROOF_SYSTEM_LAYOUT_DIR",
+      "driver": "scripts/verify_layout_browser.py",
+      "driver_sha256": "a3e8458fd2a08e42a1fd5f489a164e64844f86d42afb9582885cb954daea1583"
+    },
+    {
+      "name": "ui-acceptance",
+      "test": "TestUIAcceptanceBrowser",
+      "marker_env": "AUDITPROOF_UI_ACCEPTANCE_BROWSER_DIR",
+      "driver": "scripts/verify_ui_acceptance_browser.py",
+      "driver_sha256": "67eddd6cf3c07db5c95e8888df448d281087bc889cdbef623cab1ac99f536fbf"
+    },
+    {
+      "name": "safari",
+      "test": "TestSafariConsoleBrowser",
+      "marker_env": "AUDITPROOF_SAFARI_CONSOLE_DIR",
+      "driver": "scripts/verify_safari_console.py",
+      "driver_sha256": "a251a6e846e6d4ddfe1a6f17edaf3188e57b490f3c1ac4f854c1fa0268ecdb46"
+    }
+  ],
+  "approval": "Owner ok2026-12-24 to preceding1CPU768MiB/temporaryPG+localservers+ChromeSafari/noAWSdownloads/global-settings proposal"
+}

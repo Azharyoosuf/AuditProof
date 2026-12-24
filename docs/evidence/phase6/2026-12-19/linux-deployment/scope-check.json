@@ -1,0 +1,12 @@
+{
+  "go_and_module_files_unchanged": 208,
+  "changed_existing_scoped_source": [
+    "scripts/verify_linux_service.sh"
+  ],
+  "new_fingerprints": [
+    "Makefile",
+    "scripts/check_linux_service_exit.py",
+    "scripts/test_linux_service_exit.py"
+  ],
+  "production_go_changes": false
+}

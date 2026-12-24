@@ -95,8 +95,12 @@ func run(ctx context.Context, args []string, out io.Writer) error {
 	custody := publication.S3Custody{Publisher: pub, Verifier: verifier}
 	journal := c.Journal()
 	if mode == "bootstrap" {
-		events, e := queue.Snapshot(ctx, *tenant)
-		if e != nil || len(events) != 0 {
+		summary, e := queue.StreamVerify(ctx, *tenant, ledger.StreamOptions{
+			PrefixTargets: []int64{0},
+			MaxEvents:     1,
+			MaxBytes:      ledger.DefaultStreamMaxBytes,
+		})
+		if e != nil || !summary.IsSealed() || summary.TenantID() != *tenant || summary.VerifiedCount() != 0 {
 			return publication.ErrTrust
 		}
 		b, e := publication.ReadPublicFile(*statePath, 32<<10)

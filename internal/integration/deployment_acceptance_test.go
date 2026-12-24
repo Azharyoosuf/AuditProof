@@ -181,7 +181,7 @@ func TestDeploymentServeTLSProcessPostgres(t *testing.T) {
 		t.Fatal(err)
 	}
 	origin := "https://" + addr
-	cmd := exec.CommandContext(f.Ctx, binary, "serve", "--deployment-mode", "reference", "--addr", addr, "--origin", origin, "--config", config, "--checkpoints", filepath.Join(f.Root, "legacy-checkpoints"), "--database-url-file", dsnPath, "--tls-cert", certPath, "--tls-key", keyPath)
+	cmd := exec.CommandContext(f.Ctx, binary, "serve", "--deployment-mode", "reference", "--hsts-include-subdomains", "--addr", addr, "--origin", origin, "--config", config, "--checkpoints", filepath.Join(f.Root, "legacy-checkpoints"), "--database-url-file", dsnPath, "--tls-cert", certPath, "--tls-key", keyPath)
 	cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "TMPDIR=" + os.TempDir()}
 	var logs bytes.Buffer
 	cmd.Stdout = &logs
@@ -306,10 +306,10 @@ func TestDeploymentServeTLSProcessPostgres(t *testing.T) {
 		t.Fatalf("TLS login status=%d cookies=%d", status, len(cookies))
 	}
 	cookie := cookies[0]
-	if !cookie.Secure || !cookie.HttpOnly || cookie.SameSite != http.SameSiteStrictMode {
+	if cookie.Name != "__Host-auditproof_session" || cookie.Domain != "" || cookie.Path != "/" || !cookie.Secure || !cookie.HttpOnly || cookie.SameSite != http.SameSiteStrictMode {
 		t.Fatal("TLS session cookie missing protection")
 	}
-	if headers.Get("Strict-Transport-Security") == "" || headers.Get("Cache-Control") != "no-store" {
+	if headers.Get("Strict-Transport-Security") != "max-age=31536000; includeSubDomains" || headers.Get("Cache-Control") != "no-store" {
 		t.Fatal("TLS response missing security/cache headers")
 	}
 	var session struct {

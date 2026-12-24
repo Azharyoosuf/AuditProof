@@ -1,0 +1,801 @@
+{
+  "status": "PASS",
+  "go_exit": 0,
+  "limitations": [
+    "No Safari downloads, native Save dialog, human screen reader or global preference changes.",
+    "WebDriver session owns its automation window; personal Safari windows are not accessed.",
+    "Safari plain Tab skipped the submit button; documented Option-Tab was used without preference changes.",
+    "Native Safari select typeahead did not select every target; selection remains unverified, with actual values retained."
+  ],
+  "capabilities": {
+    "safari:platformVersion": "27.3",
+    "safari:automaticInspection": false,
+    "webkit:WebRTC": {
+      "DisableICECandidateFiltering": false,
+      "DisableInsecureMediaCapture": false
+    },
+    "webkit:alwaysAllowAutoplay": false,
+    "browserVersion": "27.3",
+    "strictFileInteractability": false,
+    "webkit:siteIsolationEnabled": false,
+    "browserName": "Safari",
+    "safari:useSimulator": false,
+    "safari:automaticProfiling": false,
+    "safari:platformBuildVersion": "26C62",
+    "setWindowRect": true,
+    "safari:processID": 7710,
+    "acceptInsecureCerts": false,
+    "safari:experimentalWebSocketUrl": false,
+    "platformName": "macOS",
+    "safari:diagnose": false
+  },
+  "checks": [
+    {
+      "label": "native platform keyboard reaches login submit",
+      "passed": true
+    },
+    {
+      "label": "nonempty report money and honest approval/review",
+      "passed": true
+    },
+    {
+      "label": "reviewer schedule and export scopes",
+      "passed": true
+    },
+    {
+      "label": "dialog restores focus",
+      "passed": true
+    },
+    {
+      "label": "run exact money and unapproved state",
+      "passed": true
+    },
+    {
+      "label": "logout clears report detail",
+      "passed": true
+    },
+    {
+      "label": "native platform keyboard reaches login submit",
+      "passed": true
+    },
+    {
+      "label": "auditor cannot schedule or issue",
+      "passed": true
+    },
+    {
+      "label": "auditor actual report export scope",
+      "passed": true
+    },
+    {
+      "label": "auditor actual run creation scope",
+      "passed": true
+    },
+    {
+      "label": "logout clears report detail",
+      "passed": true
+    },
+    {
+      "label": "native platform keyboard reaches login submit",
+      "passed": true
+    },
+    {
+      "label": "preparer cannot schedule or issue",
+      "passed": true
+    },
+    {
+      "label": "preparer actual report export scope",
+      "passed": true
+    },
+    {
+      "label": "preparer actual run creation scope",
+      "passed": true
+    },
+    {
+      "label": "logout clears report detail",
+      "passed": true
+    },
+    {
+      "label": "public security while signed out",
+      "passed": true
+    }
+  ],
+  "login_keyboard": [
+    {
+      "actor": "checker",
+      "plain_tab_reached_submit": false,
+      "submit_shortcut": "Option-Tab",
+      "option_tab_steps": 1,
+      "reached_submit": true,
+      "source": "https://support.apple.com/guide/safari/keyboard-shortcuts-and-gestures-cpsh003/mac"
+    },
+    {
+      "actor": "auditor",
+      "plain_tab_reached_submit": false,
+      "submit_shortcut": "Option-Tab",
+      "option_tab_steps": 1,
+      "reached_submit": true,
+      "source": "https://support.apple.com/guide/safari/keyboard-shortcuts-and-gestures-cpsh003/mac"
+    },
+    {
+      "actor": "preparer",
+      "plain_tab_reached_submit": false,
+      "submit_shortcut": "Option-Tab",
+      "option_tab_steps": 1,
+      "reached_submit": true,
+      "source": "https://support.apple.com/guide/safari/keyboard-shortcuts-and-gestures-cpsh003/mac"
+    }
+  ],
+  "native_select": [
+    {
+      "expected": "30_day",
+      "actual": ""
+    },
+    {
+      "expected": "year",
+      "actual": ""
+    },
+    {
+      "expected": "week",
+      "actual": ""
+    }
+  ],
+  "native_select_verified": false,
+  "commands": [
+    {
+      "method": "GET",
+      "path": "/status"
+    },
+    {
+      "method": "GET",
+      "path": "/status"
+    },
+    {
+      "method": "POST",
+      "path": "/session"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/timeouts"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/url"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-5142C0B9-15D2-4A70-B49C-01B41949FE00/value"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-5142C0B9-15D2-4A70-B49C-01B41949FE00/value"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/active"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-FF922A9E-5DAF-44B7-9685-9FFBB70F5D8D/value"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/active"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-A48FA1E2-2F01-461B-8A16-30BFE07DE764/value"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-03FBAB5B-9315-4212-8EBE-25BD8AAD6274/click"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-F1C8AB84-11B7-4AF2-9DCB-90899C130AA0/value"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-D0524DBF-EA8A-49E9-AA3D-0BF008695C32/click"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-EFDDAE32-7B3A-49B6-B630-F2E6166C60C9/text"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-EFDDAE32-7B3A-49B6-B630-F2E6166C60C9/text"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-EFDDAE32-7B3A-49B6-B630-F2E6166C60C9/text"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-EFDDAE32-7B3A-49B6-B630-F2E6166C60C9/text"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-414A22C8-DA02-46C8-86E0-EF011B1747BA/enabled"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-183137EE-D2F2-4E72-9B79-9BE6E6C7384F/enabled"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-7C10C382-2D5B-4451-949A-60801A3E9755/click"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-7C10C382-2D5B-4451-949A-60801A3E9755/value"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-7C10C382-2D5B-4451-949A-60801A3E9755/property/value"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-7C10C382-2D5B-4451-949A-60801A3E9755/click"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-7C10C382-2D5B-4451-949A-60801A3E9755/value"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-7C10C382-2D5B-4451-949A-60801A3E9755/property/value"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-7C10C382-2D5B-4451-949A-60801A3E9755/click"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-7C10C382-2D5B-4451-949A-60801A3E9755/value"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-7C10C382-2D5B-4451-949A-60801A3E9755/property/value"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-CE924B33-B527-4316-BBFD-20C336028786/click"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-19340545-D136-4B3B-9394-7BA02690815F/value"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-9FF26C11-E0A0-4AE4-966D-30F618F489F2/value"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/active"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-862C7AC5-3D9F-4648-95AF-01B81728A1B2/click"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-A4356693-A46D-44C6-8BA6-018F16D851B6/value"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-23FB6228-C733-4C09-B258-61AFA1770B88/click"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-E9E65890-7F45-4D2A-B75B-F01A4E2332C0/text"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-E9E65890-7F45-4D2A-B75B-F01A4E2332C0/text"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-E9E65890-7F45-4D2A-B75B-F01A4E2332C0/text"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-E9E65890-7F45-4D2A-B75B-F01A4E2332C0/text"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/screenshot"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-6A7DDC55-3001-4B09-9D01-1BA59E3DE612/click"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-EFDDAE32-7B3A-49B6-B630-F2E6166C60C9/property/textContent"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-5142C0B9-15D2-4A70-B49C-01B41949FE00/value"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-5142C0B9-15D2-4A70-B49C-01B41949FE00/value"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/active"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-FF922A9E-5DAF-44B7-9685-9FFBB70F5D8D/value"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/active"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-A48FA1E2-2F01-461B-8A16-30BFE07DE764/value"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-03FBAB5B-9315-4212-8EBE-25BD8AAD6274/click"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-862C7AC5-3D9F-4648-95AF-01B81728A1B2/click"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-6A7DDC55-3001-4B09-9D01-1BA59E3DE612/click"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-EFDDAE32-7B3A-49B6-B630-F2E6166C60C9/property/textContent"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-5142C0B9-15D2-4A70-B49C-01B41949FE00/value"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-5142C0B9-15D2-4A70-B49C-01B41949FE00/value"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/active"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-FF922A9E-5DAF-44B7-9685-9FFBB70F5D8D/value"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/active"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-A48FA1E2-2F01-461B-8A16-30BFE07DE764/value"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-03FBAB5B-9315-4212-8EBE-25BD8AAD6274/click"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-862C7AC5-3D9F-4648-95AF-01B81728A1B2/click"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-6A7DDC55-3001-4B09-9D01-1BA59E3DE612/click"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "GET",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-EFDDAE32-7B3A-49B6-B630-F2E6166C60C9/property/textContent"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element/node-332D6AFF-EE76-4C7F-B5BF-81453056DE3C/click"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/element"
+    },
+    {
+      "method": "POST",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9/execute/sync"
+    },
+    {
+      "method": "DELETE",
+      "path": "/session/83553344-0A20-4BC1-B017-5F94C9B86BC9"
+    }
+  ]
+}

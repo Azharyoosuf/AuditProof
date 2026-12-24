@@ -1,0 +1,124 @@
+{
+  "passed": false,
+  "browser": "Chrome/159.0.8154.113",
+  "checks": [
+    {
+      "label": "unauthenticated session denied",
+      "passed": true
+    },
+    {
+      "label": "secret inputs cleared",
+      "passed": true
+    },
+    {
+      "label": "named human bearer denied on protected ledger routes",
+      "passed": true
+    },
+    {
+      "label": "bearer route statuses",
+      "results": [
+        {
+          "path": "/api/session",
+          "status": 403
+        },
+        {
+          "path": "/api/status",
+          "status": 403
+        },
+        {
+          "path": "/api/events?limit=1",
+          "status": 403
+        },
+        {
+          "path": "/api/verify",
+          "status": 403
+        },
+        {
+          "path": "/api/export",
+          "status": 403
+        }
+      ]
+    },
+    {
+      "label": "Timed out: enrollment and separate login",
+      "passed": false
+    }
+  ],
+  "responses": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/styles.css",
+      "status": 200
+    },
+    {
+      "path": "/app.js",
+      "status": 200
+    },
+    {
+      "path": "/mfa.mjs",
+      "status": 200
+    },
+    {
+      "path": "/helpers.mjs",
+      "status": 200
+    },
+    {
+      "path": "/reports.mjs",
+      "status": 200
+    },
+    {
+      "path": "/finance.mjs",
+      "status": 200
+    },
+    {
+      "path": "/finance-helpers.mjs",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 404
+    },
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/session",
+      "status": 403
+    },
+    {
+      "path": "/api/verify",
+      "status": 403
+    },
+    {
+      "path": "/api/events",
+      "status": 403
+    },
+    {
+      "path": "/api/status",
+      "status": 403
+    },
+    {
+      "path": "/api/export",
+      "status": 403
+    },
+    {
+      "path": "/api/session/mfa/enroll",
+      "status": 401
+    }
+  ],
+  "failures": [],
+  "exceptions": [],
+  "limits": [
+    "Virtual CTAP2 only; native devices and Safari unverified",
+    "Cancellation uses an injected AbortSignal",
+    "Database effects require independent fixture SQL evidence"
+  ]
+}

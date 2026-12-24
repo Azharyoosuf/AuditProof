@@ -1,0 +1,10 @@
+{
+  "container": "codex-slice2-3d975bc9",
+  "id": "310b062316e2721b818406765a585f851666f8f029944557992b419f8860e67e",
+  "volume": "codex-slice2-3d975bc9-data",
+  "label": "codex-slice2-3d975bc9",
+  "image": "sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280",
+  "port": "32770",
+  "version": "postgres (PostgreSQL) 18.6 (Debian 18.6-1.pgdg13+2)",
+  "limits": "2 CPUs / 768MiB"
+}

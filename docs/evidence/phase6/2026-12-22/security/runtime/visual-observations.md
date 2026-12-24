@@ -1,0 +1,3 @@
+# Root screenshot observations
+
+Root inspected reconciliation-390.png and reports-1440.png from this run. Selected content/labels are readable; report screen visibly states permission changes and refuses to present publication as approval/source truth. Narrow reconciliation navigation is horizontally offset in the captured view. This is not a complete visual/accessibility/contrast/screen-reader review or physical-mobile proof. Behavior, HTTP outcomes and persistence are independently asserted by drivers/Go; screenshots alone do not establish them. The independent reviewer did not inspect screenshots.

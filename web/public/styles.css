@@ -279,3 +279,8 @@ select:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--accent)
 #view-reports .detail-list dd,#reports-ledger-status{overflow-wrap:anywhere}
 #view-reports [data-tone=danger]{color:var(--danger)}
 #view-reports [data-tone=warning]{color:#f3d39d}
+
+.enrollment-options{margin:12px 0}
+.enrollment-options summary{cursor:pointer;margin-bottom:12px}
+.enrollment-options small{display:block;margin-top:8px}
+#login-progress:empty{display:none}

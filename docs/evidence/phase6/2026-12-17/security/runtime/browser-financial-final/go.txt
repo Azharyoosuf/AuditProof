@@ -1,0 +1,5 @@
+=== RUN   TestFinancialUIBrowser
+    financial_ui_browser_test.go:91: Real browser financial controls persisted exactly two 91-row sources, one run, proposal, independent disposition and approval, six events/tasks; exact >2^53 paise retained, unresolved variance remains visible; no publication claim
+--- PASS: TestFinancialUIBrowser (5.50s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	6.761s

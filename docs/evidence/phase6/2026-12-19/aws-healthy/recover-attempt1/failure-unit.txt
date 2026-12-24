@@ -1,0 +1,24 @@
+Result=success
+ExecMainStatus=0
+ActiveState=active
+Dec 19 14:53:49 auditproof-healthy-verification systemd[1]: Started auditproof-api.service - AuditProof retained API with direct TLS.
+Dec 19 14:53:49 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:53:49 INFO Auditproof starting origin=https://127.0.0.1:8443 deployment_mode=hardened direct_tls=true
+Dec 19 14:53:50 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:53:50 http: TLS handshake error from 127.0.0.1:45836: local error: tls: bad record MAC
+Dec 19 14:53:51 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:53:51 http: TLS handshake error from 127.0.0.1:45844: local error: tls: bad record MAC
+Dec 19 14:53:52 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:53:52 http: TLS handshake error from 127.0.0.1:45852: local error: tls: bad record MAC
+Dec 19 14:53:53 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:53:53 http: TLS handshake error from 127.0.0.1:45858: local error: tls: bad record MAC
+Dec 19 14:53:54 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:53:54 http: TLS handshake error from 127.0.0.1:45874: local error: tls: bad record MAC
+Dec 19 14:53:55 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:53:55 http: TLS handshake error from 127.0.0.1:45884: local error: tls: bad record MAC
+Dec 19 14:53:56 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:53:56 http: TLS handshake error from 127.0.0.1:45890: local error: tls: bad record MAC
+Dec 19 14:53:57 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:53:57 http: TLS handshake error from 127.0.0.1:45898: local error: tls: bad record MAC
+Dec 19 14:53:58 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:53:58 http: TLS handshake error from 127.0.0.1:45908: local error: tls: bad record MAC
+Dec 19 14:53:59 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:53:59 http: TLS handshake error from 127.0.0.1:56388: local error: tls: bad record MAC
+Dec 19 14:54:00 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:54:00 http: TLS handshake error from 127.0.0.1:56398: local error: tls: bad record MAC
+Dec 19 14:54:01 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:54:01 http: TLS handshake error from 127.0.0.1:56410: local error: tls: bad record MAC
+Dec 19 14:54:02 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:54:02 http: TLS handshake error from 127.0.0.1:56418: local error: tls: bad record MAC
+Dec 19 14:54:03 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:54:03 http: TLS handshake error from 127.0.0.1:56426: local error: tls: bad record MAC
+Dec 19 14:54:04 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:54:04 http: TLS handshake error from 127.0.0.1:56442: local error: tls: bad record MAC
+Dec 19 14:54:05 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:54:05 http: TLS handshake error from 127.0.0.1:56456: local error: tls: bad record MAC
+Dec 19 14:54:07 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:54:07 http: TLS handshake error from 127.0.0.1:56458: local error: tls: bad record MAC
+Dec 19 14:54:08 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:54:08 http: TLS handshake error from 127.0.0.1:56464: local error: tls: bad record MAC
+Dec 19 14:54:09 auditproof-healthy-verification auditproof[5580]: 2026/12/19 14:54:09 http: TLS handshake error from 127.0.0.1:56476: local error: tls: bad record MAC

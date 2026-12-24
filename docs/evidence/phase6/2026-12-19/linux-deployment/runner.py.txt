@@ -1,0 +1,104 @@
+from pathlib import Path
+import subprocess, json, os, time, hashlib
+ROOT=Path.cwd(); BASE=ROOT/'.local/phase64a-20261219'; STAGE=BASE/'stage'; LOG=BASE/'logs'
+NAME='auditproof-64a-20261219-7d9c2e4b'; ORB='/usr/local/bin/orbctl'; created=False
+result={'scope':'synthetic Linux systemd isolation, TLS, outage readiness, process restart and clean exit','date':'2026-12-19','healthy_aws_verified':False,'independent_custody_verified':False,'physical_power_loss_verified':False,'commands':[]}
+def call(label,args,timeout=60,check=True):
+    start=time.monotonic()
+    try:
+        p=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=timeout)
+        output=p.stdout; code=p.returncode
+    except subprocess.TimeoutExpired as e:
+        output=e.stdout or b''; code=124
+    (LOG/(label+'.txt')).write_bytes(output)
+    result['commands'].append({'label':label,'exit_code':code,'seconds':round(time.monotonic()-start,3)})
+    (BASE/'result.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(label+': exit '+str(code),flush=True)
+    if check and code: raise RuntimeError(label+' failed; see private log')
+    return output,code
+def guest(label,script,timeout=60,check=True):
+    return call(label,[ORB,'run','-m',NAME,'-u','root','sh','-eu','-c',script],timeout,check)
+def inventory(label):
+    m,_=call(label+'-machines',[ORB,'list','--format','json'],30)
+    c,_=call(label+'-containers',['/usr/local/bin/docker','ps','-aq','--no-trunc'],30)
+    v,_=call(label+'-volumes',['/usr/local/bin/docker','volume','ls','-q'],30)
+    return {'machines':json.loads(m),'containers':sorted(c.decode().split()),'volumes':sorted(v.decode().split())}
+try:
+    before=inventory('before');result['before']=before
+    if any(x.get('name')==NAME for x in before['machines']): raise RuntimeError('guest name already exists')
+    for binary in ['auditproof','integration.test']:
+        if not (STAGE/binary).is_file(): raise RuntimeError('build missing '+binary)
+    result['stage_sha256']={x.name:hashlib.sha256(x.read_bytes()).hexdigest() for x in STAGE.iterdir() if x.is_file()}
+    created=True  # name was absent in baseline; clean up even a partial creation
+    call('create',[ORB,'create','--arch','arm64','--cpus','2','--memory','1G','--disk','8G','--isolated','--isolate-network','--mount',str(STAGE)+':/mnt/fixture','ubuntu:24.04',NAME],240)
+    created=True
+    guest('guest-identity','hostname; uname -srmo; systemd --version; systemd-detect-virt; cat /sys/fs/cgroup/memory.max; cat /sys/fs/cgroup/cpu.max',30)
+    guest('install',r'''
+export DEBIAN_FRONTEND=noninteractive
+hostname auditproof-64a-verification
+mkdir -p /etc/auditproof-fixture
+printf 'auditproof-phase64a-20261219\n' > /etc/auditproof-fixture/owned
+apt-get update -qq
+apt-get install -y --no-install-recommends ca-certificates curl gnupg python3 postgresql-common
+install -d /usr/share/postgresql-common/pgdg
+curl --fail --silent --show-error --connect-timeout 15 --max-time 60 https://www.postgresql.org/media/keys/ACCC4CF8.asc -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc
+printf 'deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main\n' > /etc/apt/sources.list.d/pgdg.list
+apt-get update -qq
+apt-get install -y --no-install-recommends postgresql-18 postgresql-client-18
+pg_ctlcluster 18 main start || pg_isready -p 5432
+python3 - <<'INNER'
+from pathlib import Path
+p=Path('/etc/postgresql/18/main/pg_hba.conf')
+lines=p.read_text().splitlines()
+for i,line in enumerate(lines):
+    if line.split()==['local','all','all','peer']: lines[i]='local all all scram-sha-256'
+p.write_text('\n'.join(lines)+'\n')
+INNER
+pg_ctlcluster 18 main reload
+runuser -u postgres -- psql -v ON_ERROR_STOP=1 -c "ALTER USER postgres PASSWORD 'phase64a_synthetic_guest_only';"
+id auditproof-api >/dev/null 2>&1 || useradd --system --home-dir /var/lib/auditproof-api --shell /usr/sbin/nologin auditproof-api
+install -d -m 0755 /opt/auditproof/bin
+install -m 0755 /mnt/fixture/auditproof /opt/auditproof/bin/auditproof
+install -m 0755 /mnt/fixture/integration.test /opt/auditproof/bin/integration.test
+mkdir -m 0700 /var/lib/auditproof-api
+runuser -u postgres -- psql -At -c 'show server_version;'
+dpkg-query -W postgresql-18 postgresql-client-18
+''',540)
+    guest('fixture-start',r'''
+export AUDITPROOF_TEST_DATABASE_URL='postgres://postgres:phase64a_synthetic_guest_only@127.0.0.1:5432/postgres?sslmode=disable'
+export AUDITPROOF_LINUX64_DIR=/var/lib/auditproof-api
+export GOMAXPROCS=1
+nohup /opt/auditproof/bin/integration.test -test.v -test.run '^TestLinuxDeploymentFixture$' -test.timeout 230s > /mnt/fixture/fixture-attempt1.txt 2>&1 &
+printf '%s\n' "$!" > /etc/auditproof-fixture/exporter.pid
+''',20)
+    guest('driver-attempt1','AUDITPROOF_LINUX64_APPROVED=1 sh /mnt/fixture/verify_linux_service.sh',210)
+    guest('effective-unit','systemctl cat auditproof-api',30)
+    guest('exit-properties','cat /mnt/fixture/exit-properties.txt; systemctl show auditproof-api -p User -p MemoryMax -p TasksMax -p LimitNOFILE',30)
+    guest('wait-fixture',r'''
+for n in $(seq 1 35); do
+ grep -q '^PASS$' /mnt/fixture/fixture-attempt1.txt && exit 0
+ grep -q '^FAIL$' /mnt/fixture/fixture-attempt1.txt && exit 1
+ sleep 1
+done
+exit 1
+''',40)
+    result['bounded_checks_passed']=True
+except BaseException as e:
+    result['error']=str(e);result['bounded_checks_passed']=False
+    print('STOP: '+str(e),flush=True)
+    if created:
+        guest('failure-unit','systemctl show auditproof-api -p Result -p ExecMainStatus -p ExecMainCode -p ActiveState -p MainPID; journalctl -u auditproof-api -n 35 --no-pager',30,False)
+finally:
+    if created:
+        guest('guest-stop','systemctl stop auditproof-api || true; test -f /etc/auditproof-fixture/exporter.pid && kill "$(cat /etc/auditproof-fixture/exporter.pid)" 2>/dev/null || true',30,False)
+        _,rc=call('delete',[ORB,'delete','--force',NAME],90,False)
+        result['owned_guest_removed']=rc==0
+    try:
+        after=inventory('after');result['after']=after
+        if 'before' in result:
+            result['baseline_preserved']=after==result['before']
+    except BaseException as e: result['inventory_error']=str(e)
+    result['pass']=result.get('bounded_checks_passed',False) and result.get('owned_guest_removed',False) and result.get('baseline_preserved',False)
+    (BASE/'result.json').write_text(json.dumps(result,indent=2)+'\n')
+    print('FINAL bounded pass='+str(result['pass']),flush=True)
+if not result['pass']: raise SystemExit(1)

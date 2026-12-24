@@ -1,0 +1,44 @@
+[
+  {
+    "name": "modules",
+    "command": [
+      "go",
+      "mod",
+      "verify"
+    ],
+    "exit": 0,
+    "seconds": 0.614
+  },
+  {
+    "name": "vet",
+    "command": [
+      "go",
+      "vet",
+      "./..."
+    ],
+    "exit": 0,
+    "seconds": 28.79
+  },
+  {
+    "name": "build",
+    "command": [
+      "go",
+      "build",
+      "./..."
+    ],
+    "exit": 0,
+    "seconds": 1.837
+  },
+  {
+    "name": "native-binaries",
+    "command": [
+      "make",
+      "build",
+      "signer-build",
+      "vault-build",
+      "publisher-build"
+    ],
+    "exit": 0,
+    "seconds": 14.838
+  }
+]

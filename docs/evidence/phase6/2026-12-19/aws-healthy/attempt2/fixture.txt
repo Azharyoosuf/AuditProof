@@ -1,0 +1,4 @@
+=== RUN   TestAWSHealthyDeploymentFixture
+    aws_healthy_fixture_test.go:213: create recovered artifact directory
+--- FAIL: TestAWSHealthyDeploymentFixture (43.17s)
+FAIL

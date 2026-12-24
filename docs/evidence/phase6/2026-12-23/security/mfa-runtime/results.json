@@ -1,0 +1,579 @@
+{
+  "after_counts": {
+    "containers": 9,
+    "volumes": 9
+  },
+  "baseline_counts": {
+    "containers": 9,
+    "volumes": 9
+  },
+  "baseline_preserved": true,
+  "browser_final": {
+    "browser": "Chrome/159.0.8154.113",
+    "checks": [
+      {
+        "label": "unauthenticated session denied",
+        "passed": true
+      },
+      {
+        "label": "secret inputs cleared",
+        "passed": true
+      },
+      {
+        "label": "named human bearer denied on protected ledger routes",
+        "passed": true
+      },
+      {
+        "label": "bearer route statuses",
+        "results": [
+          {
+            "path": "/api/session",
+            "status": 403
+          },
+          {
+            "path": "/api/status",
+            "status": 403
+          },
+          {
+            "path": "/api/events?limit=1",
+            "status": 403
+          },
+          {
+            "path": "/api/verify",
+            "status": 403
+          },
+          {
+            "path": "/api/export",
+            "status": 403
+          }
+        ]
+      },
+      {
+        "label": "typing focus #token",
+        "passed": true
+      },
+      {
+        "label": "typed value matches #token",
+        "passed": true
+      },
+      {
+        "label": "typing focus #enrollment-ticket",
+        "passed": true
+      },
+      {
+        "label": "typed value matches #enrollment-ticket",
+        "passed": true
+      },
+      {
+        "label": "actual UI enrollment and login yield MFA verified session",
+        "passed": true
+      },
+      {
+        "label": "separate enrollment finish and login finish observed",
+        "passed": true
+      },
+      {
+        "label": "secret inputs empty after success",
+        "passed": true
+      },
+      {
+        "label": "session cookie is HttpOnly",
+        "passed": true
+      },
+      {
+        "label": "cookie mutation without CSRF denied",
+        "passed": true
+      },
+      {
+        "label": "wrong origin login denied",
+        "passed": true
+      },
+      {
+        "label": "unauthenticated session denied",
+        "passed": true
+      },
+      {
+        "label": "secret inputs cleared",
+        "passed": true
+      },
+      {
+        "label": "synthetic credential available for presence-only device probe",
+        "passed": true
+      },
+      {
+        "label": "presence-only native assertion outcome",
+        "result": {
+          "begin": 202,
+          "browserRejected": false,
+          "finish": 401,
+          "serverUVCheckObserved": true
+        }
+      },
+      {
+        "label": "presence-only assertion reaches server and is rejected",
+        "passed": true
+      },
+      {
+        "label": "unauthenticated session denied",
+        "passed": true
+      },
+      {
+        "label": "secret inputs cleared",
+        "passed": true
+      },
+      {
+        "label": "typing focus #token",
+        "passed": true
+      },
+      {
+        "label": "typed value matches #token",
+        "passed": true
+      },
+      {
+        "label": "cancellation error and keyboard focus restored",
+        "passed": true
+      },
+      {
+        "label": "unauthenticated session denied",
+        "passed": true
+      },
+      {
+        "label": "secret inputs cleared",
+        "passed": true
+      },
+      {
+        "label": "browser storage empty and URL has no secrets",
+        "passed": true
+      },
+      {
+        "label": "typing focus #token",
+        "passed": true
+      },
+      {
+        "label": "typed value matches #token",
+        "passed": true
+      },
+      {
+        "label": "fresh session for independent recovery check is MFA verified",
+        "passed": true
+      },
+      {
+        "label": "fresh recovery session cookie exists",
+        "passed": true
+      },
+      {
+        "label": "no unexpected network failures",
+        "passed": true
+      },
+      {
+        "label": "no uncaught runtime or console errors",
+        "passed": true
+      }
+    ],
+    "diagnostics": [],
+    "exceptions": [],
+    "failures": [],
+    "limits": [
+      "Virtual CTAP2 only; native devices and Safari unverified",
+      "Cancellation uses an injected AbortSignal",
+      "Database effects require independent fixture SQL evidence"
+    ],
+    "passed": true,
+    "responses": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "path": "/styles.css",
+        "status": 200
+      },
+      {
+        "path": "/app.js",
+        "status": 200
+      },
+      {
+        "path": "/mfa.mjs",
+        "status": 200
+      },
+      {
+        "path": "/helpers.mjs",
+        "status": 200
+      },
+      {
+        "path": "/reports.mjs",
+        "status": 200
+      },
+      {
+        "path": "/finance.mjs",
+        "status": 200
+      },
+      {
+        "path": "/finance-helpers.mjs",
+        "status": 200
+      },
+      {
+        "path": "/api/session",
+        "status": 401
+      },
+      {
+        "path": "/api/session",
+        "status": 401
+      },
+      {
+        "path": "/api/session",
+        "status": 403
+      },
+      {
+        "path": "/api/verify",
+        "status": 403
+      },
+      {
+        "path": "/api/events",
+        "status": 403
+      },
+      {
+        "path": "/api/status",
+        "status": 403
+      },
+      {
+        "path": "/api/export",
+        "status": 403
+      },
+      {
+        "path": "/api/session/mfa/enroll",
+        "status": 202
+      },
+      {
+        "path": "/api/session/mfa/enroll/finish",
+        "status": 201
+      },
+      {
+        "path": "/api/session",
+        "status": 202
+      },
+      {
+        "path": "/api/session/mfa/finish",
+        "status": 200
+      },
+      {
+        "path": "/api/session",
+        "status": 200
+      },
+      {
+        "path": "/api/session",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "status": 200
+      },
+      {
+        "path": "/api/events",
+        "status": 200
+      },
+      {
+        "path": "/api/events",
+        "status": 200
+      },
+      {
+        "path": "/api/session",
+        "status": 200
+      },
+      {
+        "path": "/api/session",
+        "status": 403
+      },
+      {
+        "path": "/api/session",
+        "status": 204
+      },
+      {
+        "path": "/api/session",
+        "status": 401
+      },
+      {
+        "path": "/api/session",
+        "status": 202
+      },
+      {
+        "path": "/api/session/mfa/finish",
+        "status": 401
+      },
+      {
+        "path": "/api/session",
+        "status": 401
+      },
+      {
+        "path": "/api/session",
+        "status": 202
+      },
+      {
+        "path": "/api/session",
+        "status": 401
+      },
+      {
+        "path": "/api/session",
+        "status": 202
+      },
+      {
+        "path": "/api/session/mfa/finish",
+        "status": 200
+      },
+      {
+        "path": "/api/session",
+        "status": 200
+      },
+      {
+        "path": "/api/session",
+        "status": 200
+      },
+      {
+        "path": "/api/status",
+        "status": 200
+      },
+      {
+        "path": "/api/events",
+        "status": 200
+      },
+      {
+        "path": "/api/events",
+        "status": 200
+      },
+      {
+        "path": "/api/session",
+        "status": 200
+      }
+    ]
+  },
+  "browser_recovery": {
+    "after": {
+      "active": 0,
+      "epoch": 5
+    },
+    "authorization_statuses": {
+      "human-bearer /api/finance/reports/absent": 403,
+      "human-bearer /api/finance/runs/absent": 403,
+      "human-bearer /api/finance/schedules": 403,
+      "machine-approval-denied": 403,
+      "machine-run-passes-auth-reference-trust-unavailable": 503
+    },
+    "before": {
+      "active": 1,
+      "ciphertext_bytes": 1285,
+      "epoch": 4
+    },
+    "cookie_after_reset": 401,
+    "cookie_before_reset": 200,
+    "old_credentials_login": 401
+  },
+  "chrome_profile_removed": true,
+  "container_removed": true,
+  "fixed_database": {
+    "packages": {
+      "github.com/azharyoosuf/auditproof/internal/mfastore": "pass",
+      "github.com/azharyoosuf/auditproof/migrations": "pass"
+    },
+    "skips": [
+      {
+        "package": "github.com/azharyoosuf/auditproof/migrations",
+        "test": "TestImportMigrationFreshAndUpgradePostgres"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/migrations",
+        "test": "TestApprovalMigrationSchema5AndCollisionPostgres"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/migrations",
+        "test": "TestReportScheduleMigrationPostgres"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/migrations",
+        "test": "TestReportSnapshotMigrationPostgres"
+      }
+    ],
+    "test_subtest_counts": {
+      "pass": 34,
+      "skip": 4
+    }
+  },
+  "image": "sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280",
+  "initial_database": {
+    "packages": {
+      "github.com/azharyoosuf/auditproof/internal/mfastore": "fail"
+    },
+    "skips": [],
+    "test_subtest_counts": {
+      "fail": 10,
+      "pass": 14
+    }
+  },
+  "limits": [
+    "Current MFA browser fixture used HTTP localhost reference mode, not production MFA TLS ingress",
+    "Virtual CTAP2 only; physical authenticators and Safari MFA not run",
+    "Machine finance request passes authorization but expected typed503 because retained trust is absent; no full finance+MFA workflow claim",
+    "Recovery checked live session invalidation sequentially; no concurrent recovery-vs-finish race or DB outage test",
+    "Known ASVS gaps, independently administered custody, long workloads and final candidate acceptance remain open",
+    "First browser401 retained; original expired-ticket diagnosis used the wrong old database and is unproven for the live API",
+    "Native/full-source vulnerability scans not refreshed for the new MFA dependency set in this increment"
+  ],
+  "private_inventory_identity_comparison": "Exact unrelated-container and volume identities compared privately; public evidence retains counts and comparison outcome",
+  "remaining_owned_processes": [],
+  "remaining_profile_processes": 0,
+  "scope": "MFA PostgreSQL/virtual-Chrome local runtime and scoped serial regression; not final release/security acceptance",
+  "scoped_regression": {
+    "packages": {
+      "github.com/azharyoosuf/auditproof": "pass",
+      "github.com/azharyoosuf/auditproof/cmd/auditproof": "pass",
+      "github.com/azharyoosuf/auditproof/cmd/auditproof-publisher": "pass",
+      "github.com/azharyoosuf/auditproof/cmd/auditproof-signer": "pass",
+      "github.com/azharyoosuf/auditproof/cmd/auditproof-vault": "pass",
+      "github.com/azharyoosuf/auditproof/internal/evidence": "pass",
+      "github.com/azharyoosuf/auditproof/internal/finance": "pass",
+      "github.com/azharyoosuf/auditproof/internal/financeevidence": "pass",
+      "github.com/azharyoosuf/auditproof/internal/httpapi": "pass",
+      "github.com/azharyoosuf/auditproof/internal/integration": "pass",
+      "github.com/azharyoosuf/auditproof/internal/ledger": "pass",
+      "github.com/azharyoosuf/auditproof/internal/mfa": "pass",
+      "github.com/azharyoosuf/auditproof/internal/mfastore": "pass",
+      "github.com/azharyoosuf/auditproof/internal/publication": "pass",
+      "github.com/azharyoosuf/auditproof/internal/receipts": "pass",
+      "github.com/azharyoosuf/auditproof/internal/reportevidence": "pass",
+      "github.com/azharyoosuf/auditproof/internal/reports": "pass",
+      "github.com/azharyoosuf/auditproof/internal/signer": "pass",
+      "github.com/azharyoosuf/auditproof/internal/truststate": "pass",
+      "github.com/azharyoosuf/auditproof/internal/vault": "pass",
+      "github.com/azharyoosuf/auditproof/migrations": "pass",
+      "github.com/azharyoosuf/auditproof/scripts/fixturecrypt": "pass",
+      "github.com/azharyoosuf/auditproof/web": "pass"
+    },
+    "skips": [
+      {
+        "package": "github.com/azharyoosuf/auditproof",
+        "test": "TestMerkleExtremeTreeSizesChild"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/cmd/auditproof-signer",
+        "test": "TestSignerCommandWorker"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/financeevidence",
+        "test": "TestWriteSyntheticFixture"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestAccessBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestDashboardBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestFinancialExportBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestFinancialCommandChild"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestFinancialUIBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestImportBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestReconciliationBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestReport62CommandChild"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestReportUIBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestSafariConsoleBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestSystemUserBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestSystemLayoutBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestUIAcceptanceBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/ledger",
+        "test": "TestPublicationQueueChild"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/mfastore",
+        "test": "TestPostgresRejectsCrossSchemaFunctionMisgrants"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/mfastore",
+        "test": "TestPostgresAdmissionAndExpiryAfterLockWait"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/mfastore",
+        "test": "TestPostgresConcurrentDuplicateFinish"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/mfastore",
+        "test": "TestPostgresWrongCookieAndCSRFConsumeChallenge/cookie"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/mfastore",
+        "test": "TestPostgresWrongCookieAndCSRFConsumeChallenge/csrf"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/mfastore",
+        "test": "TestPostgresPrincipalChallengeQuota"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/mfastore",
+        "test": "TestPostgresMonotonicCountersIncludingZero"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/mfastore",
+        "test": "TestPostgresCanceledFinishRollsBackConsumption"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/migrations",
+        "test": "TestHumanMFASharedRoleAcrossFreshDatabasesPostgres"
+      }
+    ],
+    "test_subtest_counts": {
+      "pass": 1204,
+      "skip": 26
+    }
+  },
+  "settings": [
+    "18.6 (Debian 18.6-1.pgdg13+2)",
+    "on",
+    "on",
+    "on"
+  ],
+  "upgrade": {
+    "business_tables_compared": 20,
+    "business_tables_unchanged": true,
+    "migration_exit": 1,
+    "migration_rows": 8
+  },
+  "upgrade_fixed": {
+    "business_tables_compared": 20,
+    "business_tables_unchanged": true,
+    "migration_rows": 9
+  },
+  "volume_removed": true
+}

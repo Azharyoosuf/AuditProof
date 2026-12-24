@@ -1,0 +1,89 @@
+{
+  "scans": [
+    {
+      "name": "darwin-packages",
+      "command": [
+        "[WORKSPACE]/.local/verification-20261218-toolchain/tools/govulncheck",
+        "-json",
+        "-scan=package",
+        "./..."
+      ],
+      "platform_overrides": {},
+      "utc_finished": "2026-12-18T03:52:52.297597+00:00",
+      "exit": 0,
+      "seconds": 7.082,
+      "peak_scanner_rss_bytes": 23003136,
+      "stop": null
+    },
+    {
+      "name": "linux-packages",
+      "command": [
+        "[WORKSPACE]/.local/verification-20261218-toolchain/tools/govulncheck",
+        "-json",
+        "-scan=package",
+        "./..."
+      ],
+      "platform_overrides": {
+        "GOOS": "linux",
+        "GOARCH": "amd64",
+        "CGO_ENABLED": "0"
+      },
+      "utc_finished": "2026-12-18T03:52:54.398281+00:00",
+      "exit": 0,
+      "seconds": 2.021,
+      "peak_scanner_rss_bytes": 22888448,
+      "stop": null
+    },
+    {
+      "name": "darwin-test-packages",
+      "command": [
+        "[WORKSPACE]/.local/verification-20261218-toolchain/tools/govulncheck",
+        "-json",
+        "-test",
+        "-scan=package",
+        "./..."
+      ],
+      "platform_overrides": {},
+      "utc_finished": "2026-12-18T03:52:56.496819+00:00",
+      "exit": 0,
+      "seconds": 2.023,
+      "peak_scanner_rss_bytes": 23232512,
+      "stop": null
+    },
+    {
+      "name": "core-symbols",
+      "command": [
+        "[WORKSPACE]/.local/verification-20261218-toolchain/tools/govulncheck",
+        "-json",
+        ".",
+        "./internal/finance",
+        "./internal/reports"
+      ],
+      "platform_overrides": {},
+      "utc_finished": "2026-12-18T03:53:00.609258+00:00",
+      "exit": 0,
+      "seconds": 4.037,
+      "peak_scanner_rss_bytes": 394969088,
+      "stop": null
+    },
+    {
+      "name": "full-symbols",
+      "command": [
+        "[WORKSPACE]/.local/verification-20261218-toolchain/tools/govulncheck",
+        "-json",
+        "./..."
+      ],
+      "platform_overrides": {},
+      "utc_finished": "2026-12-18T03:53:04.718836+00:00",
+      "exit": -15,
+      "seconds": 4.039,
+      "peak_scanner_rss_bytes": 702332928,
+      "stop": "RSS exceeded512MiB"
+    }
+  ],
+  "module_files_unchanged": true,
+  "tool_sha256": "0c9e031c9f437cca8f7cb0e45bc48462381e864ae7c7fa34ed44f1e315bd723a",
+  "go_toolchain": "go version go1.26.12 darwin/arm64",
+  "telemetry_mode": "local",
+  "limits": "1Goexecutionthread,384MiBsoftheap,512MiBRSSstop,300speranalysis; officialvulnerabilityDBreads,no code/dependency downloads or installs"
+}

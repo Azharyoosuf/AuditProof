@@ -1,0 +1,4 @@
+=== RUN   TestAWSHealthyRecoverFixture
+    aws_healthy_refresh_test.go:234: unsafe policy directory
+--- FAIL: TestAWSHealthyRecoverFixture (18.67s)
+FAIL

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "[WORKSPACE]/scripts/verify_ui_acceptance_browser.py", line 94, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "[WORKSPACE]/scripts/verify_ui_acceptance_browser.py", line 77, in main
+    result['go_exit'] = process.wait(timeout=60)
+                        ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1279, in wait
+    return self._wait(timeout=timeout)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 2078, in _wait
+    time.sleep(delay)
+    ~~~~~~~~~~^^^^^^^
+KeyboardInterrupt

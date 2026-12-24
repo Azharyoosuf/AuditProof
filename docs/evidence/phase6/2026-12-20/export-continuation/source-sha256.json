@@ -1,0 +1,23 @@
+{
+  "revision": "05b3a898bcbeab552ff304cfef48803f725c96b9",
+  "worktree": "uncommitted changes; hashes bind the selected final source",
+  "source_sha256": {
+    "cmd/auditproof/probe.go": "b9218f89baa8f10107f561c3e79f5ccf6242e535363a84f942f32c49bcef6565",
+    "cmd/auditproof/probe_test.go": "c3c15ac0e819ca3857e8f93ecece0555e512cdfc7c6945bbf59ada097b1c0638",
+    "internal/httpapi/server.go": "7080107e77dbca5737a3f58af8b3fec01c9c6fe7cd071f8242f86a59ea6f2f73",
+    "internal/httpapi/readiness.go": "3051a54c3819bebc2e3e680d7df04f680add9d7231134d63d0dd1874505e65eb",
+    "internal/httpapi/readiness_budget_test.go": "eb900f82c0ea84b2f3e916df4a6d47a044cfced5b15b51bb5924bd05b76f39c1",
+    "internal/httpapi/export_budget_test.go": "5b5bd24c9a5cedff7d304f35bda394f5435e4430ebfdbc7105299e60d20485d5",
+    "internal/integration/aws_healthy_fixture_test.go": "aac24a6c5b22cb01d399b3e1cdcd6cd8a9f9b011135cd7b411653c4d415d08ea",
+    "internal/integration/aws_healthy_refresh_test.go": "de382034f89b20d0336948f3f7818a428854cdc4eee6db8824843a8e3c2e9ef2",
+    "internal/integration/aws_healthy_budget_test.go": "fe4f3c88a323b0c2ab6a922df5ed59598be0ce607ae6d205b7251530578b5c42",
+    "internal/integration/aws_healthy_refresh_budget_test.go": "1444eceb18eacab1ab6a9bf1439979dff9483f845285e11c621081d5c8e2ff54",
+    "scripts/verify_aws_healthy_linux.sh": "5925851746688d5ce84e9d6056f284f9ac41977fa6bd2f9c91653ae040aa8c97",
+    "scripts/check_linux_service_exit.py": "abda76f538abcd471975db4b1adea3a6fcb43f991727d806a191eae8898e41e2",
+    "scripts/test_linux_service_exit.py": "5782f6bf0beb57f6c424cb7b38b718a9620b0f63cb948c3836845f355119ed83"
+  },
+  "linux_candidates_sha256": {
+    "auditproof": "013b514756c7a968e746a29e8034e2f6bc17be7f25b3d49c0d75b919e4968007",
+    "integration.test": "a06481f564970ed36cb8ee5b022e3e6c177064de375fdc3cd4c461ef1e95abb6"
+  }
+}

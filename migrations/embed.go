@@ -30,3 +30,6 @@ var reportSchedulesSQL string
 
 //go:embed 008_report_snapshots.sql
 var reportSnapshotsSQL string
+
+//go:embed 009_human_mfa.sql
+var humanMFASQL string

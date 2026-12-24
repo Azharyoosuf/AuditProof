@@ -1,0 +1,6 @@
+MainPID=5703
+Result=success
+ExecMainStatus=0
+ActiveState=active
+Dec 19 12:38:28 auditproof-healthy-verification systemd[1]: Started auditproof-api.service - AuditProof retained API with direct TLS.
+Dec 19 12:38:28 auditproof-healthy-verification auditproof[5703]: 2026/12/19 12:38:28 INFO Auditproof starting origin=https://127.0.0.1:8443 deployment_mode=hardened direct_tls=true

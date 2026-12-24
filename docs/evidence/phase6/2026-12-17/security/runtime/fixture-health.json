@@ -1,0 +1,9 @@
+{
+  "running_before_cleanup": true,
+  "oom_killed": false,
+  "restart_count": 0,
+  "resource_limits": {
+    "NanoCpus": 1000000000,
+    "Memory": 805306368
+  }
+}

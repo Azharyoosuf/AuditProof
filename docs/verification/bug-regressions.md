@@ -333,3 +333,242 @@ Independent review found labelled source/target could alias a volume, making des
 ## BUG-048 — Storage helper timeout cleanup could interrupt result/restart
 
 New bounded tmpfs helper initially lacked invocation-owned timeout cleanup; review caught possible surviving helper. Unique name, label-checked removal, independent restart attempt and explicit cleanup/restart failure reporting now protect timeout paths. Nine pure tests include cleanup inspection timeout and restart timeout with persisted FAIL results. Actual storage2 passes normal OS fault recovery; no PostgreSQL fsync claim.
+
+## BUG-049 — Streaming checkpoint verifier masked unrequested tail deletion
+
+- Scenario/cause: During independent read-only review of Slice 1A (`verify_stream.go`), `HasRequestedTarget(cp.RecordCount)` ran before `TotalEntries() < cp.RecordCount`. A truncated or wiped history whose scan had not pre-registered `cp.RecordCount` still failed closed, but reported `CHECKPOINT_BOUNDARY_NOT_CAPTURED` instead of `TAIL_DELETION_DETECTED`.
+- Fix: Check `summary.TotalEntries() < cp.RecordCount` before `!summary.HasRequestedTarget(cp.RecordCount)`, preserving parity with `VerifyChainWithCheckpoint` while still rejecting unrequested boundaries at `<= TotalEntries()`.
+- Protection: `verify_stream_test.go :: TestVerifyCheckpointAgainstSummaryNegativeCases/tail_deletion_unrequested_and_full_wipe` asserts exact `TAIL_DELETION_DETECTED` parity for both unrequested truncation and full-table wipe (`0` records).
+- Status: fixed before integration and independently re-reviewed. [Evidence](../evidence/streaming-core/2026-12-15/slice-1a/README.md).
+
+## BUG-050 — Streaming checkpoint verifier did not enforce v2-only policy on legacy-scanned summaries
+
+- Scenario/cause: Independent read-only review of Slice 1A (`verify_stream.go`) found that `VerifyCheckpointAgainstSummary` and `VerifyCheckpointPolicyAgainstSummary` did not check `summary.UsedLegacyV1()`, allowing a `ChainSummary` produced by a `legacyV1Fn`-enabled scanner to pass a strict v2-only checkpoint caller.
+- Fix: Reject `summary.UsedLegacyV1() == true` fail-closed (`LEGACY_V1_NOT_ALLOWED`) in `VerifyCheckpointAgainstSummary` and `VerifyCheckpointPolicyAgainstSummary`, and expose explicit opt-in `VerifyCheckpointWithLegacyAgainstSummary` and `VerifyCheckpointPolicyWithLegacyAgainstSummary` for callers permitting verified legacy prefixes.
+- Protection: `verify_stream_test.go :: TestVerifyCheckpointAgainstSummaryNegativeCases/legacy_v1_summary_v2_only_vs_opt_in` verifies strict rejection and explicit legacy opt-in parity against `VerifyChainWithCheckpoint*`.
+- Status: fixed before integration and independently re-reviewed. [Evidence](../evidence/streaming-core/2026-12-15/slice-1a/README.md).
+
+## BUG-051 — Legacy streaming `evidence.VerifySummary` omitted `ValidateEvents` metadata checks
+
+- Scenario/cause: Both independent read-only reviewers of Slice 1B found that `evidence.VerifySummary` relied solely on `StreamVerify`'s hash-chain check and omitted `evidence.ValidateEvents` metadata invariants (non-empty `ID`/`Actor`/`Action`/`Resource`, non-zero `OccurredAt`, valid JSON `Data`, and duplicate `ID` rejection), allowing malformed metadata such as `0001-01-01T00:00:00Z` to pass `/api/status` and `/api/events` while failing `/api/export`.
+- Fix: Added opt-in `ValidateEventMetadata` to `ledger.StreamOptions` (enforcing all per-event checks plus bounded SHA-256 duplicate-ID tracking up to `MaxMetadataIDEntries=10000`), sealed `HistorySummary.MetadataValidated()`, required `summary.MetadataValidated()` in `evidence.VerifySummary`, and enabled `ValidateEventMetadata: true` in legacy streaming HTTP paths.
+- Protection: `internal/ledger/stream_test.go :: TestStreamMetadataValidationAndDefensiveGuards` (all 7 malformed-metadata cases on self-consistent chains + cap check) and `internal/evidence/evidence_stream_test.go :: TestVerifySummaryParityAndMetadataEnforcement`.
+- Status: fixed before integration and independently re-reviewed. [Evidence](../evidence/streaming-core/2026-12-15/slice-1b/README.md).
+
+## BUG-052 — Legacy streaming `POST /api/events` omitted pre-commit capacity guard
+
+- Scenario/cause: Independent PostgreSQL/HTTP review of Slice 1B found that legacy streaming `POST /api/events` scanned existing history with `MaxEvents=10000`/`MaxBytes=16MiB` without checking headroom before committing a new event, allowing event #10,001 to commit and then fail subsequent `/api/status` and retry scans with `ErrSnapshotLimit`.
+- Fix: Added the `!exists` pre-commit `10,000`-event / `16 MiB` capacity guard to the legacy streaming append check in `internal/httpapi/server.go`, preserving identical retry-at-capacity (`201`) and conflict (`409`).
+- Protection: `internal/httpapi/stream_status_export_test.go :: TestLegacyModeStreamingStatusExportSeparationAndCapacityGuard` verifies refusal (`503 history_snapshot_limit`) for a new event at 10,000 events, `201` for identical retry at cap, and unaffected `/api/status` and `/api/export`.
+- Status: fixed before integration and independently re-reviewed. [Evidence](../evidence/streaming-core/2026-12-15/slice-1b/README.md).
+
+## BUG-053 — Publication worker accepted self-loop idle `signer.Result` prior to external custody upload
+
+- Scenario/cause: Independent crypto/trust-state review of Slice 1B found that under an idle lease (`lease.Sequence == 0`), a non-advancing `signer.Result` (`frozen.State == current.State`, `len(Receipts) == 0`) passed `RecoverAdvanceStream`'s idempotent replay branch and performed irreversible external Vault/custody uploads before failing SQL completion (`PreviousStateSHA256 == StateSHA256`).
+- Fix: Added an explicit forward-progression check (`frozen.State.Checkpoint.Sequence != current.State.Checkpoint.Sequence+1 || workerSHA(stateBytes) == previous`) in `internal/publication/worker.go` strictly before any `w.Custody.Publish` call.
+- Protection: `internal/publication/stream_worker_test.go :: TestWorkerStreamQueuePathAndSelfLoopRejection` asserts `ErrTrust` and `0` external custody publishes on a self-loop idle result.
+- Status: fixed before integration and independently re-reviewed. [Evidence](../evidence/streaming-core/2026-12-15/slice-1b/README.md).
+
+
+## BUG-054 — Copied active streaming verifier shares prefix commitments
+
+- Scenario/cause: `b := *a` copies an active exported ChainVerifier but shares its mutable prefix map. Separate valid chains A/B overwrite the shared boundary; Finish on A seals B's prefix alongside A's head.
+- Impact: authentic checkpoint for B passes streaming summary verification against the inconsistent A summary while slice verification rejects it. No remote HTTP exploit demonstrated.
+- Reproduction: [independent review and deterministic race-enabled failing test](../evidence/reviews/2026-12-16-streaming/README.md). Expected-behavior test kept as an overlay artifact; production and existing test source unchanged.
+- Initial status: confirmed OPEN on 2026-12-16 during the test-only task; original suite did not cover the case.
+- Resolution: owner authorized fix; active prefixes now use independent inline fixed-capacity storage. Permanent `verify_stream_copy_test.go::TestChainVerifierCopiesKeepIndependentPrefixCommitments` fails before/passes after, including intermediate prefixes and authentic wrong-branch checkpoints. Independent crypto review has no actionable finding; fresh real-PG18 full race/vet/build/tooling checks pass. [Fix evidence and retained limitations](../evidence/reviews/2026-12-16-bug054/README.md). Status: fixed and regressed within scope.
+
+
+## BUG-055 — Streaming offline verification retained mutable caller key policy
+
+- Scenario/cause: VerifyStream held caller-owned ring.Keys across Reader callbacks; changing it after header validation changed the final decision on an otherwise valid stream.
+- Fix: clone Keys before any read. Regression TestVerifyStreamFreezesCallerKeyring fails before/passes after; final full race run includes it.
+- Status: fixed during Slice2 before acceptance; independent review has no remaining finding. [Evidence](../evidence/streaming-core/2026-12-16/slice-2/README.md). No remote signature bypass demonstrated.
+
+## BUG-056 — Streaming verifier rejected existing report-event JSON field order
+
+- Scenario/cause: comparing stored Data with generic ingestion's sorted-map output rejected compact declared-order JSON from existing reportEvent producers.
+- Fix: validate payload without replacing its bytes, require RawMessage transport to preserve them exactly, and feed original Data into the chain verifier. Production history/format unchanged.
+- Regressions: TestHistoryVerifierPreservesReportEventFieldOrder fails before/passes after on actual production reportEvent; TestRetainedStreamReportEventCompatibility verifies actual controlled report schedule/sign/publish/stream and default-v1 exact Data bytes. Duplicate/malformed/transport-rewrite negatives remain protected.
+- Status: fixed during Slice2; independent review and final real-PG18 race run pass. [Evidence](../evidence/streaming-core/2026-12-16/slice-2/README.md).
+
+
+## BUG-057 — Performance preflight rejected a valid random localhost port
+
+- Scenario/cause: Docker retains an empty HostPort in HostConfig when asked to allocate a random port, while NetworkSettings contains the actual resolved port. Calibration required both to equal the resolved value, rejecting the explicitly approved isolated fixture before workload startup.
+- Fix: accept either the exact fixed request or the localhost-only empty-port request; still require the exact resolved localhost port, full container identity, owned volume, PG18 and approved CPU/RAM limits.
+- Regression: `scripts/test_performance_calibration.py::PerformanceSafety.test_random_port_request_requires_exact_resolved_localhost_binding` accepts the valid allocation and rejects a wildcard resolved listener. Initial failed preflight and subsequent passing smoke are retained in December17 performance evidence.
+- Status: fixed in test tooling; production unchanged. Other guard cases remain covered.
+
+## BUG-058 — Calibration progress could be read while truncated
+
+- Scenario/cause: the earlier Go harness overwrote progress JSON in place while Python read it. A reader could observe incomplete JSON and abort a healthy workload; failed runs also lacked complete partial counters. This is an instrumentation reliability defect, not a demonstrated product failure.
+- Fix: publish complete Go snapshots by temporary-file rename, tolerate unavailable progress samples in Python, persist partial observations and triggering resource samples. Keep full observations in one partial-result artifact rather than duplicating them in every resource sample.
+- Regression: `TestCalibrationAtomicSnapshots` concurrently parses snapshots and checks failure retention; Python `test_partial_progress_is_unavailable_not_a_failed_workload` covers malformed/unavailable-to-valid transitions. Static race identified during independent review; no fabricated prior runtime failure is claimed.
+- Status: fixed in harness. Independent read-only review also confirms separate arrival scheduling and streaming signing adoption; in-flight cancellation, reversed response order and timeout persistence combinations remain additional test coverage opportunities.
+
+
+## BUG-059 — Shared HTTP JSON decoder accepted ambiguous fields
+
+- Scenario/cause: encoding/json DisallowUnknownFields still accepts repeated fields, case aliases and invalid UTF8 replacement. Generic event/login/bundle requests did not meet the existing strict-schema target. Original-decoder tests reproduce201 event acceptance (duplicate ID/actor/action/data and invalidUTF8 actor),200 login/session creation and200 nested bundle acceptance. No authorization bypass demonstrated; low severity.
+- Fix: bounded UTF8/token/depth/exact reflected-field preflight rejects duplicate keys and typed field aliases before typed decoding or side effects. Dynamic Data key case and original RawMessage bytes remain intact; existing ledger canonicalization and v2 hashes/wire responses are unchanged. Valid clients retain whitespace/order/numeric spelling behavior.
+- Regressions: internal/httpapi/decode_security_test.go TestDecodeSecurityEvents/Session/Bundle/Parser/ValidEventBytes and legacy compatibility. Requests reject400 without store calls/session creation; nested escaped duplicate keys, unknown/case fields, invalidUTF8, trailing/oversized/deep input covered. Existing-decoder overlay reproduces added negatives without reverting shared source. Initial incorrect new handler byte expectation was corrected to existing ValidateInput canonicalization; failure retained.
+- Independent review/focused offline race pass on frozen files; broader offline and pending realPG/transport status are recorded in [Phase6.5 evidence](../evidence/phase6/2026-12-17/security/README.md). No external certification or all-system security claim.
+
+
+## BUG-060 — Financial browser failure discarded diagnostic observations
+
+- Test-tooling defect: original financial browser driver wrote collected checks/responses only on successful journey; its first proposal-readback timeout retained no such observations. That timeout's underlying cause remains unproven, and no product defect is asserted.
+- Fix: persist diagnostic observations before cleanup on either outcome, even if optional CDP state/screenshot capture fails. Added native click hit-testing, focus/select-all/exact-value and form-submit assertions to make future interaction failures explicit; no DOM click/submit bypass or credential-value logging.
+- Protection: existing browser journey now enforces those input/submit guards and durable review readback. [Diagnostic-capture regression](../evidence/phase6/2026-12-17/security/runtime/diagnostic-capture-check.mjs) executes the actual capture block with an unavailable CDP channel; committed source fails for absent financial-probes.json, final source retains observations and passes. Before/after outputs retained. Independent test-engineer review accepts closure; final guarded browser run passes.
+- Limits: closes diagnostic/tooling weakness, not the original intermittent timeout cause or any application-security finding. [Runtime evidence](../evidence/phase6/2026-12-17/security/runtime/README.md).
+
+
+## BUG-061 — Candidate build toolchain had reported upstream vulnerabilities (resolved for rebuilt candidates)
+
+- Scanner: existinggovulncheckv1.10.0, officialGoDBlastmodified2026-12-16. CompletedDarwinproductionpackage/Linuxamd64package/Darwintestpackage scans report sixunique Go1.27.4stdlib advisories: GO-2026-7037/7038/7039/7049/7051/7052. Core/finance/report symbolscan reportsGO7038 JSONcallpaths. Staticreachability/exposure, not reproducedapplicationexploit; no inventedseverity.24selectedthirdpartymodules have no reportedfinding inthatcoverage.
+- Initial OPEN remediation on December17: ownerapproval forisolatedfixedGo1.26.12 (declaredbaseline) orpatchedcurrentbranch1.27.5, thenrebuildbinary/retest andalignreleasebuilders. Officialstablemetadata/checksumverified; no toolchaininstalledorchanged yet. Existing1.27.4binaries remainaffected. Fullsymbolscan stoppedonmemoryguard andisnot a pass.
+- Deterministic protection: installedgovulncheck package reports plus scripts/check_govulncheck_report.py gate advisoriesevenwhenJSONexit0; sevenregressiontests integratedin make tooling-test. Actualreportblockswithgate3/sixadvisories. No suppression or handwrittenstdlibworkaround added. [Evidence/remediation](../evidence/phase6/2026-12-17/security/supply-chain/README.md).
+
+
+BUG-061 resolution, December18: owner-approved checksumverifiedGo1.26.12 installed project-locally, global1.27.4 untouched. All4candidate executables rebuilt/metadataattest1.26.12; completednative/Linux/testpackage andcore-symbolscans+reportgates0findings. RealPG21packages1126passes18skips,44safeTLSchecks,5browserlanes,format/vet/build/modules/frontend/tooling/cross-builds pass; independentreview no scopedblocker. CI/buildpins fixed. Sixreportedpriorfindings closed ONLY forrebuiltcandidates; historical/unrelated1.27.4binaries remainaffected. FullSSA memory-stop, remoteCI/Dockerbuild/deployment/custody/performance/release remainunverified. [Final evidence](../evidence/phase6/2026-12-18/toolchain-fix/README.md).
+
+## BUG-062 — Linux clean-exit verifier lost authoritative process metadata
+
+- Verification-tooling defect, not an application shutdown failure: actual systemd service stopped successfully but later queried ExecMainCode0, so the original driver could not prove normal exit. Unit garbage collection is plausible, not independently established as the cause. Historical failure is preserved.
+- Fix: retain the service through a fixture-only active target; capture one properties snapshot before releasing it. New scripts/check_linux_service_exit.py requires exact observed restarted PID, nonzero ordered timestamps, inactive/dead/MainPID0, Resultsuccess, code1 and status0. Default metadata is never accepted.
+- Deterministic protection: scripts/test_linux_service_exit.py six methods cover the observed default0, wrong/missingPID, bad/defaulttimestamps, killed/nonzero/runningprocess and duplicates; integrated in make tooling-test. Real driver additionally verifies SIGKILL code2/status9/originalPID and rejection by the same oracle, then restart and normal exit.
+- Final runtime passed on Go1.26.12/Ubuntu24.04/systemd255/PG18.7; tooling103methods pass. Independent final review and exact evidence are in [Linux deployment verification](../evidence/phase6/2026-12-19/linux-deployment/README.md). No Go/product changes; normal exit does not prove in-flight request draining.
+
+## BUG-063 — New live-AWS fixture omitted protected journal parent
+
+- Test-tooling defect: second live attempt completed one-event publication/accounting, then backup63CopyTree could not create its accepted leaf because trust parent was absent. No product failure or accepted deployment was claimed.
+- Fix: healthyExportJournal creates private parent first. TestHealthyAWSJournalExportCreatesParent verifies exact copied bytes and0700/0600 modes; overlay removing parent preparation reproduces the original directory failure, final focused race passes. [Evidence](../evidence/phase6/2026-12-19/aws-healthy/README.md).
+
+## BUG-064 — Readiness and probe deadlines rejected valid real-AWS verification
+
+- Confirmed availability failure: real retained-provider verification reaches5sdeadline, same artifacts/credentials complete in9.986445s under60sdiagnostic cap. Original readiness5s and probe5sheader/10stotal cannot accommodate this valid workload; no authentication/integrity bypass demonstrated.
+- Fix: readiness15s inside existing20shandler; readiness CLI20sheaders/25stotal; liveness10s/5s and all trust/security/freshness checks preserved. Deterministic API work-budget test fails before/passes after; probeTLS6sresponse fails before/passes after, parent cancellation remains effective. Full native serial race suite passes with environment opt-ins absent.
+- Status: source/regression review and Dec20 real Linux/liveAWS readiness/probe/export paths pass within the bounded fixture. Post-restart generic503 observation is preserved; no universal latency guarantee. [Evidence and remaining limits](../evidence/phase6/2026-12-19/aws-healthy/README.md).
+
+## BUG-065 — Restored healthy-test fixture omitted required runtime assets
+
+- Test-harness failures, not accepted deployment passes: private snapshot deliberately excluded signer material, so required isolation-oracle path was missing and systemd rejected mount setup226/NAMESPACE; original one-hour testTLS certificate expired during ownerpause and curl correctly refused it. Later actualCLI probe rejected CA staged under0755 and the old13character demo token was unsuitable for its32minimum; a childfile-only archive recreated auth/private parentdirs0755, correctly rejected by policyloader.
+- Fix: explicitly reconstruct source-known synthetic signer oracle0700/0600, regenerate localtestTLS pair before ready, prepare CA/token0600 in tightened0700fixture dirs, and add a tenant-scoped reader credential through existing policy update API. Production validation is not relaxed. Tests cover signer path/modes, privateprobeinputs/scopedhash and restored0755parents; the latter fails before/pass-after. Read-only recovery publisher rejects all uploads. [Evidence](../evidence/phase6/2026-12-19/aws-healthy/README.md).
+
+## BUG-066 — Live deployment driver expected the wrong missing-trust write status
+
+- Harness defect: with only the protected current-journal pointer removed, readiness correctly returned503 and POST `/api/events` returned409 `trusted_history_required`. The live script incorrectly expected503 for writes and stopped after successful export/offline checks. No accepted write or product defect was observed.
+- Fix/protection: preserve readiness503; assert write409 plus exact problem type. Existing `TestRetainedHTTPMissingTrustNeverFallsBackToLegacy` protects409/no unchecked append/no legacy fallback. Focused contract/fixture race rerun passes; live zero-upload retest pending. [Failure/evidence](../evidence/phase6/2026-12-20/export-continuation/README.md).
+
+BUG066 follow-up: after the corrected409 step/recovery passed, the stale observer assumed every503 had `checkpoint_status` and crashed on a generic `readiness_unavailable` response. Require an explicit stale/readyfalse result over at most3 recorded attempts; unavailable never counts. All failed outputs remain in the linked evidence. This is a test-oracle correction, not a demonstrated production stale-policy bypass. Final live retest pending.
+
+BUG065/066 final verification,2026-12-20: final source-bound zero-upload fixture passes all healthy/offline/negative/recovery/exact-exit assertions. Explicit stale result observed on first final-run attempt; prior unclassified503 remains recorded. One-event history and3completions unchanged;22cloudversions25333B unchanged; independent evidence review accepted. [Final proof](../evidence/phase6/2026-12-20/export-continuation/final-readonly/status.json). No production validation relaxed.
+
+## BUG-067 — Performance coordinator rejected its own successful load status
+
+- Test-tooling defect found in independent pre-run source review: coordinator allowed PASS/PASS_CALIBRATION_ONLY, while new load lane emitted PASS_SHORT_OBSERVATION_ONLY. This would falsely fail every successful B1/B2 lane.
+- Fix: explicit lane_passed classifier still requires exit0 and a known successful measured result. Five Python safety methods include known-shortstatus acceptance, nonzero/missing/failed/capacity result rejection; registered in make tooling-test. Reviewer independently reran5methods and final live shortB1 is accepted. [Evidence](../evidence/phase6/2026-12-21/performance/README.md).
+
+## BUG-068 — Slow performance monitors could delay workload abort
+
+- Test-tooling defect found before live execution: one polling loop could spend tens of seconds in Docker calls beyond the600s active limit or after detecting excess disk/thermal usage; a later lane could launch without enough budget.
+- Fix: independent ActiveBudget timer owns only the current processgroup, prelaunch remaining-time reservation, independent process-tree RSS sampler, immediate detected disk/thermal enforcement with triggering sample persistence. Pure tests prove expiration blocks later launches, insufficientbudget never spawns, and abort signals only the registered group; foreign cleanup guards also tested. Final run259.979s/no abort is not an actual resource-trigger fault test. Source review accepts; no deliberate real process-kill test performed. [Evidence](../evidence/phase6/2026-12-21/performance/README.md).
+
+## BUG-069 — Final publication scan could race the last acknowledged write
+
+- New load-harness review concern: a scan begun before the last HTTP commit could see no pending work, then observe requestsDone close and return without another scan. The final strict zero-pending/history oracle would reject the incomplete publication.
+- Fix: completion must be observed before a full durable tenant scan; only that post-completion scan can finish as drained. Independent source review and shortB1 final exact-history/publication/replay oracles pass. A dedicated deterministic interleaving reproduction was not added; do not claim that negative case executed. B2 timed out before final oracles and remains open. [Evidence](../evidence/phase6/2026-12-21/performance/README.md).
+
+## BUG-070 — New candidate sample copy followed a parent directory redirect
+
+- Pre-release tooling issue: checking only the allowlisted leaf did not reject an intermediate symlink into ignoredprivate files bearing an allowed sample name. No candidate build used this unguarded path.
+- Fix/protection: canonicalize the supplied repository root, require the complete sample path to match its literal path below that root, and reject leaf/ancestor redirects before copy. A guard-removed in-memory overlay copies only synthetic sentinels; actual regression refuses beforecopy. Four packaging tests independently pass. macOS /var tempalias fixture correction preserves the parentguard. [Evidence](../evidence/phase7/2026-12-21/preparation/README.md).
+
+## BUG-071 — Format target recursively scanned ignored toolchain compiler fixtures
+
+- Actual `make check` failed after gofmt recursively entered .local/toolchains/go1.26.12/test invalidsyntax fixtures from rootpackage directory. Production builds were unaffected.
+- Fix/protection: check_go_format.py gets registeredlocal package directories, selects only direct*.go files, passes filenames as arguments and rejects pathescapes/symlinks. Two regressions include spacedpaths and invalid nestedcache/testdata; independently pass. Original makefailure retained, final makecheck/tooling PASS. Active go list configuration defines package discovery. [Evidence](../evidence/phase7/2026-12-21/preparation/README.md).
+
+## BUG-072 — Local systemd fixture base directives were overridden
+
+- Verification-harness defect, not an application bypass: actual guest generic service drop-in reset NoNewPrivileges/ProtectSystem/PrivateTmp after base-unit directives. Attempt1's effective-property assertions rejected it before health/acceptance.
+- Fixture correction: late per-unit zzzz-required.conf restores required settings; attempts2–3 observed correct effective values. Same deterministic assertions preserve rejection protection. Overall Linux runtime remains blocked by BUG-073; no completed test claim. [Evidence](../evidence/phase6/2026-12-22/linux-shutdown/README.md).
+
+## BUG-073 — OPEN: local service launcher loses isolation-precheck diagnostics
+
+- Confirmed harness diagnostic gap: bare UID/NNP/namespace assertions become an empty str(AssertionError), without stage, observed proc fields or namespace return/stderr. Actual final run failed before API health; exact failed assertion cannot be attributed.
+- Potential Type=simple startup/readiness race remains unproven. Required next fix: explicit diagnostic stages and bounded actual PID/executable/readiness convergence, preserving isolation requirements. Stopped this path after two correction attempts; no additional runtime retry or claimed fix. Final positive/negative acceptance remains pending. [Evidence](../evidence/phase6/2026-12-22/linux-shutdown/README.md).
+
+## BUG-074 — Security runtime coordinator could strand nested fixture processes
+
+- Prelaunch review confirmed interruption/timeout could skip lane cleanup or terminate only the coordinator group while separately-sessioned Go/browser children survived; a failed source/Docker check could also skip key/resource cleanup. No live fixture used that unguarded version.
+- Correction: finally-based cleanup,75s coordinator cleanup grace, observed descendantPID+birth checks, targeted termination with personalSafari excluded, independent container/volume/key cleanup and explicit survivor checks. Two synthetic cases exercise actual lane AST: detached owned child removed; foreign/reusedPID untouched. Actual run had no observed survivors and exactbaseline restore. Original unguarded version was not runtime-reproduced; no deliberate interruption fault test claimed. [Evidence](../evidence/phase6/2026-12-22/security/runtime/README.md).
+
+## BUG-075 — Cookie and idle-session hardening gaps
+
+- Security profile deltas, not demonstrated external exploits: HTTPS lacked host-prefix enforcement and sessions had only absolute expiry. Owner authorized host-prefix cookies, fifteen-minute authenticated-request idle expiry and opt-in HSTS; MFA remains deferred.
+- Recorder/fake-clock/overlapping-goroutine races cover cookie modes/CSRF/absolute+idle expiry/neweractivity/logout/cancel. Compatible before-source overlay fails intended cookie/legacy/idle assertions and current overlay passes. Independent source review accepted; fresh finalTLS/PG/race/Chrome/Safari verification passed, including actualTLS cookie/HSTS assertions. Browserprefix/HSTSenforcement and completeASVS remainunverified. [Evidence](../evidence/phase6/2026-12-22/security/hardening/README.md).
+
+
+## BUG-076 — MFA startup missed cross-schema capability misgrants
+
+- Source-confirmed by independent review: authentication-only function checks did not reject runtime publication functions or MFA-admin business append capabilities granted directly or through reachable roles.
+- Fixed exact auth-function identity allowlists and cross-schema EXECUTE inspection across direct/inherited/SET ROLE reachability. Prepared `TestPostgresRejectsCrossSchemaFunctionMisgrants` covers the role scenarios. Pure checks pass; real PostgreSQL regression remains unrun. Independent source re-review accepted the fix. [Evidence](../evidence/phase6/2026-12-23/security/README.md).
+
+## BUG-077 — MFA SQL expiry used time captured before row-lock waits
+
+- Source-confirmed: a request entering before expiry could wait past expiry and compare against stale pre-lock time.
+- Refresh database time after principal/credential/challenge locks; grant checks also use fresh clock. `TestPostgresAdmissionAndExpiryAfterLockWait` observes blocked SQL using a separate connection before setting/awaiting expiry. This is a prepared deterministic regression, not yet runtime-proven. Independent source re-review accepted production resolution.
+
+## BUG-078 — Invalid enrollment grants escaped durable begin throttling
+
+- Source-confirmed: invalid/expired/reserved grants returned before principal admission accounting, so repeated failures did not consume the ten-begins/minute allowance.
+- Persist begin accounting before denial; prepared PostgreSQL admission regression sends ten invalid grants and expects capacity on the eleventh. Pure checks pass; actual SQL execution pending. Independent source re-review accepted production resolution.
+
+## BUG-079 — Existing session CSRF overwrote the MFA ceremony header
+
+- Independent review identified a concrete frontend path: the shared API wrapper replaced an explicit preauthentication CSRF header when an old local session existed, causing valid ceremony completion to fail.
+- Preserve explicitly supplied headers while retaining ordinary session-CSRF defaults. Actual-wrapper/real-MFA-helper regression passes, and the author confirmed it fails with the previous unguarded behavior. Root observed57frontend tests pass; separate source re-review accepted. Browser execution pending.
+
+## BUG-080 — Partial MFA enablement returned an opaque policy error
+
+- Independent source review: realm initialization commits before filesystem policy replacement; later cancellation/write/rename/sync failure could leave a committed realm without an activated marker and no reconciliation guidance.
+- Sanitized diagnostic now identifies possible partial enablement and instructs operators to preserve key material, inspect the marker and retry the same realm. Fault injection through real `UpdatePolicyFile` cancellation checks unchanged policy and successful same-config retry; separate initializer-error case checks redaction. Root final CLI race checks8pass; independent source re-review accepted. Initializer is stubbed: actual DB commit uncertainty/idempotence remains unverified.
+
+
+## BUG-081 — MFA Begin used a scalar PostgreSQL JSON path
+
+- RealPG18.6 reproduced `malformed array literal: "expires_at"`; initial MFA database lane10fails/14passes. This prevented challenge creation.
+- Fixed schema009 `jsonb_set` path to `ARRAY['expires_at']`. Existing001–008 unchanged; no applied registry checksum rewrites. Fresh targetedDB34passes/4unrelatedskips, real WebAuthn enrollment/login and scoped regression pass. Independent source review accepted. [Runtime evidence](../evidence/phase6/2026-12-23/security/mfa-runtime/README.md).
+
+## BUG-082 — MFA migration rejected safe cluster-wide role reuse
+
+- Actual populated8→9 upgrade in another owned database failed because `auditproof_mfa_admin` already existed from the first installation. All20compared business tables stayed unchanged and registry stayed8.
+- Reuse only safe unprivileged NOLOGIN role; reject parent membership and reserved business-role descendants. Apply checks the same guard on migration/reapply. Two fresh databases/reapply and unsafe-role regressions pass; populated8→9 retry preserves all20tables and reaches9. Independent source review accepted. No existing role settings broadened.
+
+## BUG-083 — Browser negative MFA test stopped at client refusal
+
+- Driver correctly failed because a UV-capable virtual authenticator with verification disabled produced browser refusal, not a server-side missing-UV assertion; no server rejection was established by that attempt.
+- Use a separate UV-incapable CDP authenticator with ephemeral synthetic credentials; preserve required server-finish oracle. Final native assertion reaches server and receives401;33browserchecks pass. No credential keys/assertions written to evidence. This fixes a test oracle, not authentication logic.
+
+## BUG-084 — Recovery coordinator inspected a stale fixture database
+
+- Root's SQL helper defaulted to the first failed `mfa` database after API/repository tests switched to `mfa_fixed`. Recovery count assertion failed before reset. The earlier expired-ticket diagnosis used this stale target and is unproven for the live API.
+- SQL now derives the selected database from its migration URL. Actual same saved session200→401 plus epoch4→5/active1→0 verifies reset against the live database. Root disclosed the mistake. No existing/customer database was accessed; all databases belonged to the owned disposable fixture.
+
+## BUG-085 — Machine finance test expected input validation before trust gating
+
+- Root's reference-mode runtime oracle expected400 from an authorized machine run with empty JSON; actual behavior was typed503 `financial_import_unavailable`, as importContext requires retained trust before parsing financial input.
+- Correct the oracle to assert the exact503problem type and preserve approval403. This establishes scope/trust separation only; no successful retained-finance/MFA workflow is inferred. Production checks unchanged. [Failures, proof and limits](../evidence/phase6/2026-12-23/security/mfa-runtime/README.md).
+
+
+## BUG-086 — Historical browser drivers submitted login during protected logout
+
+- Four older access/import/reconciliation/export drivers waited only for the cleared tenant label, then clicked a deliberately disabled login button while server logout was still pending. Actual browser runs timed out waiting for reviewer identity; Go side-effect subsets alone were not accepted as full passes.
+- Private reusable copies now wait until login is enabled, then await submission. Original role/CSRF/import/reconciliation/evidence assertions and product session guards are unchanged. All four browser+Go lanes fail before/pass after in retained raw evidence. [Results and exact repro code](../evidence/phase7/2026-12-24/browser-regression/README.md).
+
+## BUG-087 — Report browser helper lacked stable native target synchronization
+
+- First actual phase55driver failed its second schedule201count: no second POST observed despite correct displayed fields. Precise missed-activation cause remains unconfirmed; this is not a demonstrated financial/application defect.
+- Helper now instant-scrolls, checks two-frame stable geometry/idle-enabled unobstructed hit target, dispatches native mouse events and records trusted click/submit/validity diagnostics. Every business assertion remains. Full report journey and Go schedule/report-count oracle pass. Exact passed helper promoted into scripts/verify_report_ui_browser.mjs; independent review confirms byte identity and assertion preservation. First failure preserved in linked evidence.

@@ -4,10 +4,10 @@ test:
 	go test -p 1 -race -count=1 ./...
 
 frontend-test:
-	node --test web/helpers_test.mjs web/app_test.mjs web/finance_test.mjs web/reports_test.mjs
+	node --test web/helpers_test.mjs web/app_test.mjs web/finance_test.mjs web/reports_test.mjs web/mfa_test.mjs
 
 check:
-	test -z "$$(gofmt -l $$(go list -f '{{.Dir}}' ./...))"
+	PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_go_format.py
 	go vet ./...
 	go mod verify
 
@@ -25,6 +25,8 @@ compatibility-test:
 	$(MAKE) frontend-test
 
 tooling-test:
+	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_linux_service_exit.py -v
+	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_govulncheck_report.py -v
 	PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_signer_build_context.py
 	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_codex_finish_check.py -v
 	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_reliability_recovery.py -v
@@ -33,6 +35,9 @@ tooling-test:
 	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_physical_recovery.py -v
 	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_storage_failure.py -v
 	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_performance_calibration.py -v
+	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_performance_increment.py -v
+	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_release_candidates.py -v
+	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_go_format.py -v
 	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p 'test_calibration_*.py' -v
 
 finish-check:

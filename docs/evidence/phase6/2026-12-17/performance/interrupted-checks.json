@@ -1,0 +1,153 @@
+[
+  {
+    "name": "format",
+    "command": [
+      "gofmt",
+      "-l",
+      "internal/integration/performance_calibration_test.go",
+      "internal/integration/performance_calibration_driver_test.go"
+    ],
+    "exit": 0,
+    "seconds": 0.012
+  },
+  {
+    "name": "vet",
+    "command": [
+      "go",
+      "vet",
+      "./..."
+    ],
+    "exit": 0,
+    "seconds": 0.996
+  },
+  {
+    "name": "full-race",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-p",
+      "1",
+      "-race",
+      "-count=1",
+      "./..."
+    ],
+    "exit": -15,
+    "seconds": 183.334,
+    "test_actions": {
+      "pass": 626,
+      "skip": 27
+    },
+    "skips": [
+      {
+        "package": "github.com/azharyoosuf/auditproof",
+        "test": "TestMerkleExtremeTreeSizesChild"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/cmd/auditproof-signer",
+        "test": "TestSignerCommandWorker"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/financeevidence",
+        "test": "TestWriteSyntheticFixture"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestAccessBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestBackupRestoreAcceptance"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestFreshClusterRestoreAcceptance"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestDashboardBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestDeploymentDatabaseTLSPostgres"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestFinancialExportBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestFinancialCommandChild"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestFinancialDatabaseRestart"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestFinancialUIBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestImportBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestLinuxDeploymentFixture"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestPerformanceCalibration"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestPhysicalRecoveryAcceptance"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestReconciliationBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestRecoveryProcessChild"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestPublicationDatabaseRestart"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestReport62CommandChild"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestReportDatabaseRestart"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestReportUIBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestSafariConsoleBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestSystemUserBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestSystemLayoutBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestSystemReportRecovery"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestUIAcceptanceBrowser"
+      }
+    ],
+    "failures": []
+  }
+]

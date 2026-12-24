@@ -12,7 +12,7 @@ import (
 )
 
 // LatestVersion is the newest schema version understood by this binary.
-const LatestVersion = 8
+const LatestVersion = 9
 
 // This lock is separate from the length-prefixed, SHA-derived tenant locks.
 const migrationLockKey int64 = 0x415550524f4f4602
@@ -28,7 +28,7 @@ type appliedMigration struct {
 }
 
 func knownMigrations() []migration {
-	return []migration{{1, SQL}, {2, publicationSQL}, {3, financeSQL}, {4, publicationWorkerSQL}, {5, importStagingSQL}, {6, financeApprovalSQL}, {7, reportSchedulesSQL}, {8, reportSnapshotsSQL}}
+	return []migration{{1, SQL}, {2, publicationSQL}, {3, financeSQL}, {4, publicationWorkerSQL}, {5, importStagingSQL}, {6, financeApprovalSQL}, {7, reportSchedulesSQL}, {8, reportSnapshotsSQL}, {9, humanMFASQL}}
 }
 
 func checksum(source string) string {
@@ -67,9 +67,13 @@ func validateApplied(applied []appliedMigration) error {
 // pre-existing definitions instead of changing cluster-wide role settings.
 func checkRoleSafety(ctx context.Context, tx pgx.Tx) error {
 	rows, err := tx.Query(ctx, `SELECT r.rolname FROM pg_catalog.pg_roles r
-		WHERE r.rolname IN ('auditproof_owner', 'auditproof_app', 'auditproof_reader', 'auditproof_publisher')
+		WHERE r.rolname IN ('auditproof_owner', 'auditproof_app', 'auditproof_reader', 'auditproof_publisher', 'auditproof_mfa_admin')
 		AND (r.rolcanlogin OR r.rolsuper OR r.rolcreaterole OR r.rolcreatedb
 			OR r.rolreplication OR r.rolbypassrls
+            OR (r.rolname='auditproof_mfa_admin' AND (
+             EXISTS(SELECT 1 FROM pg_catalog.pg_auth_members m WHERE m.member=r.oid)
+             OR EXISTS(SELECT 1 FROM pg_catalog.pg_roles denied WHERE denied.rolname IN ('auditproof_app','auditproof_reader','auditproof_publisher','auditproof_owner') AND pg_catalog.pg_has_role(denied.oid,r.oid,'MEMBER'))
+            ))
 			OR (r.rolname IN ('auditproof_app', 'auditproof_reader') AND EXISTS (
 				SELECT 1 FROM pg_catalog.pg_roles owner_role
 				WHERE owner_role.rolname = 'auditproof_owner'

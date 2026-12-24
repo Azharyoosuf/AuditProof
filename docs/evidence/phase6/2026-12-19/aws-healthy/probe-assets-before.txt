@@ -1,0 +1,6 @@
+=== RUN   TestHealthyAWSProbeInputsPrivate
+    aws_healthy_refresh_budget_test.go:122: unsafe policy directory
+--- FAIL: TestHealthyAWSProbeInputsPrivate (0.02s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	0.536s
+FAIL

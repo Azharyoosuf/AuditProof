@@ -1,0 +1,1 @@
+PASS: collected observations survive unavailable CDP; temporary artifacts removed.

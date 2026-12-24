@@ -1,0 +1,2 @@
+Verified historical report 01a29d48-781f-7d0d-b3de-331d8d4bccd8 version 1. Due=64000 paise; applied=50000 paise; variance=14000 paise.
+Unapproved; review status not assessed. Historical selected-report evidence only: latest state, live freshness, independent custody and source truth are not established.

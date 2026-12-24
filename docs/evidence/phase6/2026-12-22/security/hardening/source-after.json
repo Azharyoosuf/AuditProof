@@ -1,0 +1,8 @@
+{
+  "internal/httpapi/auth.go": "dee60b3351cb8286a7c291dbbea37d1798db5610d7cf81a1080d896a59988ed6",
+  "internal/httpapi/server.go": "632f4d244a9733a4b3fe5a7afbcf913d206706c6d26c3f5cfb9d796a82da5ded",
+  "cmd/auditproof/main.go": "13a09d88fcd4468f41ba800deceb075cae71308f5aafbdf15bad25f2c0492caf",
+  "internal/httpapi/session_hardening_test.go": "ed7dd724d09c228481948ce491d42624a902667712d204559b48f2f097f6ae1a",
+  "cmd/auditproof/session_hardening_test.go": "1daa54f2e8a5e696f83583a4978494ba21ece277f6ac68dc1cec49e0c0e923bb",
+  "internal/integration/deployment_acceptance_test.go": "42f491981e3a331ffc8c11ecf43fe866df4b27dfb6061127bef0a445372fe4ef"
+}

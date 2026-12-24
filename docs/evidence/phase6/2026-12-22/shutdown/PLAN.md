@@ -1,0 +1,7 @@
+# Bounded 6.4a continuation — December 22
+
+Owner approved one cached PG18 fixture (1 CPU/768 MiB, random localhost port), temporary localhost servers, controlled stops/restarts of owned test processes, cleanup, under ten minutes. No downloads, cloud operations, existing DB access or publication. Docker access requires runtime sandbox escalation; this does not expand scope.
+
+Existing Linux/systemd/live AWS and idle normal-exit proof remains historical. Add a deterministic active-request gate using a real DB lock, real source-built API and SIGTERM; establish request admission before signaling, observe process stays alive until release, assert response and exact persisted result, restart and verify durability/replay. No production test hook or weakened integrity/authorization. Synthetic local/reference trust does not establish hardened cloud custody.
+
+Use review-fix-verify: test engineer owns only new shutdown test, root owns fixture/integration/evidence, independent reviewer checks final source and outcomes. Compile offline with Go1.26.12/GOMAXPROCS1; run targeted test selector only. No process-kill/database corruption/load suites implicitly enabled. Preserve failures, exact working-tree source hashes, settings, raw bounded logs and cleanup inventory. Final outcome must keep independent custody, representative operational RPO/RTO, physical/kernel/fsync durability and broader release acceptance separate.

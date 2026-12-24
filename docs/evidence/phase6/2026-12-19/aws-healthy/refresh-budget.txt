@@ -1,0 +1,6 @@
+=== RUN   TestHealthyAWSRefreshReuseAndScope
+--- PASS: TestHealthyAWSRefreshReuseAndScope (0.00s)
+=== RUN   TestHealthyAWSRefreshTwoNewObjectCap
+--- PASS: TestHealthyAWSRefreshTwoNewObjectCap (0.04s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	1.631s

@@ -1,0 +1,3 @@
+=== RUN   TestPerformanceLoadIncrement
+--- PASS: TestPerformanceLoadIncrement (130.85s)
+PASS

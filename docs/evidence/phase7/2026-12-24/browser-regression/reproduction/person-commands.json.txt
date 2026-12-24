@@ -1,0 +1,497 @@
+[
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "eval",
+    "label": "Logged out password field",
+    "expression": "(()=>{if(!(document.querySelector('#token').type==='password'&&!document.querySelector('#connection').hidden))throw new Error(\"Logged out password field\");return true})()"
+  },
+  {
+    "op": "type",
+    "selector": "#token",
+    "text": "wrong-synthetic"
+  },
+  {
+    "op": "click",
+    "selector": "#login-form button[type=submit]"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "eval",
+    "label": "Wrong credential feedback",
+    "expression": "(()=>{if(!(document.querySelector('#login-error').textContent.length>0))throw new Error(\"Wrong credential feedback\");return true})()"
+  },
+  {
+    "op": "type",
+    "selector": "#token",
+    "text": "system-review-writer"
+  },
+  {
+    "op": "click",
+    "selector": "#login-form button[type=submit]"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "eval",
+    "label": "Writer complete baseline",
+    "expression": "(()=>{if(!(document.querySelector('#record-count').textContent==='101'&&document.querySelector('#coverage-count').textContent==='101'))throw new Error(\"Writer complete baseline\");return true})()"
+  },
+  {
+    "op": "click",
+    "selector": "a[data-view=events]"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "eval",
+    "label": "First100 loaded",
+    "expression": "(()=>{if(!(document.querySelectorAll('#events-body tr').length===100))throw new Error(\"First100 loaded\");return true})()"
+  },
+  {
+    "op": "click",
+    "selector": "#load-more"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "eval",
+    "label": "Pagination101",
+    "expression": "(()=>{if(!(document.querySelectorAll('#events-body tr').length===101))throw new Error(\"Pagination101\");return true})()"
+  },
+  {
+    "op": "type",
+    "selector": "#event-search",
+    "text": "no-such-event"
+  },
+  {
+    "op": "eval",
+    "label": "Empty filter feedback",
+    "expression": "(()=>{if(!(document.querySelector('#events-count').textContent.startsWith('0 shown')))throw new Error(\"Empty filter feedback\");return true})()"
+  },
+  {
+    "op": "type",
+    "selector": "#event-search",
+    "text": ""
+  },
+  {
+    "op": "click",
+    "selector": "#open-append"
+  },
+  {
+    "op": "type",
+    "selector": "[name=actor]",
+    "text": "person:reviewer"
+  },
+  {
+    "op": "type",
+    "selector": "[name=action]",
+    "text": "test.recorded"
+  },
+  {
+    "op": "type",
+    "selector": "[name=resource]",
+    "text": "invoice:123"
+  },
+  {
+    "op": "type",
+    "selector": "[name=id]",
+    "text": "person-exact"
+  },
+  {
+    "op": "type",
+    "selector": "[name=data]",
+    "text": "[]"
+  },
+  {
+    "op": "click",
+    "selector": "#append-form button[type=submit]"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "eval",
+    "label": "Nonobject refused",
+    "expression": "(()=>{if(!(document.querySelector('#append-error').textContent.length>0&&document.querySelector('#record-count').textContent==='101'))throw new Error(\"Nonobject refused\");return true})()"
+  },
+  {
+    "op": "type",
+    "selector": "[name=data]",
+    "text": "{\"decimal\":1.0,\"integer\":9007199254740993}"
+  },
+  {
+    "op": "click",
+    "selector": "#append-form button[type=submit]"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "eval",
+    "label": "Exact numeric event committed",
+    "expression": "(()=>{if(!(document.querySelector('#record-count').textContent==='102'))throw new Error(\"Exact numeric event committed\");return true})()"
+  },
+  {
+    "op": "click",
+    "selector": "#open-append"
+  },
+  {
+    "op": "type",
+    "selector": "[name=actor]",
+    "text": "person:reviewer"
+  },
+  {
+    "op": "type",
+    "selector": "[name=action]",
+    "text": "test.recorded"
+  },
+  {
+    "op": "type",
+    "selector": "[name=resource]",
+    "text": "invoice:123"
+  },
+  {
+    "op": "type",
+    "selector": "[name=id]",
+    "text": "person-exact"
+  },
+  {
+    "op": "type",
+    "selector": "[name=data]",
+    "text": "{\"decimal\":1.0,\"integer\":9007199254740993}"
+  },
+  {
+    "op": "click",
+    "selector": "#append-form button[type=submit]"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "eval",
+    "label": "Same retry no duplicate",
+    "expression": "(()=>{if(!(document.querySelector('#record-count').textContent==='102'&&!document.querySelector('#append-dialog').open))throw new Error(\"Same retry no duplicate\");return true})()"
+  },
+  {
+    "op": "click",
+    "selector": "#open-append"
+  },
+  {
+    "op": "type",
+    "selector": "[name=actor]",
+    "text": "person:reviewer"
+  },
+  {
+    "op": "type",
+    "selector": "[name=action]",
+    "text": "test.recorded"
+  },
+  {
+    "op": "type",
+    "selector": "[name=resource]",
+    "text": "invoice:123"
+  },
+  {
+    "op": "type",
+    "selector": "[name=id]",
+    "text": "person-exact"
+  },
+  {
+    "op": "type",
+    "selector": "[name=data]",
+    "text": "{\"changed\":true}"
+  },
+  {
+    "op": "click",
+    "selector": "#append-form button[type=submit]"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "eval",
+    "label": "Changed retry conflict",
+    "expression": "(()=>{if(!(document.querySelector('#append-error').textContent.includes('conflict')&&document.querySelector('#record-count').textContent==='102'))throw new Error(\"Changed retry conflict\");return true})()"
+  },
+  {
+    "op": "type",
+    "selector": "[name=id]",
+    "text": "person-html"
+  },
+  {
+    "op": "type",
+    "selector": "[name=actor]",
+    "text": "<img src=x onerror=window.__eventInjected=1>"
+  },
+  {
+    "op": "type",
+    "selector": "[name=data]",
+    "text": "{\"label\":\"नमस्ते 🌍\"}"
+  },
+  {
+    "op": "click",
+    "selector": "#append-form button[type=submit]"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "eval",
+    "label": "Second logical event",
+    "expression": "(()=>{if(!(document.querySelector('#record-count').textContent==='103'))throw new Error(\"Second logical event\");return true})()"
+  },
+  {
+    "op": "click",
+    "selector": "#load-more"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "type",
+    "selector": "#event-search",
+    "text": "person-html"
+  },
+  {
+    "op": "eval",
+    "label": "Hostile text is actually rendered safely",
+    "expression": "(()=>{if(!(document.querySelector('#events-body').textContent.includes('<img src=x onerror=window.__eventInjected=1>')&&!window.__eventInjected&&document.querySelectorAll('#events-body img').length===0))throw new Error(\"Hostile text is actually rendered safely\");return true})()"
+  },
+  {
+    "op": "click",
+    "selector": "#events-body button"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "eval",
+    "label": "Unicode detail preserved",
+    "expression": "(()=>{if(!(document.querySelector('#event-data').textContent.includes('नमस्ते 🌍')))throw new Error(\"Unicode detail preserved\");return true})()"
+  },
+  {
+    "op": "click",
+    "selector": "#close-event"
+  },
+  {
+    "op": "viewport",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "op": "reload"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "eval",
+    "label": "Mobile layout actual metrics",
+    "expression": "({inner:innerWidth,scroll:document.documentElement.scrollWidth,wide:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>400).slice(0,8).map(e=>({tag:e.tagName,id:e.id,w:e.getBoundingClientRect().width,right:e.getBoundingClientRect().right}))})"
+  },
+  {
+    "op": "eval",
+    "label": "Real signed-in mobile viewport bounded",
+    "expression": "(()=>{if(!(innerWidth===390&&document.documentElement.scrollWidth<=390))throw new Error(\"Real signed-in mobile viewport bounded\");return true})()"
+  },
+  {
+    "op": "shot",
+    "file": "events-mobile.png"
+  },
+  {
+    "op": "viewport",
+    "width": 1440,
+    "height": 1000
+  },
+  {
+    "op": "click",
+    "selector": "a[data-view=overview]"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "offline",
+    "value": true
+  },
+  {
+    "op": "click",
+    "selector": "#refresh"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "eval",
+    "label": "Offline never stale green",
+    "expression": "(()=>{if(!(document.querySelector('#integrity-title').textContent==='Verification unavailable'))throw new Error(\"Offline never stale green\");return true})()"
+  },
+  {
+    "op": "shot",
+    "file": "offline-desktop.png"
+  },
+  {
+    "op": "offline",
+    "value": false
+  },
+  {
+    "op": "publish"
+  },
+  {
+    "op": "eval",
+    "label": "Await full103 publication",
+    "expression": "(async()=>{for(let i=0;i<400;i++){const r=await fetch('/api/status');if(r.ok&&(await r.json()).unanchored_count===0)return true;await new Promise(r=>setTimeout(r,25))}throw new Error('publish timeout')})()"
+  },
+  {
+    "op": "click",
+    "selector": "#refresh"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "eval",
+    "label": "Retained103 after recovery",
+    "expression": "(()=>{if(!(document.querySelector('#coverage-count').textContent==='103'&&document.querySelector('#unanchored-count').textContent==='0'))throw new Error(\"Retained103 after recovery\");return true})()"
+  },
+  {
+    "op": "click",
+    "selector": "a[data-view=verify]"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "click",
+    "selector": "#verify-now"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "eval",
+    "label": "Visible verified count103",
+    "expression": "(()=>{if(!(document.querySelector('#verified-count').textContent==='103'))throw new Error(\"Visible verified count103\");return true})()"
+  },
+  {
+    "op": "click",
+    "selector": "#export"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "eval",
+    "label": "Visible export feedback",
+    "expression": "(()=>{if(!(document.querySelector('#notification').textContent.includes('Evidence downloaded')))throw new Error(\"Visible export feedback\");return true})()"
+  },
+  {
+    "op": "eval",
+    "label": "Secrets not browser-readable",
+    "expression": "(()=>{if(!(localStorage.length===0&&sessionStorage.length===0&&!document.cookie.includes('auditproof_session')))throw new Error(\"Secrets not browser-readable\");return true})()"
+  },
+  {
+    "op": "click",
+    "selector": "#logout"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "eval",
+    "label": "Logout cleared token",
+    "expression": "(()=>{if(!(document.querySelector('#token').value===''&&document.querySelector('#tenant-label').textContent==='Not connected'))throw new Error(\"Logout cleared token\");return true})()"
+  },
+  {
+    "op": "type",
+    "selector": "#token",
+    "text": "system-review-reader"
+  },
+  {
+    "op": "click",
+    "selector": "#login-form button[type=submit]"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "eval",
+    "label": "Reader cannot append",
+    "expression": "(()=>{if(!(document.querySelector('#open-append').hidden&&!document.querySelector('#export').hidden))throw new Error(\"Reader cannot append\");return true})()"
+  },
+  {
+    "op": "click",
+    "selector": "a[data-view=security]"
+  },
+  {
+    "op": "eval",
+    "label": "Await visible rendering",
+    "expression": "new Promise(r=>setTimeout(()=>r(true),350))"
+  },
+  {
+    "op": "shot",
+    "file": "reader-security.png"
+  },
+  {
+    "op": "key",
+    "key": "Tab"
+  },
+  {
+    "op": "eval",
+    "label": "Keyboard has a focus target",
+    "expression": "({tag:document.activeElement.tagName,name:document.activeElement.textContent.trim().slice(0,60)})"
+  },
+  {
+    "op": "finish",
+    "passed": true
+  }
+]

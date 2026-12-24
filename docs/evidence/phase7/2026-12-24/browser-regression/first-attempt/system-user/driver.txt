@@ -1,0 +1,106 @@
+{"ready":true,"browser":"Chrome/159.0.8154.113"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":true}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":"viewport changed"}
+{"ok":true,"result":"page reloaded"}
+{"ok":true,"result":true}
+{"ok":true,"result":{"inner":390,"scroll":390,"wide":[{"tag":"A","id":"","w":112,"right":413.546875},{"tag":"A","id":"","w":153.546875,"right":573.09375},{"tag":"SPAN","id":"","w":22,"right":454.546875},{"tag":"A","id":"","w":112.796875,"right":691.890625},{"tag":"SPAN","id":"","w":22,"right":614.09375},{"tag":"A","id":"","w":159.578125,"right":857.46875},{"tag":"SPAN","id":"","w":22,"right":732.890625},{"tag":"A","id":"","w":160.21875,"right":1023.6875}]}}
+{"ok":true,"result":true}
+{"ok":true,"result":"events-mobile.png"}
+{"ok":true,"result":"viewport changed"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":"network changed"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"offline-desktop.png"}
+{"ok":true,"result":"network changed"}
+{"ok":true,"result":"publication requested"}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"typed (value omitted)"}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":true}
+{"ok":true,"result":"clicked"}
+{"ok":true,"result":true}
+{"ok":true,"result":"reader-security.png"}
+{"ok":true,"result":"key sent"}
+{"ok":true,"result":{"tag":"BUTTON","name":"Sign out"}}

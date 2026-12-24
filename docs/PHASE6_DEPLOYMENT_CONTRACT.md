@@ -1,5 +1,13 @@
 # Phase6.1 secure deployment and monitoring contract
 
+## Current status — December 21, 2026
+
+December 19–20 bounded Linux isolation/restart/normal exit and live AWS readiness/export/recovery checks passed. A final identified release candidate, shutdown with requests in flight and representative recovery objectives remain unverified. The later dated 15s readiness/25s retained-export budgets supersede original proposal budgets; earlier pending/failure records remain historical evidence. See the [release readiness matrix](RELEASE_READINESS.md) for current gate status and evidence. This documentation consolidation runs no tests and grants no service or account authority.
+
+## Original contract and dated amendments
+
+The requirements and dated observations below are preserved; historical preparation statements are not current acceptance.
+
 2026-12-13. Owner authorizes6.1 and separately approves one cached PostgreSQL18 isolated container/random localhost port, temporary localhost HTTP/TLS/browser tests and cleanup. No downloads, AWS/provisioning, global settings, existing database access, commit or push. Preserve earlier dirty-tree work.
 
 ## Existing behavior and gaps
@@ -26,3 +34,7 @@ Root owns httpapi readiness, contracts/templates/docs/evidence/environment/final
 Scope clarification during implementation: existing named machine policy does not grant events:read. Probe uses an existing explicitly provisioned read credential, with its actual wider capabilities disclosed in operations. No machine-policy expansion is included. Optional CA files use the same trusted private path/owner/mode checks as secrets because CA substitution can redirect credential trust.
 
 Additional acceptance: configure TLS only inside the owned disposable PostgreSQL fixture and test actual restricted ledger connections with verify-full, wrong CA and wrong hostname. No existing database configuration is changed and no claim of enforced server-wide TLS follows.
+
+2026-12-19 availability correction supersedes the original5sreadiness/10sreadiness-probe budgets above. Actual realAWS retained validation takes9.986s and reproducibly times out at5s. Readiness is now bounded15s within existing20shandler/30sserverwrite; its CLI uses20sheaders/25stotal, liveness retains5sheaders/10stotal. All trust/auth/TLS/freshness checks remain; no cached green fallback. This permits longer outstanding readiness work and does not establish a load/SLO pass; monitor without overlap and retain6.4b load gates. [Evidence](evidence/phase6/2026-12-19/aws-healthy/README.md).
+
+2026-12-20 retained-export correction: only retained GET /api/export (JSON andstream-v1) receives25s to allow both pre/post snapshot trust verifications. Otherhandlers keep20s; caller deadlines/cancellation remain authoritative and serverwrite30s is unchanged. No trust check/cache bypass. Local race verification passes; live exportacceptance remainspending. [Evidence](evidence/phase6/2026-12-20/export-continuation/README.md).

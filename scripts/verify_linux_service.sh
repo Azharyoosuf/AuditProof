@@ -43,8 +43,15 @@ ProtectControlGroups=yes
 ReadOnlyPaths=/var/lib/auditproof-api
 InaccessiblePaths=/var/lib/auditproof-api/separate-signer
 EOF
+# Retain the unit after stop so systemd cannot discard its execution metadata.
+cat > /etc/systemd/system/auditproof-verification.target <<'EOF'
+[Unit]
+Description=Retain AuditProof fixture exit evidence
+Wants=auditproof-api.service
+After=auditproof-api.service
+EOF
 systemctl daemon-reload
-systemctl start auditproof-api
+systemctl start auditproof-verification.target
 pid=$(systemctl show auditproof-api -p MainPID --value)
 test "$pid" -gt 1
 for n in $(seq 1 30); do
@@ -79,6 +86,21 @@ test "$code" = 503
 printf 'CUSTODY_OUTAGE_READINESS=503\n'
 # A process crash is not guest/kernel power loss.
 systemctl kill --signal=SIGKILL --kill-whom=main auditproof-api
+for n in $(seq 1 5); do
+ test "$(systemctl show auditproof-api -p ExecMainCode --value)" = 2 && break
+ sleep 1
+done
+test "$(systemctl show auditproof-api -p ExecMainCode --value)" = 2
+test "$(systemctl show auditproof-api -p ExecMainStatus --value)" = 9
+test "$(systemctl show auditproof-api -p ExecMainPID --value)" = "$pid"
+systemctl show auditproof-api -p ActiveState -p SubState -p MainPID -p Result \
+ -p ExecMainStatus -p ExecMainCode -p ExecMainPID \
+ -p ExecMainStartTimestampMonotonic -p ExecMainExitTimestampMonotonic \
+ > /mnt/fixture/killed-exit-properties.txt
+if python3 /mnt/fixture/check_linux_service_exit.py --expected-pid "$pid" /mnt/fixture/killed-exit-properties.txt > /mnt/fixture/killed-exit-denial.txt 2>&1; then
+ exit 1
+fi
+printf 'KILLED_EXIT_REJECTED=true\n'
 for n in $(seq 1 30); do
  next=$(systemctl show auditproof-api -p MainPID --value)
  if test "$next" -gt 1 && test "$next" != "$pid"; then
@@ -90,9 +112,10 @@ done
 test "$code" = 200
 printf 'API_CRASH_RESTART_TLS=200\n'
 systemctl stop auditproof-api
-systemctl is-active --quiet auditproof-api && exit 1
-test "$(systemctl show auditproof-api -p Result --value)" = success
-test "$(systemctl show auditproof-api -p ExecMainStatus --value)" = 0
-test "$(systemctl show auditproof-api -p ExecMainCode --value)" = 1
-printf 'GRACEFUL_STOP=true\n'
+systemctl show auditproof-api -p ActiveState -p SubState -p MainPID -p Result \
+ -p ExecMainStatus -p ExecMainCode -p ExecMainPID \
+ -p ExecMainStartTimestampMonotonic -p ExecMainExitTimestampMonotonic \
+ > /mnt/fixture/exit-properties.txt
+python3 /mnt/fixture/check_linux_service_exit.py --expected-pid "$next" /mnt/fixture/exit-properties.txt
+systemctl stop auditproof-verification.target
 touch "$root/done"

@@ -1,0 +1,4 @@
+=== RUN   TestAWSHealthyRecoverFixture
+    aws_healthy_refresh_test.go:285: read-only recovery of pinned heartbeat; unchanged events; no uploads
+--- PASS: TestAWSHealthyRecoverFixture (147.66s)
+PASS

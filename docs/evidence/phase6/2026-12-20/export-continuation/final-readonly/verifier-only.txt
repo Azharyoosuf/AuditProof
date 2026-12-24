@@ -1,0 +1,4 @@
+=== RUN   TestAWSHealthyVerifierOnly
+    aws_healthy_fixture_test.go:306: retained load duration=11.144589326s deadline_exceeded=false
+--- PASS: TestAWSHealthyVerifierOnly (11.15s)
+PASS

@@ -179,6 +179,32 @@ func ValidateHistory(a Accepted, events []ledger.Event, p truststate.Policy, liv
 	return nil
 }
 
+// ValidateHistorySummary preserves ValidateHistory semantics against a sealed,
+// context-bound ledger.HistorySummary. The summary must have requested
+// a.State.Checkpoint.RecordCount and captured a.State.Receipt.Sequence (when > 0).
+func ValidateHistorySummary(a Accepted, summary ledger.HistorySummary, p truststate.Policy, live bool) error {
+	if e := ValidateAccepted(a); e != nil {
+		return e
+	}
+	if !summary.IsSealed() || p.Keyring.TenantID != a.State.TenantID || summary.TenantID() != a.State.TenantID || summary.Domain() != a.State.Domain || summary.VerifiedCount() < a.State.Receipt.Sequence {
+		return ErrTrust
+	}
+	if a.State.Receipt.Sequence > 0 {
+		ref, ok := summary.EventRef(a.State.Receipt.Sequence)
+		if !ok || ref.TenantID != a.State.TenantID || ref.Sequence != a.State.Receipt.Sequence || ref.ID != a.Receipt.Payload.EventID || ref.HashChain != a.Receipt.Payload.HeadHash {
+			return ErrTrust
+		}
+	}
+	if live {
+		if truststate.VerifyStreamLive(a.State, summary, p) != nil {
+			return ErrTrust
+		}
+	} else if truststate.VerifyStreamHistorical(a.State, summary, p.Keyring) != nil {
+		return ErrTrust
+	}
+	return nil
+}
+
 // VerifyBundle is historical/offline. The keyring and optional checkpoint floor
 // are caller-trusted inputs; a bundle never authenticates its own policy/latest.
 func VerifyBundle(b Bundle, tenant string, keyring truststate.Keyring, minCycle int64) error {

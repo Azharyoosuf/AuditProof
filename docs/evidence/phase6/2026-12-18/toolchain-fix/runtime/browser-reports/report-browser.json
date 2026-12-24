@@ -1,0 +1,851 @@
+{
+  "browser": "Chrome/159.0.8154.113",
+  "mode": "phase55",
+  "checks": [
+    "real week/30_day/year registration201 typed IDs and empty future capture ticks; DOM selectOption and text ISO dates",
+    "actual issue-due limit1 empty advancing tick; durable counts establish no additional event",
+    "real schedule/list/capture controls; preclose empty tick; missing and zero reports; exact ambiguous replay; explicit amendment and history; pending export409",
+    "live policy reviewer→preparer: fresh session hides export, no UI request/download; direct authenticated403; explicit refresh restores reviewer grant",
+    "published retained report/run raw Blob JSON/CSV; failure replaces status; historical original; auditor/preparer grants; 390/768/1440 screenshots and internal scroll; storage empty; object URLs revoked"
+  ],
+  "measurements": [
+    {
+      "width": 390,
+      "scroll": 390,
+      "tables": []
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "tables": []
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "tables": []
+    }
+  ],
+  "downloads": [
+    {
+      "name": "auditproof-report-01a2874f-1596-7b7e-89bf-888939d42dcd.json",
+      "bytes": 24394,
+      "type": "application/json"
+    },
+    {
+      "name": "auditproof-report-01a2874f-1596-7b7e-89bf-888939d42dcd.csv",
+      "bytes": 1134,
+      "type": "text/csv; charset=utf-8"
+    },
+    {
+      "name": "auditproof-run-01a2874f-0fce-758a-808f-54aecbfd1c40.json",
+      "bytes": 17506,
+      "type": "application/json"
+    },
+    {
+      "name": "auditproof-run-01a2874f-0fce-758a-808f-54aecbfd1c40.csv",
+      "bytes": 612,
+      "type": "text/csv; charset=utf-8"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/events",
+      "method": "GET"
+    },
+    {
+      "path": "/api/events",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/schedules",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/schedules",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/schedules/01a2874f-126f-7b20-96eb-0291d4a54dcb/capture",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/schedules",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/schedules/01a2874f-1306-7004-9e46-b998b82c471a/capture",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/schedules",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/schedules/01a2874f-1379-7961-a487-035f0fc7a21b/capture",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/schedules/01a2874f-0ecd-7301-b68d-3a020fed9e50/captures",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/captures/01a2874f-0f49-7137-8cb2-356cd83c29f1/reports",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/reports",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/reports/01a2874f-1457-756a-a338-fc2cd52895d2",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/captures/01a2874f-0fba-7c18-871e-07fa968a7f7b/reports",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/reports",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/reports",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/reports",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/reports/issue-due",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/captures/01a2874f-0fba-7c18-871e-07fa968a7f7b/reports",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/reports/01a2874f-1596-7b7e-89bf-888939d42dcd/export",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/reports/01a2874f-1596-7b7e-89bf-888939d42dcd/export",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/session",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/events",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "DELETE"
+    },
+    {
+      "path": "/api/session",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/events",
+      "method": "GET"
+    },
+    {
+      "path": "/api/events",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/reports/01a2874f-1500-7af7-9243-484f8033ac74",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/reports/01a2874f-1596-7b7e-89bf-888939d42dcd/export",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/reports/01a2874f-1596-7b7e-89bf-888939d42dcd/export",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/runs/01a2874f-0fce-758a-808f-54aecbfd1c40/export",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/runs/01a2874f-0fce-758a-808f-54aecbfd1c40/export",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "DELETE"
+    }
+  ],
+  "responses": [
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/schedules",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/schedules",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/schedules/01a2874f-126f-7b20-96eb-0291d4a54dcb/capture",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/schedules",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/schedules/01a2874f-1306-7004-9e46-b998b82c471a/capture",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/schedules",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/schedules/01a2874f-1379-7961-a487-035f0fc7a21b/capture",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/schedules/01a2874f-0ecd-7301-b68d-3a020fed9e50/captures",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/captures/01a2874f-0f49-7137-8cb2-356cd83c29f1/reports",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/reports",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/reports/01a2874f-1457-756a-a338-fc2cd52895d2",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/captures/01a2874f-0fba-7c18-871e-07fa968a7f7b/reports",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/reports",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/reports",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/reports/issue-due",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/captures/01a2874f-0fba-7c18-871e-07fa968a7f7b/reports",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/reports/01a2874f-1596-7b7e-89bf-888939d42dcd/export",
+      "status": 409
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/reports/01a2874f-1596-7b7e-89bf-888939d42dcd/export",
+      "status": 403
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 204
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 204
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/reports/01a2874f-1500-7af7-9243-484f8033ac74",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/reports/01a2874f-1596-7b7e-89bf-888939d42dcd/export",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/reports/01a2874f-1596-7b7e-89bf-888939d42dcd/export",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2874f-0fce-758a-808f-54aecbfd1c40/export",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/runs/01a2874f-0fce-758a-808f-54aecbfd1c40/export",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    }
+  ],
+  "inputs": [
+    {
+      "selector": "#schedule-timezone",
+      "expected": "UTC",
+      "actual": "UTC"
+    },
+    {
+      "selector": "#schedule-first-from",
+      "expected": "2027-01-04",
+      "actual": "2027-01-04"
+    },
+    {
+      "selector": "#schedule-anchor",
+      "expected": "2027-01-04",
+      "actual": "2027-01-04"
+    },
+    {
+      "selector": "#schedule-first-from",
+      "expected": "2027-01-04",
+      "actual": "2027-01-04"
+    },
+    {
+      "selector": "#schedule-anchor",
+      "expected": "",
+      "actual": ""
+    },
+    {
+      "selector": "#schedule-first-from",
+      "expected": "2027-01-01",
+      "actual": "2027-01-01"
+    },
+    {
+      "selector": "#schedule-id",
+      "expected": "01a2874f-0ecd-7301-b68d-3a020fed9e50",
+      "actual": "01a2874f-0ecd-7301-b68d-3a020fed9e50"
+    },
+    {
+      "selector": "#capture-id",
+      "expected": "01a2874f-0f49-7137-8cb2-356cd83c29f1",
+      "actual": "01a2874f-0f49-7137-8cb2-356cd83c29f1"
+    },
+    {
+      "selector": "#report-id",
+      "expected": "01a2874f-1457-756a-a338-fc2cd52895d2",
+      "actual": "01a2874f-1457-756a-a338-fc2cd52895d2"
+    },
+    {
+      "selector": "#capture-id",
+      "expected": "01a2874f-0fba-7c18-871e-07fa968a7f7b",
+      "actual": "01a2874f-0fba-7c18-871e-07fa968a7f7b"
+    },
+    {
+      "selector": "#report-previous-sha256",
+      "expected": "b510f7cec1e77d9093424ad0c5efec543b17a32114e435a830a278c6f65cdd8d",
+      "actual": "b510f7cec1e77d9093424ad0c5efec543b17a32114e435a830a278c6f65cdd8d"
+    },
+    {
+      "selector": "#report-reason",
+      "expected": "=explicit fresh-input amendment",
+      "actual": "=explicit fresh-input amendment"
+    },
+    {
+      "selector": "#report-export-id",
+      "expected": "01a2874f-1596-7b7e-89bf-888939d42dcd",
+      "actual": "01a2874f-1596-7b7e-89bf-888939d42dcd"
+    },
+    {
+      "selector": "#report-export-id",
+      "expected": "01a2874f-1596-7b7e-89bf-888939d42dcd",
+      "actual": "01a2874f-1596-7b7e-89bf-888939d42dcd"
+    },
+    {
+      "selector": "#report-id",
+      "expected": "01a2874f-1500-7af7-9243-484f8033ac74",
+      "actual": "01a2874f-1500-7af7-9243-484f8033ac74"
+    },
+    {
+      "selector": "#report-export-id",
+      "expected": "01a2874f-1596-7b7e-89bf-888939d42dcd",
+      "actual": "01a2874f-1596-7b7e-89bf-888939d42dcd"
+    },
+    {
+      "selector": "#report-run-id",
+      "expected": "01a2874f-0fce-758a-808f-54aecbfd1c40",
+      "actual": "01a2874f-0fce-758a-808f-54aecbfd1c40"
+    }
+  ],
+  "scheduleResults": [
+    {
+      "schedule": {
+        "id": "01a2874f-126f-7b20-96eb-0291d4a54dcb",
+        "tenant_id": "synthetic-pipeline",
+        "principal_id": "report-ui-reviewer",
+        "request_id": "0d880593-6cae-4519-929b-2be1beed1362",
+        "kind": "week",
+        "timezone": "UTC",
+        "anchor": "",
+        "first_from": "2027-01-04",
+        "created_at": "2026-12-18T04:00:35.951356Z"
+      },
+      "replay": false
+    },
+    {
+      "schedule": {
+        "id": "01a2874f-1306-7004-9e46-b998b82c471a",
+        "tenant_id": "synthetic-pipeline",
+        "principal_id": "report-ui-reviewer",
+        "request_id": "260ab4c5-49d5-4d69-ae2c-abb7dde4a116",
+        "kind": "30_day",
+        "timezone": "UTC",
+        "anchor": "2027-01-04",
+        "first_from": "2027-01-04",
+        "created_at": "2026-12-18T04:00:36.101848Z"
+      },
+      "replay": false
+    },
+    {
+      "schedule": {
+        "id": "01a2874f-1379-7961-a487-035f0fc7a21b",
+        "tenant_id": "synthetic-pipeline",
+        "principal_id": "report-ui-reviewer",
+        "request_id": "0a2d8b0f-6f0d-43aa-a179-663742b61046",
+        "kind": "year",
+        "timezone": "UTC",
+        "anchor": "",
+        "first_from": "2027-01-01",
+        "created_at": "2026-12-18T04:00:36.21743Z"
+      },
+      "replay": false
+    }
+  ],
+  "tickResults": [
+    {
+      "path": "/api/finance/schedules/01a2874f-126f-7b20-96eb-0291d4a54dcb/capture",
+      "payload": {
+        "limit": 1
+      },
+      "value": []
+    },
+    {
+      "path": "/api/finance/schedules/01a2874f-1306-7004-9e46-b998b82c471a/capture",
+      "payload": {
+        "limit": 1
+      },
+      "value": []
+    },
+    {
+      "path": "/api/finance/schedules/01a2874f-1379-7961-a487-035f0fc7a21b/capture",
+      "payload": {
+        "limit": 1
+      },
+      "value": []
+    },
+    {
+      "path": "/api/finance/reports/issue-due",
+      "payload": {
+        "limit": 1
+      },
+      "value": []
+    }
+  ],
+  "consoleRuntimeExceptions": [],
+  "limits": [
+    "Synthetic historical captures are fixture setup, not browser scheduling or clock manipulation.",
+    "Select uses DOM selectOption input/change; date controls use text ISO entry.",
+    "Blob interception proves constructed bytes, not OS save-dialog behavior.",
+    "No full accessibility audit or deployment-independent custody claim."
+  ],
+  "passed": true
+}

@@ -54,7 +54,7 @@ func (s *Store) ReaderSnapshot(ctx context.Context, tenant string, maxEvents int
 		return nil, fmt.Errorf("read signer snapshot bounds: %w", err)
 	}
 	if count > int64(maxEvents) || bytes > maxBytes {
-		return nil, errors.New("signer history exceeds configured bounded snapshot; no prefix was accepted")
+		return nil, fmt.Errorf("%w: signer history exceeds configured bounded snapshot; no prefix was accepted", ErrSnapshotLimit)
 	}
 	events, err := readEvents(ctx, tx, tenant, 0, maxEvents+1)
 	if err != nil {

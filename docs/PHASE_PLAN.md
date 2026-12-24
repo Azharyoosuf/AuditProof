@@ -1,5 +1,7 @@
 # Delivery phases and gates
 
+Current completion/blockers: [release readiness matrix](RELEASE_READINESS.md). Detailed historical evidence and original acceptance requirements remain authoritative for their stated scope.
+
 Current progress: [PROJECT_STATE.md](PROJECT_STATE.md). This page defines the execution order; it does not grant implementation, service or provisioning permission. The nine layers (0–8) remain governed by [LAYERED_BUILD_PLAN.md](LAYERED_BUILD_PLAN.md). The seven-step [engineering workflow](ENGINEERING_STANDARD.md) applies within every phase; security/tests/docs start with each increment.
 
 ## Current execution baseline
@@ -166,3 +168,5 @@ Future intake/reporting security controls are recorded in [implementable require
 2026-12-15 — Linux6.4a continuation demonstrated actual systemd protections via per-unit override plus hardenedTLS/outage503 and APIprocess crash/restart. [Evidence](evidence/phase6/2026-12-15/recovery/linux-guest/README.md). SharedkernelLXC is not physicalpowerloss; healthyAWS and strengthened clean-exit assertions not proved. Guests removed; anonymous-volume ownership unresolved/untouched. Local6.4a evidence available; no automatic release acceptance or6.4b startup authorization.
 
 2026-12-15 —6.4b shortMac calibrationPASS within owner-reduced600second1Hzscope; fullphase remainsOPEN for B1/B2/F1/largehistory/soak andindependentacceptance. [Exact evidence/limits](evidence/phase6/2026-12-15/performance/README.md). Longerhelpermachine handoffpreparedprivately, actualWSLexecution notverified. No automaticlongrun/service/download authorization.
+
+December21 owner-approved partialPhase7 preparation ahead of completePhase6: [release contract](PHASE7_RELEASE_CONTRACT.md), [actual localbuild/docs evidence](evidence/phase7/2026-12-21/preparation/README.md). Localbinary/checksum/syntheticdemo-documentation portions completed; candidatefreeze, cleaninstall/fullruntime/demo/finaloperatorvalidation/readiness still open. This changes scheduling of independent preparation only; no Phase6 reliability/security/performance/custody gate is waived.

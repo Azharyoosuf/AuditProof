@@ -1,0 +1,13 @@
+{
+  "scripts/verify_financial_ui_browser.mjs": "f83f06c7fcb6602770f9c6af8b576098d7fe132f80cfccd823644d9990365cd5",
+  "scripts/verify_ui_acceptance_browser.py": "67eddd6cf3c07db5c95e8888df448d281087bc889cdbef623cab1ac99f536fbf",
+  "scripts/verify_ui_acceptance_browser.mjs": "89df0ebf6703043decc0023a4d9139be9fbe98c92bf2f1410c7900768ad79a55",
+  "scripts/verify_report_ui_browser.py": "d97fc67195d9748aac63c12b019980eca1fd302e80260d06f605bf1df94ce874",
+  "scripts/verify_report_ui_browser.mjs": "823133b30b6f35d5627c04b325a9692914961251bc92ec703ab410cf05dcc776",
+  "scripts/verify_layout_browser.py": "a3e8458fd2a08e42a1fd5f489a164e64844f86d42afb9582885cb954daea1583",
+  "scripts/verify_layout_browser.mjs": "e8dfc1a95d309d8c9433045e191e46ab66a6bd4dcc961ed8b76480815fc56d7f",
+  "scripts/verify_safari_console.py": "a251a6e846e6d4ddfe1a6f17edaf3188e57b490f3c1ac4f854c1fa0268ecdb46",
+  "internal/httpapi/server.go": "f26ac4567dfc9cd3af9d45c834a7567bc7664b269d3e0ebd6c74cc2b285bbe92",
+  "internal/httpapi/decode.go": "a14db7527ee6dd8b66fdd46887c1658576c274343962e11aa2fe2b374ebdcb2c",
+  "internal/httpapi/decode_security_test.go": "e2ed4691ecf61793f07711b8c064d684b7f1b4d901b7a73de45fdd633454353e"
+}

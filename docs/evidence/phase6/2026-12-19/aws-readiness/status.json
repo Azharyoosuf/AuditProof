@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-19",
+  "configured_profiles": [
+    "auditproof-dev"
+  ],
+  "identity_probe_exit_code": 255,
+  "authenticated": false,
+  "reason": "expired AWS CLI login",
+  "region": "ap-southeast-2",
+  "independent_account_access": "owner will provide later",
+  "cloud_writes": false,
+  "new_services": false,
+  "healthy_deployment_pass": false,
+  "independent_custody_recovery_pass": false
+}

@@ -1,0 +1,185 @@
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_linux_service_exit.py -v
+test_normal_exit_of_observed_process (test_linux_service_exit.LinuxServiceExitTests.test_normal_exit_of_observed_process) ... ok
+test_observed_default_exit_code_is_not_proof (test_linux_service_exit.LinuxServiceExitTests.test_observed_default_exit_code_is_not_proof) ... ok
+test_rejects_default_reversed_and_invalid_timestamps (test_linux_service_exit.LinuxServiceExitTests.test_rejects_default_reversed_and_invalid_timestamps) ... ok
+test_rejects_duplicate_properties (test_linux_service_exit.LinuxServiceExitTests.test_rejects_duplicate_properties) ... ok
+test_rejects_kill_nonzero_exit_and_running_process (test_linux_service_exit.LinuxServiceExitTests.test_rejects_kill_nonzero_exit_and_running_process) ... ok
+test_rejects_wrong_or_missing_process_identity (test_linux_service_exit.LinuxServiceExitTests.test_rejects_wrong_or_missing_process_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_govulncheck_report.py -v
+test_bad_streams_and_metadata (test_govulncheck_report.GateTests.test_bad_streams_and_metadata) ... ok
+test_deduplicates_and_sorts_advisories (test_govulncheck_report.GateTests.test_deduplicates_and_sorts_advisories) ... ok
+test_exit_code_argument_required (test_govulncheck_report.GateTests.test_exit_code_argument_required) ... ok
+test_exit_zero_with_finding_fails (test_govulncheck_report.GateTests.test_exit_zero_with_finding_fails) ... ok
+test_failed_scanner_rejects_valid_prefix (test_govulncheck_report.GateTests.test_failed_scanner_rejects_valid_prefix) ... ok
+test_invalid_findings (test_govulncheck_report.GateTests.test_invalid_findings) ... ok
+test_synthetic_clean (test_govulncheck_report.GateTests.test_synthetic_clean) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.860s
+
+OK
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_signer_build_context.py
+test_actual_copied_source_closure_builds_offline (__main__.SignerBuildContext.test_actual_copied_source_closure_builds_offline) ... ok
+test_ancestor_symlink_cannot_copy_outside_repository (__main__.SignerBuildContext.test_ancestor_symlink_cannot_copy_outside_repository) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.708s
+
+OK
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_codex_finish_check.py -v
+test_clean_and_formatted_untracked_files_pass_without_writes (test_codex_finish_check.FinishCheckTests.test_clean_and_formatted_untracked_files_pass_without_writes) ... ok
+test_command_output_and_lazy_fetch_are_bounded (test_codex_finish_check.FinishCheckTests.test_command_output_and_lazy_fetch_are_bounded) ... ok
+test_executable_filter_refused_before_it_can_run (test_codex_finish_check.FinishCheckTests.test_executable_filter_refused_before_it_can_run) ... ok
+test_missing_formatter_timeout_and_repeat_do_not_claim_success (test_codex_finish_check.FinishCheckTests.test_missing_formatter_timeout_and_repeat_do_not_claim_success) ... ok
+test_staged_and_unstaged_go_changes_are_checked (test_codex_finish_check.FinishCheckTests.test_staged_and_unstaged_go_changes_are_checked) ... ok
+test_subdirectory_hook_and_json_protocol (test_codex_finish_check.FinishCheckTests.test_subdirectory_hook_and_json_protocol) ... ok
+test_symlink_escape_and_size_limit_fail_safely (test_codex_finish_check.FinishCheckTests.test_symlink_escape_and_size_limit_fail_safely) ... ok
+test_tracked_go_file_type_change_to_symlink_is_not_missed (test_codex_finish_check.FinishCheckTests.test_tracked_go_file_type_change_to_symlink_is_not_missed) ... ok
+test_tracked_whitespace_failure_and_ignored_files (test_codex_finish_check.FinishCheckTests.test_tracked_whitespace_failure_and_ignored_files) ... ok
+test_untracked_unformatted_file_blocks_without_formatting_it (test_codex_finish_check.FinishCheckTests.test_untracked_unformatted_file_blocks_without_formatting_it) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.067s
+
+OK
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_reliability_recovery.py -v
+test_complete_handshake_and_go_success_required (test_reliability_recovery.CoordinatorOutcomeTests.test_complete_handshake_and_go_success_required) ... ok
+test_early_child_exit_never_kills_postgres (test_reliability_recovery.CoordinatorOutcomeTests.test_early_child_exit_never_kills_postgres) ... ok
+test_existing_evidence_is_preserved (test_reliability_recovery.CoordinatorOutcomeTests.test_existing_evidence_is_preserved) ... ok
+test_failed_handshake_after_kill_recovers_only_owned_fixture (test_reliability_recovery.CoordinatorOutcomeTests.test_failed_handshake_after_kill_recovers_only_owned_fixture) ... ok
+test_nonzero_go_never_becomes_coordinator_pass (test_reliability_recovery.CoordinatorOutcomeTests.test_nonzero_go_never_becomes_coordinator_pass) ... ok
+test_restart_endpoint_is_published_before_restart_signal (test_reliability_recovery.CoordinatorOutcomeTests.test_restart_endpoint_is_published_before_restart_signal) ... ok
+test_completed_child_cannot_authorize_ready_marker (test_reliability_recovery.FixtureSafetyTests.test_completed_child_cannot_authorize_ready_marker) ... ok
+test_foreign_or_changed_fixture_is_rejected (test_reliability_recovery.FixtureSafetyTests.test_foreign_or_changed_fixture_is_rejected) ... ok
+test_log_redacts_fixture_and_other_database_urls (test_reliability_recovery.FixtureSafetyTests.test_log_redacts_fixture_and_other_database_urls) ... ok
+test_missing_marker_has_bounded_wait (test_reliability_recovery.FixtureSafetyTests.test_missing_marker_has_bounded_wait) ... ok
+test_short_id_never_invokes_docker (test_reliability_recovery.FixtureSafetyTests.test_short_id_never_invokes_docker) ... ok
+test_symlink_marker_refused (test_reliability_recovery.FixtureSafetyTests.test_symlink_marker_refused) ... ok
+test_valid_running_and_stopped_fixed_binding (test_reliability_recovery.FixtureSafetyTests.test_valid_running_and_stopped_fixed_binding) ... ok
+test_wrong_target_urls_never_inspect_or_mutate (test_reliability_recovery.FixtureSafetyTests.test_wrong_target_urls_never_inspect_or_mutate) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.009s
+
+OK
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_backup_restore.py -v
+test_archive_corruption_and_truncation_are_bound_to_manifest (test_backup_restore.BackupSafetyTests.test_archive_corruption_and_truncation_are_bound_to_manifest) ... ok
+test_archive_symlink_and_public_mode_refused (test_backup_restore.BackupSafetyTests.test_archive_symlink_and_public_mode_refused) ... ok
+test_database_names_and_targets_are_exact (test_backup_restore.BackupSafetyTests.test_database_names_and_targets_are_exact) ... ok
+test_existing_target_creation_failure_is_not_cleanup_owned (test_backup_restore.BackupSafetyTests.test_existing_target_creation_failure_is_not_cleanup_owned) ... ok
+test_failure_before_handshake_keeps_nonzero_result (test_backup_restore.BackupSafetyTests.test_failure_before_handshake_keeps_nonzero_result) ... ok
+test_foreign_fixture_and_volume_refused (test_backup_restore.BackupSafetyTests.test_foreign_fixture_and_volume_refused) ... ok
+test_invalid_id_and_url_never_inspect (test_backup_restore.BackupSafetyTests.test_invalid_id_and_url_never_inspect) ... ok
+test_manifest_pin_and_tenant_reject_before_database_creation (test_backup_restore.BackupSafetyTests.test_manifest_pin_and_tenant_reject_before_database_creation) ... ok
+test_marker_dead_child_does_not_authorize_mutation (test_backup_restore.BackupSafetyTests.test_marker_dead_child_does_not_authorize_mutation) ... ok
+test_marker_symlink_refused (test_backup_restore.BackupSafetyTests.test_marker_symlink_refused) ... ok
+test_nonempty_output_is_preserved (test_backup_restore.BackupSafetyTests.test_nonempty_output_is_preserved) ... ok
+test_restore_failure_propagates_and_retains_owned_target (test_backup_restore.BackupSafetyTests.test_restore_failure_propagates_and_retains_owned_target) ... ok
+test_unapproved_target_never_mutates (test_backup_restore.BackupSafetyTests.test_unapproved_target_never_mutates) ... ok
+test_valid_fixture (test_backup_restore.BackupSafetyTests.test_valid_fixture) ... ok
+test_verified_go_success_and_actual_archive_cleanup_required (test_backup_restore.BackupSafetyTests.test_verified_go_success_and_actual_archive_cleanup_required) ... ok
+test_verified_marker_cannot_hide_failed_go_process (test_backup_restore.BackupSafetyTests.test_verified_marker_cannot_hide_failed_go_process) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.011s
+
+OK
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_fresh_cluster_restore.py -v
+test_bootstrap_only_empty_cluster_accepted (test_fresh_cluster_restore.FreshGuards.test_bootstrap_only_empty_cluster_accepted) ... ok
+test_exact_fixture_mounts_and_owned_labels (test_fresh_cluster_restore.FreshGuards.test_exact_fixture_mounts_and_owned_labels) ... ok
+test_preexisting_roles_or_databases_refused (test_fresh_cluster_restore.FreshGuards.test_preexisting_roles_or_databases_refused) ... ok
+test_same_container_or_port_refused_before_inspection (test_fresh_cluster_restore.FreshGuards.test_same_container_or_port_refused_before_inspection) ... ok
+test_shared_volume_refused_before_go_or_database_mutation (test_fresh_cluster_restore.FreshGuards.test_shared_volume_refused_before_go_or_database_mutation) ... ok
+test_unauthenticated_output_is_not_allowed (test_fresh_cluster_restore.FreshGuards.test_unauthenticated_output_is_not_allowed) ... ok
+test_unowned_mount_refused (test_fresh_cluster_restore.FreshGuards.test_unowned_mount_refused) ... ok
+test_unsafe_endpoint_never_inspects (test_fresh_cluster_restore.FreshGuards.test_unsafe_endpoint_never_inspects) ... ok
+test_wrong_label_port_version_or_mount_refused (test_fresh_cluster_restore.FreshGuards.test_wrong_label_port_version_or_mount_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_physical_recovery.py -v
+test_bad_lsn_never_queries_docker (test_physical_recovery.PhysicalSafety.test_bad_lsn_never_queries_docker) ... ok
+test_bounds_rejected_before_inspection (test_physical_recovery.PhysicalSafety.test_bounds_rejected_before_inspection) ... ok
+test_capture_failure_preserves_primary_error (test_physical_recovery.PhysicalSafety.test_capture_failure_preserves_primary_error) ... ok
+test_changed_target_never_removed (test_physical_recovery.PhysicalSafety.test_changed_target_never_removed) ... ok
+test_first_ordinary_log_line_is_captured (test_physical_recovery.PhysicalSafety.test_first_ordinary_log_line_is_captured) ... ok
+test_incomplete_log_capture_cannot_pass (test_physical_recovery.PhysicalSafety.test_incomplete_log_capture_cannot_pass) ... ok
+test_invalid_wal_reset_rejected_before_inspection (test_physical_recovery.PhysicalSafety.test_invalid_wal_reset_rejected_before_inspection) ... ok
+test_marker_binds_source_and_fixed_restore_point (test_physical_recovery.PhysicalSafety.test_marker_binds_source_and_fixed_restore_point) ... ok
+test_marker_requires_exact_generated_database (test_physical_recovery.PhysicalSafety.test_marker_requires_exact_generated_database) ... ok
+test_nonvolume_mount_rejected (test_physical_recovery.PhysicalSafety.test_nonvolume_mount_rejected) ... ok
+test_same_port_rejected_before_inspection (test_physical_recovery.PhysicalSafety.test_same_port_rejected_before_inspection) ... ok
+test_shared_volume_rejected_before_mutation (test_physical_recovery.PhysicalSafety.test_shared_volume_rejected_before_mutation) ... ok
+test_unlabelled_container_never_mutates (test_physical_recovery.PhysicalSafety.test_unlabelled_container_never_mutates) ... ok
+test_unremoved_private_archives_cannot_pass (test_physical_recovery.PhysicalSafety.test_unremoved_private_archives_cannot_pass) ... ok
+test_unsafe_database_never_queries (test_physical_recovery.PhysicalSafety.test_unsafe_database_never_queries) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+OK
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_storage_failure.py -v
+test_cleanup_inspection_timeout_still_restarts_and_records_failure (test_storage_failure.StorageSafety.test_cleanup_inspection_timeout_still_restarts_and_records_failure) ... ok
+test_exact_oracles_and_successful_restart_pass (test_storage_failure.StorageSafety.test_exact_oracles_and_successful_restart_pass) ... ok
+test_guard_failure_does_not_stop_or_mutate (test_storage_failure.StorageSafety.test_guard_failure_does_not_stop_or_mutate) ... ok
+test_helper_errors_and_wrong_output_fail_but_restart (test_storage_failure.StorageSafety.test_helper_errors_and_wrong_output_fail_but_restart) ... ok
+test_helper_removal_failure_cannot_pass (test_storage_failure.StorageSafety.test_helper_removal_failure_cannot_pass) ... ok
+test_restart_failure_cannot_pass (test_storage_failure.StorageSafety.test_restart_failure_cannot_pass) ... ok
+test_restart_timeout_records_failure (test_storage_failure.StorageSafety.test_restart_timeout_records_failure) ... ok
+test_timed_out_owned_helper_is_removed_before_restart (test_storage_failure.StorageSafety.test_timed_out_owned_helper_is_removed_before_restart) ... ok
+test_unlabelled_helper_is_never_removed (test_storage_failure.StorageSafety.test_unlabelled_helper_is_never_removed) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.006s
+
+OK
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_performance_calibration.py -v
+test_bad_endpoints_never_inspect (test_performance_calibration.PerformanceSafety.test_bad_endpoints_never_inspect) ... ok
+test_duration_rejected_before_fixture_or_output (test_performance_calibration.PerformanceSafety.test_duration_rejected_before_fixture_or_output) ... ok
+test_exact_owned_fixture_accepted (test_performance_calibration.PerformanceSafety.test_exact_owned_fixture_accepted) ... ok
+test_foreign_label_version_binding_and_mount_rejected (test_performance_calibration.PerformanceSafety.test_foreign_label_version_binding_and_mount_rejected) ... ok
+test_partial_progress_is_unavailable_not_a_failed_workload (test_performance_calibration.PerformanceSafety.test_partial_progress_is_unavailable_not_a_failed_workload) ... ok
+test_random_port_request_requires_exact_resolved_localhost_binding (test_performance_calibration.PerformanceSafety.test_random_port_request_requires_exact_resolved_localhost_binding) ... ok
+test_resource_allocation_must_match_approval (test_performance_calibration.PerformanceSafety.test_resource_allocation_must_match_approval) ... ok
+test_resource_stop_conditions (test_performance_calibration.PerformanceSafety.test_resource_stop_conditions) ... ok
+test_unowned_volume_rejected (test_performance_calibration.PerformanceSafety.test_unowned_volume_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p test_performance_increment.py -v
+test_abort_stops_only_registered_process_group (test_performance_increment.PerformanceIncrementSafety.test_abort_stops_only_registered_process_group) ... ok
+test_cleanup_refuses_foreign_identity (test_performance_increment.PerformanceIncrementSafety.test_cleanup_refuses_foreign_identity) ... ok
+test_independent_deadline_prevents_later_launch (test_performance_increment.PerformanceIncrementSafety.test_independent_deadline_prevents_later_launch) ... ok
+test_only_successful_measured_lanes_pass (test_performance_increment.PerformanceIncrementSafety.test_only_successful_measured_lanes_pass) ... ok
+test_remaining_budget_checked_before_spawn (test_performance_increment.PerformanceIncrementSafety.test_remaining_budget_checked_before_spawn) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.026s
+
+OK
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p 'test_calibration_*.py' -v
+test_foreign_cleanup_identity_never_removed (test_calibration_fixture.FixtureApproval.test_foreign_cleanup_identity_never_removed) ... ok
+test_no_approval_never_runs_docker (test_calibration_fixture.FixtureApproval.test_no_approval_never_runs_docker) ... usage: python3 -m unittest [-h] [--approved-fixture] [--allow-image-pull]
+                           [--seconds SECONDS] --output OUTPUT
+python3 -m unittest: error: explicit fixture approval and duration2..3600 required
+ok
+test_only_owned_fixture_removed (test_calibration_fixture.FixtureApproval.test_only_owned_fixture_removed) ... ok
+test_uncached_image_not_downloaded_without_approval (test_calibration_fixture.FixtureApproval.test_uncached_image_not_downloaded_without_approval) ... ok
+test_private_roots_history_and_unlisted_scripts_excluded (test_calibration_handoff.HandoffPrivacy.test_private_roots_history_and_unlisted_scripts_excluded) ... ok
+test_symlink_and_runtime_key_not_packaged (test_calibration_handoff.HandoffPrivacy.test_symlink_and_runtime_key_not_packaged) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.008s
+
+OK
+FAIL
+PASS_CALIBRATION_ONLY

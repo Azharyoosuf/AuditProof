@@ -1,0 +1,8 @@
+{
+  "mode": "binary",
+  "scan_level": "symbol",
+  "go_version": "go1.26.12",
+  "db_last_modified": "2026-12-16T21:59:06Z",
+  "affected_findings": 0,
+  "scanner_version": "v0.0.0"
+}

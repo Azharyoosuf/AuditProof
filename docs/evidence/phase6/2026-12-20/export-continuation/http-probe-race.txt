@@ -1,0 +1,461 @@
+=== RUN   TestLivePolicySessionBinding
+=== RUN   TestLivePolicySessionBinding/tenant
+=== RUN   TestLivePolicySessionBinding/principal
+=== RUN   TestLivePolicySessionBinding/kind
+=== RUN   TestLivePolicySessionBinding/rotation
+=== RUN   TestLivePolicySessionBinding/revocation
+--- PASS: TestLivePolicySessionBinding (0.01s)
+    --- PASS: TestLivePolicySessionBinding/tenant (0.00s)
+    --- PASS: TestLivePolicySessionBinding/principal (0.00s)
+    --- PASS: TestLivePolicySessionBinding/kind (0.00s)
+    --- PASS: TestLivePolicySessionBinding/rotation (0.00s)
+    --- PASS: TestLivePolicySessionBinding/revocation (0.00s)
+=== RUN   TestSessionBoundsAndExpiry
+--- PASS: TestSessionBoundsAndExpiry (0.07s)
+=== RUN   TestLoginBounds
+--- PASS: TestLoginBounds (0.01s)
+=== RUN   TestConcurrentSessions
+--- PASS: TestConcurrentSessions (0.00s)
+=== RUN   TestSessionMintPolicyDeadline
+--- PASS: TestSessionMintPolicyDeadline (0.00s)
+=== RUN   TestAppendBackpressureIsRetryableAndSanitized
+--- PASS: TestAppendBackpressureIsRetryableAndSanitized (0.02s)
+=== RUN   TestDecodeSecurityEvents
+=== RUN   TestDecodeSecurityEvents/duplicate_id
+=== RUN   TestDecodeSecurityEvents/alias
+=== RUN   TestDecodeSecurityEvents/data_duplicate
+=== RUN   TestDecodeSecurityEvents/invalid_UTF8
+=== RUN   TestDecodeSecurityEvents/duplicate_actor
+=== RUN   TestDecodeSecurityEvents/duplicate_action
+=== RUN   TestDecodeSecurityEvents/duplicate_data
+=== RUN   TestDecodeSecurityEvents/invalid_UTF8_actor
+--- PASS: TestDecodeSecurityEvents (0.06s)
+    --- PASS: TestDecodeSecurityEvents/duplicate_id (0.01s)
+    --- PASS: TestDecodeSecurityEvents/alias (0.01s)
+    --- PASS: TestDecodeSecurityEvents/data_duplicate (0.01s)
+    --- PASS: TestDecodeSecurityEvents/invalid_UTF8 (0.01s)
+    --- PASS: TestDecodeSecurityEvents/duplicate_actor (0.01s)
+    --- PASS: TestDecodeSecurityEvents/duplicate_action (0.01s)
+    --- PASS: TestDecodeSecurityEvents/duplicate_data (0.01s)
+    --- PASS: TestDecodeSecurityEvents/invalid_UTF8_actor (0.01s)
+=== RUN   TestDecodeSecuritySession
+--- PASS: TestDecodeSecuritySession (0.01s)
+=== RUN   TestDecodeSecurityBundle
+--- PASS: TestDecodeSecurityBundle (0.02s)
+=== RUN   TestDecodeSecurityParser
+--- PASS: TestDecodeSecurityParser (0.00s)
+=== RUN   TestDecodeSecurityValidEventBytes
+--- PASS: TestDecodeSecurityValidEventBytes (0.01s)
+=== RUN   TestDecodeSecurityLegacyBundleCompatibility
+--- PASS: TestDecodeSecurityLegacyBundleCompatibility (0.00s)
+=== RUN   TestRetainedExportAllowsBothBoundedTrustReads
+--- PASS: TestRetainedExportAllowsBothBoundedTrustReads (0.02s)
+=== RUN   TestFinancialExportHTTPBoundary
+=== RUN   TestFinancialExportHTTPBoundary/pending
+=== RUN   TestFinancialExportHTTPBoundary/unknown
+=== RUN   TestFinancialExportHTTPBoundary/integrity
+=== RUN   TestFinancialExportHTTPBoundary/limit
+=== RUN   TestFinancialExportHTTPBoundary/private
+--- PASS: TestFinancialExportHTTPBoundary (0.03s)
+    --- PASS: TestFinancialExportHTTPBoundary/pending (0.00s)
+    --- PASS: TestFinancialExportHTTPBoundary/unknown (0.00s)
+    --- PASS: TestFinancialExportHTTPBoundary/integrity (0.00s)
+    --- PASS: TestFinancialExportHTTPBoundary/limit (0.00s)
+    --- PASS: TestFinancialExportHTTPBoundary/private (0.00s)
+=== RUN   TestImportHTTPMultipartStrictAndBounded
+=== RUN   TestImportHTTPMultipartStrictAndBounded/valid
+=== RUN   TestImportHTTPMultipartStrictAndBounded/missing
+=== RUN   TestImportHTTPMultipartStrictAndBounded/duplicate
+=== RUN   TestImportHTTPMultipartStrictAndBounded/unknown
+=== RUN   TestImportHTTPMultipartStrictAndBounded/metadata_limit
+=== RUN   TestImportHTTPMultipartStrictAndBounded/unknown_kind
+=== RUN   TestImportHTTPMultipartStrictAndBounded/file_limit
+=== RUN   TestImportHTTPMultipartStrictAndBounded/filename_limit
+=== RUN   TestImportHTTPMultipartStrictAndBounded/encoded_file
+=== RUN   TestImportHTTPMultipartStrictAndBounded/quoted_printable_file
+--- PASS: TestImportHTTPMultipartStrictAndBounded (0.08s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/valid (0.01s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/missing (0.01s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/duplicate (0.01s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/unknown (0.01s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/metadata_limit (0.01s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/unknown_kind (0.01s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/file_limit (0.02s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/filename_limit (0.01s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/encoded_file (0.01s)
+    --- PASS: TestImportHTTPMultipartStrictAndBounded/quoted_printable_file (0.01s)
+=== RUN   TestImportHTTPFinalizeStrictJSON
+--- PASS: TestImportHTTPFinalizeStrictJSON (0.07s)
+=== RUN   TestImportHTTPNamedScopesAndCookieCSRF
+--- PASS: TestImportHTTPNamedScopesAndCookieCSRF (0.01s)
+=== RUN   TestImportHTTPErrorsSanitizedAndTrustRequired
+--- PASS: TestImportHTTPErrorsSanitizedAndTrustRequired (0.08s)
+=== RUN   TestImportHTTPPolicyRecheckedInsideTransaction
+--- PASS: TestImportHTTPPolicyRecheckedInsideTransaction (0.01s)
+=== RUN   TestImportHTTPMultipartTruncationAndBodyLimit
+=== RUN   TestImportHTTPMultipartTruncationAndBodyLimit/truncated
+=== RUN   TestImportHTTPMultipartTruncationAndBodyLimit/oversized_epilogue_known
+=== RUN   TestImportHTTPMultipartTruncationAndBodyLimit/oversized_epilogue_unknown
+--- PASS: TestImportHTTPMultipartTruncationAndBodyLimit (0.03s)
+    --- PASS: TestImportHTTPMultipartTruncationAndBodyLimit/truncated (0.01s)
+    --- PASS: TestImportHTTPMultipartTruncationAndBodyLimit/oversized_epilogue_known (0.01s)
+    --- PASS: TestImportHTTPMultipartTruncationAndBodyLimit/oversized_epilogue_unknown (0.01s)
+=== RUN   TestPolicyAdminConcurrentUpdates
+--- PASS: TestPolicyAdminConcurrentUpdates (0.11s)
+=== RUN   TestPolicyAdminAtomicFailureAndBindings
+--- PASS: TestPolicyAdminAtomicFailureAndBindings (0.02s)
+=== RUN   TestPolicyAdminCancellationAndUnsafeLock
+--- PASS: TestPolicyAdminCancellationAndUnsafeLock (0.04s)
+=== RUN   TestPolicyValidation
+=== RUN   TestPolicyValidation/legacy_mixture
+=== RUN   TestPolicyValidation/human_scopes
+=== RUN   TestPolicyValidation/duplicate_roles
+=== RUN   TestPolicyValidation/missing_roles
+=== RUN   TestPolicyValidation/machine_approval
+=== RUN   TestPolicyValidation/missing_tenant
+=== RUN   TestPolicyValidation/long_principal
+=== RUN   TestPolicyValidation/control_principal
+=== RUN   TestPolicyValidation/unknown_kind
+=== RUN   TestPolicyValidation/unknown_role
+=== RUN   TestPolicyValidation/machine_roles
+=== RUN   TestPolicyValidation/uppercase_hash
+=== RUN   TestPolicyValidation/invalid_hash
+--- PASS: TestPolicyValidation (0.00s)
+    --- PASS: TestPolicyValidation/legacy_mixture (0.00s)
+    --- PASS: TestPolicyValidation/human_scopes (0.00s)
+    --- PASS: TestPolicyValidation/duplicate_roles (0.00s)
+    --- PASS: TestPolicyValidation/missing_roles (0.00s)
+    --- PASS: TestPolicyValidation/machine_approval (0.00s)
+    --- PASS: TestPolicyValidation/missing_tenant (0.00s)
+    --- PASS: TestPolicyValidation/long_principal (0.00s)
+    --- PASS: TestPolicyValidation/control_principal (0.00s)
+    --- PASS: TestPolicyValidation/unknown_kind (0.00s)
+    --- PASS: TestPolicyValidation/unknown_role (0.00s)
+    --- PASS: TestPolicyValidation/machine_roles (0.00s)
+    --- PASS: TestPolicyValidation/uppercase_hash (0.00s)
+    --- PASS: TestPolicyValidation/invalid_hash (0.00s)
+=== RUN   TestPolicyStrictFile
+=== RUN   TestPolicyStrictFile/trailing
+=== RUN   TestPolicyStrictFile/null_roles
+=== RUN   TestPolicyStrictFile/oversize
+=== RUN   TestPolicyStrictFile/root_duplicate
+=== RUN   TestPolicyStrictFile/null_credential
+=== RUN   TestPolicyStrictFile/unknown
+=== RUN   TestPolicyStrictFile/case_alias
+=== RUN   TestPolicyStrictFile/duplicate
+--- PASS: TestPolicyStrictFile (0.01s)
+    --- PASS: TestPolicyStrictFile/trailing (0.00s)
+    --- PASS: TestPolicyStrictFile/null_roles (0.00s)
+    --- PASS: TestPolicyStrictFile/oversize (0.00s)
+    --- PASS: TestPolicyStrictFile/root_duplicate (0.00s)
+    --- PASS: TestPolicyStrictFile/null_credential (0.00s)
+    --- PASS: TestPolicyStrictFile/unknown (0.00s)
+    --- PASS: TestPolicyStrictFile/case_alias (0.00s)
+    --- PASS: TestPolicyStrictFile/duplicate (0.00s)
+=== RUN   TestEffectiveScopes
+--- PASS: TestEffectiveScopes (0.00s)
+=== RUN   TestFilePolicyCancellation
+--- PASS: TestFilePolicyCancellation (0.00s)
+=== RUN   TestPolicyUnsafeAncestors
+--- PASS: TestPolicyUnsafeAncestors (0.00s)
+=== RUN   TestPolicyFileOwnerPermissions
+--- PASS: TestPolicyFileOwnerPermissions (0.00s)
+=== RUN   TestReadinessAllowsBoundedRetainedVerification
+--- PASS: TestReadinessAllowsBoundedRetainedVerification (0.02s)
+=== RUN   TestReadinessPreservesShorterParentAndCancellation
+=== RUN   TestReadinessPreservesShorterParentAndCancellation/short_parent
+=== RUN   TestReadinessPreservesShorterParentAndCancellation/canceled_parent
+--- PASS: TestReadinessPreservesShorterParentAndCancellation (0.03s)
+    --- PASS: TestReadinessPreservesShorterParentAndCancellation/short_parent (0.01s)
+    --- PASS: TestReadinessPreservesShorterParentAndCancellation/canceled_parent (0.01s)
+=== RUN   TestReconciliationHTTPRoleScopes
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-alice/POST/api/finance/runs/0
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-alice/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-alice/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-alice/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-alice/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/POST/api/finance/runs/0
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/POST/api/finance/runs/0
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/POST/api/finance/runs/0
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/POST/api/finance/runs/0
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine/POST/api/finance/runs/0
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-machine/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-legacy/POST/api/finance/runs/0
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-legacy/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-legacy/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-legacy/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3
+=== RUN   TestReconciliationHTTPRoleScopes/synthetic-import-legacy/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4
+--- PASS: TestReconciliationHTTPRoleScopes (0.33s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-alice/POST/api/finance/runs/0 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-alice/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-alice/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-alice/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-alice/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/POST/api/finance/runs/0 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-reviewer/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/POST/api/finance/runs/0 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-combined/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/POST/api/finance/runs/0 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3 (0.02s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-reconcile-auditor/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/POST/api/finance/runs/0 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine-run/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine/POST/api/finance/runs/0 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-machine/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-legacy/POST/api/finance/runs/0 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-legacy/GET/api/finance/runs/019b0000-0000-7000-8000-000000000001/1 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-legacy/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/2 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-legacy/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews/3 (0.01s)
+    --- PASS: TestReconciliationHTTPRoleScopes/synthetic-import-legacy/POST/api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals/4 (0.01s)
+=== RUN   TestReconciliationHTTPStrictRequests
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs{"request_id":"duplicate"
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs{"tenant_id":"forged","re
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs{"rows":[],"request_id":"
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs{"request_id":null,"invoi
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs{"request_id":"run-one","
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs_________________________
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews{"request_id":"review-one
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews{"request_id":"review-one#01
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews{"request_id":"review-one#02
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews{"request_id":"review-one#03
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals{"request_id":"approve-on
+=== RUN   TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals{"request_id":"approve-on#01
+--- PASS: TestReconciliationHTTPStrictRequests (0.09s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs{"request_id":"duplicate" (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs{"tenant_id":"forged","re (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs{"rows":[],"request_id":" (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs{"request_id":null,"invoi (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs{"request_id":"run-one"," (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs_________________________ (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews{"request_id":"review-one (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews{"request_id":"review-one#01 (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews{"request_id":"review-one#02 (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/reviews{"request_id":"review-one#03 (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals{"request_id":"approve-on (0.01s)
+    --- PASS: TestReconciliationHTTPStrictRequests//api/finance/runs/019b0000-0000-7000-8000-000000000001/approvals{"request_id":"approve-on#01 (0.01s)
+=== RUN   TestReconciliationHTTPCurrentPolicyAndCookieCSRF
+--- PASS: TestReconciliationHTTPCurrentPolicyAndCookieCSRF (0.01s)
+=== RUN   TestReconciliationHTTPErrorCategories
+--- PASS: TestReconciliationHTTPErrorCategories (0.07s)
+=== RUN   TestRetainedAdmissionNeverCommitsBeyondSignerSnapshotBound
+--- PASS: TestRetainedAdmissionNeverCommitsBeyondSignerSnapshotBound (0.32s)
+=== RUN   TestRetainedHTTPAppendStatusAndBoundedPrefixExport
+--- PASS: TestRetainedHTTPAppendStatusAndBoundedPrefixExport (0.03s)
+=== RUN   TestRetainedHTTPMissingTrustNeverFallsBackToLegacy
+--- PASS: TestRetainedHTTPMissingTrustNeverFallsBackToLegacy (0.02s)
+=== RUN   TestRetainedHTTPInvalidHistoryAndFreshnessFailClosed
+=== RUN   TestRetainedHTTPInvalidHistoryAndFreshnessFailClosed/stale
+=== RUN   TestRetainedHTTPInvalidHistoryAndFreshnessFailClosed/tampered
+=== RUN   TestRetainedHTTPInvalidHistoryAndFreshnessFailClosed/truncated
+=== RUN   TestRetainedHTTPInvalidHistoryAndFreshnessFailClosed/self-consistent-rewrite
+=== RUN   TestRetainedHTTPInvalidHistoryAndFreshnessFailClosed/malformed-state
+=== RUN   TestRetainedHTTPInvalidHistoryAndFreshnessFailClosed/future
+--- PASS: TestRetainedHTTPInvalidHistoryAndFreshnessFailClosed (0.13s)
+    --- PASS: TestRetainedHTTPInvalidHistoryAndFreshnessFailClosed/stale (0.02s)
+    --- PASS: TestRetainedHTTPInvalidHistoryAndFreshnessFailClosed/tampered (0.02s)
+    --- PASS: TestRetainedHTTPInvalidHistoryAndFreshnessFailClosed/truncated (0.02s)
+    --- PASS: TestRetainedHTTPInvalidHistoryAndFreshnessFailClosed/self-consistent-rewrite (0.02s)
+    --- PASS: TestRetainedHTTPInvalidHistoryAndFreshnessFailClosed/malformed-state (0.01s)
+    --- PASS: TestRetainedHTTPInvalidHistoryAndFreshnessFailClosed/future (0.03s)
+=== RUN   TestRetainedHTTPHistoricalBundleUsesPinnedTenantPolicy
+--- PASS: TestRetainedHTTPHistoricalBundleUsesPinnedTenantPolicy (0.03s)
+=== RUN   TestRetainedHTTPAuthTenantAndCookieCSRF
+--- PASS: TestRetainedHTTPAuthTenantAndCookieCSRF (0.01s)
+=== RUN   TestRetainedHTTPUsesCurrentClockInsideCheckedAppend
+--- PASS: TestRetainedHTTPUsesCurrentClockInsideCheckedAppend (0.62s)
+=== RUN   TestRetainedHTTPRequiresBoundedStore
+--- PASS: TestRetainedHTTPRequiresBoundedStore (0.01s)
+=== RUN   TestStreamingExportPinnedPagesAndDefaultCompatibility
+=== RUN   TestStreamingExportPinnedPagesAndDefaultCompatibility/retained_0
+=== RUN   TestStreamingExportPinnedPagesAndDefaultCompatibility/retained_65
+--- PASS: TestStreamingExportPinnedPagesAndDefaultCompatibility (0.38s)
+    --- PASS: TestStreamingExportPinnedPagesAndDefaultCompatibility/retained_0 (0.03s)
+    --- PASS: TestStreamingExportPinnedPagesAndDefaultCompatibility/retained_65 (0.35s)
+=== RUN   TestStreamingExportFailureNeverProducesVerifiedTrailer
+=== RUN   TestStreamingExportFailureNeverProducesVerifiedTrailer/gap
+=== RUN   TestStreamingExportFailureNeverProducesVerifiedTrailer/tamper
+=== RUN   TestStreamingExportFailureNeverProducesVerifiedTrailer/page_error
+=== RUN   TestStreamingExportFailureNeverProducesVerifiedTrailer/empty
+=== RUN   TestStreamingExportFailureNeverProducesVerifiedTrailer/rollback
+=== RUN   TestStreamingExportFailureNeverProducesVerifiedTrailer/cancel
+--- PASS: TestStreamingExportFailureNeverProducesVerifiedTrailer (0.16s)
+    --- PASS: TestStreamingExportFailureNeverProducesVerifiedTrailer/gap (0.03s)
+    --- PASS: TestStreamingExportFailureNeverProducesVerifiedTrailer/tamper (0.02s)
+    --- PASS: TestStreamingExportFailureNeverProducesVerifiedTrailer/page_error (0.02s)
+    --- PASS: TestStreamingExportFailureNeverProducesVerifiedTrailer/empty (0.02s)
+    --- PASS: TestStreamingExportFailureNeverProducesVerifiedTrailer/rollback (0.03s)
+    --- PASS: TestStreamingExportFailureNeverProducesVerifiedTrailer/cancel (0.03s)
+=== RUN   TestStreamingExportAdmissionAndAuthorization
+--- PASS: TestStreamingExportAdmissionAndAuthorization (0.03s)
+=== RUN   TestStreamHTTPWriterErrorsAndConfiguration
+--- PASS: TestStreamHTTPWriterErrorsAndConfiguration (0.02s)
+=== RUN   TestStreamingExportRealHTTPTransport
+--- PASS: TestStreamingExportRealHTTPTransport (0.03s)
+=== RUN   TestStreamHTTPWriterBoundsBlockedWrite
+--- PASS: TestStreamHTTPWriterBoundsBlockedWrite (0.05s)
+=== RUN   TestStreamingExportAllowsHTTPConnectionReuse
+--- PASS: TestStreamingExportAllowsHTTPConnectionReuse (0.64s)
+=== RUN   TestRetainedHTTPStatusReadinessAndAppendUseStreamingWhileExportPreservesV1
+--- PASS: TestRetainedHTTPStatusReadinessAndAppendUseStreamingWhileExportPreservesV1 (0.09s)
+=== RUN   TestLegacyModeStreamingStatusExportSeparationAndCapacityGuard
+--- PASS: TestLegacyModeStreamingStatusExportSeparationAndCapacityGuard (0.68s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/httpapi	5.942s
+=== RUN   TestDeploymentFileOwnershipPolicy
+=== RUN   TestDeploymentFileOwnershipPolicy/root
+=== RUN   TestDeploymentFileOwnershipPolicy/current-user
+=== RUN   TestDeploymentFileOwnershipPolicy/foreign-user
+--- PASS: TestDeploymentFileOwnershipPolicy (0.00s)
+    --- PASS: TestDeploymentFileOwnershipPolicy/root (0.00s)
+    --- PASS: TestDeploymentFileOwnershipPolicy/current-user (0.00s)
+    --- PASS: TestDeploymentFileOwnershipPolicy/foreign-user (0.00s)
+=== RUN   TestPrepareHardenedDeployment
+--- PASS: TestPrepareHardenedDeployment (0.01s)
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/mode
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/http
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/nonloopback-http
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/partial-tls
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/tls-http
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/no-trust
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/no-file
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/two-secrets
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/origin-path
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/origin-user
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/origin-query
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/trailing-query
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/invalid-key
+=== RUN   TestDeploymentConfigurationRejectsUnsafeInputs/missing-cert
+--- PASS: TestDeploymentConfigurationRejectsUnsafeInputs (0.03s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/mode (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/http (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/nonloopback-http (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/partial-tls (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/tls-http (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/no-trust (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/no-file (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/two-secrets (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/origin-path (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/origin-user (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/origin-query (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/trailing-query (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/invalid-key (0.00s)
+    --- PASS: TestDeploymentConfigurationRejectsUnsafeInputs/missing-cert (0.00s)
+=== RUN   TestDeploymentPrivateFiles
+=== RUN   TestDeploymentPrivateFiles/mode
+=== RUN   TestDeploymentPrivateFiles/symlink
+=== RUN   TestDeploymentPrivateFiles/parent-mode
+=== RUN   TestDeploymentPrivateFiles/parent-symlink
+=== RUN   TestDeploymentPrivateFiles/oversized
+=== RUN   TestDeploymentPrivateFiles/directory
+=== RUN   TestDeploymentPrivateFiles/empty
+=== RUN   TestDeploymentPrivateFiles/embedded-newline
+--- PASS: TestDeploymentPrivateFiles (0.02s)
+    --- PASS: TestDeploymentPrivateFiles/mode (0.00s)
+    --- PASS: TestDeploymentPrivateFiles/symlink (0.00s)
+    --- PASS: TestDeploymentPrivateFiles/parent-mode (0.00s)
+    --- PASS: TestDeploymentPrivateFiles/parent-symlink (0.00s)
+    --- PASS: TestDeploymentPrivateFiles/oversized (0.00s)
+    --- PASS: TestDeploymentPrivateFiles/directory (0.00s)
+    --- PASS: TestDeploymentPrivateFiles/empty (0.00s)
+    --- PASS: TestDeploymentPrivateFiles/embedded-newline (0.00s)
+=== RUN   TestHardenedDatabaseTransport
+--- PASS: TestHardenedDatabaseTransport (0.00s)
+=== RUN   TestReferenceDeploymentCompatibility
+--- PASS: TestReferenceDeploymentCompatibility (0.00s)
+=== RUN   TestDeploymentPrivateKeyAndReadOnlySecret
+--- PASS: TestDeploymentPrivateKeyAndReadOnlySecret (0.00s)
+=== RUN   TestVerifyFinancialConfiguration
+--- PASS: TestVerifyFinancialConfiguration (0.00s)
+=== RUN   TestVerifyFinancialCanceled
+--- PASS: TestVerifyFinancialCanceled (0.00s)
+=== RUN   TestVerifyFinancialSignedFixture
+--- PASS: TestVerifyFinancialSignedFixture (0.02s)
+=== RUN   TestIdentityRejectsWritableTokenAncestors
+--- PASS: TestIdentityRejectsWritableTokenAncestors (0.00s)
+=== RUN   TestIdentityLifecycleAndSecretOutput
+--- PASS: TestIdentityLifecycleAndSecretOutput (0.05s)
+=== RUN   TestIdentityConcurrentAddNoLostUpdate
+--- PASS: TestIdentityConcurrentAddNoLostUpdate (0.08s)
+=== RUN   TestIdentityRejectsUnsafePathsAndArguments
+--- PASS: TestIdentityRejectsUnsafePathsAndArguments (0.00s)
+=== RUN   TestIdentityPreservesLegacyAndRejectsTokenPolicyAlias
+--- PASS: TestIdentityPreservesLegacyAndRejectsTokenPolicyAlias (0.02s)
+=== RUN   TestProbeSlowReadinessAndParentCancellation
+--- PASS: TestProbeSlowReadinessAndParentCancellation (6.04s)
+=== RUN   TestProbeTLSAndTruthfulReadiness
+=== RUN   TestProbeTLSAndTruthfulReadiness/pending
+=== RUN   TestProbeTLSAndTruthfulReadiness/legacy
+=== RUN   TestProbeTLSAndTruthfulReadiness/missing_count
+=== RUN   TestProbeTLSAndTruthfulReadiness/unavailable
+=== RUN   TestProbeTLSAndTruthfulReadiness/oversize
+=== RUN   TestProbeTLSAndTruthfulReadiness/redirect
+2026/12/20 13:53:24 http: TLS handshake error from 127.0.0.1:50090: remote error: tls: bad certificate
+--- PASS: TestProbeTLSAndTruthfulReadiness (0.08s)
+    --- PASS: TestProbeTLSAndTruthfulReadiness/pending (0.01s)
+    --- PASS: TestProbeTLSAndTruthfulReadiness/legacy (0.01s)
+    --- PASS: TestProbeTLSAndTruthfulReadiness/missing_count (0.01s)
+    --- PASS: TestProbeTLSAndTruthfulReadiness/unavailable (0.01s)
+    --- PASS: TestProbeTLSAndTruthfulReadiness/oversize (0.01s)
+    --- PASS: TestProbeTLSAndTruthfulReadiness/redirect (0.01s)
+=== RUN   TestProbeRejectsCredentialBearingOrigins
+--- PASS: TestProbeRejectsCredentialBearingOrigins (0.00s)
+=== RUN   TestProbeRejectsReplaceableCATrust
+=== RUN   TestProbeRejectsReplaceableCATrust/public-file
+=== RUN   TestProbeRejectsReplaceableCATrust/writable-directory
+=== RUN   TestProbeRejectsReplaceableCATrust/symlink
+--- PASS: TestProbeRejectsReplaceableCATrust (0.01s)
+    --- PASS: TestProbeRejectsReplaceableCATrust/public-file (0.00s)
+    --- PASS: TestProbeRejectsReplaceableCATrust/writable-directory (0.00s)
+    --- PASS: TestProbeRejectsReplaceableCATrust/symlink (0.00s)
+=== RUN   TestRetainedCLILegacyPreserved
+--- PASS: TestRetainedCLILegacyPreserved (0.01s)
+=== RUN   TestRetainedCLIStreamConfiguration
+--- PASS: TestRetainedCLIStreamConfiguration (0.00s)
+=== RUN   TestRetainedCLIStreamRejectsUnsafeInput
+--- PASS: TestRetainedCLIStreamRejectsUnsafeInput (0.00s)
+=== RUN   TestRetainedCLIStreamSignedFixture
+--- PASS: TestRetainedCLIStreamSignedFixture (0.05s)
+=== RUN   TestScheduleWorkerEndpoint
+--- PASS: TestScheduleWorkerEndpoint (0.00s)
+=== RUN   TestScheduleWorkerTick
+--- PASS: TestScheduleWorkerTick (0.00s)
+=== RUN   TestScheduleWorkerPrivateTokenAndOnce
+--- PASS: TestScheduleWorkerPrivateTokenAndOnce (0.00s)
+=== RUN   TestScheduleWorkerReportOptInAndRedirect
+--- PASS: TestScheduleWorkerReportOptInAndRedirect (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/cmd/auditproof	7.880s

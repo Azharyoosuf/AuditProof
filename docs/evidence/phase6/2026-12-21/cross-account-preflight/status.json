@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-21",
+  "read_only": true,
+  "checks": [
+    {
+      "name": "auditproof-dev-identity",
+      "success": true,
+      "error_code": null,
+      "seconds": 1.049
+    },
+    {
+      "name": "auditproof-dev-caller-role",
+      "success": true,
+      "error_code": null,
+      "seconds": 1.224
+    },
+    {
+      "name": "auditproof-dev-attached-policies",
+      "success": true,
+      "error_code": null,
+      "seconds": 1.251
+    },
+    {
+      "name": "auditproof-dev-inline-policy-names",
+      "success": true,
+      "error_code": null,
+      "seconds": 1.249
+    },
+    {
+      "name": "auditproof-custodian-identity",
+      "success": true,
+      "error_code": null,
+      "seconds": 0.496
+    },
+    {
+      "name": "auditproof-custodian-caller-role",
+      "success": true,
+      "error_code": null,
+      "seconds": 1.126
+    },
+    {
+      "name": "auditproof-custodian-attached-policies",
+      "success": true,
+      "error_code": null,
+      "seconds": 1.079
+    },
+    {
+      "name": "auditproof-custodian-inline-policy-names",
+      "success": true,
+      "error_code": null,
+      "seconds": 1.173
+    },
+    {
+      "name": "custodian-direct-access-existing-bucket",
+      "success": false,
+      "error_code": "AccessDenied",
+      "seconds": 1.26
+    }
+  ],
+  "independent_administration_verified": false,
+  "profiles": {
+    "auditproof-dev": {
+      "authenticated": true,
+      "identity_type": "assumed-role",
+      "region_used": "ap-southeast-2",
+      "permissions_boundary_present": false
+    },
+    "auditproof-custodian": {
+      "authenticated": true,
+      "identity_type": "assumed-role",
+      "region_used": "ap-south-1",
+      "permissions_boundary_present": false
+    }
+  },
+  "different_accounts": true,
+  "original_account_matches_recorded_target": true
+}

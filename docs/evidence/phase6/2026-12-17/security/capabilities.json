@@ -1,0 +1,13 @@
+{
+  "available": {
+    "go": "go version go1.27.4 darwin/arm64",
+    "node": "v26.14.0",
+    "govulncheck": null,
+    "gosec": null,
+    "semgrep": null
+  },
+  "external_vulnerability_scan": "NOT RUN: no installed scanner; no installation authorized",
+  "services": "NOT STARTED: fresh approval required",
+  "ASVS_reference": "https://owasp.org/www-project-application-security-verification-standard/",
+  "ASVS_catalog": "5.0.0 selected control guidance; fullL2 compliance NOT CLAIMED"
+}

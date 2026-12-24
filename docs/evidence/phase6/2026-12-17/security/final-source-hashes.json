@@ -1,0 +1,5 @@
+{
+  "internal/httpapi/server.go": "f26ac4567dfc9cd3af9d45c834a7567bc7664b269d3e0ebd6c74cc2b285bbe92",
+  "internal/httpapi/decode.go": "a14db7527ee6dd8b66fdd46887c1658576c274343962e11aa2fe2b374ebdcb2c",
+  "internal/httpapi/decode_security_test.go": "e2ed4691ecf61793f07711b8c064d684b7f1b4d901b7a73de45fdd633454353e"
+}

@@ -1,0 +1,40 @@
+{
+  "scans": [
+    {
+      "name": "darwin-packages",
+      "command": [
+        "[USER_HOME]/go/bin/govulncheck",
+        "-json",
+        "-scan=package",
+        "./..."
+      ],
+      "platform_overrides": {},
+      "utc_finished": "2026-12-17T13:34:37.603713+00:00",
+      "exit": 0,
+      "seconds": 2.023,
+      "peak_scanner_rss_bytes": 22740992,
+      "stop": null
+    },
+    {
+      "name": "core-symbols",
+      "command": [
+        "[USER_HOME]/go/bin/govulncheck",
+        "-json",
+        ".",
+        "./internal/finance",
+        "./internal/reports"
+      ],
+      "platform_overrides": {},
+      "utc_finished": "2026-12-17T13:34:40.668062+00:00",
+      "exit": 0,
+      "seconds": 3.028,
+      "peak_scanner_rss_bytes": 399556608,
+      "stop": null
+    }
+  ],
+  "module_files_unchanged": true,
+  "tool_sha256": "9831fedb8e444d4e016831481603bc65c088ea9e757527ffcbc100df813f53f6",
+  "go_toolchain": "go version go1.27.4 darwin/arm64",
+  "telemetry_mode": "local",
+  "limits": "1Goexecutionthread,384MiBsoftheap,512MiBRSSstop,300speranalysis; officialvulnerabilityDBreads,no code/dependency downloads or installs"
+}

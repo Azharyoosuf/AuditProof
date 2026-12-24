@@ -1,0 +1,1 @@
+Verified 1 historical retained events. Latest state, live freshness, independent custody and uncaptured events are not established.

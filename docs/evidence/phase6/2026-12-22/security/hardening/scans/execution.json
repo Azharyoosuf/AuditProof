@@ -1,0 +1,24 @@
+{
+  "scanner_sha256": "0c9e031c9f437cca8f7cb0e45bc48462381e864ae7c7fa34ed44f1e315bd723a",
+  "checks": [
+    {
+      "name": "full-source-symbols-lowheap",
+      "args": [
+        "./..."
+      ],
+      "platform": {},
+      "exit": -15,
+      "seconds": 4.601,
+      "peak_process_tree_rss_bytes": 565936128,
+      "stop": "process-tree RSS exceeded512MiB",
+      "gate_exit": 2
+    }
+  ],
+  "source_go_sum_before": {
+    "go.mod": "6db68c0c35bdb524911af08c9285a770a4ff07a441b0c056c1d61ed4c07e16c3",
+    "go.sum": "9ee27559b7c56db1d6c886fa42fad1af8261c7fe9a70ffd613b03dfb3f4fd3e0"
+  },
+  "limits": "1 Go thread,192MiB softheap,GOGC10,512MiB observed process-tree RSS stop,180s per scan; no services/install/source upload",
+  "full_source_ssa": "new bounded low-heap/GOGC10 full-source symbol analysis attempt; do not infer completion if stopped",
+  "module_files_unchanged": true
+}

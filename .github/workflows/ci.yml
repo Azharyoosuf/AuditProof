@@ -19,10 +19,21 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.26.x"
+          go-version: "1.26.12"
           cache: true
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
       - run: make check
+      - name: Check known Go vulnerabilities
+        env:
+          GOTOOLCHAIN: local
+        run: |
+          auditproof_scanner_bin="${RUNNER_TEMP}/auditproof-govulncheck-bin"
+          auditproof_scanner_report="${RUNNER_TEMP}/auditproof-govulncheck.json"
+          mkdir -p "$auditproof_scanner_bin"
+          GOBIN="$auditproof_scanner_bin" go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+          auditproof_scanner_exit=0
+          timeout 300 "$auditproof_scanner_bin/govulncheck" -json -scan=package ./... > "$auditproof_scanner_report" || auditproof_scanner_exit=$?
+          python3 scripts/check_govulncheck_report.py "$auditproof_scanner_report" --scanner-exit-code "$auditproof_scanner_exit"
       - run: make test frontend-test tooling-test vault-template-test build signer-build vault-build publisher-build

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-race",
+    "-count=1",
+    "-run",
+    "^TestCalibration",
+    "./internal/integration"
+  ],
+  "exit": 0,
+  "platform": "macOS/arm64 only; not Windows/WSL execution",
+  "archive_sha256": "51c072ffdba9254cc8e5c75b9dd64c307d0ed06b2665fd494d7eaf72667fdcf8",
+  "database_env": "unset",
+  "temporary_extraction": "removed on exit"
+}

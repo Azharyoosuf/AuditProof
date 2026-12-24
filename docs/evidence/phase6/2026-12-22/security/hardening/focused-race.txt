@@ -1,0 +1,2 @@
+ok  	github.com/azharyoosuf/auditproof/internal/httpapi	1.354s
+ok  	github.com/azharyoosuf/auditproof/cmd/auditproof	1.465s

@@ -1,0 +1,71 @@
+{
+  "purpose": "Exact historical snapshots before documentation consolidation; resolve snapshot relative links against original_path in this manifest, not the archive location. No publication/privacy clearance is implied.",
+  "files": [
+    {
+      "original_path": "AGENTS.md",
+      "snapshot_path": "docs/evidence/documentation/2026-12-21/before/AGENTS.md",
+      "bytes": 4751,
+      "sha256": "dfbeb6d8abe0e21b47bfade5084979cb9dbe481047940c759f3471ba2e3c444f"
+    },
+    {
+      "original_path": "docs/PROJECT_STATE.md",
+      "snapshot_path": "docs/evidence/documentation/2026-12-21/before/docs/PROJECT_STATE.md",
+      "bytes": 54361,
+      "sha256": "3cee8a742f3842d4603471eccceb17a6a123549025c336ae3e7c637be088092d"
+    },
+    {
+      "original_path": "docs/SECURITY_MODEL.md",
+      "snapshot_path": "docs/evidence/documentation/2026-12-21/before/docs/SECURITY_MODEL.md",
+      "bytes": 22729,
+      "sha256": "66288c76d4bda7a734caad50bba24028b3dcd878bc9cf3f1c9546c10b762ddde"
+    },
+    {
+      "original_path": "docs/PHASE6_DEPLOYMENT_CONTRACT.md",
+      "snapshot_path": "docs/evidence/documentation/2026-12-21/before/docs/PHASE6_DEPLOYMENT_CONTRACT.md",
+      "bytes": 6453,
+      "sha256": "fa957b17a693b883afbc1bb437f3a81bc0d4d21b2179b1cd12f6b56de2509f92"
+    },
+    {
+      "original_path": "docs/PHASE6_RECOVERY_EXTENSION_CONTRACT.md",
+      "snapshot_path": "docs/evidence/documentation/2026-12-21/before/docs/PHASE6_RECOVERY_EXTENSION_CONTRACT.md",
+      "bytes": 4594,
+      "sha256": "3542b0327b8020eefcbd6e0dc030ffdc22c1d56771466d983583c3ba75835a8b"
+    },
+    {
+      "original_path": "docs/PHASE6_PERFORMANCE_CONTRACT.md",
+      "snapshot_path": "docs/evidence/documentation/2026-12-21/before/docs/PHASE6_PERFORMANCE_CONTRACT.md",
+      "bytes": 10963,
+      "sha256": "c6080070e8c776eeddda52daec0b093a7c9a1d57f7eb267856dfc5988798e8c8"
+    },
+    {
+      "original_path": "docs/PHASE6_SECURITY_CONTRACT.md",
+      "snapshot_path": "docs/evidence/documentation/2026-12-21/before/docs/PHASE6_SECURITY_CONTRACT.md",
+      "bytes": 4596,
+      "sha256": "e8386dce22641c931344b2740c90727e5724513e035292c2ec7367481bd2b741"
+    },
+    {
+      "original_path": "docs/PHASE7_RELEASE_CONTRACT.md",
+      "snapshot_path": "docs/evidence/documentation/2026-12-21/before/docs/PHASE7_RELEASE_CONTRACT.md",
+      "bytes": 5226,
+      "sha256": "a0b0a3b5ea82b4426d776a69ace7ad6acdda984812c39913a4222106e4d5b41b"
+    },
+    {
+      "original_path": ".agents/ROLE_PERMISSIONS.md",
+      "snapshot_path": "docs/evidence/documentation/2026-12-21/before/.agents/ROLE_PERMISSIONS.md",
+      "bytes": 5415,
+      "sha256": "5ef2200a6e61b4f45bbdfa3c95e824453de85b5e62b8585c953109603640d406"
+    },
+    {
+      "original_path": ".agents/INTEGRATIONS.md",
+      "snapshot_path": "docs/evidence/documentation/2026-12-21/before/.agents/INTEGRATIONS.md",
+      "bytes": 6851,
+      "sha256": "2dc1a577e5f1145f7ab1eb3416c4e4af7751533a776b9d3d3a8bda54b91c4e3d"
+    },
+    {
+      "original_path": ".agents/skills/auditproof-release-check/SKILL.md",
+      "snapshot_path": "docs/evidence/documentation/2026-12-21/before/.agents/skills/auditproof-release-check/SKILL.md",
+      "bytes": 1068,
+      "sha256": "343e9e4d60591c16a789f8760ff4c5869859d80e94705d08f39a8cba9c79da32"
+    }
+  ]
+}

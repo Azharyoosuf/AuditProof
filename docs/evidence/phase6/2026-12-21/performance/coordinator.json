@@ -1,0 +1,62 @@
+{
+  "status": "INCOMPLETE_OR_FAILED_WORKLOADS",
+  "scope": "bounded Mac 6.4b increment; full phase remains open",
+  "workloads": [
+    {
+      "profile": "smoke",
+      "status": "PASS",
+      "exit_code": 0,
+      "result_present": true,
+      "measured_status": "PASS_CALIBRATION_ONLY",
+      "seconds": 3.223
+    },
+    {
+      "profile": "f1",
+      "status": "PASS",
+      "exit_code": 0,
+      "result_present": true,
+      "measured_status": "PASS",
+      "seconds": 3.214
+    },
+    {
+      "profile": "b1-short",
+      "status": "PASS",
+      "exit_code": 0,
+      "result_present": true,
+      "measured_status": "PASS_SHORT_OBSERVATION_ONLY",
+      "seconds": 131.348
+    },
+    {
+      "profile": "b2-burst",
+      "status": "FAIL",
+      "exit_code": 1,
+      "result_present": true,
+      "measured_status": "FAIL",
+      "seconds": 122.187
+    }
+  ],
+  "active_limit_seconds": 600,
+  "limits": [
+    "Synthetic local custody; no AWS timings or independent custody.",
+    "In-process services; sampled RSS/CPU do not isolate deployed services.",
+    "Short B1 is not 60 minutes; no large-history or 24-hour proof.",
+    "Resource samples are observations, not continuous peak measurements."
+  ],
+  "image_id": "sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280",
+  "go_version": "go version go1.26.12 darwin/arm64",
+  "postgres_settings": {
+    "version": "18.6 (Debian 18.6-1.pgdg13+2)",
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "full_page_writes": "on"
+  },
+  "abort_reason": null,
+  "active_wall_seconds": 259.979,
+  "owned_container_removed": true,
+  "owned_volume_removed": true,
+  "baseline_preserved": true,
+  "original_container_count": 9,
+  "original_volume_count": 9,
+  "baseline_sha256": "1a568b2cb02985f55e4d2bb81252941ef1b0494d71c19582606bd004ab1dd7d5",
+  "final_inventory_sha256": "1a568b2cb02985f55e4d2bb81252941ef1b0494d71c19582606bd004ab1dd7d5"
+}

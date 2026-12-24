@@ -1,0 +1,46 @@
+import {spawn} from 'node:child_process';
+import {mkdtempSync,readFileSync,writeFileSync,rmSync,existsSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+const dir=process.argv[2], out=process.argv[3];
+const {url}=JSON.parse(readFileSync(join(dir,'ready.json'),'utf8'));
+const profile=mkdtempSync(join(tmpdir(),'auditproof-browser-'));
+const chrome=spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',['--headless','--remote-debugging-pipe','--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-component-update','--disable-sync','--disable-breakpad','--metrics-recording-only','--use-mock-keychain',`--user-data-dir=${profile}`],{stdio:['ignore','ignore','pipe','pipe','pipe']});
+let buffer='',sequence=0;const pending=new Map(),exceptions=[],responses=[],submitted=[];let stderr='';chrome.stderr.on('data',b=>{stderr+=b.toString()});
+chrome.stdio[4].on('data',b=>{buffer+=b.toString();let i;while((i=buffer.indexOf('\0'))>=0){const raw=buffer.slice(0,i);buffer=buffer.slice(i+1);if(!raw)continue;const m=JSON.parse(raw);if(m.id){const p=pending.get(m.id);if(p){pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(new Error(JSON.stringify(m.error))):p.resolve(m.result)}}else if(m.method==='Runtime.exceptionThrown')exceptions.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);else if(m.method==='Network.responseReceived'&&m.params.response.url.includes('/api/'))responses.push({path:new URL(m.params.response.url).pathname,status:m.params.response.status});else if(m.method==='Network.requestWillBeSent'&&m.params.request.method==='POST'&&m.params.request.url.endsWith('/api/events'))submitted.push(m.params.request.postData)}});
+function send(method,params={},sessionId){return new Promise((resolve,reject)=>{const id=++sequence;pending.set(id,{resolve,reject,timer:setTimeout(()=>{pending.delete(id);reject(new Error('CDP timeout '+method))},45000)});chrome.stdio[3].write(JSON.stringify({id,method,params,...(sessionId?{sessionId}:{})})+'\0')})}
+let passed=false;
+try{
+ const version=await send('Browser.getVersion');const target=await send('Target.createTarget',{url:'about:blank'});const attach=await send('Target.attachToTarget',{targetId:target.targetId,flatten:true});const session=attach.sessionId;
+ await send('Page.enable',{},session);await send('Runtime.enable',{},session);await send('Network.enable',{},session);await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false},session);await send('Page.navigate',{url},session);
+ const evaluate=async expression=>{const value=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true},session);if(value.exceptionDetails)throw new Error(JSON.stringify(value.exceptionDetails));return value.result.value;};
+ const common=`const wait=async(f,label)=>{for(let i=0;i<400;i++){if(f())return;await new Promise(r=>setTimeout(r,25));}throw new Error('browser wait: '+label)};const $=id=>document.getElementById(id);const assert=(ok,msg)=>{if(!ok)throw new Error(msg)};const login=token=>{$('token').value=token;$('login-form').querySelector('button[type=submit]').click()};`;
+ const result=await evaluate(`(async()=>{${common}
+ await wait(()=>$('token')&&document.readyState==='complete','load');await new Promise(r=>setTimeout(r,100));
+ login('phase41-preparer');await wait(()=>$('tenant-label').textContent.includes('alice'),'maker login');
+ let who=await fetch('/api/session').then(r=>r.json());
+ const post=async(path,body,status)=>{const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':who.csrf_token},body:JSON.stringify(body)});assert(r.status===status,path+' status '+r.status);return r.json()};
+ const upload=async(kind,csv)=>{const form=new FormData();form.append('file',new Blob([csv]),kind+'.csv');form.append('source_type',kind);form.append('request_id','recon-browser-'+kind);const res=await fetch('/api/finance/imports',{method:'POST',headers:{'X-CSRF-Token':who.csrf_token},body:form});assert(res.status===201,'stage');const s=await res.json();assert(s.preview.valid,'validCSV');return post('/api/finance/imports/'+s.id+'/finalize',{request_id:'final-'+kind,expected_manifest_sha256:s.manifest_sha256},201)};
+ const invoice=await upload('invoice','invoice_id,party_id,invoice_date,amount,currency\\nINV-1,CUSTOMER-1,2026-01-15,10.25,INR\\n');
+ const payment=await upload('payment','payment_id,invoice_id,party_id,payment_date,amount,currency\\n');
+ const create={request_id:'browser-run',invoice_source_id:invoice.id,payment_source_id:payment.id,invoice_from:'2026-01-01',invoice_to:'2026-02-01',payments_before:'2026-02-01'};
+ assert((await fetch('/api/finance/runs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(create)})).status===403,'run missingCSRF');
+ const run=await post('/api/finance/runs',create,201);const path='/api/finance/runs/'+run.id;
+ const state=()=>fetch(path).then(r=>r.json());let st=await state();assert(st.summary.due_paise==='1025'&&st.summary.applied_paise==='0'&&st.exception_count===1&&!st.approved,'exact unpaidcohort');
+ const review=(request,head,kind,proposal,source,ordinal,decision,reason)=>({request_id:request,expected_review_sha256:head,kind,proposal_id:proposal,source_type:source,ordinal,decision,reason});
+ const proposal=await post(path+'/reviews',review('browser-proposal',st.review_head_sha256,'proposal','','invoice',1,'','Payment pending'),201);
+ assert((await fetch(path+'/approvals',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':who.csrf_token},body:JSON.stringify({request_id:'self',expected_review_sha256:'',reason:'No'})})).status===403,'maker no approvalscope');
+ $('logout').click();await wait(()=>$('tenant-label').textContent==='Not connected','maker logout');login('phase41-reviewer');await wait(()=>$('tenant-label').textContent.includes('bob'),'checker login');who=await fetch('/api/session').then(r=>r.json());
+ st=await state();assert((await fetch(path+'/approvals',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':who.csrf_token},body:JSON.stringify({request_id:'premature',expected_review_sha256:st.review_head_sha256,reason:'Pending review'})})).status===409,'missing dispositiondenied');
+ await post(path+'/reviews',review('browser-disposition',st.review_head_sha256,'disposition',proposal.id,'invoice',1,'needs_information','Unresolved and visible'),201);
+ st=await state();const approve={request_id:'browser-approve',expected_review_sha256:st.review_head_sha256,reason:'Reviewed with unresolved difference'};await post(path+'/approvals',approve,201);st=await state();assert(st.approved&&st.unresolved_count===1&&st.approval.entries[0].proposal_principal_id==='alice'&&st.approval.entries[0].disposition_principal_id==='bob','exactmakercheckercoverage');
+ await post(path+'/reviews',review('browser-note',st.review_head_sha256,'note','','',0,'','New information after approval'),201);st=await state();assert(!st.approved&&st.approval,'later note invalidates currentapproval retainsold');await post(path+'/approvals',approve,200);
+ assert(!document.cookie.includes('auditproof_session')&&localStorage.length===0&&sessionStorage.length===0,'secretstorage');
+ $('refresh').click();await wait(()=>$('record-count').textContent==='8','eight events');
+ return {passed:true,importToRun:true,exactUnpaidPaise:true,csrfDenied:true,makerApprovalDenied:true,incompleteApprovalDenied:true,checkerDispositionAndApproval:true,unresolvedVisible:true,laterReviewInvalidatesApproval:true,oldApprovalRetry:true,noBrowserStorage:true};})()`);
+ const screenshot=await send('Page.captureScreenshot',{format:'png'},session);writeFileSync(join(out,'browser-desktop.png'),Buffer.from(screenshot.data,'base64'));
+ if(exceptions.length)throw new Error('runtime exceptions: '+exceptions.join(';'));
+ writeFileSync(join(out,'browser.json'),JSON.stringify({version:version.product,result,logout:true,consoleRuntimeExceptions:exceptions,apiResponses:responses,submittedEventBodies:submitted},null,2)+'\n');passed=true;console.log('Actual Chrome reconciliation maker/checker API flows passed');
+}finally{
+ writeFileSync(join(out,'browser-stderr.txt'),stderr);for(const p of pending.values()){clearTimeout(p.timer);p.reject(new Error('browser closing'))}pending.clear();chrome.kill();await new Promise(resolve=>{chrome.once('exit',resolve);setTimeout(resolve,2000)});rmSync(profile,{recursive:true,force:true});writeFileSync(join(dir,'done'),passed?'PASS\n':'FAIL\n');
+}

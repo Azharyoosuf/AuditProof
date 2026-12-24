@@ -1,0 +1,88 @@
+[
+  {
+    "name": "format",
+    "command": [
+      "gofmt",
+      "-l",
+      "public-source-Go-files"
+    ],
+    "exit": 0,
+    "seconds": 0.543,
+    "environment_overrides": {}
+  },
+  {
+    "name": "frontend",
+    "command": [
+      "make",
+      "frontend-test"
+    ],
+    "exit": 0,
+    "seconds": 0.235,
+    "environment_overrides": {}
+  },
+  {
+    "name": "tooling",
+    "command": [
+      "make",
+      "tooling-test"
+    ],
+    "exit": 0,
+    "seconds": 16.28,
+    "environment_overrides": {}
+  },
+  {
+    "name": "vault-template",
+    "command": [
+      "make",
+      "vault-template-test"
+    ],
+    "exit": 0,
+    "seconds": 0.042,
+    "environment_overrides": {}
+  },
+  {
+    "name": "linux-cross-build",
+    "command": [
+      "go",
+      "build",
+      "./..."
+    ],
+    "exit": 0,
+    "seconds": 24.979,
+    "environment_overrides": {
+      "GOOS": "linux",
+      "GOARCH": "amd64",
+      "CGO_ENABLED": "0"
+    }
+  },
+  {
+    "name": "root-386-vet",
+    "command": [
+      "go",
+      "vet",
+      "."
+    ],
+    "exit": 0,
+    "seconds": 6.932,
+    "environment_overrides": {
+      "GOOS": "linux",
+      "GOARCH": "386",
+      "CGO_ENABLED": "0"
+    }
+  },
+  {
+    "name": "root-386-build",
+    "command": [
+      "go",
+      "build",
+      "."
+    ],
+    "exit": 0,
+    "seconds": 0.123,
+    "environment_overrides": {
+      "GOOS": "linux",
+      "GOARCH": "386",
+      "CGO_ENABLED": "0"
+    }
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "status": "SIX_REPORTED_GO_FINDINGS_CLOSED_FOR_REBUILT_CANDIDATES",
+  "compiler": "go1.26.12",
+  "native_candidate_count": 4,
+  "production_go_source_changed": false,
+  "dependency_versions_and_go_sum_changed": false,
+  "race": {
+    "pass": 1126,
+    "skip": 18
+  },
+  "tls": {
+    "pass": 44
+  },
+  "browser_lanes": [
+    {
+      "name": "acceptance",
+      "exit": 0,
+      "seconds": 95.021,
+      "mode": null
+    },
+    {
+      "name": "financial",
+      "exit": 0,
+      "seconds": 11.003,
+      "mode": null
+    },
+    {
+      "name": "reports",
+      "exit": 0,
+      "seconds": 8.302,
+      "mode": "phase55"
+    },
+    {
+      "name": "layout",
+      "exit": 0,
+      "seconds": 4.969,
+      "mode": null
+    },
+    {
+      "name": "safari",
+      "exit": 0,
+      "seconds": 6.064,
+      "mode": null
+    }
+  ],
+  "completed_clean_scans": [
+    "darwin-packages",
+    "linux-packages",
+    "darwin-test-packages",
+    "core-symbols"
+  ],
+  "full_symbol_scan": "STOPPED_RSS_THRESHOLD; incomplete",
+  "unverified": [
+    "remoteCIexecution",
+    "actualDockerimagebuild",
+    "LinuxUID/mount/retainedhealthydeployment",
+    "independentAWScustody",
+    "full6.4bperformance/soak",
+    "fullreleaseR1-R6"
+  ],
+  "historical_browser_timeout": "Unprovenoriginalcause; currentpatchedcompiler5lanespassedfirstattempt"
+}

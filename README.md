@@ -1,38 +1,13 @@
-# `auditproof`
+# Auditproof
 
-The root cryptographic package remains reusable and standard-library-only. The standalone Go/PostgreSQL application adds database and AWS adapters. Its retained publication/API path is described in [publication operations](docs/PUBLICATION_OPERATIONS.md); current implementation status and verification limits are in [project state](docs/PROJECT_STATE.md).
+Auditproof is a public-source, customer-hosted audit-integrity application with financial reconciliation, an embedded dashboard and offline evidence verification. The Go server uses **PostgreSQL 18** as its sole persistent runtime store. The embedded frontend is vanilla JavaScript; it needs no separate frontend service. Release candidates use **Go 1.26.12**; see [toolchain verification](docs/SECURITY_TOOLCHAIN.md).
 
-`auditproof` is a zero-dependency Go (`1.25.0+`) cryptographic package using **100% Go standard library imports only**. It implements tamper-evident hash chains, strict RFC 6962 Merkle trees, sealed monthly epoch verification, Ed25519 external checkpoints, and PostgreSQL immutability guard DDL generators.
+Named preparers import and preview invoice/payment CSVs, permanently accept sources and reconcile exact INR amounts. Reviewers record exception dispositions and independently approve eligible reconciliation review states; auditors can inspect and export evidence. Immutable scheduled reports, explicit amendments, JSON/derived CSV downloads and offline CLI recomputation complete the bounded workflow. This is not bank integration, PDF/OCR ingestion, tax advice or AI governance.
 
-## Design Highlights
+Start with the [synthetic demo walkthrough](docs/DEMO_WALKTHROUGH.md). Operators must prepare PostgreSQL, restricted roles, named identities, isolated signing and retained trust using the [deployment runbook](docs/DEPLOYMENT_OPERATIONS.md), [access administration](docs/ACCESS_OPERATIONS.md), [signer operations](docs/SIGNER_OPERATIONS.md) and [publication operations](docs/PUBLICATION_OPERATIONS.md). There is no one-command retained-mode installer. The legacy Compose example remains a reference. No anonymous hosted administration, vendor customer-data access or mandatory telemetry is provided; licensing implementation is deferred.
 
-- **Zero External Dependencies**: Imports only Go standard library packages (`crypto/ed25519`, `crypto/rand`, `crypto/sha256`, `encoding/base64`, `encoding/binary`, `encoding/hex`, `errors`, `fmt`, `io`, `strconv`, `strings`, `time`, `bytes`).
-- **Canonical v2 Hash Chaining (`chain.go`)**:
-  - Length-prefixed (`uint32` big-endian) SHA-256 inputs eliminate delimiter-injection collisions (`["a|b", "c"]` != `["a", "b|c"]`).
-  - UTC microsecond truncation (`NormalizeTimestampUTC`, `FormatTimestampUTC`) ensures exact round-trip parity between Go `time.Time` and PostgreSQL `timestamptz`.
-  - Anti-downgrade verification (`VerifyChain`) supports legacy `v1 -> v2` transitions while rejecting any `v2 -> v1` downgrade with `DOWNGRADE_DETECTED`.
-- **Strict RFC 6962 Merkle Trees (`merkle.go`)**:
-  - Domain-separated leaves (`0x00 || data`) and internal nodes (`0x01 || left || right`).
-  - No trailing odd-leaf duplication (`k = largestPowerOf2LessThan(n)` split so `[A, B, C]` != `[A, B, C, C]`).
-  - Full inclusion proof generation (`GenerateInclusionProof`) and verification (`VerifyInclusionProof`).
-- **Monthly Epoch Commitments (`epoch.go`)**:
-  - `ComputeEpochHash` and `VerifyEpoch` bind tenant ID, year, month, previous epoch hash, RFC 6962 Merkle root, and record count under `EpochDomainSeparator`.
-- **Ed25519 External Checkpoints (`checkpoint.go`)**:
-  - `SignCheckpoint`, `VerifyCheckpoint`, and `VerifyChainWithCheckpoint` detect tail truncation and full-table wipes (`len(records) < cp.RecordCount`) as well as head forks.
-- **PostgreSQL Immutability Guards (`sql_guards.go`)**:
-  - `AdvisoryLockKey` produces positive 63-bit keys for `SELECT pg_advisory_xact_lock($1)`.
-  - `PostgresAppendOnlyTriggerSQL` and `PostgresSettledFreezeTriggerSQL` emit idempotent PL/pgSQL `BEFORE UPDATE OR DELETE` trigger DDL.
+This is a **bounded candidate, not a release-certified deployment**. On December 21, 2026, the 1000-invoice/1000-payment F1 workflow and short ten-tenant B1 observation passed within their recorded scope. The B2 burst drain failed and its final durability/recovery result remains unverified. Runtime history remains capped at 10,000 events/16 MiB per tenant; finance/export budgets can refuse larger outputs. Independent administration/custody, long-run/large-history/soak, whole-source SSA security scanning and clean release reproduction remain open. See [current state](docs/PROJECT_STATE.md), [Phase 7 release contract](docs/PHASE7_RELEASE_CONTRACT.md) and the [Evidence Pack](docs/BUILD_EVIDENCE.md) for actual results and blockers.
 
-## Extracting to Standalone `github.com/azharyoosuf/auditproof`
+Commitment, independent retention, business review approval and source truth are separate properties. Administrators can destroy data or rewrite unanchored tails. Detection depends on independently protected checkpoints, trust pins and recovery procedures; no proof establishes uncaptured events or authentic underlying bills. See the [security model](docs/SECURITY_MODEL.md) and [backup/restore runbook](docs/BACKUP_RESTORE_OPERATIONS.md).
 
-Because every `.go` file (including `auditproof_test.go`) uses standard library imports only, this directory can be copied directly into a standalone module repository:
-
-```sh
-mkdir -p auditproof/testdata
-cp go-backend/pkg/auditproof/*.go auditproof/
-cp go-backend/pkg/auditproof/testdata/v2_golden_vectors.json auditproof/testdata/
-cp go-backend/pkg/auditproof/README.md auditproof/
-cd auditproof
-go mod init github.com/azharyoosuf/auditproof
-go test -race -v ./...
-```
+The root Go package remains reusable and standard-library-only; the application adds PostgreSQL and AWS adapters. Its v2-compatible primitives include [hash chains](chain.go), [RFC 6962 Merkle proofs](merkle.go), [monthly epoch commitments](epoch.go), [Ed25519 checkpoints](checkpoint.go) and [PostgreSQL guard generators](sql_guards.go). Finance rules live above those primitives. Import the root module as `github.com/azharyoosuf/auditproof`; see [architecture](docs/ARCHITECTURE.md) for component boundaries.

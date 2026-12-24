@@ -1,0 +1,20 @@
+=== RUN   TestHealthyAWSBudget
+=== RUN   TestHealthyAWSBudget/admission_persisted_before_publish
+=== RUN   TestHealthyAWSBudget/twenty_attempt_cap
+=== RUN   TestHealthyAWSBudget/remaining_budget_is_enforced
+=== RUN   TestHealthyAWSBudget/byte_cap
+=== RUN   TestHealthyAWSBudget/retention_and_tenant_bound
+=== RUN   TestHealthyAWSBudget/inventory_failure_prevents_cloud_call
+--- PASS: TestHealthyAWSBudget (0.43s)
+    --- PASS: TestHealthyAWSBudget/admission_persisted_before_publish (0.02s)
+    --- PASS: TestHealthyAWSBudget/twenty_attempt_cap (0.37s)
+    --- PASS: TestHealthyAWSBudget/remaining_budget_is_enforced (0.02s)
+    --- PASS: TestHealthyAWSBudget/byte_cap (0.02s)
+    --- PASS: TestHealthyAWSBudget/retention_and_tenant_bound (0.00s)
+    --- PASS: TestHealthyAWSBudget/inventory_failure_prevents_cloud_call (0.00s)
+=== RUN   TestHealthyAWSInventoryCannotBeReused
+--- PASS: TestHealthyAWSInventoryCannotBeReused (0.01s)
+=== RUN   TestHealthyAWSJournalExportCreatesParent
+--- PASS: TestHealthyAWSJournalExportCreatesParent (0.00s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	1.912s

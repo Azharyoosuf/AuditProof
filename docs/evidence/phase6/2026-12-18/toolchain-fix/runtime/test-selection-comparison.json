@@ -1,0 +1,8 @@
+{
+  "previous_listed": 334,
+  "current_listed": 334,
+  "same_top_level_count": true,
+  "same_explicit_exclusions": true,
+  "previous_compiler": "Go1.27.4",
+  "current_compiler": "Go1.26.12"
+}

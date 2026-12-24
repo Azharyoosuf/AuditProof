@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "name": "finish",
+      "command": [
+        "make",
+        "finish-check"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0
+    }
+  ],
+  "local_evidence_links_valid": true,
+  "current_source_hashes_match": true,
+  "current_four_binary_hashes_match": true,
+  "dependency_versions_unchanged": true,
+  "no_active_fixture_dsn": true,
+  "git_ignore": [
+    ".local/toolchains/go1.26.12/bin/go",
+    "bin/auditproof",
+    ".local/verification-20261218-toolchain/tools/govulncheck"
+  ],
+  "global_go": "go version go1.27.4 darwin/arm64",
+  "candidate_go": "go1.26.12"
+}

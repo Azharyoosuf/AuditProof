@@ -17,6 +17,7 @@ const chrome = spawn(process.env.AUDITPROOF_CHROME || '/Applications/Google Chro
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 const pending = new Map(), exceptions = [], responses = [], requests = [], inputs = [], checks = [], reportPayloads = [], reportResults = [];
 const scheduleResults=[], tickResults=[];
+const nativeInput=[];
 let stderr = '', sequence = 0, socket, passed = false, session, dropReport = false, intercepted = false, failStatus = false;
 chrome.stderr.on('data', bytes => {stderr += bytes.toString();});
 function send(method, params = {}, sessionId = session) {
@@ -42,9 +43,18 @@ async function until(expression, label) {
 }
 async function click(selector) {
   await until(`(() => {const e=document.querySelector(${JSON.stringify(selector)});return Boolean(e&&!e.disabled&&!e.hidden&&e.getBoundingClientRect().width&&e.getBoundingClientRect().height)})()`, `visible enabled control ${selector}`);
-  const point = await evaluate(`(() => {const e=document.querySelector(${JSON.stringify(selector)});if(!e||e.disabled||e.hidden)throw Error('Unavailable control '+${JSON.stringify(selector)});e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();if(!r.width||!r.height)throw Error('Invisible control');return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+  await evaluate(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'center',behavior:'instant'})`);
+  const readiness = `async()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e||e.disabled||e.hidden||e.closest('[aria-busy="true"]'))return null;const a=e.getBoundingClientRect();await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,h=document.elementFromPoint(x,y);return !e.disabled&&!e.hidden&&!e.closest('[aria-busy="true"]')&&r.width>0&&r.height>0&&Math.abs(r.x-a.x)<0.5&&Math.abs(r.y-a.y)<0.5&&Math.abs(r.width-a.width)<0.5&&Math.abs(r.height-a.height)<0.5&&x>=0&&y>=0&&x<innerWidth&&y<innerHeight&&(h===e||e.contains(h))?{x,y}:null}`;
+  let point;
+  await until(`(${readiness})().then(p=>Boolean(p))`, `stable unobstructed idle control ${selector}`);
+  point=await evaluate(`(${readiness})()`);
+  assert(point, `native click point remains ready ${selector}`);
+  const before=await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)}),f=e.form;return {active:document.activeElement?.id,form:f?.id,busy:f?.getAttribute('aria-busy'),valid:f?[...f.elements].every(c=>!c.willValidate||c.validity.valid):null,invalid:f?[...f.elements].filter(c=>c.willValidate&&!c.validity.valid).map(c=>({id:c.id,message:c.validationMessage})):[]}})()`);
+  nativeInput.push({selector,point,before});
+  await send('Input.dispatchMouseEvent', {type:'mouseMoved',...point});
   await send('Input.dispatchMouseEvent', {type: 'mousePressed', button: 'left', clickCount: 1, ...point});
   await send('Input.dispatchMouseEvent', {type: 'mouseReleased', button: 'left', clickCount: 1, ...point});
+  nativeInput.at(-1).after=await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});return {active:document.activeElement?.id,busy:e.form?.getAttribute('aria-busy'),disabled:e.disabled}})()`);
 }
 async function type(selector, value) {
   await click(selector);
@@ -152,6 +162,7 @@ try {
  for(const domain of ['Page','Runtime','Network','DOM'])await send(`${domain}.enable`);
  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
  await send('Page.navigate',{url});await until(`document.readyState==='complete'&&!!document.querySelector('#schedule-form')`,'actual report assets');
+ await evaluate(`(()=>{window.__scheduleInteraction=[];for(const type of ['click','submit','invalid'])document.querySelector('#schedule-form').addEventListener(type,e=>window.__scheduleInteraction.push({type,target:e.target.id,trusted:e.isTrusted,validityProbe:Boolean(window.__scheduleValidityProbe),active:document.activeElement?.id,busy:document.querySelector('#schedule-form').getAttribute('aria-busy'),time:performance.now()}),true)})()`);
  // Capture the actual Blob bytes passed to the download anchor. This asserts
  // browser download construction; it deliberately makes no OS-save claim.
  await evaluate(`(()=>{window.__reportDownloads=[];window.__reportURLs=new Map();const create=URL.createObjectURL.bind(URL),revoke=URL.revokeObjectURL.bind(URL);URL.createObjectURL=b=>{const u=create(b);window.__reportURLs.set(u,b);return u};URL.revokeObjectURL=u=>{window.__reportURLs.delete(u);revoke(u)};document.addEventListener('click',e=>{const a=e.target.closest('a[download]');if(a&&window.__reportURLs.has(a.href)){window.__reportDownloads.push({name:a.download,blob:window.__reportURLs.get(a.href)});e.preventDefault()}},true)})()`);
@@ -276,6 +287,9 @@ try {
  writeFileSync(join(out,'failure.json'),JSON.stringify(failure,null,2)+'\n');
  throw error;
 } finally {
+ if(socket?.readyState===WebSocket.OPEN&&session) {
+  try {writeFileSync(join(out,'native-input.json'),JSON.stringify({nativeInput,scheduleInteraction:await evaluate('window.__scheduleInteraction||[]'),scheduleForm:await evaluate(`(()=>{const f=document.querySelector('#schedule-form');window.__scheduleValidityProbe=true;return f?{busy:f.getAttribute('aria-busy'),valid:f.checkValidity(),invalid:[...f.elements].filter(e=>e.willValidate&&!e.validity.valid).map(e=>({id:e.id,message:e.validationMessage})),status:document.querySelector('#reports-status')?.textContent}:null})()`)},null,2)+'\n');} catch(error) {writeFileSync(join(out,'native-input.json'),JSON.stringify({nativeInput,diagnosticError:String(error)},null,2)+'\n');}
+ }
  writeFileSync(join(out,'chrome-stderr.txt'),stderr);
  for(const p of pending.values()){clearTimeout(p.timer);p.reject(Error('browser closing'));}pending.clear();socket?.close();chrome.kill();
  await Promise.race([new Promise(resolve=>chrome.once('exit',resolve)),pause(2000)]);if(chrome.exitCode===null)chrome.kill('SIGKILL');

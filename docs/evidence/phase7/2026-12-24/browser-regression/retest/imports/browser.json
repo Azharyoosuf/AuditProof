@@ -1,0 +1,141 @@
+{
+  "version": "Chrome/159.0.8154.113",
+  "result": {
+    "passed": true,
+    "formDataUpload": true,
+    "previewExactPaise": true,
+    "noDraftEvent": true,
+    "uuidv7": true,
+    "finalizeAndRetry": true,
+    "canonicalSourceRead": true,
+    "csrfAndTenantOverrideDenied": true,
+    "reviewerCannotImport": true,
+    "cookieHttpOnly": true,
+    "noBrowserStorage": true
+  },
+  "logout": true,
+  "consoleRuntimeExceptions": [],
+  "apiResponses": [
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/imports",
+      "status": 403
+    },
+    {
+      "path": "/api/finance/imports",
+      "status": 400
+    },
+    {
+      "path": "/api/finance/imports",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/imports/01a2a645-1072-7c36-b870-ab492e070371",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/imports/01a2a645-1072-7c36-b870-ab492e070371/finalize",
+      "status": 201
+    },
+    {
+      "path": "/api/finance/imports/01a2a645-1072-7c36-b870-ab492e070371/finalize",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/datasets/01a2a645-1072-7c36-b870-ab492e070371",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 204
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/imports",
+      "status": 403
+    },
+    {
+      "path": "/api/finance/datasets/01a2a645-1072-7c36-b870-ab492e070371",
+      "status": 200
+    }
+  ],
+  "submittedEventBodies": []
+}

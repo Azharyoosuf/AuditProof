@@ -1,0 +1,12 @@
+{
+  "test_actions": {
+    "pass": 45
+  },
+  "skips": [],
+  "failures": [],
+  "packages_passed": [
+    "github.com/azharyoosuf/auditproof/cmd/auditproof",
+    "github.com/azharyoosuf/auditproof/internal/integration"
+  ],
+  "forbidden_pattern_executed": []
+}

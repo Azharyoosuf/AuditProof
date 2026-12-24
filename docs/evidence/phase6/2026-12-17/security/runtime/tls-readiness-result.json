@@ -1,0 +1,22 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-json",
+    "-p",
+    "1",
+    "-race",
+    "-count=1",
+    "-run",
+    "^Test(PrepareHardenedDeployment|DeploymentConfigurationRejectsUnsafeInputs|DeploymentPrivateFiles|ReferenceDeploymentCompatibility|DeploymentPrivateKeyAndReadOnlySecret|DeploymentFileOwnershipPolicy|ProbeTLSAndTruthfulReadiness|ProbeRejectsCredentialBearingOrigins|ProbeRejectsReplaceableCATrust|DeploymentReadinessPostgres)$",
+    "./cmd/auditproof",
+    "./internal/integration"
+  ],
+  "exit": 0,
+  "seconds": 4.032,
+  "actions": {
+    "pass": 44
+  },
+  "skips": [],
+  "scope": "Local TLS/client probes and configuration/private-file/realPG readiness checks; no deployedprocess or databaseTLS fixture."
+}

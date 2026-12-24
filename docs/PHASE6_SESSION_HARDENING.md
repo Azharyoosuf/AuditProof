@@ -1,0 +1,15 @@
+# Bounded session hardening — December 22, 2026
+
+Owner requests remaining security work, specifically retaining MFA as deferred and selecting operator opt-in HSTS includeSubDomains. No MFA/gateway/identity-provider integration, cloud changes or publication. Current source/runtime evidence remains historical after implementation changes; do not call revised behavior verified until final-version tests run.
+
+## Requirements and choices
+
+- HTTPS-origin sessions use `__Host-auditproof_session` consistently for issuance, lookup and logout, with Secure/HttpOnly/SameSiteStrict/Path=/ and no Domain. Loopback HTTP keeps `auditproof_session`. Mode derives from configured origin, not forwarded headers or client input. No cross-mode/legacy-cookie fallback. Existing HTTPS cookies require re-login after upgrade; no protocol/ledger/tenant/financial approval changes.
+- Sessions expire after fifteen minutes without successful authenticated-request activity, with the existing eight-hour absolute lifetime unchanged. This measures server-observed authenticated requests, not keyboard/human presence; automated authenticated requests can count as activity. Document that limit. Bearer machine authentication is unaffected. Missing/expired/revoked sessions fail closed; logout/idle/absolute expiry cannot be resurrected by delayed policy lookup or concurrent touch. Invalid cookie CSRF must not extend idle lifetime. Capacity cleanup removes idle as well as absolute-expired sessions. Preserve cancellation/live policy/identity binding.
+- Add explicit `HSTSIncludeSubDomains` HTTP config and `--hsts-include-subdomains` serve flag, default false. True requires HTTPS origin; opt-in appends includeSubDomains to the existing one-year HTTPS HSTS response. HTTP does not advertise HSTS. Operator confirms HTTPS control for descendants of the configured hostname. This option does not prove every deployment complies with ASVS.
+
+## Acceptance before implementation
+
+Deterministic recorder/fake-clock tests: HTTPS attributes/name; HTTP compatibility; secure/legacy cookie substitution denied; logout lookup/deletion correct; spoofed forwarding cannot select cookie mode; default/opt-in HSTS and invalid HTTP flag; idle boundary exact, valid activity renews idle but not absolute lifetime; bearer semantics unchanged; invalid CSRF does not renew; idle cleanup frees capacity; slow policy returning after expiry/logout cannot restore authority. Existing policy revocation/tenant/maker-checker assertions remain. Meaningful regressions must fail on prechange behavior for new guarantees where practical.
+
+Use independent source review of final implementation, gofmt/makecheck, pure focused race tests first. Real TLS/PG/browser and broader serial race suites require fresh bounded service approval; prior fixtures are removed. Do not run listeners implicitly under pure-test authorization. Keep ASVS controls partial/unverified until exact acceptance evidence and scope are assessed. No fullASVS/MFA/independentcustody certification follows.

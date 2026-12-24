@@ -1,0 +1,7 @@
+=== RUN   TestAWSHealthyVerifierOnly
+    aws_healthy_fixture_test.go:305: retained load duration=4.999979083s deadline_exceeded=true
+    aws_healthy_fixture_test.go:307: verifier-only readback context deadline exceeded
+--- FAIL: TestAWSHealthyVerifierOnly (5.00s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	5.531s
+FAIL

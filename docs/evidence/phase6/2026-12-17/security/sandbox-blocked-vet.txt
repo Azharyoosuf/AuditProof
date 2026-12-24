@@ -1,0 +1,2 @@
+cmd/auditproof/deployment.go:12:2: open [USER_HOME]/Library/Caches/go-build/d1/d129c6ce39866c3b27cf2bdbe6accfaa1a99b63ef855fb84e9129b2d8885765e-d: operation not permitted
+pattern ./...: open [USER_HOME]/Library/Caches/go-build/d1/d129c6ce39866c3b27cf2bdbe6accfaa1a99b63ef855fb84e9129b2d8885765e-d: operation not permitted

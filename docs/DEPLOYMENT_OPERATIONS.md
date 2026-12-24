@@ -17,6 +17,10 @@ Use customer-managed supported maintenance patches in the existing Go1.26/Postgr
 
 Do not put DSNs, passwords or bearer values in shell command arguments, examples, screenshots or evidence. Populate credential files through the customer's protected provisioning process. The API needs no migration administrator, signer private key or publisher write credentials. Retained runtime trust includes only verifier access. Existing signer/publisher commands retain their documented credential mechanisms and require their own protected process environment. This increment does not convert every CLI secret to file input.
 
+## HSTS subdomain opt-in
+
+HTTPS retains a one-year HSTS max-age. `serve --hsts-include-subdomains` additionally sends `includeSubDomains`; default off, rejected for HTTP before startup. Enable only after confirming HTTPS coverage for descendants of the configured hostname. It does not impose policy on unrelated parent/sibling domains or establish ASVS compliance. Embedding uses `httpapi.Config.HSTSIncludeSubDomains`. No DNS/certificate/proxy settings change automatically. Browsers may cache this policy; plan descendant-host compatibility and rollout before enabling it.
+
 ## Operator preparation and command
 
 Apply checksummed migrations through schema8 with separate migration credentials. Create restricted service logins using the established migrations/capability rules. Follow [signer operations](SIGNER_OPERATIONS.md) and [publication operations](PUBLICATION_OPERATIONS.md) to bootstrap and retain the pinned genesis before starting the retained API.
@@ -63,7 +67,7 @@ bin/auditproof probe --origin https://auditproof.example.invalid:8443 \
 bin/auditproof probe --origin https://auditproof.example.invalid:8443 --mode liveness
 ```
 
-For a private CA add `--ca-file /etc/auditproof-monitor/private/ca.pem`. The CA file and its immediate directory deliberately follow private-file rules because changing the trust anchor could expose the token. Never disable certificate validation. Probe rejects redirects, bounds requests to10seconds and response bodies to4KiB, and emits only the probe kind and success status. Failure returns a static error and nonzero exit. Liveness never sends credentials. Host proxy environment variables do not configure this client.
+For a private CA add `--ca-file /etc/auditproof-monitor/private/ca.pem`. The CA file and its immediate directory deliberately follow private-file rules because changing the trust anchor could expose the token. Never disable certificate validation. Probe rejects redirects and bounds response bodies to4KiB. Retained GET `/api/export` has a25-second handler budget for its two trust checks; other routes keep20seconds. Readiness has a15-second server budget; its CLI allows20seconds for response headers and25seconds total. Liveness retains5-second response headers and10seconds total. It emits only the probe kind and success status. Failure returns a static error and nonzero exit. Liveness never sends credentials. Host proxy environment variables do not configure this client.
 
 Provision a dedicated existing read credential for monitoring and account for all capabilities of that credential. Current named machine policy does not support events:read. A legacy reader has evidence-export capability, while a named auditor also has financial read/export scopes. This phase does not claim a new readiness-only machine identity. Protect and rotate the chosen credential accordingly; a narrower future scope needs a separate auth design. The probe performs no mutations or exports.
 

@@ -1,0 +1,10 @@
+=== RUN   TestReadinessAllowsBoundedRetainedVerification
+--- PASS: TestReadinessAllowsBoundedRetainedVerification (0.03s)
+=== RUN   TestReadinessPreservesShorterParentAndCancellation
+=== RUN   TestReadinessPreservesShorterParentAndCancellation/short_parent
+=== RUN   TestReadinessPreservesShorterParentAndCancellation/canceled_parent
+--- PASS: TestReadinessPreservesShorterParentAndCancellation (0.03s)
+    --- PASS: TestReadinessPreservesShorterParentAndCancellation/short_parent (0.01s)
+    --- PASS: TestReadinessPreservesShorterParentAndCancellation/canceled_parent (0.01s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/httpapi	1.466s

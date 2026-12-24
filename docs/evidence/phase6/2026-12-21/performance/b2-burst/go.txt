@@ -1,0 +1,4 @@
+=== RUN   TestPerformanceLoadIncrement
+    performance_load_test.go:354: context deadline exceeded
+--- FAIL: TestPerformanceLoadIncrement (120.37s)
+FAIL

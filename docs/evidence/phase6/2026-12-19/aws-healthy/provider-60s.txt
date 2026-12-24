@@ -1,0 +1,5 @@
+=== RUN   TestAWSHealthyVerifierOnly
+    aws_healthy_fixture_test.go:305: retained load duration=9.986445458s deadline_exceeded=false
+--- PASS: TestAWSHealthyVerifierOnly (9.99s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	10.192s

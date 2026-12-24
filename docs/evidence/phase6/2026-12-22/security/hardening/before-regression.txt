@@ -1,0 +1,8 @@
+--- FAIL: TestSessionHardeningBeforeAfterCookie (0.00s)
+    session_hardening_test.go:37: HTTPS cookie lacks required host prefix/attributes
+    session_hardening_test.go:44: HTTPS accepted legacy cookie
+--- FAIL: TestSessionHardeningBeforeAfterIdle (0.00s)
+    session_hardening_test.go:57: idle boundary accepted true <nil>
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/httpapi	0.378s
+FAIL

@@ -1,0 +1,7 @@
+{
+  "native_binary_sha256": "2d931eb6aa53376af2d8411586a2152110718f87c47f1681d5802eda0ad49f74",
+  "compiler": "go1.26.12",
+  "platform": "darwin-arm64",
+  "trimpath": true,
+  "artifact_role": "source-built disposable MFA test API; not frozen release artifact"
+}

@@ -1,0 +1,22 @@
+2026-12-23 10:27:27.185 UTC [119] ERROR:  malformed array literal: "expires_at" at character 16
+2026-12-23 10:27:27.185 UTC [119] CONTEXT:  PL/pgSQL function auditproof_auth.runtime(text,jsonb) line 38 at assignment
+2026-12-23 10:27:27.581 UTC [137] ERROR:  MFA capacity
+2026-12-23 10:27:27.581 UTC [137] CONTEXT:  PL/pgSQL function auditproof_auth.runtime(text,jsonb) line 28 at RAISE
+2026-12-23 10:27:27.582 UTC [137] ERROR:  malformed array literal: "expires_at" at character 16
+2026-12-23 10:27:27.582 UTC [137] CONTEXT:  PL/pgSQL function auditproof_auth.runtime(text,jsonb) line 38 at assignment
+2026-12-23 10:27:27.612 UTC [140] ERROR:  malformed array literal: "expires_at" at character 16
+2026-12-23 10:27:27.612 UTC [140] CONTEXT:  PL/pgSQL function auditproof_auth.runtime(text,jsonb) line 38 at assignment
+2026-12-23 10:27:27.642 UTC [142] ERROR:  malformed array literal: "expires_at" at character 16
+2026-12-23 10:27:27.642 UTC [142] CONTEXT:  PL/pgSQL function auditproof_auth.runtime(text,jsonb) line 38 at assignment
+2026-12-23 10:27:27.672 UTC [144] ERROR:  malformed array literal: "expires_at" at character 16
+2026-12-23 10:27:27.672 UTC [144] CONTEXT:  PL/pgSQL function auditproof_auth.runtime(text,jsonb) line 38 at assignment
+2026-12-23 10:27:27.700 UTC [146] ERROR:  malformed array literal: "expires_at" at character 16
+2026-12-23 10:27:27.700 UTC [146] CONTEXT:  PL/pgSQL function auditproof_auth.runtime(text,jsonb) line 38 at assignment
+2026-12-23 10:27:27.730 UTC [148] ERROR:  malformed array literal: "expires_at" at character 16
+2026-12-23 10:27:27.730 UTC [148] CONTEXT:  PL/pgSQL function auditproof_auth.runtime(text,jsonb) line 38 at assignment
+2026-12-23 10:27:27.759 UTC [150] ERROR:  malformed array literal: "expires_at" at character 16
+2026-12-23 10:27:27.759 UTC [150] CONTEXT:  PL/pgSQL function auditproof_auth.runtime(text,jsonb) line 38 at assignment
+2026-12-23 10:27:27.787 UTC [152] ERROR:  malformed array literal: "expires_at" at character 16
+2026-12-23 10:27:27.787 UTC [152] CONTEXT:  PL/pgSQL function auditproof_auth.runtime(text,jsonb) line 38 at assignment
+2026-12-23 10:27:47.644 UTC [391] ERROR:  reserved MFA admin role already exists
+2026-12-23 10:27:47.644 UTC [391] CONTEXT:  PL/pgSQL function inline_code_block line 3 at RAISE

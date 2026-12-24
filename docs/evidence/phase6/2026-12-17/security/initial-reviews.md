@@ -1,0 +1,9 @@
+# Phase6.5 initial independent internal reviews
+
+All agents inspected current source before earlier review conclusions, with nonoverlapping scope. Their read-only mandate was behavioral, not a separate OS sandbox. No reviewer started services, edited source, contacted AWS or published anything.
+
+- phase65_appsec (application-security-reviewer): one low-severity confirmed shared decoder issue, server.go decode: duplicate/case-variant fields accepted despite strict schema target. No authorization bypass demonstrated. Financial role/tenant/CSRF checks and safe DOM flows reviewed. Stream in-flight revocation is a documented request-time authorization limitation, not a confirmed violation. Source review only.
+- phase65_crypto (crypto-reviewer): no confirmed bypass in root streaming/sealed ledger summaries/receipts/truststate/publication/evidence/HTTP stream. Executed focused existing negative tests using go test -p1 . ./internal/truststate ./internal/receipts ./internal/publication ./internal/evidence with matching ChainVerifier/VerifyCheckpointAgainstSummary/ChainSummary/TrustStateStream/AdvanceWithSummary/Stream/VerifyStream/ValidateHistorySummary/VerifySummary tests, count1; passed. No race/realPG/listener run. Arbitrary blocking io.Reader cannot be interrupted by context alone; CLI regular files and HTTP deadlines remain relevant. Independent trust/source-truth/unanchored-tail limits preserved.
+- phase65_db_ops (qa-security-reviewer): no confirmed actionable defect in role reachability/controlledSQL/ACL/search_path/transaction/deploymentTLS/privatefile/resource/signer-vault separation review. SQL role is service-wide, tenant authorization belongs above store, DBA destruction remains possible. No runtime/deployed/cloud proof.
+
+These reviews supply part of R6; they are not external certification or full release acceptance. Model/reasoning settings not observable, not invented. Root owns integration and final scope reporting.

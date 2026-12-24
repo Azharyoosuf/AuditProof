@@ -1,0 +1,24 @@
+[
+  {
+    "name": "format",
+    "command": [
+      "gofmt",
+      "-l",
+      "internal/httpapi/server.go",
+      "internal/httpapi/decode.go",
+      "internal/httpapi/decode_security_test.go"
+    ],
+    "exit": 0,
+    "seconds": 0.015
+  },
+  {
+    "name": "vet",
+    "command": [
+      "go",
+      "vet",
+      "./..."
+    ],
+    "exit": 1,
+    "seconds": 0.162
+  }
+]

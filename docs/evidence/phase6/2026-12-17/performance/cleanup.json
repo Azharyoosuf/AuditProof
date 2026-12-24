@@ -1,0 +1,10 @@
+{
+  "owned_container_removed": true,
+  "owned_named_volume_removed": true,
+  "private_dsn_removed": true,
+  "baseline_inventory_restored": true,
+  "baseline_containers": 9,
+  "baseline_volumes": 9,
+  "other_resources": "unchanged; no anonymous volume selected",
+  "no_active_fixture_authorization": true
+}

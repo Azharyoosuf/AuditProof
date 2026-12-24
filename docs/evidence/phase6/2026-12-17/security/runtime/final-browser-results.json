@@ -1,0 +1,886 @@
+{
+  "lanes": [
+    {
+      "lane": "acceptance",
+      "status": "PASS",
+      "record": "browser-acceptance/acceptance-browser.json",
+      "coordinator": {
+        "browser_exit": 0,
+        "go_exit": 0
+      },
+      "browser": "Chrome/159.0.8154.59",
+      "checks": 196,
+      "mode": null,
+      "limitations": [
+        "Computed contrast excludes background images, opacity, blend modes, disabled and decorative nodes.",
+        "Screenshots require human inspection; no screen reader or native OS Save dialog claim.",
+        "Schedule kind/date keyboard interaction does not by itself assert creation or issue-due."
+      ]
+    },
+    {
+      "lane": "financial",
+      "status": "PASS",
+      "record": "browser-financial-final/financial-browser.json",
+      "coordinator": {
+        "browser_exit": 0,
+        "go_exit": 0
+      },
+      "browser": "Chrome/159.0.8154.108",
+      "checks": 9,
+      "mode": null,
+      "limitations": []
+    },
+    {
+      "lane": "reports",
+      "status": "PASS",
+      "record": "browser-reports/report-browser.json",
+      "coordinator": {
+        "browser_exit": 0,
+        "go_exit": 0
+      },
+      "browser": "Chrome/159.0.8154.108",
+      "checks": 5,
+      "mode": "phase55",
+      "limitations": [
+        "Synthetic historical captures are fixture setup, not browser scheduling or clock manipulation.",
+        "Select uses DOM selectOption input/change; date controls use text ISO entry.",
+        "Blob interception proves constructed bytes, not OS save-dialog behavior.",
+        "No full accessibility audit or deployment-independent custody claim."
+      ]
+    },
+    {
+      "lane": "layout",
+      "status": "PASS",
+      "record": "browser-layout/layout-browser.json",
+      "coordinator": {
+        "browser_exit": 0,
+        "go_exit": 0
+      },
+      "browser": "Chrome/159.0.8154.108",
+      "checks": 0,
+      "mode": null,
+      "limitations": []
+    },
+    {
+      "lane": "safari",
+      "status": "PASS",
+      "record": "browser-safari/result.json",
+      "coordinator": {
+        "status": "PASS",
+        "go_exit": 0,
+        "limitations": [
+          "No Safari downloads, native Save dialog, human screen reader or global preference changes.",
+          "WebDriver session owns its automation window; personal Safari windows are not accessed.",
+          "Safari plain Tab skipped the submit button; documented Option-Tab was used without preference changes.",
+          "Native Safari select typeahead did not select every target; selection remains unverified, with actual values retained."
+        ],
+        "capabilities": {
+          "safari:platformVersion": "27.3",
+          "safari:automaticInspection": false,
+          "webkit:WebRTC": {
+            "DisableICECandidateFiltering": false,
+            "DisableInsecureMediaCapture": false
+          },
+          "webkit:alwaysAllowAutoplay": false,
+          "browserVersion": "27.3",
+          "strictFileInteractability": false,
+          "webkit:siteIsolationEnabled": false,
+          "browserName": "Safari",
+          "safari:useSimulator": false,
+          "safari:automaticProfiling": false,
+          "safari:platformBuildVersion": "26C62",
+          "setWindowRect": true,
+          "safari:processID": 10104,
+          "acceptInsecureCerts": false,
+          "safari:experimentalWebSocketUrl": false,
+          "platformName": "macOS",
+          "safari:diagnose": false
+        },
+        "checks": [
+          {
+            "label": "native platform keyboard reaches login submit",
+            "passed": true
+          },
+          {
+            "label": "nonempty report money and honest approval/review",
+            "passed": true
+          },
+          {
+            "label": "reviewer schedule and export scopes",
+            "passed": true
+          },
+          {
+            "label": "dialog restores focus",
+            "passed": true
+          },
+          {
+            "label": "run exact money and unapproved state",
+            "passed": true
+          },
+          {
+            "label": "logout clears report detail",
+            "passed": true
+          },
+          {
+            "label": "native platform keyboard reaches login submit",
+            "passed": true
+          },
+          {
+            "label": "auditor cannot schedule or issue",
+            "passed": true
+          },
+          {
+            "label": "auditor actual report export scope",
+            "passed": true
+          },
+          {
+            "label": "auditor actual run creation scope",
+            "passed": true
+          },
+          {
+            "label": "logout clears report detail",
+            "passed": true
+          },
+          {
+            "label": "native platform keyboard reaches login submit",
+            "passed": true
+          },
+          {
+            "label": "preparer cannot schedule or issue",
+            "passed": true
+          },
+          {
+            "label": "preparer actual report export scope",
+            "passed": true
+          },
+          {
+            "label": "preparer actual run creation scope",
+            "passed": true
+          },
+          {
+            "label": "logout clears report detail",
+            "passed": true
+          },
+          {
+            "label": "public security while signed out",
+            "passed": true
+          }
+        ],
+        "login_keyboard": [
+          {
+            "actor": "checker",
+            "plain_tab_reached_submit": false,
+            "submit_shortcut": "Option-Tab",
+            "option_tab_steps": 1,
+            "reached_submit": true,
+            "source": "https://support.apple.com/guide/safari/keyboard-shortcuts-and-gestures-cpsh003/mac"
+          },
+          {
+            "actor": "auditor",
+            "plain_tab_reached_submit": false,
+            "submit_shortcut": "Option-Tab",
+            "option_tab_steps": 1,
+            "reached_submit": true,
+            "source": "https://support.apple.com/guide/safari/keyboard-shortcuts-and-gestures-cpsh003/mac"
+          },
+          {
+            "actor": "preparer",
+            "plain_tab_reached_submit": false,
+            "submit_shortcut": "Option-Tab",
+            "option_tab_steps": 1,
+            "reached_submit": true,
+            "source": "https://support.apple.com/guide/safari/keyboard-shortcuts-and-gestures-cpsh003/mac"
+          }
+        ],
+        "native_select": [
+          {
+            "expected": "30_day",
+            "actual": ""
+          },
+          {
+            "expected": "year",
+            "actual": ""
+          },
+          {
+            "expected": "week",
+            "actual": ""
+          }
+        ],
+        "native_select_verified": false,
+        "commands": [
+          {
+            "method": "GET",
+            "path": "/status"
+          },
+          {
+            "method": "GET",
+            "path": "/status"
+          },
+          {
+            "method": "POST",
+            "path": "/session"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/timeouts"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/url"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-757A5F30-439B-4DB5-991B-853C2A2820C3/value"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-757A5F30-439B-4DB5-991B-853C2A2820C3/value"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/active"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-757A5F30-439B-4DB5-991B-853C2A2820C3/value"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/active"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-15ED26CD-33A8-4420-AA8E-5AA6B858B18A/value"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-8484665E-8B45-4A23-84A2-C6E66ADCF9B9/click"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-FBB1FF9A-3E7E-44A9-B67A-8ACCEBA6DF19/value"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-8DB431F3-B5CC-4BA3-9D69-5B3B0CD58572/click"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-EC7343EB-B8BA-49C7-BC6A-CA7D5D257640/text"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-EC7343EB-B8BA-49C7-BC6A-CA7D5D257640/text"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-EC7343EB-B8BA-49C7-BC6A-CA7D5D257640/text"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-EC7343EB-B8BA-49C7-BC6A-CA7D5D257640/text"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-45D3B3F6-E276-40D8-A1EC-07E4654BCB59/enabled"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-D796F676-F529-4D04-BD16-F44E065410EA/enabled"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-4AE71D32-F8AD-47E1-B99B-C71CCFD8B869/click"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-4AE71D32-F8AD-47E1-B99B-C71CCFD8B869/value"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-4AE71D32-F8AD-47E1-B99B-C71CCFD8B869/property/value"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-4AE71D32-F8AD-47E1-B99B-C71CCFD8B869/click"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-4AE71D32-F8AD-47E1-B99B-C71CCFD8B869/value"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-4AE71D32-F8AD-47E1-B99B-C71CCFD8B869/property/value"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-4AE71D32-F8AD-47E1-B99B-C71CCFD8B869/click"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-4AE71D32-F8AD-47E1-B99B-C71CCFD8B869/value"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-4AE71D32-F8AD-47E1-B99B-C71CCFD8B869/property/value"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-16B20981-5090-44A1-880B-5C7ACDA3FCFD/click"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-13966128-40E2-405E-821B-C23F3CFCD1DA/value"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-41484CD8-81C5-42BB-A693-B334F3BEFDCE/value"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/active"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-5BF1EDC8-621A-4DCF-9B1A-83333B3DB4B0/click"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-6EF80E8F-D227-4E3C-B84B-759660E380B2/value"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-5A41AB52-7995-4FB5-A0BC-62486712B371/click"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-D761AF14-AB46-4320-9F80-ABD1EA8678B0/text"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-D761AF14-AB46-4320-9F80-ABD1EA8678B0/text"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-D761AF14-AB46-4320-9F80-ABD1EA8678B0/text"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-D761AF14-AB46-4320-9F80-ABD1EA8678B0/text"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/screenshot"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-D9001911-8ED1-41C9-BFE9-74AABEEB1828/click"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-EC7343EB-B8BA-49C7-BC6A-CA7D5D257640/property/textContent"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-757A5F30-439B-4DB5-991B-853C2A2820C3/value"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-757A5F30-439B-4DB5-991B-853C2A2820C3/value"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/active"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-757A5F30-439B-4DB5-991B-853C2A2820C3/value"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/active"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-15ED26CD-33A8-4420-AA8E-5AA6B858B18A/value"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-8484665E-8B45-4A23-84A2-C6E66ADCF9B9/click"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-5BF1EDC8-621A-4DCF-9B1A-83333B3DB4B0/click"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-D9001911-8ED1-41C9-BFE9-74AABEEB1828/click"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-EC7343EB-B8BA-49C7-BC6A-CA7D5D257640/property/textContent"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-757A5F30-439B-4DB5-991B-853C2A2820C3/value"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-757A5F30-439B-4DB5-991B-853C2A2820C3/value"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/active"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-757A5F30-439B-4DB5-991B-853C2A2820C3/value"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/active"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-15ED26CD-33A8-4420-AA8E-5AA6B858B18A/value"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-8484665E-8B45-4A23-84A2-C6E66ADCF9B9/click"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-5BF1EDC8-621A-4DCF-9B1A-83333B3DB4B0/click"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-D9001911-8ED1-41C9-BFE9-74AABEEB1828/click"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "GET",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-EC7343EB-B8BA-49C7-BC6A-CA7D5D257640/property/textContent"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element/node-55902B20-F3AA-4328-93A8-B06E4D7041CA/click"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/element"
+          },
+          {
+            "method": "POST",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE/execute/sync"
+          },
+          {
+            "method": "DELETE",
+            "path": "/session/158FE10E-8205-4ADB-A4AF-DE0A7F8A34FE"
+          }
+        ]
+      },
+      "browser": "27.3",
+      "checks": 17,
+      "mode": null,
+      "limitations": [
+        "No Safari downloads, native Save dialog, human screen reader or global preference changes.",
+        "WebDriver session owns its automation window; personal Safari windows are not accessed.",
+        "Safari plain Tab skipped the submit button; documented Option-Tab was used without preference changes.",
+        "Native Safari select typeahead did not select every target; selection remains unverified, with actual values retained."
+      ]
+    }
+  ],
+  "financial_first_attempt": "FAILED proposal-readback timeout; retained; cause unproven",
+  "financial_diagnostic_repeat": "PASS; no application changes",
+  "financial_guarded_and_final_runs": "PASS; explicit native input/submit assertions, retained diagnostic arrays",
+  "Safari_native_select_verified": false,
+  "actual_OS_Save_dialog": "not verified",
+  "independent_human_screen_reader": "not run"
+}

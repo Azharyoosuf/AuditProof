@@ -1,0 +1,12 @@
+{
+  "host_os": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "macos_version": "27.3",
+  "go_gomaxprocs": 1,
+  "postgres_cpu_limit": 1,
+  "postgres_memory_limit_bytes": 805306368,
+  "reference_host_equivalence_established": false,
+  "model": "unavailable",
+  "physical_memory_bytes": "unavailable",
+  "logical_cpu_count": "unavailable"
+}

@@ -1,0 +1,7 @@
+# ./internal/httpapi
+open [USER_HOME]/Library/Caches/go-build/73/730690d9508b4a797f7f2801dbfb2335c0f037b63e78d8c8eacfc1daa46c0b18-d: operation not permitted
+FAIL	./internal/httpapi [setup failed]
+# ./cmd/auditproof
+open [USER_HOME]/Library/Caches/go-build/a6/a65422da6aa8447ead246e6c570803164002880ea4bdcf9157dd02a37193dbef-d: operation not permitted
+FAIL	./cmd/auditproof [setup failed]
+FAIL

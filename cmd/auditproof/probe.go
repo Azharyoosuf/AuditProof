@@ -43,8 +43,12 @@ func runProbe(ctx context.Context, args []string, out io.Writer) error {
 	}
 	path := "/healthz"
 	token := ""
+	timeout := 10 * time.Second
+	headerTimeout := 5 * time.Second
 	if *mode == "readiness" {
 		path = "/api/readiness"
+		timeout = 25 * time.Second
+		headerTimeout = 20 * time.Second
 		token, err = httpapi.ReadMachineToken(*tokenFile)
 		if err != nil {
 			return errors.New("probe token unavailable")
@@ -52,7 +56,7 @@ func runProbe(ctx context.Context, args []string, out io.Writer) error {
 	} else if *tokenFile != "" {
 		return errors.New("liveness probe does not accept credentials")
 	}
-	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, *origin+path, nil)
 	if err != nil {
@@ -61,9 +65,9 @@ func runProbe(ctx context.Context, args []string, out io.Writer) error {
 	if token != "" {
 		req.Header.Set("Authorization", "Bearer "+token)
 	}
-	transport := &http.Transport{TLSClientConfig: tlsConfig, TLSHandshakeTimeout: 5 * time.Second, ResponseHeaderTimeout: 5 * time.Second}
+	transport := &http.Transport{TLSClientConfig: tlsConfig, TLSHandshakeTimeout: 5 * time.Second, ResponseHeaderTimeout: headerTimeout}
 	defer transport.CloseIdleConnections()
-	client := &http.Client{Transport: transport, Timeout: 10 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	client := &http.Client{Transport: transport, Timeout: timeout, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
 	res, err := client.Do(req)
 	if err != nil {
 		return errors.New("probe transport failed")

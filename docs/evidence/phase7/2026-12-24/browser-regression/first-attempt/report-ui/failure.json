@@ -1,0 +1,222 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: real schedule registration201 captured\n\n1 !== 2\n",
+  "stack": "AssertionError [ERR_ASSERTION]: real schedule registration201 captured\n\n1 !== 2\n\n    at file://[WORKSPACE]/scripts/verify_report_ui_browser.mjs:178:11",
+  "requests": [
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/status",
+      "method": "GET"
+    },
+    {
+      "path": "/api/events",
+      "method": "GET"
+    },
+    {
+      "path": "/api/events",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/schedules",
+      "method": "GET"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/schedules",
+      "method": "POST"
+    },
+    {
+      "path": "/api/session",
+      "method": "GET"
+    },
+    {
+      "path": "/api/finance/schedules/01a2a640-61ef-7254-b6de-bcae7dd883d3/capture",
+      "method": "POST"
+    }
+  ],
+  "responses": [
+    {
+      "path": "/api/session",
+      "status": 401
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/events",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/schedules",
+      "status": 200
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/schedules",
+      "status": 201
+    },
+    {
+      "path": "/api/session",
+      "status": 200
+    },
+    {
+      "path": "/api/finance/schedules/01a2a640-61ef-7254-b6de-bcae7dd883d3/capture",
+      "status": 200
+    }
+  ],
+  "inputs": [
+    {
+      "selector": "#schedule-timezone",
+      "expected": "UTC",
+      "actual": "UTC"
+    },
+    {
+      "selector": "#schedule-first-from",
+      "expected": "2027-01-11",
+      "actual": "2027-01-11"
+    },
+    {
+      "selector": "#schedule-anchor",
+      "expected": "2027-01-11",
+      "actual": "2027-01-11"
+    },
+    {
+      "selector": "#schedule-first-from",
+      "expected": "2027-01-11",
+      "actual": "2027-01-11"
+    }
+  ],
+  "consoleRuntimeExceptions": [],
+  "page": {
+    "url": "http://127.0.0.1:50027/#reports",
+    "body": "Skip to content\na\np\nauditproof\nINTEGRITY CONSOLE\n\nWORKSPACE\n\n◫\nOverview\n≡\nEvent ledger\n↥\nImports\n⇄\nReconciliation\n▤\nReports\n◇\nVerify & export\n⌑\nSecurity model\nPostgreSQL + Go\n\nEvidence you can verify.\nHistory you can inspect.\n\nSign out\nWorkspace / Reports\nSELF-HOSTED\nsynthetic-pipeline / report-ui-reviewer / reviewer\nAP\nFROZEN FINANCIAL HISTORY\nReports\n\nRegister immutable schedules, capture closed periods, and issue historical report versions.\n\nEach schedule is an independent immutable series; registering another does not retire older series. Periods are half-open [from, to), with an exclusive payment cutoff. No background worker or polling starts here.\n\nBounded tick completed. Inspect durable history before any further advancement. Ticks are not replayable batches.\nLedger publication status\n\nPublication status not checked.\n\nRefresh publication status\n\nCommitment and downloads do not establish report approval, source truth, latest state, or independent custody.\n\nRegister an independent series\nPeriod kind\nWeek · Monday to Monday\n30 day · explicit anchor\nCalendar year · January 1\nIANA timezone · empty means UTC\nAnchor · required for 30 day series\nFirst inclusive date · aligned with period\n\nThe first exclusive close must be in the future. Server assigns identity and times. Unchanged retries retain the registration request ID.\n\nRegister immutable schedule\nSchedule and capture history\nLoad schedule history\nKnown schedule ID\nLoad capture history\nMaximum closed periods to capture · 1–10\nAdvance capture once\n\nTicks advance bounded work and cannot replay an earlier batch. If the outcome is unknown, inspect durable history before deliberately advancing again.\n\nImmutable schedules\n\n1 shown / 1 total\n\nSchedule ID\tKind\tTimezone\tAnchor\tFirst from\tRegistered at\n01a2a640-5e80-7e77-8d9c-d4baae630df6\tyear\tUTC\tNone\t2000-01-01\t2000-01-01T00:00:00Z\nCaptured by this tick\n\n0 shown / 0 total\n\nCapture ID\tPeriod [from, to)\tNominal close\tCaptured at\tMissing inputs\tWatermark\tInvoice source / digest\tPayment source / digest\nNo rows.\nCapture report history\nKnown capture ID\nLoad report history\n\nKnown IDs remain usable beyond the visible history slice. Report ancestry is bounded to 20 versions.\n\nIssuance\nInitial · original frozen capture\nAmend · fresh inputs, same period\nExpected predecessor manifest SHA256 · amendment only\nAmendment reason\n\nLoad a capture history or report before issuing. Amendments append a version against the exact predecessor; they never replace historical versions. Initial reason is empty.\n\nIssue immutable report version\nLoad a historical report\nKnown report ID\nLoad report detail\nMaximum unreported captures to issue · 1–10\nIssue due reports once\n\nIssue-due only creates initial versions. It does not automatically amend. On an ambiguous tick, inspect history before advancing again.\n\nRetained historical evidence\n\nReport versions remain unapproved and not assessed independently of reconciliation run approval. Pending publication can make evidence unavailable. Downloading is not independent verification.\n\nKnown report ID for export\nReport evidence format\nJSON · offline evidence\nCSV · derived spreadsheet view\nDownload report evidence\nKnown reconciliation run ID\nRun evidence format\nJSON · offline evidence\nCSV · derived spreadsheet view\nDownload run evidence\n\nNo source or run catalog is available. JSON preserves the original response bytes. Verify JSON offline against independently pinned public trust, expected tenant/report or run ID, and checkpoint floor. CSV is not proof. Evidence describes the selected historical version, not latest state or live custody.\n\nAuditproof / Verifiable history\nTenant synthetic-pipeline",
+    "active": "schedule-create",
+    "inputs": [
+      {
+        "id": "schedule-kind",
+        "value": "30_day",
+        "disabled": false
+      },
+      {
+        "id": "schedule-timezone",
+        "value": "UTC",
+        "disabled": false
+      },
+      {
+        "id": "schedule-anchor",
+        "value": "2027-01-11",
+        "disabled": false
+      },
+      {
+        "id": "schedule-first-from",
+        "value": "2027-01-11",
+        "disabled": false
+      },
+      {
+        "id": "schedule-id",
+        "value": "01a2a640-61ef-7254-b6de-bcae7dd883d3",
+        "disabled": false
+      },
+      {
+        "id": "capture-limit",
+        "value": "1",
+        "disabled": false
+      },
+      {
+        "id": "capture-id",
+        "value": "",
+        "disabled": false
+      },
+      {
+        "id": "report-mode",
+        "value": "initial",
+        "disabled": false
+      },
+      {
+        "id": "report-previous-sha256",
+        "value": "",
+        "disabled": false
+      },
+      {
+        "id": "report-reason",
+        "value": "",
+        "disabled": false
+      },
+      {
+        "id": "report-id",
+        "value": "",
+        "disabled": false
+      },
+      {
+        "id": "issue-limit",
+        "value": "1",
+        "disabled": false
+      },
+      {
+        "id": "report-export-id",
+        "value": "",
+        "disabled": false
+      },
+      {
+        "id": "report-export-format",
+        "value": "json",
+        "disabled": false
+      },
+      {
+        "id": "report-run-id",
+        "value": "",
+        "disabled": false
+      },
+      {
+        "id": "run-export-format",
+        "value": "json",
+        "disabled": false
+      }
+    ]
+  }
+}

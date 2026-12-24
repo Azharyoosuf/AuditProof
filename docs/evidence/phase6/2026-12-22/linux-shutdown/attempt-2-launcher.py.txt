@@ -1,0 +1,61 @@
+#!/usr/bin/python3
+# Disposable guest only; API-only copied credentials and reference checkpoints.
+import os,sys,subprocess,pathlib,shutil,uuid,signal,json,time,pwd
+assert pathlib.Path('/etc/auditproof-fixture/owned').read_text().strip()=='phase64a-local-shutdown-20261222'
+args=sys.argv[1:];assert args[0]=='serve'
+name='auditproof-shutdown-'+uuid.uuid4().hex
+unit=name+'.service';target=name+'.target';root=pathlib.Path('/var/lib')/name
+root.mkdir(mode=0o700);api=pwd.getpwnam('auditproof-api');os.chown(root,api.pw_uid,api.pw_gid)
+def call(a,**kw):return subprocess.run(a,capture_output=True,text=True,timeout=30,**kw)
+def arg(k):return args[args.index(k)+1]
+original_config=pathlib.Path(arg('--config'));original_root=original_config.parent
+for flag,folder in [('--config','config'),('--checkpoints','checkpoints')]:
+ src=pathlib.Path(arg(flag));dst=root/folder
+ assert src.is_dir() and not src.is_symlink();shutil.copytree(src,dst)
+ for p in [dst,*dst.rglob('*')]:
+  assert not p.is_symlink();os.chown(p,api.pw_uid,api.pw_gid);p.chmod(0o700 if p.is_dir() else 0o600)
+ args[args.index(flag)+1]=str(dst)
+dsn=root/'database-url';dsn.write_bytes(pathlib.Path(arg('--database-url-file')).read_bytes());dsn.chmod(0o600);os.chown(dsn,api.pw_uid,api.pw_gid);args[args.index('--database-url-file')+1]=str(dsn)
+def quote(x):return '"'+x.replace('\\','\\\\').replace('"','\\"').replace('%','%%')+'"'
+unitpath=pathlib.Path('/etc/systemd/system')/unit;targetpath=unitpath.with_name(target)
+unitpath.write_text('[Unit]\nDescription=Owned local shutdown acceptance\n[Service]\nType=simple\nUser=auditproof-api\nGroup=auditproof-api\nNoNewPrivileges=yes\nProtectSystem=strict\nProtectHome=yes\nPrivateTmp=yes\nPrivateDevices=yes\nProtectKernelTunables=yes\nProtectKernelModules=yes\nProtectControlGroups=yes\nCapabilityBoundingSet=\nInaccessiblePaths='+str(original_root)+'\nReadOnlyPaths='+str(root)+'\nEnvironment=GOMAXPROCS=1\nMemoryMax=256M\nTasksMax=64\nTimeoutStopSec=15s\nRestart=no\nExecStart='+quote('/opt/auditproof/bin/auditproof')+' '+' '.join(quote(x) for x in args)+'\n')
+targetpath.write_text('[Unit]\nDescription=Retain owned shutdown unit metadata\nWants='+unit+'\nAfter='+unit+'\n')
+dropdir=unitpath.with_name(unit+'.d');dropdir.mkdir()
+(dropdir/'zzzz-required.conf').write_text('[Service]\nNoNewPrivileges=yes\nProtectSystem=strict\nProtectHome=yes\nPrivateTmp=yes\nPrivateDevices=yes\nProtectKernelTunables=yes\nProtectKernelModules=yes\nProtectControlGroups=yes\n')
+stopping=False;requested=None
+pending=None
+record={'unit':unit,'reference_mode':True,'private_root_masked':str(original_root)}
+def stop(signum,frame):
+ global stopping,pending,requested
+ if not stopping:
+  stopping=True;requested=time.monotonic();pending=subprocess.Popen(['systemctl','stop',unit],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+signal.signal(signal.SIGTERM,stop)
+try:
+ assert call(['systemctl','daemon-reload']).returncode==0
+ assert call(['systemctl','start',target]).returncode==0
+ record['effective_unit']=call(['systemctl','cat',unit]).stdout
+ props=call(['systemctl','show',unit,'-p','MainPID','-p','User','-p','NoNewPrivileges','-p','ProtectSystem','-p','PrivateTmp','-p','CapabilityBoundingSet','-p','InaccessiblePaths']).stdout;record['initial_properties']=props
+ fields=dict(x.split('=',1) for x in props.splitlines() if '=' in x);assert fields['User']=='auditproof-api' and fields['NoNewPrivileges']=='yes' and fields['ProtectSystem']=='strict' and fields['PrivateTmp']=='yes' and fields['CapabilityBoundingSet']==''
+ pid=int(fields['MainPID']);assert pid>1
+ record['service_pid']=pid
+ status=pathlib.Path(f'/proc/{pid}/status').read_text();assert f'Uid:\t{api.pw_uid}\t' in status and 'NoNewPrivs:\t1' in status
+ assert call(['nsenter','-t',str(pid),'-m','--','test','-r',str(root/'config/auth.json')]).returncode==0
+ assert call(['nsenter','-t',str(pid),'-m','--','test','-e',str(original_config)]).returncode!=0
+ record['actual_api_sha256']=__import__('hashlib').sha256(pathlib.Path('/opt/auditproof/bin/auditproof').read_bytes()).hexdigest()
+ end=time.monotonic()+90
+ while time.monotonic()<end:
+  state=call(['systemctl','show',unit,'-p','ActiveState','--value']).stdout.strip()
+  if state in ('inactive','failed'):break
+  time.sleep(.025)
+ else:raise RuntimeError('owned service overall timeout')
+ if pending is not None:pending.wait(timeout=5)
+ record['final_properties']=call(['systemctl','show',unit,'-p','ActiveState','-p','SubState','-p','MainPID','-p','Result','-p','ExecMainCode','-p','ExecMainStatus','-p','ExecMainPID']).stdout
+ record['stop_seconds']=None if requested is None else time.monotonic()-requested
+ fields=dict(x.split('=',1) for x in record['final_properties'].splitlines() if '=' in x)
+ assert fields['ExecMainPID']==str(pid) and fields['MainPID']=='0'
+ record['exit']=0 if fields['Result']=='success' and fields['ExecMainCode']=='1' and fields['ExecMainStatus']=='0' else 1
+except Exception as e:record.update(exit=1,error=str(e))
+finally:
+ call(['systemctl','stop',unit,target]);call(['systemctl','reset-failed',unit]);unitpath.unlink(missing_ok=True);targetpath.unlink(missing_ok=True);shutil.rmtree(dropdir);call(['systemctl','daemon-reload']);shutil.rmtree(root)
+ with open('/mnt/fixture/service-results.jsonl','a') as f:f.write(json.dumps(record)+'\n')
+sys.exit(record['exit'])

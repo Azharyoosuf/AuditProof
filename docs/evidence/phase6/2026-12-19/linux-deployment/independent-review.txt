@@ -1,0 +1,10 @@
+Independent read-only reviewer: /root/linux64_preflight_review
+2026-12-19. No reviewer test/service execution or implementation edits.
+
+Preflight: found temporary runner newline escaping and partial-creation cleanup gaps; corrected before execution. Unsupported OrbStack -- separator caused the first attempt to stop safely; preserved separately. Runtime stop-default metadata did not prove normal exit; reviewer recommended active target retention and exact-PID/timestamp oracle rather than allowing defaults.
+
+Final source review: no blocker in revised driver/checker/six regression methods/Makefile integration. Live SIGKILL must show code2/status9/originalPID and reject; normal exit must show code1/status0 and exact restartedPID/nonzero ordered timestamps/inactive-dead. Active-request draining remains outside this evidence.
+
+Final evidence review accepts bounded Linux closure: 12 driver markers, killedPID5530/code2/status9 rejected, restartedPID5595/code1/status0/start687906834/exit688961617/inactive-dead. Current driver/checker hashes match executed stage. Independently compared private raw before/after inventories (equal) and public private_raw_sha256 values (match). Tooling log contains11 successful unittest suites/103methods; final FAIL/PASS_CALIBRATION_ONLY lines are fixture output, not suite failures.
+
+No new scoped blocker. Pending signer-masking and clean-exit assertions are closed. Healthy AWS, independent custody, active-request draining, physical failure and broader full-Phase6.4/release acceptance remain unverified. Internal review only; no external/Astra assessment or certification claim.

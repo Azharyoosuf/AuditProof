@@ -1,0 +1,97 @@
+{
+  "all_lanes_no_owned_process_survivors": true,
+  "baseline_container_count": 9,
+  "baseline_volume_count": 9,
+  "both_original_baselines_preserved": true,
+  "both_owned_fixtures_removed": true,
+  "both_runs_source_unchanged_during_execution": true,
+  "browser_workflows_passed": 11,
+  "combined_coordinator_seconds": 382.46229679099997,
+  "cumulative_ceiling_seconds": 1200,
+  "first_attempt_preserved": true,
+  "original_26_skip_disposition": {
+    "broader_browser_workflows_now_passed": 11,
+    "mfa_checks_passed_in_prior_dedicated_run": 9,
+    "optional_synthetic_fixture_generator": 1,
+    "standalone_subprocess_helpers_intentionally_skipped": 5
+  },
+  "owned_tmp_removed": true,
+  "post_run_source_change": {
+    "description": "promoted exact already-passed private report driver into public test helper",
+    "file": "scripts/verify_report_ui_browser.mjs",
+    "sha256": "5b87cc27644b83119c43c0ed1ec3a546e2f7db5fbcbf2a8a5c19193e2b703d84"
+  },
+  "remaining_limits": [
+    "reference-mode journeys; not full MFA-enabled finance/report integration",
+    "Safari native select typeahead unverified; Option-Tab fallback disclosed; no OS save/dialog/human screenreader claim",
+    "layout-only fixture serves real assets but is not a database business-workflow test",
+    "prior MFA physical/Safari/TLS, refreshed scans, custody, load/recovery and final release gates remain open",
+    "no new frozen candidate, commit/tag or publication"
+  ],
+  "resource_stop": {
+    "exit": 124,
+    "label": "ui-acceptance",
+    "observed_processes": 63,
+    "peak_sampled_owned_go_rss_mib": 538.97,
+    "remaining_owned_processes": [],
+    "seconds": 103.24860250000006,
+    "stop_reason": "owned Go RSS above512MiB"
+  },
+  "retry_GOGC": "40",
+  "retry_go_heap_target": "128MiB",
+  "retry_peak_sampled_owned_go_rss_mib": 446.61,
+  "same_inputs_between_runs": true,
+  "scope": "11 broader reference-mode browser workflows plus real signer parent; separate prior MFA evidence",
+  "signer_parent_passed": true,
+  "unchanged_go_rss_stop_mib": 512,
+  "workflow_results": {
+    "access": {
+      "attempt": "retry",
+      "exit": 0
+    },
+    "dashboard": {
+      "attempt": "first",
+      "exit": 0
+    },
+    "financial-export": {
+      "attempt": "retry",
+      "exit": 0
+    },
+    "financial-ui": {
+      "attempt": "first",
+      "exit": 0
+    },
+    "imports": {
+      "attempt": "retry",
+      "exit": 0
+    },
+    "layout": {
+      "attempt": "first",
+      "exit": 0
+    },
+    "reconciliation": {
+      "attempt": "retry",
+      "exit": 0
+    },
+    "report-ui": {
+      "attempt": "retry",
+      "exit": 0
+    },
+    "safari": {
+      "attempt": "retry",
+      "exit": 0
+    },
+    "signer-parent": {
+      "attempt": "first",
+      "exit": 0
+    },
+    "system-user": {
+      "attempt": "first",
+      "exit": 0
+    },
+    "ui-acceptance": {
+      "attempt": "retry",
+      "exit": 0
+    }
+  }
+}

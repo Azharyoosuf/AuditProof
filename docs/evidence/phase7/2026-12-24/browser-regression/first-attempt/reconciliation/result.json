@@ -1,0 +1,5 @@
+{
+  "test": "TestReconciliationBrowser",
+  "go_exit": 1,
+  "browser_exit": 1
+}

@@ -1,0 +1,9 @@
+# Independent patch and final evidence review
+
+Separate implementation agent fixed_go_pins owned only go.mod, Dockerfile, Dockerfile.signer and CI workflow. Root owned installation, execution, documentation and integration. Application-security reviewer fixed_go_security_review inspected frozen pins, official tag/digest metadata, source report gate, new operating guidance and raw scan/binary evidence read-only. No reviewer scanner/services/tests/downloads or source edits.
+
+Reviewer found no actionable issue. Both Docker builder digests match the supplied official multiarch metadata. CI pins Go1.26.12/checkerv1.10.0, installs only under runner temp, captures scanner/timeout status and gates actual report findings. No upload step. Go directive is a minimum; affected newer1.27.4 still satisfies it, so exact build metadata and scan gates matter.
+
+Raw completed native/Linux/test package reports attestgo1.26.12/26SBOM modules/zero findings. Core symbol report2modules/zero findings. All four real gate results and successful executions agree. Fullsymbol scan config/SBOM-only progress plus exit-15/memory threshold is incomplete, not clean. All four candidate executables identifygo1.26.12. Reviewer inspected realPG21packages1126passes18skips/noexcludedcases,44TLSchecks and all-zero postflight evidence. Browser outcomes recorded separately; root owned those executions. These facts support closing the six prior version/exposure findings for rebuilt candidates, not existing other1.27.4 binaries or all-security certification.
+
+CI workflow execution, Docker image builds, full source SSA, actual deployed Linux enforcement and independent custody remain unverified. GlobalGo intentionally unchanged. Documentation reconciliation requested by reviewer is completed in the final evidence summary; historical findings preserved.

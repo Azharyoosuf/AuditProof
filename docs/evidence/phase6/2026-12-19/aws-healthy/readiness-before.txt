@@ -1,0 +1,13 @@
+=== RUN   TestReadinessAllowsBoundedRetainedVerification
+    readiness_budget_test.go:26: valid retained dependency denied sufficient work budget: status=503 remaining=4.999996209s
+--- FAIL: TestReadinessAllowsBoundedRetainedVerification (0.01s)
+=== RUN   TestReadinessPreservesShorterParentAndCancellation
+=== RUN   TestReadinessPreservesShorterParentAndCancellation/short_parent
+=== RUN   TestReadinessPreservesShorterParentAndCancellation/canceled_parent
+    readiness_budget_test.go:36: cancellation not propagated
+--- FAIL: TestReadinessPreservesShorterParentAndCancellation (0.00s)
+    --- PASS: TestReadinessPreservesShorterParentAndCancellation/short_parent (0.00s)
+    --- FAIL: TestReadinessPreservesShorterParentAndCancellation/canceled_parent (0.00s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/httpapi	0.396s
+FAIL

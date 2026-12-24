@@ -1,0 +1,1325 @@
+{
+  "nativeInput": [
+    {
+      "selector": "#token",
+      "point": {
+        "x": 1179,
+        "y": 492.640625
+      },
+      "before": {
+        "active": "",
+        "form": "login-form",
+        "busy": null,
+        "valid": false,
+        "invalid": [
+          {
+            "id": "token",
+            "message": "Please fill out this field."
+          }
+        ]
+      },
+      "after": {
+        "active": "token",
+        "busy": null,
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#login-form button[type=submit]",
+      "point": {
+        "x": 1179,
+        "y": 613.1875
+      },
+      "before": {
+        "active": "token",
+        "form": "login-form",
+        "busy": null,
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "login-submit",
+        "busy": null,
+        "disabled": true
+      }
+    },
+    {
+      "selector": "[data-view=\"reports\"]",
+      "point": {
+        "x": 121.5,
+        "y": 401.390625
+      },
+      "before": {
+        "active": "",
+        "valid": null,
+        "invalid": []
+      },
+      "after": {
+        "active": ""
+      }
+    },
+    {
+      "selector": "#schedules-load",
+      "point": {
+        "x": 968.8984375,
+        "y": 495.78125
+      },
+      "before": {
+        "active": "",
+        "valid": null,
+        "invalid": []
+      },
+      "after": {
+        "active": "schedules-load",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#schedule-kind",
+      "point": {
+        "x": 560.25,
+        "y": 500.484375
+      },
+      "before": {
+        "active": "",
+        "form": "schedule-form",
+        "busy": "false",
+        "valid": false,
+        "invalid": [
+          {
+            "id": "schedule-first-from",
+            "message": "Please fill out this field."
+          }
+        ]
+      },
+      "after": {
+        "active": "schedule-kind",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#schedule-timezone",
+      "point": {
+        "x": 560.25,
+        "y": 499.734375
+      },
+      "before": {
+        "active": "schedule-kind",
+        "form": "schedule-form",
+        "busy": "false",
+        "valid": false,
+        "invalid": [
+          {
+            "id": "schedule-first-from",
+            "message": "Please fill out this field."
+          }
+        ]
+      },
+      "after": {
+        "active": "schedule-timezone",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#schedule-first-from",
+      "point": {
+        "x": 560.25,
+        "y": 499.734375
+      },
+      "before": {
+        "active": "schedule-timezone",
+        "form": "schedule-form",
+        "busy": "false",
+        "valid": false,
+        "invalid": [
+          {
+            "id": "schedule-first-from",
+            "message": "Please fill out this field."
+          }
+        ]
+      },
+      "after": {
+        "active": "schedule-first-from",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#schedule-create",
+      "point": {
+        "x": 428.921875,
+        "y": 500.46875
+      },
+      "before": {
+        "active": "schedule-first-from",
+        "form": "schedule-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "schedule-create",
+        "busy": "true",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#capture-tick",
+      "point": {
+        "x": 969.90625,
+        "y": 499.96875
+      },
+      "before": {
+        "active": "",
+        "form": "capture-tick-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "capture-tick",
+        "busy": "true",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#schedule-kind",
+      "point": {
+        "x": 560.25,
+        "y": 500.484375
+      },
+      "before": {
+        "active": "",
+        "form": "schedule-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "schedule-kind",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#schedule-anchor",
+      "point": {
+        "x": 560.25,
+        "y": 500.234375
+      },
+      "before": {
+        "active": "schedule-kind",
+        "form": "schedule-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "schedule-anchor",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#schedule-first-from",
+      "point": {
+        "x": 560.25,
+        "y": 499.734375
+      },
+      "before": {
+        "active": "schedule-anchor",
+        "form": "schedule-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "schedule-first-from",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#schedule-create",
+      "point": {
+        "x": 428.921875,
+        "y": 500.46875
+      },
+      "before": {
+        "active": "schedule-first-from",
+        "form": "schedule-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "schedule-create",
+        "busy": "true",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#capture-tick",
+      "point": {
+        "x": 969.90625,
+        "y": 499.96875
+      },
+      "before": {
+        "active": "",
+        "form": "capture-tick-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "capture-tick",
+        "busy": "true",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#schedule-kind",
+      "point": {
+        "x": 560.25,
+        "y": 500.484375
+      },
+      "before": {
+        "active": "",
+        "form": "schedule-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "schedule-kind",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#schedule-anchor",
+      "point": {
+        "x": 560.25,
+        "y": 500.234375
+      },
+      "before": {
+        "active": "schedule-kind",
+        "form": "schedule-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "schedule-anchor",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#schedule-first-from",
+      "point": {
+        "x": 560.25,
+        "y": 499.734375
+      },
+      "before": {
+        "active": "schedule-anchor",
+        "form": "schedule-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "schedule-first-from",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#schedule-create",
+      "point": {
+        "x": 428.921875,
+        "y": 500.46875
+      },
+      "before": {
+        "active": "schedule-first-from",
+        "form": "schedule-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "schedule-create",
+        "busy": "true",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#capture-tick",
+      "point": {
+        "x": 969.90625,
+        "y": 499.96875
+      },
+      "before": {
+        "active": "",
+        "form": "capture-tick-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "capture-tick",
+        "busy": "true",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#schedule-id",
+      "point": {
+        "x": 1123.75,
+        "y": 500.328125
+      },
+      "before": {
+        "active": "",
+        "form": "schedule-load-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "schedule-id",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#captures-load",
+      "point": {
+        "x": 964.3203125,
+        "y": 499.875
+      },
+      "before": {
+        "active": "schedule-id",
+        "form": "schedule-load-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "captures-load",
+        "busy": "true",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#capture-id",
+      "point": {
+        "x": 560.25,
+        "y": 500.015625
+      },
+      "before": {
+        "active": "",
+        "form": "capture-load-form",
+        "busy": "false",
+        "valid": false,
+        "invalid": [
+          {
+            "id": "capture-id",
+            "message": "Please fill out this field."
+          }
+        ]
+      },
+      "after": {
+        "active": "capture-id",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#reports-load",
+      "point": {
+        "x": 395.8203125,
+        "y": 499.5625
+      },
+      "before": {
+        "active": "capture-id",
+        "form": "capture-load-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "reports-load",
+        "busy": "true",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#report-create",
+      "point": {
+        "x": 435.2421875,
+        "y": 499.9375
+      },
+      "before": {
+        "active": "",
+        "form": "report-create-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "report-create",
+        "busy": "true",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#report-id",
+      "point": {
+        "x": 1123.75,
+        "y": 500.015625
+      },
+      "before": {
+        "active": "",
+        "form": "report-load-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "report-id",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#report-load",
+      "point": {
+        "x": 954.671875,
+        "y": 499.5625
+      },
+      "before": {
+        "active": "report-id",
+        "form": "report-load-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "report-load",
+        "busy": "true",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#capture-id",
+      "point": {
+        "x": 560.25,
+        "y": 500.015625
+      },
+      "before": {
+        "active": "",
+        "form": "capture-load-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "capture-id",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#reports-load",
+      "point": {
+        "x": 395.8203125,
+        "y": 499.5625
+      },
+      "before": {
+        "active": "capture-id",
+        "form": "capture-load-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "reports-load",
+        "busy": "true",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#report-create",
+      "point": {
+        "x": 435.2421875,
+        "y": 499.9375
+      },
+      "before": {
+        "active": "",
+        "form": "report-create-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "report-create",
+        "busy": "true",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#report-create",
+      "point": {
+        "x": 435.2421875,
+        "y": 499.9375
+      },
+      "before": {
+        "active": "",
+        "form": "report-create-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "report-create",
+        "busy": "true",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#report-mode",
+      "point": {
+        "x": 560.25,
+        "y": 499.859375
+      },
+      "before": {
+        "active": "",
+        "form": "report-create-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "report-mode",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#report-previous-sha256",
+      "point": {
+        "x": 560.25,
+        "y": 500.109375
+      },
+      "before": {
+        "active": "report-mode",
+        "form": "report-create-form",
+        "busy": "false",
+        "valid": false,
+        "invalid": [
+          {
+            "id": "report-reason",
+            "message": "Please fill out this field."
+          }
+        ]
+      },
+      "after": {
+        "active": "report-previous-sha256",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#report-reason",
+      "point": {
+        "x": 560.25,
+        "y": 500.109375
+      },
+      "before": {
+        "active": "report-previous-sha256",
+        "form": "report-create-form",
+        "busy": "false",
+        "valid": false,
+        "invalid": [
+          {
+            "id": "report-reason",
+            "message": "Please fill out this field."
+          }
+        ]
+      },
+      "after": {
+        "active": "report-reason",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#report-create",
+      "point": {
+        "x": 435.2421875,
+        "y": 499.9375
+      },
+      "before": {
+        "active": "report-reason",
+        "form": "report-create-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "report-create",
+        "busy": "true",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#issue-tick",
+      "point": {
+        "x": 971.7421875,
+        "y": 499.65625
+      },
+      "before": {
+        "active": "",
+        "form": "issue-tick-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "issue-tick",
+        "busy": "true",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#reports-load",
+      "point": {
+        "x": 395.8203125,
+        "y": 499.5625
+      },
+      "before": {
+        "active": "",
+        "form": "capture-load-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "reports-load",
+        "busy": "true",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#report-export-id",
+      "point": {
+        "x": 573.25,
+        "y": 632.984375
+      },
+      "before": {
+        "active": "",
+        "form": "report-export-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "report-export-id",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#report-export",
+      "point": {
+        "x": 419.5859375,
+        "y": 784.53125
+      },
+      "before": {
+        "active": "report-export-id",
+        "form": "report-export-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "report-export",
+        "busy": "true",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#report-status-refresh",
+      "point": {
+        "x": 419.3828125,
+        "y": 500.1875
+      },
+      "before": {
+        "active": "",
+        "valid": null,
+        "invalid": []
+      },
+      "after": {
+        "active": "report-status-refresh",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#report-status-refresh",
+      "point": {
+        "x": 419.3828125,
+        "y": 500.1875
+      },
+      "before": {
+        "active": "",
+        "valid": null,
+        "invalid": []
+      },
+      "after": {
+        "active": "report-status-refresh",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#report-status-refresh",
+      "point": {
+        "x": 419.3828125,
+        "y": 500.1875
+      },
+      "before": {
+        "active": "",
+        "valid": null,
+        "invalid": []
+      },
+      "after": {
+        "active": "report-status-refresh",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#report-export-id",
+      "point": {
+        "x": 573.25,
+        "y": 632.984375
+      },
+      "before": {
+        "active": "",
+        "form": "report-export-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "report-export-id",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#report-export",
+      "point": {
+        "x": 419.5859375,
+        "y": 784.53125
+      },
+      "before": {
+        "active": "report-export-id",
+        "form": "report-export-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "report-export",
+        "busy": "true",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#report-status-refresh",
+      "point": {
+        "x": 419.3828125,
+        "y": 500.1875
+      },
+      "before": {
+        "active": "",
+        "valid": null,
+        "invalid": []
+      },
+      "after": {
+        "active": "report-status-refresh",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#logout",
+      "point": {
+        "x": 60.671875,
+        "y": 854.5
+      },
+      "before": {
+        "active": "",
+        "valid": null,
+        "invalid": []
+      },
+      "after": {
+        "active": "",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#token",
+      "point": {
+        "x": 1179,
+        "y": 457.640625
+      },
+      "before": {
+        "active": "",
+        "form": "login-form",
+        "busy": null,
+        "valid": false,
+        "invalid": [
+          {
+            "id": "token",
+            "message": "Please fill out this field."
+          }
+        ]
+      },
+      "after": {
+        "active": "token",
+        "busy": null,
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#login-form button[type=submit]",
+      "point": {
+        "x": 1179,
+        "y": 578.1875
+      },
+      "before": {
+        "active": "token",
+        "form": "login-form",
+        "busy": null,
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "login-submit",
+        "busy": null,
+        "disabled": true
+      }
+    },
+    {
+      "selector": "[data-view=\"reports\"]",
+      "point": {
+        "x": 121.5,
+        "y": 401.390625
+      },
+      "before": {
+        "active": "",
+        "valid": null,
+        "invalid": []
+      },
+      "after": {
+        "active": ""
+      }
+    },
+    {
+      "selector": "#logout",
+      "point": {
+        "x": 60.671875,
+        "y": 854.5
+      },
+      "before": {
+        "active": "",
+        "valid": null,
+        "invalid": []
+      },
+      "after": {
+        "active": "",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#token",
+      "point": {
+        "x": 1179,
+        "y": 457.640625
+      },
+      "before": {
+        "active": "",
+        "form": "login-form",
+        "busy": null,
+        "valid": false,
+        "invalid": [
+          {
+            "id": "token",
+            "message": "Please fill out this field."
+          }
+        ]
+      },
+      "after": {
+        "active": "token",
+        "busy": null,
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#login-form button[type=submit]",
+      "point": {
+        "x": 1179,
+        "y": 578.1875
+      },
+      "before": {
+        "active": "token",
+        "form": "login-form",
+        "busy": null,
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "login-submit",
+        "busy": null,
+        "disabled": true
+      }
+    },
+    {
+      "selector": "[data-view=\"reports\"]",
+      "point": {
+        "x": 121.5,
+        "y": 401.390625
+      },
+      "before": {
+        "active": "",
+        "valid": null,
+        "invalid": []
+      },
+      "after": {
+        "active": ""
+      }
+    },
+    {
+      "selector": "#report-id",
+      "point": {
+        "x": 1123.75,
+        "y": 447.609375
+      },
+      "before": {
+        "active": "",
+        "form": "report-load-form",
+        "busy": "false",
+        "valid": false,
+        "invalid": [
+          {
+            "id": "report-id",
+            "message": "Please fill out this field."
+          }
+        ]
+      },
+      "after": {
+        "active": "report-id",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#report-load",
+      "point": {
+        "x": 954.671875,
+        "y": 450.15625
+      },
+      "before": {
+        "active": "report-id",
+        "form": "report-load-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "report-load",
+        "busy": "true",
+        "disabled": true
+      }
+    },
+    {
+      "selector": "#report-export-id",
+      "point": {
+        "x": 573.25,
+        "y": 533.203125
+      },
+      "before": {
+        "active": "",
+        "form": "report-export-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "report-export-id",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#report-export-format",
+      "point": {
+        "x": 573.25,
+        "y": 622.453125
+      },
+      "before": {
+        "active": "report-export-id",
+        "form": "report-export-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "report-export-format",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#report-export-format",
+      "point": {
+        "x": 573.25,
+        "y": 622.453125
+      },
+      "before": {
+        "active": "",
+        "form": "report-export-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "report-export-format",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#report-run-id",
+      "point": {
+        "x": 1110.75,
+        "y": 533.203125
+      },
+      "before": {
+        "active": "",
+        "form": "run-export-form",
+        "busy": "false",
+        "valid": false,
+        "invalid": [
+          {
+            "id": "report-run-id",
+            "message": "Please fill out this field."
+          }
+        ]
+      },
+      "after": {
+        "active": "report-run-id",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#run-export-format",
+      "point": {
+        "x": 1110.75,
+        "y": 622.453125
+      },
+      "before": {
+        "active": "report-run-id",
+        "form": "run-export-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "run-export-format",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#run-export-format",
+      "point": {
+        "x": 1110.75,
+        "y": 622.453125
+      },
+      "before": {
+        "active": "",
+        "form": "run-export-form",
+        "busy": "false",
+        "valid": true,
+        "invalid": []
+      },
+      "after": {
+        "active": "run-export-format",
+        "busy": "false",
+        "disabled": false
+      }
+    },
+    {
+      "selector": "#logout",
+      "point": {
+        "x": 60.671875,
+        "y": 854.5
+      },
+      "before": {
+        "active": "",
+        "valid": null,
+        "invalid": []
+      },
+      "after": {
+        "active": "",
+        "disabled": true
+      }
+    }
+  ],
+  "scheduleInteraction": [
+    {
+      "type": "click",
+      "target": "schedule-kind",
+      "trusted": true,
+      "validityProbe": false,
+      "active": "schedule-kind",
+      "busy": "false",
+      "time": 834.8999999999069
+    },
+    {
+      "type": "click",
+      "target": "schedule-timezone",
+      "trusted": true,
+      "validityProbe": false,
+      "active": "schedule-timezone",
+      "busy": "false",
+      "time": 935.8999999999069
+    },
+    {
+      "type": "click",
+      "target": "schedule-first-from",
+      "trusted": true,
+      "validityProbe": false,
+      "active": "schedule-first-from",
+      "busy": "false",
+      "time": 1035.3999999999069
+    },
+    {
+      "type": "click",
+      "target": "schedule-create",
+      "trusted": true,
+      "validityProbe": false,
+      "active": "schedule-create",
+      "busy": "false",
+      "time": 1134.6000000000931
+    },
+    {
+      "type": "submit",
+      "target": "schedule-form",
+      "trusted": true,
+      "validityProbe": false,
+      "active": "schedule-create",
+      "busy": "false",
+      "time": 1134.8000000000466
+    },
+    {
+      "type": "click",
+      "target": "schedule-kind",
+      "trusted": true,
+      "validityProbe": false,
+      "active": "schedule-kind",
+      "busy": "false",
+      "time": 1468.3999999999069
+    },
+    {
+      "type": "click",
+      "target": "schedule-anchor",
+      "trusted": true,
+      "validityProbe": false,
+      "active": "schedule-anchor",
+      "busy": "false",
+      "time": 1568.1999999999534
+    },
+    {
+      "type": "click",
+      "target": "schedule-first-from",
+      "trusted": true,
+      "validityProbe": false,
+      "active": "schedule-first-from",
+      "busy": "false",
+      "time": 1668.3999999999069
+    },
+    {
+      "type": "click",
+      "target": "schedule-create",
+      "trusted": true,
+      "validityProbe": false,
+      "active": "schedule-create",
+      "busy": "false",
+      "time": 1770.3999999999069
+    },
+    {
+      "type": "submit",
+      "target": "schedule-form",
+      "trusted": true,
+      "validityProbe": false,
+      "active": "schedule-create",
+      "busy": "false",
+      "time": 1770.8000000000466
+    },
+    {
+      "type": "click",
+      "target": "schedule-kind",
+      "trusted": true,
+      "validityProbe": false,
+      "active": "schedule-kind",
+      "busy": "false",
+      "time": 2085.8000000000466
+    },
+    {
+      "type": "click",
+      "target": "schedule-anchor",
+      "trusted": true,
+      "validityProbe": false,
+      "active": "schedule-anchor",
+      "busy": "false",
+      "time": 2184.399999999907
+    },
+    {
+      "type": "click",
+      "target": "schedule-first-from",
+      "trusted": true,
+      "validityProbe": false,
+      "active": "schedule-first-from",
+      "busy": "false",
+      "time": 2285.100000000093
+    },
+    {
+      "type": "click",
+      "target": "schedule-create",
+      "trusted": true,
+      "validityProbe": false,
+      "active": "schedule-create",
+      "busy": "false",
+      "time": 2384.600000000093
+    },
+    {
+      "type": "submit",
+      "target": "schedule-form",
+      "trusted": true,
+      "validityProbe": false,
+      "active": "schedule-create",
+      "busy": "false",
+      "time": 2384.8000000000466
+    }
+  ],
+  "scheduleForm": {
+    "busy": "false",
+    "valid": true,
+    "invalid": [],
+    "status": ""
+  }
+}

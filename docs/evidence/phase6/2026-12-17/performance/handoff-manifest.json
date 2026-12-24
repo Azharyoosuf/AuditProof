@@ -1,0 +1,10 @@
+{
+  "archive": ".local/phase64b/AuditProof-calibration-handoff-20261217.zip",
+  "sha256": "51c072ffdba9254cc8e5c75b9dd64c307d0ed06b2665fd494d7eaf72667fdcf8",
+  "bytes": 682006,
+  "source_files": 258,
+  "zip_entries": 261,
+  "hashes_verified": true,
+  "excluded_roots_verified": true,
+  "Windows_WSL_execution": "NOT RUN"
+}

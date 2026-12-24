@@ -1,0 +1,167 @@
+[
+  {
+    "name": "format",
+    "command": [
+      "gofmt",
+      "-l",
+      "internal/integration/performance_calibration_test.go",
+      "internal/integration/performance_calibration_driver_test.go"
+    ],
+    "exit": 0,
+    "seconds": 0.01
+  },
+  {
+    "name": "vet",
+    "command": [
+      "go",
+      "vet",
+      "./..."
+    ],
+    "exit": 0,
+    "seconds": 0.423
+  },
+  {
+    "name": "scoped-race",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-p",
+      "1",
+      "-race",
+      "-count=1",
+      "-skip",
+      "(Recovery|Process|Restart|Crash|Kill|Deployment|Backup|Restore|PITR)",
+      "./..."
+    ],
+    "exit": 0,
+    "seconds": 113.456,
+    "test_actions": {
+      "pass": 1112,
+      "skip": 18
+    },
+    "skips": [
+      {
+        "package": "github.com/azharyoosuf/auditproof",
+        "test": "TestMerkleExtremeTreeSizesChild"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/cmd/auditproof-signer",
+        "test": "TestSignerCommandWorker"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/financeevidence",
+        "test": "TestWriteSyntheticFixture"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestAccessBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestDashboardBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestFinancialExportBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestFinancialCommandChild"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestFinancialUIBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestImportBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestPerformanceCalibration"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestReconciliationBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestReport62CommandChild"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestReportUIBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestSafariConsoleBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestSystemUserBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestSystemLayoutBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/integration",
+        "test": "TestUIAcceptanceBrowser"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/ledger",
+        "test": "TestPublicationQueueChild"
+      }
+    ],
+    "failures": []
+  },
+  {
+    "name": "build",
+    "command": [
+      "go",
+      "build",
+      "./..."
+    ],
+    "exit": 0,
+    "seconds": 1.729
+  },
+  {
+    "name": "tooling",
+    "command": [
+      "make",
+      "tooling-test"
+    ],
+    "exit": 0,
+    "seconds": 2.255
+  },
+  {
+    "name": "diff",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.015
+  },
+  {
+    "name": "finish",
+    "command": [
+      "make",
+      "finish-check"
+    ],
+    "exit": 0,
+    "seconds": 0.089
+  },
+  {
+    "name": "final-diff",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.013
+  }
+]

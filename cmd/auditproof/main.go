@@ -23,6 +23,8 @@ import (
 	"github.com/azharyoosuf/auditproof/internal/evidence"
 	"github.com/azharyoosuf/auditproof/internal/httpapi"
 	"github.com/azharyoosuf/auditproof/internal/ledger"
+	"github.com/azharyoosuf/auditproof/internal/mfa"
+	"github.com/azharyoosuf/auditproof/internal/mfastore"
 	"github.com/azharyoosuf/auditproof/internal/publication"
 	"github.com/azharyoosuf/auditproof/migrations"
 	"github.com/azharyoosuf/auditproof/web"
@@ -37,7 +39,7 @@ func main() {
 }
 func run(args []string) error {
 	if len(args) == 0 {
-		return errors.New("usage: auditproof <serve|migrate|init|identity|checkpoint|verify|verify-retained|verify-financial|verify-report|schedule-worker|probe> [flags]")
+		return errors.New("usage: auditproof <serve|migrate|init|identity|mfa|checkpoint|verify|verify-retained|verify-financial|verify-report|schedule-worker|probe> [flags]")
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -48,6 +50,8 @@ func run(args []string) error {
 		return runProbe(ctx, args[1:], os.Stdout)
 	case "schedule-worker":
 		return runScheduleWorker(ctx, args[1:], os.Stdout)
+	case "mfa":
+		return runMFA(ctx, args[1:], os.Stdout)
 	case "identity":
 		return runIdentity(ctx, args[1:], os.Stdout)
 	case "init":
@@ -186,8 +190,12 @@ func migrate(ctx context.Context, args []string) error {
 
 func serve(ctx context.Context, args []string) error {
 	f := flag.NewFlagSet("serve", flag.ContinueOnError)
+	mfaRequired := f.Bool("mfa-required", false, "require built-in human MFA; must match protected live policy")
+	mfaRPID := f.String("mfa-rp-id", "", "stable MFA relying party ID")
+	mfaKeyFile := f.String("mfa-key-file", "", "private MFA state encryption key file")
 	addr := f.String("addr", "127.0.0.1:8080", "listen address")
 	origin := f.String("origin", "http://127.0.0.1:8080", "exact browser origin; HTTPS required outside loopback")
+	hstsIncludeSubDomains := f.Bool("hsts-include-subdomains", false, "include descendant hosts in HSTS; requires HTTPS control for all descendants")
 	config := f.String("config", ".local/config", "public key and credential policy directory")
 	anchors := f.String("checkpoints", ".local/checkpoints", "legacy read-only checkpoint reference")
 	retainedConfig := f.String("retained-config", "", "operator retained trust configuration; no legacy fallback")
@@ -201,6 +209,9 @@ func serve(ctx context.Context, args []string) error {
 	}
 	if f.NArg() != 0 {
 		return errors.New("unexpected serve arguments")
+	}
+	if *hstsIncludeSubDomains && !strings.HasPrefix(*origin, "https://") {
+		return errors.New("HSTS includeSubDomains requires HTTPS origin")
 	}
 	dsn, transport, e := prepareDeployment(deploymentOptions{mode: *mode, origin: *origin, retainedConfig: *retainedConfig, databaseFile: *databaseFile, certificateFile: *certificateFile, keyFile: *keyFile}, os.Getenv("AUDITPROOF_DATABASE_URL"))
 	if e != nil {
@@ -229,12 +240,28 @@ func serve(ctx context.Context, args []string) error {
 	if e != nil {
 		return e
 	}
+	mfaConfig, e := prepareMFA(ctx, policy, *mfaRequired, *mfaRPID, *mfaKeyFile, *origin)
+	if e != nil {
+		return e
+	}
+	var manager *mfa.Manager
+	if mfaConfig != nil {
+		authStore, err := mfastore.New(ctx, dsn)
+		if err != nil {
+			return errors.New("MFA database unavailable or runtime role unsafe")
+		}
+		defer authStore.Close()
+		manager, err = mfa.New(ctx, authStore, *mfaConfig)
+		if err != nil {
+			return errors.New("MFA startup failed; verify protected state key, RP configuration and schema")
+		}
+	}
 	store, e := ledger.New(ctx, dsn)
 	if e != nil {
 		return errors.New("database startup failed; verify connectivity, schema and restricted role")
 	}
 	defer store.Close()
-	handler, e := httpapi.New(httpapi.Config{Store: store, Retained: retained, PolicySource: policy, PublicKey: pub, Checkpoints: evidence.Directory{Path: *anchors}, Origin: *origin, MaxCheckpointAge: *maxAge, Static: web.Handler()})
+	handler, e := httpapi.New(httpapi.Config{MFA: manager, HSTSIncludeSubDomains: *hstsIncludeSubDomains, Store: store, Retained: retained, PolicySource: policy, PublicKey: pub, Checkpoints: evidence.Directory{Path: *anchors}, Origin: *origin, MaxCheckpointAge: *maxAge, Static: web.Handler()})
 	if e != nil {
 		return e
 	}

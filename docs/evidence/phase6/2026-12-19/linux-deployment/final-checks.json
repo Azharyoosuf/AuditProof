@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-19",
+  "linux_cross_build_exit_code": 0,
+  "shell_syntax_exit_code": 0,
+  "direct_checker_unittest_methods": 6,
+  "direct_checker_unittest_exit_code": 0,
+  "tooling_unittest_methods": 103,
+  "tooling_exit_code": 0,
+  "initial_tooling_cache_denial_preserved": true,
+  "finish_check_exit_code": 0,
+  "diff_check_exit_code": 0,
+  "executed_source_fingerprints_still_match": true,
+  "independent_review": "accepted bounded local Linux verification",
+  "new_go_application_changes": false,
+  "new_browser_fullrace_backup_load_aws_tests": false,
+  "removed_owned_staged_binaries": [
+    {
+      "path": ".local/phase64a-20261219/stage/auditproof",
+      "bytes": 22011139,
+      "sha256": "1ea61497ca331a0cc0d6eb0b4051f2eaf9f29eea093ccd0c18fb427453107d6f"
+    },
+    {
+      "path": ".local/phase64a-20261219/stage/integration.test",
+      "bytes": 20043570,
+      "sha256": "547d8299a5283b59228f1fab8659daa25252e3905d55879e0fcfc4a0d65cb45c"
+    }
+  ],
+  "shared_caches_preserved": true
+}

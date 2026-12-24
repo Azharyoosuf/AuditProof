@@ -10,6 +10,8 @@ import (
 	"errors"
 	"sync"
 	"time"
+
+	"github.com/azharyoosuf/auditproof/internal/mfa"
 )
 
 type identity struct {
@@ -20,7 +22,9 @@ type identity struct {
 	Scopes         []string `json:"scopes"`
 	Role           string   `json:"role,omitempty"`
 	CSRF           string   `json:"csrf_token,omitempty"`
+	MFAVerified    bool     `json:"mfa_verified,omitempty"`
 	credentialHash string
+	mfaBinding     mfa.Binding
 }
 type Identity = identity
 
@@ -71,9 +75,15 @@ func credentialIdentity(c Credential) identity {
 }
 
 type session struct {
-	Who     identity
-	Expires time.Time
+	Who          identity
+	Expires      time.Time
+	LastActivity time.Time
 }
+
+func (s session) expired(now time.Time) bool {
+	return !now.Before(s.Expires) || !now.Before(s.LastActivity.Add(15*time.Minute))
+}
+
 type auth struct {
 	credentials []Credential
 	source      PolicySource
@@ -152,6 +162,10 @@ func (a *auth) current(ctx context.Context, who identity) (identity, bool, error
 }
 
 func (a *auth) newSession(who identity) (string, error) {
+	return a.newBoundSession(who, mfa.Binding{})
+}
+
+func (a *auth) newBoundSession(who identity, binding mfa.Binding) (string, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
 	current, ok, err := a.current(ctx, who)
@@ -162,6 +176,12 @@ func (a *auth) newSession(who identity) (string, error) {
 		return "", errors.New("session identity unavailable")
 	}
 	who = current
+	if binding.CredentialID != "" {
+		if current.Kind != KindHuman || binding.Epoch <= 0 {
+			return "", errors.New("invalid MFA session")
+		}
+		who.mfaBinding, who.MFAVerified = binding, true
+	}
 	token, err := RandomToken()
 	if err != nil {
 		return "", err
@@ -174,7 +194,7 @@ func (a *auth) newSession(who identity) (string, error) {
 	defer a.mu.Unlock()
 	now := a.clock()
 	for k, s := range a.sessions {
-		if !now.Before(s.Expires) {
+		if s.expired(now) {
 			delete(a.sessions, k)
 		}
 	}
@@ -184,7 +204,7 @@ func (a *auth) newSession(who identity) (string, error) {
 	if a.sessions == nil {
 		a.sessions = map[[32]byte]session{}
 	}
-	a.sessions[sha256.Sum256([]byte(token))] = session{Who: who, Expires: now.Add(8 * time.Hour)}
+	a.sessions[sha256.Sum256([]byte(token))] = session{Who: who, Expires: now.Add(8 * time.Hour), LastActivity: now}
 	return token, nil
 }
 
@@ -195,7 +215,7 @@ func (a *auth) getSession(ctx context.Context, token string) (identity, bool, er
 	k := sha256.Sum256([]byte(token))
 	a.mu.Lock()
 	s, ok := a.sessions[k]
-	if !ok || !a.clock().Before(s.Expires) {
+	if !ok || s.expired(a.clock()) {
 		delete(a.sessions, k)
 		a.mu.Unlock()
 		return identity{}, false, nil
@@ -211,8 +231,44 @@ func (a *auth) getSession(ctx context.Context, token string) (identity, bool, er
 		a.mu.Unlock()
 		return identity{}, false, nil
 	}
-	who.CSRF = s.Who.CSRF
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	if err := ctx.Err(); err != nil {
+		return identity{}, false, err
+	}
+	latest, exists := a.sessions[k]
+	if !exists || latest.expired(a.clock()) {
+		delete(a.sessions, k)
+		return identity{}, false, nil
+	}
+	who.CSRF = latest.Who.CSRF
+	who.mfaBinding, who.MFAVerified = latest.Who.mfaBinding, latest.Who.MFAVerified
 	return who, true, nil
+}
+
+func (a *auth) deleteSession(token string) {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	delete(a.sessions, sha256.Sum256([]byte(token)))
+}
+
+// Activity is recorded only after request authentication, including CSRF checks.
+func (a *auth) touchSession(ctx context.Context, token string) (bool, error) {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	if err := ctx.Err(); err != nil {
+		return false, err
+	}
+	k := sha256.Sum256([]byte(token))
+	s, ok := a.sessions[k]
+	now := a.clock()
+	if !ok || s.expired(now) {
+		delete(a.sessions, k)
+		return false, nil
+	}
+	s.LastActivity = now
+	a.sessions[k] = s
+	return true, nil
 }
 
 func (a *auth) allowLogin(ip string) bool {

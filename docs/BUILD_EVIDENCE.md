@@ -1,6 +1,22 @@
 # Auditproof — Codex Evidence Pack
 
+Current completion/blockers: [release readiness matrix](RELEASE_READINESS.md). Detailed historical evidence and original acceptance requirements remain authoritative for their stated scope.
+
 Start with [current project state](PROJECT_STATE.md), then open only evidence relevant to the task. This index is maintained by the project; it is not an organizer-issued/OpenAI-certified template. Planning/code/test presence is not passing release evidence. No validated release or completed R1–R6 is claimed.
+
+Latest performance: [December21 bounded6.4b](evidence/phase6/2026-12-21/performance/README.md): F1/shortB1pass; burstfailed beforefinaloracle; fullperformance remainsopen.
+
+Latest runtime: [December20 LinuxAPI/liveAWS workflow](evidence/phase6/2026-12-20/export-continuation/README.md) passes boundedhealthy/export/failclosedrecovery/exact-exit scope. Independentadministration remainsunverified; [December21 cross-accountpreflight](evidence/phase6/2026-12-21/cross-account-preflight/README.md) records organization-policy limits.
+
+Latest security remediation: [Go1.26.12 rebuild](evidence/phase6/2026-12-18/toolchain-fix/README.md) closes priorGo findings for rebuiltcandidates within scan limits; whole-sourceSSA/fullrelease remainopen. Earlier BUG061OPEN statements in historical logs are superseded by that remediation.
+
+Phase7 local preparation: [contract](PHASE7_RELEASE_CONTRACT.md), [demo](DEMO_WALKTHROUGH.md), [submission checklist](evidence/SUBMISSION.md). No candidatefreeze, clean-install/publicrelease or finalsignoff is claimed.
+
+Latest security continuation: [December23 MFA/ASVS](evidence/phase6/2026-12-23/security/README.md): all134 pending source assessments recorded; required-mode MFA implementation/pure checks and bounded reviews complete. [Bounded MFA runtime](evidence/phase6/2026-12-23/security/mfa-runtime/README.md) now passes after two fixes. Production/profile-specific coverage, refreshed scans, assessed gaps and independent custody remain open.
+
+Latest Phase7.1: [scope and source identity](evidence/phase7/2026-12-23/scope/README.md) records301 selected inputs and intended artifact matrix. Preparation is complete; final candidate freeze remains blocked. No new artifacts/services or publication.
+
+Latest browser regression: [December24 remaining browser coverage](evidence/phase7/2026-12-24/browser-regression/README.md) accepts all11broader browser workflows plus signerparent across preserved attempts. Safari native select remains unverified; test-helper synchronization was corrected, resource stops and exact cleanup retained. No complete7.2/freeze claim.
 
 ## Records
 
@@ -47,6 +63,8 @@ Owner's deferred security-validation decision and resumption criteria: [tracking
 
 | Increment | Actual results and limits |
 | --- | --- |
+| [Streaming core Slice 1B](evidence/streaming-core/2026-12-15/slice-1b/README.md) | Gemini/Antigravity PostgreSQL streaming verification (`StreamVerify`, `AppendStreamChecked`), receipt/truststate streaming transitions (up to 1,000-receipt batches), signer/worker single-pass adoption, and separated summary-only status/readiness vs bounded v1/legacy exports. Two independent read-only reviewers caught/closed BUG-051/052/053 plus fixture/timeout/hardening/test gaps. Full serial race suite against isolated cached PG18.6 (`21/21` packages, `1,145` passed tests/subtests, `0` failures, `29` skips classified: `7` exercised child helpers, `1` fixture generator, `21` genuinely unverified browser/restart/restore/TLS/Linux/calibration suites), `go vet`, `go build`, `make finish-check`, and `make tooling-test` pass; owned PG18 container/volume verified removed. Core engine caps (`10,000`/`16 MiB`/`8 MiB`), finance/report bounds, Slice 2 streaming export, and heap/RSS profiling remain unchanged/open. |
+| [Streaming core Slice 1A](evidence/streaming-core/2026-12-15/slice-1a/README.md) | Gemini/Antigravity root `MerkleHasher` and `ChainVerifier`/`ChainSummary` streaming primitives (`merkle_stream.go`, `verify_stream.go`); independent read-only review caught/closed BUG-049/050, 32-bit clamping, and 8 negative/boundary tests. With authorized localhost-only `httptest` servers (pre-installed Homebrew `go1.27.4`, `go.mod` unchanged at `1.26.0`, `GOTOOLCHAIN=local GOPROXY=off`), `cmd/auditproof`, `internal/vault`, and all 20/20 Go test packages *(corrected from prior 19/19 miscount; +1 no-test package `internal/evidence` = 21 total)* pass `go test -p 1 -race -count=1 ./...` alongside `go vet`, `go build`, 32-bit `vet`/`build`, `make finish-check`, and `make tooling-test`; earlier sandboxed loopback block preserved. Database/browser/recovery/opt-in skips remain unverified; whole system is not fully tested. Core root primitives only; DB/export/finance unchanged. |
 | [6.4b short calibration](evidence/phase6/2026-12-15/performance/README.md) |600seconds1Hz/600events andhistory/publication/replay pass; originalhigh-load/financial/large/soak targets andindependentreview remainopen. PrivateWSLhandoff prepared, notWindowsruntimeproof. |
 | [6.4a Linux continuation](evidence/phase6/2026-12-15/recovery/linux-guest/README.md) | Actual hardened service isolation/TLS/outage503/process restart passed; clean-exit status and healthy AWS acceptance remain open; unknown-volume ownership unresolved. |
 | [6.4a recovery](evidence/phase6/2026-12-15/recovery/README.md) | Fresh-cluster encrypted recovery/PITR/storage simulations pass; full phase OPEN for actual Linux systemd/hardened deployment. |
@@ -114,3 +132,44 @@ Organizer requirements versus general OpenAI guidance are mapped in [guidance cr
 [Phase6.1 secure deployment and monitoring](evidence/phase6/2026-12-13/deployment/README.md),2026-12-13. DirectTLS/privateDSN/hardenedretainedstartupguards, authenticatedreadiness, boundedlocalprobe andsystemdoperator example. Actualsourcebuiltserve/probeHTTPS andrealPGverify-full/typednegativeproof,14finalgates/fullrealPGrace/frontend49/current3browserlanes, BUG039–040andindependentreview/source/skips/cleanup. Linuxruntime/hardenedretainedCLI-liveAWS/independentcustody andlaterreleasegatesremainexplicit. No commit/push.
 
 [Phase6.2 reliability demonstrations](evidence/phase6/2026-12-13/reliability/README.md),2026-12-13.10actualreport/scheduleSIGKILLcases,4crossprocesscases and3currentPGsamevolumecrash/restartlanes with exactschema8/frozenpublication/originalreport/amendment/CLIoracles. Strictlabel/volume/URLcoordinator with14repeatablesafetytests, BUG041–043/failures, strengthenedpublicationtenantoracle,14finalgates/frontend49/source/24skips/reviews/cleanup. Reportbrowserrerun verifieskeyboardexportsubmission; originalpointertimeoutcauseunproven. Applicationproductioncodeunchanged, laterR5/R6/custody/load/deployment remainopen. No commit/push.
+
+
+[Independent Slice 1A/1B verification, 2026-12-16](evidence/reviews/2026-12-16-streaming/README.md): fresh real-PG18 serial race suite passes 21 packages; vet/build/tooling/finish pass; three independent source reviews and an additional deterministic failing reproduction confirm OPEN BUG-054 (copied verifier shares prefix commitments). No production fixes; slice acceptance remains blocked. Owned fixture cleanup verified; browser/recovery/deployment/performance limits recorded. No commit/push.
+
+
+[BUG-054 fix and final verification, 2026-12-16](evidence/reviews/2026-12-16-bug054/README.md): owner-authorized bounded inline-prefix storage fix, permanent three-case regression failing before/passing after and original reproduction passing after. Independent crypto review has no actionable finding. Fresh real-PG18 full serial race suite/vet/build/tooling/finish pass; owned fixture cleanup verified. Historical failure preserved; browser/recovery/deployment/performance limits unchanged. No Slice2/commit/push.
+
+
+[Slice2 retained streaming export, 2026-12-16](evidence/streaming-core/2026-12-16/slice-2/README.md): root plus bounded implementation/test agents, two independent review scopes, trusted canonical NDJSON/pinned-page HTTP/offline CLI and preserved default JSON. BUG055/056 reproduced/fixed/regressed; real-PG full pipeline, concurrent append/report bytes, signed9.2MiB codec and final race/vet/build/modules/tooling/finish pass. Owned fixture/credentials/temp agent caches removed; limits/skips and preliminary run preserved. No runtime cap increase/Slice3/cloud/commit/push.
+
+[Phase6.4a current-candidate Linux deployment closure,2026-12-19](evidence/phase6/2026-12-19/linux-deployment/README.md): Go1.26.12/PG18.7 bounded LXC systemd12assertions pass, including exact-process normal exit and real SIGKILL rejection/restart. BUG062 exit-evidence tooling corrected and regressed;103toolingmethods pass. All3guests removed/exact9container9volume baseline restored. Earlier failed attempts retained; no application changes/AWS/fullrace/browser/load/release claim. Healthy retainedAWS/independent custody and documented fault/scale gates remain open.
+
+[AWS readiness preparation,2026-12-19](evidence/phase6/2026-12-19/aws-readiness/README.md): existingprofile-only/read-onlySTS expired-login failure recorded; bounded healthy-deployment plan prepared, no execution pass or cloud writes/services. Owner will supply independent account/admin access later.
+
+[HealthyAWS execution/availability remediation,2026-12-19](evidence/phase6/2026-12-19/aws-healthy/README.md): threefailedattempts/18retainedversions preserved, BUG063fixtureparent and BUG064readiness/probedeadlines fixed/regressed; fullnative noDBrace passes. Finalfreshheartbeat/liveAPI acceptance pending; independentcustody remainsdeferred.
+
+[Export continuation,2026-12-20](evidence/phase6/2026-12-20/export-continuation/README.md): previous sandboxlistener failure classified; HTTP/probe/export-boundary race checks pass, no omittedtrustreads. Liveexport pending renewedAWSlogin and explicit2additionalobjectapproval (22total); freshness remains1h. No services/cloudwrites/commit/push.
+
+[Healthy Linux/live-AWS final acceptance,2026-12-20](evidence/phase6/2026-12-20/export-continuation/README.md): approved22-object cap, genuine checkpoint4, authenticated readiness/probe/export/offline CLI, real role/isolation and missing/stale trust rejection/recovery, exact-process normal exit pass. Failed assertions/generic503 preserved; BUG064–066 source/oracle fixes and independent final evidence review recorded. Final zero-upload run preserves exact22versions/25,333B and9container9volume baseline; owned fixtures/session files/staged binaries removed. Native21-package race/vet/build/tooling pass with opt-in limits explicit. Same-account/shared-kernel scope only; independent custody/fullperformance/physicalfault/release remain open. No commit/push.
+
+[Cross-account preflight,2026-12-21](evidence/phase6/2026-12-21/cross-account-preflight/README.md): distinctauthenticatedaccounts/organizations and readablecallerIAMmetadata; bucket/rootinspectiondenials preserved. OfficialprojectRCP constraint requires boundary decision/effectivepolicy review before provisioning. No cloudwrites/accountactivation/services; independentcustody remains open.
+
+[6.4b bounded performance increment,2026-12-21](evidence/phase6/2026-12-21/performance/README.md): rootcoordinator plus disjoint financial/load testauthors and independent source/evidence review. F1actualPG/handlers/report/exports/twoofflineCLIs andshort10tenantB1pass; B2failsbeforefinaloracle at120scontext,1380acks/1529reject/91unsent. Source-only harness BUG067–069 corrected with protections/limits;21-package native noDBrace/vet/build/tooling pass.259.979s/54.422MiB observedGoRSS,ownedfixturecleanup/exactbaseline. No production/cloudchanges/commit/push; full6.4b and B2recovery remainOPEN.
+
+[Phase7 local preparation,December21](evidence/phase7/2026-12-21/preparation/README.md): README/demo/operator-release contract/submission update, actualsample pureoracle,12offlinecompiledcandidates/3platforms/255hashes/verifiedchecksums/allowlist and independentreview.4packaging+2format guards,49frontend/modules/format/vet/tooling pass; parentredirect/ignored-toolchain formatter failures retained/fixed. No services/currentcandidate cleaninstall/securitycertification/freeze/license/publication/commit/push. Phase6/7 releasegates remainopen.
+
+## December 21 documentation consolidation
+
+Root updated durable instructions/current recovery navigation and status; a separate application-security reviewer consolidated the security model and a release/reliability reviewer independently checks preservation. Exact original snapshots, hashes, structural outcomes and unchanged runtime/release limits: [evidence](evidence/documentation/2026-12-21/README.md). No new application/runtime/security acceptance claim.
+
+December22: [6.4a active-request shutdown](evidence/phase6/2026-12-22/shutdown/README.md) records actual root execution, test-engineer ownership, independent review, two setup failures and scoped PASS with open recovery/custody limits. No whole-phase acceptance claim.
+
+December22 later [local Linux shutdown attempt](evidence/phase6/2026-12-22/linux-shutdown/README.md): failed before health; BUG-072 fixture precedence corrected, BUG-073 diagnostics/readiness blocker open. All guests removed; no phase acceptance or product fix claimed. Attribution, negatives and independent review preserved.
+
+December22 [6.5securitycontinuation](evidence/phase6/2026-12-22/security/README.md): fresh source/pure/frontend/build/package+binaryscan evidence, exactASVSregistry and scopedindependentreviews; runtime/SSA/profile/custody gates remainopen. No services or application changes.
+
+December22 [approved6.5runtime](evidence/phase6/2026-12-22/security/runtime/README.md) adds freshPG/API/verifiedTLS/Chrome/Safari evidence, actual2screenshotinspection, independentreview and exactcleanup. Localavailableverificationpassed; ASVS/SSA/independentcustody/finalcandidategates remainopen. No appimplementationchange/commit/publication.
+
+December22 [bounded sessionhardening](evidence/phase6/2026-12-22/security/hardening/README.md): ownerdecisions/contract, workerimplementation, independentreview andexactbefore/currentregressions. Newruntimepending; lowerheapfullSSA stoppedatbound, notclean. MFA/custody/finalgatesremainopen.
+
+December22 [final boundedhardening verification](evidence/phase6/2026-12-22/security/hardening/README.md): completednativefullsourceanalysis/current4binaryscans, actualrevisedTLS/PG/race/browserproof and exactcleanup, independentlyreviewed. Priornegativeattempts preserved. OldPhase7candidatesmarkedstale; MFA/custody/ASVS/finalreleasegatesremainexplicit. No publication.

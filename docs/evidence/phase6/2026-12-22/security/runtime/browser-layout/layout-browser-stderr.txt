@@ -1,0 +1,8 @@
+Trying to load the allocator multiple times. This is *not* supported.
+[21072:347296:1222/155653.554416:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[21072:347365:1222/155653.554638:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[21072:347296:1222/155653.557809:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[21072:347365:1222/155653.557858:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[21072:347296:1222/155653.557953:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[21072:347365:1222/155653.557988:ERROR:ui/display/mac/cv_display_link_mac.mm:221] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[21068:347246:1222/155653.653580:ERROR:mojo/public/cpp/bindings/lib/interface_endpoint_client.cc:647] Message 4 rejected by interface blink.mojom.WidgetHost

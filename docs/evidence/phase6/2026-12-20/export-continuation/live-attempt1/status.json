@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-20",
+  "scope": "historical pinned heartbeat3 recovery then genuine heartbeat4; two-object maximum; healthy AWS export and fail-closed recovery",
+  "runtime_pass": false,
+  "pass": false,
+  "cumulative_retained_versions": 22,
+  "cumulative_retained_bytes": 25333,
+  "cloud_budget_confirmed": true,
+  "original_cloud_versions_preserved": true,
+  "owned_guest_removed": true,
+  "baseline_preserved": true,
+  "temporary_credential_files_removed": true,
+  "independent_custody_verified": false,
+  "commands": [
+    {
+      "label": "identity-before",
+      "exit_code": 0,
+      "seconds": 7.378
+    },
+    {
+      "label": "prefix-before-0",
+      "exit_code": 0,
+      "seconds": 1.174
+    },
+    {
+      "label": "prefix-before-1",
+      "exit_code": 0,
+      "seconds": 1.259
+    },
+    {
+      "label": "prefix-before-2",
+      "exit_code": 0,
+      "seconds": 1.107
+    },
+    {
+      "label": "before-machines",
+      "exit_code": 0,
+      "seconds": 0.599
+    },
+    {
+      "label": "before-containers",
+      "exit_code": 0,
+      "seconds": 0.398
+    },
+    {
+      "label": "before-volumes",
+      "exit_code": 0,
+      "seconds": 0.018
+    },
+    {
+      "label": "export-publisher",
+      "exit_code": 0,
+      "seconds": 2.309
+    },
+    {
+      "label": "export-verifier",
+      "exit_code": 0,
+      "seconds": 2.374
+    },
+    {
+      "label": "create",
+      "exit_code": 0,
+      "seconds": 38.3
+    },
+    {
+      "label": "guest-identity",
+      "exit_code": 0,
+      "seconds": 0.083
+    },
+    {
+      "label": "install",
+      "exit_code": 0,
+      "seconds": 24.684
+    },
+    {
+      "label": "restore-private-synthetic",
+      "exit_code": 0,
+      "seconds": 0.297
+    },
+    {
+      "label": "refresh-start",
+      "exit_code": 0,
+      "seconds": 0.015
+    },
+    {
+      "label": "driver",
+      "exit_code": 1,
+      "seconds": 94.969
+    },
+    {
+      "label": "failure-unit",
+      "exit_code": 0,
+      "seconds": 0.031
+    },
+    {
+      "label": "restore-diagnostic",
+      "exit_code": 0,
+      "seconds": 0.015
+    },
+    {
+      "label": "recovery-admissions",
+      "exit_code": 0,
+      "seconds": 0.017
+    },
+    {
+      "label": "guest-stop",
+      "exit_code": 0,
+      "seconds": 0.028
+    },
+    {
+      "label": "delete",
+      "exit_code": 0,
+      "seconds": 0.085
+    },
+    {
+      "label": "prefix-after-0",
+      "exit_code": 0,
+      "seconds": 2.428
+    },
+    {
+      "label": "prefix-after-1",
+      "exit_code": 0,
+      "seconds": 0.743
+    },
+    {
+      "label": "prefix-after-2",
+      "exit_code": 0,
+      "seconds": 1.106
+    },
+    {
+      "label": "after-machines",
+      "exit_code": 0,
+      "seconds": 0.01
+    },
+    {
+      "label": "after-containers",
+      "exit_code": 0,
+      "seconds": 0.134
+    },
+    {
+      "label": "after-volumes",
+      "exit_code": 0,
+      "seconds": 0.019
+    }
+  ]
+}

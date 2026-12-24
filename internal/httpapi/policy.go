@@ -42,7 +42,8 @@ type Credential struct {
 	Revoked     bool     `json:"revoked,omitempty"`
 }
 type AuthFile struct {
-	Credentials []Credential `json:"credentials"`
+	Credentials      []Credential `json:"credentials"`
+	HumanMFARequired bool         `json:"human_mfa_required,omitempty"`
 }
 
 // PolicySource implementations must honor context cancellation and deadlines.
@@ -50,6 +51,17 @@ type PolicySource interface {
 	Credentials(context.Context) ([]Credential, error)
 }
 type FilePolicy struct{ Path string }
+
+func (p FilePolicy) HumanMFARequired(ctx context.Context) (bool, error) {
+	if err := ctx.Err(); err != nil {
+		return false, err
+	}
+	f, err := LoadPolicy(p.Path)
+	if err != nil {
+		return false, err
+	}
+	return f.HumanMFARequired, ctx.Err()
+}
 
 func (p FilePolicy) Credentials(ctx context.Context) ([]Credential, error) {
 	if err := ctx.Err(); err != nil {
@@ -213,7 +225,7 @@ func policyJSON(d *json.Decoder, depth int) error {
 				return errPolicy
 			}
 			key, ok := k.(string)
-			allowed := key == "credentials" && depth == 0
+			allowed := (key == "credentials" || key == "human_mfa_required") && depth == 0
 			if depth == 2 {
 				switch key {
 				case "tenant_id", "role", "token_hash", "principal_id", "kind", "roles", "scopes", "revoked":

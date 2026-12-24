@@ -11,7 +11,68 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+	"time"
 )
+
+func TestProbeSlowReadinessAndParentCancellation(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.Chmod(dir, 0700); err != nil {
+		t.Fatal(err)
+	}
+	token := strings.Repeat("synthetic-probe-token-", 3)
+	tokenFile := filepath.Join(dir, "token")
+	if err := os.WriteFile(tokenFile, []byte(token), 0600); err != nil {
+		t.Fatal(err)
+	}
+	started := make(chan struct{}, 2)
+	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/api/readiness" || r.Header.Get("Authorization") != "Bearer "+token {
+			t.Error("probe route or credential")
+			return
+		}
+		started <- struct{}{}
+		timer := time.NewTimer(6 * time.Second)
+		defer timer.Stop()
+		select {
+		case <-timer.C:
+			w.Write([]byte(`{"ready":true,"trust_mode":"retained_manifest","checkpoint_status":"retained","unanchored_count":0}`))
+		case <-r.Context().Done():
+		}
+	}))
+	defer server.Close()
+	ca := filepath.Join(dir, "ca")
+	if err := os.WriteFile(ca, pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: server.Certificate().Raw}), 0600); err != nil {
+		t.Fatal(err)
+	}
+	args := []string{"--origin", server.URL, "--token-file", tokenFile, "--ca-file", ca}
+	var out bytes.Buffer
+	if err := runProbe(context.Background(), args, &out); err != nil {
+		t.Fatal("valid slow readiness failed", err)
+	}
+	if out.String() != "{\"probe\":\"readiness\",\"status\":\"ok\"}\n" {
+		t.Fatal("unexpected readiness output")
+	}
+	<-started
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	out.Reset()
+	done := make(chan error, 1)
+	go func() { done <- runProbe(ctx, args, &out) }()
+	select {
+	case <-started:
+	case <-time.After(3 * time.Second):
+		t.Fatal("cancel test did not reach server")
+	}
+	cancel()
+	select {
+	case err := <-done:
+		if err == nil || err.Error() != "probe transport failed" || out.Len() != 0 {
+			t.Fatal("canceled probe reported success or disclosed details", err)
+		}
+	case <-time.After(2 * time.Second):
+		t.Fatal("probe ignored parent cancellation")
+	}
+}
 
 func TestProbeTLSAndTruthfulReadiness(t *testing.T) {
 	dir := t.TempDir()

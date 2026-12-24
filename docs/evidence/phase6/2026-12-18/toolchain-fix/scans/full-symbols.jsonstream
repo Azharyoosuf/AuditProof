@@ -1,0 +1,150 @@
+{
+  "config": {
+    "protocol_version": "v1.0.0",
+    "scanner_name": "govulncheck",
+    "scanner_version": "v0.0.0",
+    "db": "https://vuln.go.dev",
+    "db_last_modified": "2026-12-16T21:59:06Z",
+    "go_version": "go1.26.12",
+    "scan_level": "symbol",
+    "scan_mode": "source"
+  }
+}
+{
+  "SBOM": {
+    "go_version": "go1.26.12",
+    "modules": [
+      {
+        "path": "github.com/azharyoosuf/auditproof"
+      },
+      {
+        "path": "github.com/aws/aws-sdk-go-v2",
+        "version": "v1.41.11"
+      },
+      {
+        "path": "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream",
+        "version": "v1.7.10"
+      },
+      {
+        "path": "github.com/aws/aws-sdk-go-v2/config",
+        "version": "v1.32.22"
+      },
+      {
+        "path": "github.com/aws/aws-sdk-go-v2/credentials",
+        "version": "v1.19.21"
+      },
+      {
+        "path": "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
+        "version": "v1.18.27"
+      },
+      {
+        "path": "github.com/aws/aws-sdk-go-v2/internal/configsources",
+        "version": "v1.4.27"
+      },
+      {
+        "path": "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
+        "version": "v2.7.27"
+      },
+      {
+        "path": "github.com/aws/aws-sdk-go-v2/internal/v4a",
+        "version": "v1.4.28"
+      },
+      {
+        "path": "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
+        "version": "v1.13.11"
+      },
+      {
+        "path": "github.com/aws/aws-sdk-go-v2/service/internal/checksum",
+        "version": "v1.9.16"
+      },
+      {
+        "path": "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
+        "version": "v1.13.27"
+      },
+      {
+        "path": "github.com/aws/aws-sdk-go-v2/service/internal/s3shared",
+        "version": "v1.19.23"
+      },
+      {
+        "path": "github.com/aws/aws-sdk-go-v2/service/s3",
+        "version": "v1.102.0"
+      },
+      {
+        "path": "github.com/aws/aws-sdk-go-v2/service/signin",
+        "version": "v1.1.3"
+      },
+      {
+        "path": "github.com/aws/aws-sdk-go-v2/service/sso",
+        "version": "v1.31.1"
+      },
+      {
+        "path": "github.com/aws/aws-sdk-go-v2/service/ssooidc",
+        "version": "v1.36.4"
+      },
+      {
+        "path": "github.com/aws/aws-sdk-go-v2/service/sts",
+        "version": "v1.43.1"
+      },
+      {
+        "path": "github.com/aws/smithy-go",
+        "version": "v1.27.0"
+      },
+      {
+        "path": "github.com/jackc/pgpassfile",
+        "version": "v1.0.0"
+      },
+      {
+        "path": "github.com/jackc/pgservicefile",
+        "version": "v0.0.0-20240606120523-5a60cdf6a761"
+      },
+      {
+        "path": "github.com/jackc/pgx/v5",
+        "version": "v5.13.0"
+      },
+      {
+        "path": "github.com/jackc/puddle/v2",
+        "version": "v2.2.3"
+      },
+      {
+        "path": "golang.org/x/sync",
+        "version": "v0.22.0"
+      },
+      {
+        "path": "golang.org/x/text",
+        "version": "v0.41.0"
+      },
+      {
+        "path": "stdlib",
+        "version": "v1.26.12"
+      }
+    ],
+    "roots": [
+      "github.com/azharyoosuf/auditproof",
+      "github.com/azharyoosuf/auditproof/internal/finance",
+      "github.com/azharyoosuf/auditproof/internal/reports",
+      "github.com/azharyoosuf/auditproof/internal/ledger",
+      "github.com/azharyoosuf/auditproof/internal/evidence",
+      "github.com/azharyoosuf/auditproof/internal/receipts",
+      "github.com/azharyoosuf/auditproof/internal/truststate",
+      "github.com/azharyoosuf/auditproof/internal/signer",
+      "github.com/azharyoosuf/auditproof/internal/vault",
+      "github.com/azharyoosuf/auditproof/internal/publication",
+      "github.com/azharyoosuf/auditproof/internal/financeevidence",
+      "github.com/azharyoosuf/auditproof/internal/reportevidence",
+      "github.com/azharyoosuf/auditproof/internal/httpapi",
+      "github.com/azharyoosuf/auditproof/migrations",
+      "github.com/azharyoosuf/auditproof/web",
+      "github.com/azharyoosuf/auditproof/cmd/auditproof",
+      "github.com/azharyoosuf/auditproof/cmd/auditproof-publisher",
+      "github.com/azharyoosuf/auditproof/cmd/auditproof-signer",
+      "github.com/azharyoosuf/auditproof/cmd/auditproof-vault",
+      "github.com/azharyoosuf/auditproof/internal/integration",
+      "github.com/azharyoosuf/auditproof/scripts/fixturecrypt"
+    ]
+  }
+}
+{
+  "progress": {
+    "message": "Fetching vulnerabilities from the database..."
+  }
+}

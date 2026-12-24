@@ -1,0 +1,1 @@
+{"tenant_id":"mfa-upgrade","sequence":1,"id":"before-mfa","actor":"synthetic-operator","action":"fixture.recorded","resource":"synthetic-upgrade","occurred_at":"2026-12-23T10:27:46.706237Z","data":{"source":"schema8"},"hash_chain":"v2:Qw0qoK2nnyuEJpURoqyDASo5_d47fRV2i2iot-Qntqc"}

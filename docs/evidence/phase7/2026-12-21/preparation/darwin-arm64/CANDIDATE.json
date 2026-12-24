@@ -1,0 +1,8 @@
+{
+  "revision": "05b3a898bcbeab552ff304cfef48803f725c96b9",
+  "target": "darwin-arm64",
+  "compiler": "go1.26.12",
+  "public_release_ready": false,
+  "candidate_runtime_verified": false,
+  "scope": "locally compiled binaries and allowlisted synthetic samples"
+}

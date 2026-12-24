@@ -1,0 +1,16 @@
+MainPID=0
+Result=success
+ExecMainCode=0
+ExecMainStatus=0
+ActiveState=inactive
+Dec 19 11:51:48 auditproof-64a-verification systemd[1]: Started auditproof-api.service - AuditProof retained API with direct TLS.
+Dec 19 11:51:48 auditproof-64a-verification auditproof[5534]: 2026/12/19 11:51:48 INFO Auditproof starting origin=https://127.0.0.1:8443 deployment_mode=hardened direct_tls=true
+Dec 19 11:51:49 auditproof-64a-verification systemd[1]: auditproof-api.service: Sent signal SIGKILL to main process 5534 (auditproof) on client request.
+Dec 19 11:51:49 auditproof-64a-verification systemd[1]: auditproof-api.service: Main process exited, code=killed, status=9/KILL
+Dec 19 11:51:49 auditproof-64a-verification systemd[1]: auditproof-api.service: Failed with result 'signal'.
+Dec 19 11:51:59 auditproof-64a-verification systemd[1]: auditproof-api.service: Scheduled restart job, restart counter is at 1.
+Dec 19 11:51:59 auditproof-64a-verification systemd[1]: Started auditproof-api.service - AuditProof retained API with direct TLS.
+Dec 19 11:52:00 auditproof-64a-verification auditproof[5595]: 2026/12/19 11:52:00 INFO Auditproof starting origin=https://127.0.0.1:8443 deployment_mode=hardened direct_tls=true
+Dec 19 11:52:01 auditproof-64a-verification systemd[1]: Stopping auditproof-api.service - AuditProof retained API with direct TLS...
+Dec 19 11:52:01 auditproof-64a-verification systemd[1]: auditproof-api.service: Deactivated successfully.
+Dec 19 11:52:01 auditproof-64a-verification systemd[1]: Stopped auditproof-api.service - AuditProof retained API with direct TLS.

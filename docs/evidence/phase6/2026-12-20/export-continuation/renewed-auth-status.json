@@ -1,0 +1,6 @@
+{
+  "authenticated": true,
+  "matches_expected_account": true,
+  "exit_code": 0,
+  "cloud_writes": false
+}

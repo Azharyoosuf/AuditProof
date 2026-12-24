@@ -1,0 +1,17 @@
+Result=exit-code
+ExecMainStatus=226
+ActiveState=activating
+Dec 19 14:45:22 auditproof-healthy-verification systemd[1]: Started auditproof-api.service - AuditProof retained API with direct TLS.
+Dec 19 14:45:22 auditproof-healthy-verification (ditproof)[5625]: auditproof-api.service: Failed to set up mount namespacing: /var/lib/auditproof-api/separate-signer: No such file or directory
+Dec 19 14:45:22 auditproof-healthy-verification systemd[1]: auditproof-api.service: Main process exited, code=exited, status=226/NAMESPACE
+Dec 19 14:45:22 auditproof-healthy-verification systemd[1]: auditproof-api.service: Failed with result 'exit-code'.
+Dec 19 14:45:32 auditproof-healthy-verification systemd[1]: auditproof-api.service: Scheduled restart job, restart counter is at 1.
+Dec 19 14:45:32 auditproof-healthy-verification systemd[1]: Started auditproof-api.service - AuditProof retained API with direct TLS.
+Dec 19 14:45:32 auditproof-healthy-verification (ditproof)[5664]: auditproof-api.service: Failed to set up mount namespacing: /var/lib/auditproof-api/separate-signer: No such file or directory
+Dec 19 14:45:32 auditproof-healthy-verification systemd[1]: auditproof-api.service: Main process exited, code=exited, status=226/NAMESPACE
+Dec 19 14:45:32 auditproof-healthy-verification systemd[1]: auditproof-api.service: Failed with result 'exit-code'.
+Dec 19 14:45:42 auditproof-healthy-verification systemd[1]: auditproof-api.service: Scheduled restart job, restart counter is at 2.
+Dec 19 14:45:42 auditproof-healthy-verification systemd[1]: Started auditproof-api.service - AuditProof retained API with direct TLS.
+Dec 19 14:45:42 auditproof-healthy-verification (ditproof)[5699]: auditproof-api.service: Failed to set up mount namespacing: /var/lib/auditproof-api/separate-signer: No such file or directory
+Dec 19 14:45:42 auditproof-healthy-verification systemd[1]: auditproof-api.service: Main process exited, code=exited, status=226/NAMESPACE
+Dec 19 14:45:42 auditproof-healthy-verification systemd[1]: auditproof-api.service: Failed with result 'exit-code'.

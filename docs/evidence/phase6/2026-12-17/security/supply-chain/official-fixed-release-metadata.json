@@ -1,0 +1,36 @@
+{
+  "source": "https://go.dev/dl/?mode=json&include=all",
+  "releases": [
+    {
+      "version": "go1.27.5",
+      "stable": true,
+      "files": [
+        {
+          "filename": "go1.27.5.darwin-arm64.tar.gz",
+          "os": "darwin",
+          "arch": "arm64",
+          "version": "go1.27.5",
+          "sha256": "fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0",
+          "size": 68324942,
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "version": "go1.26.12",
+      "stable": true,
+      "files": [
+        {
+          "filename": "go1.26.12.darwin-arm64.tar.gz",
+          "os": "darwin",
+          "arch": "arm64",
+          "version": "go1.26.12",
+          "sha256": "8b4ad658d0e26c675a8ea1577dd19720e0abaa71d1b74745fb780e271889674d",
+          "size": 64828905,
+          "kind": "archive"
+        }
+      ]
+    }
+  ],
+  "software_downloaded": false
+}

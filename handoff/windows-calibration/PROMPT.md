@@ -2,7 +2,7 @@
 
 Work only on the supplied AuditProof calibration handoff. Read HANDOFF.md first. This is synthetic performance verification, not development of new product features. Do not push/publish, contact AWS, use customer records, inspect unrelated repositories/databases, install global tools, alter host power/fan controls, or remove existing Docker resources.
 
-First check the operator's Windows/WSL2/DockerDesktop configuration, CPU/RAM/free disk and available Go1.26/Python3. Read official setup links. Ask the operator before installations/downloads/new services/load. A fan does not establish adequate cooling. Prefer working inside WSL Linux filesystem; use Linux containers and Unix tools, not native Windows commands for this harness.
+First check the operator's Windows/WSL2/DockerDesktop configuration, CPU/RAM/free disk and available Go satisfying go.mod (minimum1.26.0)/Python3. Record actual versions; do not upgrade automatically. Read official setup links. Ask the operator before installations/downloads/new services/load. A fan does not establish adequate cooling. Prefer working inside WSL Linux filesystem; use Linux containers and Unix tools, not native Windows commands for this harness.
 
 With explicit operator approval, run source/fixture safety checks, then the supplied wrapper for a600second1event/s pilot. Review result.json AND coordinator.json AND fixture cleanup. Report errors/timeouts/unsent arrivals, percentiles, combinedGo RSS/CPU, PostgreSQL samples, history/trust/replay oracles, software/hardware and thermal limits. Never say this passes the10events/s60min target or24h soak.
 

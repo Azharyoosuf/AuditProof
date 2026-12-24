@@ -1,0 +1,253 @@
+file://[WORKSPACE]/scripts/verify_financial_ui_browser.mjs:38
+  throw new Error(`Timed out: ${label}; DOM: ${await evaluate('document.body.innerText')}`);
+        ^
+
+Error: Timed out: proposal persisted and read; DOM: Skip to content
+a
+p
+auditproof
+INTEGRITY CONSOLE
+
+WORKSPACE
+
+◫
+Overview
+≡
+Event ledger
+↥
+Imports
+⇄
+Reconciliation
+▤
+Reports
+◇
+Verify & export
+⌑
+Security model
+PostgreSQL + Go
+
+Evidence you can verify.
+History you can inspect.
+
+Sign out
+Workspace / Reconciliation
+SELF-HOSTED
+synthetic-pipeline / ui-preparer / preparer
+AP
+IMMUTABLE COMPARISON
+Reconciliation
+
+Compare explicit accepted source snapshots, then record independent review.
+
+No run catalog is available: enter a known run ID or create a run. Dispositions record review; they do not edit source financial data or establish its truth. Approval remains separate from publication.
+
+Run loaded. Financial claims and publication are separate checks.
+Create a run
+Accepted invoice source ID
+Accepted payment source ID
+Invoice dates · from (inclusive)
+To (exclusive)
+Payments before (exclusive)
+Create immutable run
+Load a known run
+Run ID
+Load run
+
+Readers may inspect known runs. The server validates current trust, effective scopes, and tenant access on every request.
+
+Run state
+Run ID
+01a28426-f6b9-7605-aba6-e1e3fd3c3495
+Created by
+ui-preparer
+Invoice source
+01a28426-f4a1-76aa-86f9-3a26f1069d47
+Payment source
+01a28426-f605-7e1b-b307-1667d2c1437a
+Invoice dates [from, to)
+2026-01-01 → 2026-02-01
+Payment cutoff (exclusive)
+2026-02-01
+Manifest SHA256
+a13e18cf2c12f99ca1f613f825224e8a7c682bc307bb6ac5f423487dccc5c17f
+Review head SHA256
+(empty · no reviews)
+Exceptions / unresolved
+1 / 1
+Approval
+Not approved
+Due
+90999999999999.09 INR
+Applied
+90999999999999.08 INR
+Variance
+0.01 INR
+Positive variance
+0.01 INR
+Overpayment
+0.00 INR
+Summary classifications · raw source amounts
+
+13 shown / 13 total
+
+Source	Status	Count	Raw amount
+invoice	ambiguous	0	0.00 INR
+invoice	exact	90	89999999999999.10 INR
+invoice	out_of_scope	0	0.00 INR
+invoice	overpaid	0	0.00 INR
+invoice	partial	1	999999999999.99 INR
+invoice	unpaid	0	0.00 INR
+payment	ambiguous	0	0.00 INR
+payment	applied	91	90999999999999.08 INR
+payment	duplicate	0	0.00 INR
+payment	excluded_cutoff	0	0.00 INR
+payment	out_of_scope	0	0.00 INR
+payment	unallocated	0	0.00 INR
+payment	unmatched	0	0.00 INR
+Results and flags
+
+100 shown / 182 total · truncated to the first 100 rows
+
+Source	Ordinal	Status	Due	Applied	Variance	Flags
+invoice	1	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	2	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	3	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	4	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	5	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	6	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	7	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	8	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	9	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	10	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	11	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	12	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	13	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	14	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	15	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	16	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	17	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	18	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	19	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	20	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	21	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	22	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	23	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	24	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	25	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	26	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	27	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	28	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	29	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	30	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	31	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	32	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	33	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	34	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	35	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	36	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	37	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	38	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	39	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	40	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	41	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	42	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	43	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	44	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	45	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	46	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	47	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	48	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	49	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	50	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	51	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	52	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	53	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	54	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	55	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	56	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	57	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	58	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	59	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	60	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	61	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	62	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	63	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	64	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	65	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	66	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	67	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	68	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	69	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	70	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	71	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	72	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	73	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	74	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	75	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	76	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	77	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	78	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	79	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	80	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	81	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	82	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	83	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	84	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	85	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	86	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	87	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	88	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	89	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	90	exact	999999999999.99 INR	999999999999.99 INR	0.00 INR	—
+invoice	91	partial	999999999999.99 INR	999999999999.98 INR	0.01 INR	—
+payment	1	applied	—	999999999999.99 INR	—	—
+payment	2	applied	—	999999999999.99 INR	—	—
+payment	3	applied	—	999999999999.99 INR	—	—
+payment	4	applied	—	999999999999.99 INR	—	—
+payment	5	applied	—	999999999999.99 INR	—	—
+payment	6	applied	—	999999999999.99 INR	—	—
+payment	7	applied	—	999999999999.99 INR	—	—
+payment	8	applied	—	999999999999.99 INR	—	—
+payment	9	applied	—	999999999999.99 INR	—	—
+Required review targets
+
+1 shown / 1 total
+
+Source	Ordinal
+invoice	91
+Review history (append order)
+
+0 shown / 0 total
+
+ID	Kind	Principal	Target	Proposal	Decision	Reason
+No rows.
+Append review
+Review kind
+Proposal
+Note
+Disposition of a proposal
+Review target
+Run-level note
+invoice row 91
+Proposal to disposition
+Select a proposal
+Disposition
+Reviewed
+Explained
+Disputed
+Needs information
+Reason
+Append review
+
+The loaded review head is bound to this command. The server enforces target eligibility and maker/checker separation.
+
+Approve this review state
+
+All required targets need eligible dispositions. An independent human approver is required. Approval is not publication.
+
+Auditproof / Verifiable history
+Tenant synthetic-pipeline
+    at until (file://[WORKSPACE]/scripts/verify_financial_ui_browser.mjs:38:9)
+    at async file://[WORKSPACE]/scripts/verify_financial_ui_browser.mjs:147:3
+
+Node.js v26.14.0

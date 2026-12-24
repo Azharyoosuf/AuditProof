@@ -1,0 +1,59 @@
+package httpapi
+
+import (
+	"context"
+	"crypto/ed25519"
+	"github.com/azharyoosuf/auditproof/internal/evidence"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+	"time"
+)
+
+func compatibilityHardeningServer(t *testing.T) *Server {
+	t.Helper()
+	s, e := New(Config{Store: &capacityTestStore{}, Credentials: []Credential{namedCredential()}, PublicKey: make(ed25519.PublicKey, ed25519.PublicKeySize), Checkpoints: evidence.Directory{Path: "unused"}, Origin: "https://example.test", MaxCheckpointAge: time.Hour, Static: http.NotFoundHandler()})
+	if e != nil {
+		t.Fatal(e)
+	}
+	return s
+}
+func TestSessionHardeningBeforeAfterCookie(t *testing.T) {
+	s := compatibilityHardeningServer(t)
+	r := httptest.NewRequest("POST", "https://example.test/api/session", strings.NewReader(`{"token":"synthetic-alice"}`))
+	r.Header.Set("Content-Type", "application/json")
+	w := httptest.NewRecorder()
+	s.ServeHTTP(w, r)
+	if w.Code != 200 {
+		t.Fatal("login failed", w.Code)
+	}
+	cookies := w.Result().Cookies()
+	if len(cookies) != 1 {
+		t.Fatal("cookie absent")
+	}
+	c := cookies[0]
+	if c.Name != "__Host-auditproof_session" || !c.Secure || c.Domain != "" || c.Path != "/" {
+		t.Error("HTTPS cookie lacks required host prefix/attributes")
+	}
+	r = httptest.NewRequest("GET", "https://example.test/api/session", nil)
+	r.AddCookie(&http.Cookie{Name: "auditproof_session", Value: c.Value})
+	w = httptest.NewRecorder()
+	s.ServeHTTP(w, r)
+	if w.Code != 401 {
+		t.Error("HTTPS accepted legacy cookie")
+	}
+}
+func TestSessionHardeningBeforeAfterIdle(t *testing.T) {
+	s := compatibilityHardeningServer(t)
+	now := time.Date(2026, 12, 22, 0, 0, 0, 0, time.UTC)
+	s.auth.now = func() time.Time { return now }
+	token, e := s.auth.newSession(credentialIdentity(namedCredential()))
+	if e != nil {
+		t.Fatal(e)
+	}
+	now = now.Add(15 * time.Minute)
+	if _, ok, e := s.auth.getSession(context.Background(), token); e != nil || ok {
+		t.Fatal("idle boundary accepted", ok, e)
+	}
+}

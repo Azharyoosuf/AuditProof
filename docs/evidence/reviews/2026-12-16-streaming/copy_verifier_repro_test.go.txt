@@ -1,0 +1,28 @@
+package auditproof_test
+import (
+ "testing"
+ "crypto/ed25519"
+ "time"
+ ap "github.com/azharyoosuf/auditproof"
+)
+func TestCopiedVerifierCannotAuthenticateOtherChain(t *testing.T) {
+ const domain="copy-repro"
+ a,_:=ap.NewChainVerifier(domain,nil,[]int64{1})
+ b:=*a
+ ra:=ap.ChainRecord{ID:"A",Fields:[]string{"A"}}
+ rb:=ap.ChainRecord{ID:"B",Fields:[]string{"B"}}
+ ra.HashChain=ap.ComputeHashV2(domain,"",ra.Fields...)
+ rb.HashChain=ap.ComputeHashV2(domain,"",rb.Fields...)
+ if err:=a.Feed(ra);err!=nil {panic(err)}
+ if err:=b.Feed(rb);err!=nil {panic(err)}
+ summary,result:=a.Finish()
+ seed:=make([]byte,ed25519.SeedSize)
+ key:=ed25519.NewKeyFromSeed(seed)
+ cp,err:=ap.SignCheckpoint(ap.Checkpoint{Domain:domain,TenantID:"test",Sequence:1,RecordCount:1,HeadHash:rb.HashChain,MerkleRoot:ap.CalculateMerkleRoot([]string{rb.HashChain}),IssuedAt:time.Unix(1,0),KeyID:"test"},key)
+ if err!=nil {panic(err)}
+ prefix,_:=summary.Prefix(1)
+ streamed:=ap.VerifyCheckpointAgainstSummary(domain,summary,cp,key.Public().(ed25519.PublicKey))
+ original:=ap.VerifyChainWithCheckpoint(domain,[]ap.ChainRecord{ra},cp,key.Public().(ed25519.PublicKey),nil)
+ t.Logf("sealed=%v chainValid=%v summaryHeadIsA=%v prefixHeadIsB=%v streamingAcceptsB=%v originalAcceptsB=%v\n",summary.IsSealed(),result.Valid,summary.HeadHash()==ra.HashChain,prefix.HeadHash==rb.HashChain,streamed.Valid,original.Valid)
+ if streamed.Valid && !original.Valid {t.Fatal("copied active verifier authenticates another chain checkpoint; slice verifier rejects it")}
+}

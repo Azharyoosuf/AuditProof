@@ -1,0 +1,94 @@
+{
+  "smoke": {
+    "status": "PASS_CALIBRATION_ONLY",
+    "observed_peak_process_rss_mib": 22.09375,
+    "go_samples": 3,
+    "thermal_warnings": 0,
+    "stage_seconds": null,
+    "attempted": 2,
+    "accepted": 2,
+    "unsent": 0,
+    "rejected": 0,
+    "p95_scheduled_commit_ms": 15.782042,
+    "p99_scheduled_commit_ms": 15.782042,
+    "pending": 0,
+    "local_retained": 2,
+    "correctness_oracle": null,
+    "http_status_counts": {
+      "201": 2
+    },
+    "last_failure": null
+  },
+  "f1": {
+    "status": "PASS",
+    "observed_peak_process_rss_mib": 38.640625,
+    "go_samples": 3,
+    "thermal_warnings": 0,
+    "stage_seconds": {
+      "invoice_import_finalize_publish": 0.282524291,
+      "payment_import_finalize_publish": 0.234875458,
+      "reconciliation_compute_persist": 0.23296425,
+      "report_capture_issue_publish": 0.632501792,
+      "reports_export": 0.237033458,
+      "reports_offline_cli_verify": 0.037527333,
+      "reports_offline_library_verify": 0.031144708,
+      "runs_export": 0.244872583,
+      "runs_offline_cli_verify": 0.517255875,
+      "runs_offline_library_verify": 0.021486958,
+      "setup": 0.356329292
+    },
+    "attempted": null,
+    "accepted": null,
+    "unsent": null,
+    "rejected": null,
+    "p95_scheduled_commit_ms": null,
+    "p99_scheduled_commit_ms": null,
+    "pending": null,
+    "local_retained": null,
+    "correctness_oracle": null,
+    "http_status_counts": {},
+    "last_failure": null
+  },
+  "b1-short": {
+    "status": "PASS_SHORT_OBSERVATION_ONLY",
+    "observed_peak_process_rss_mib": 34.3125,
+    "go_samples": 127,
+    "thermal_warnings": 0,
+    "stage_seconds": null,
+    "attempted": 1200,
+    "accepted": 1200,
+    "unsent": 0,
+    "rejected": 0,
+    "p95_scheduled_commit_ms": 76.857458,
+    "p99_scheduled_commit_ms": 96.0825,
+    "pending": 0,
+    "local_retained": 1200,
+    "correctness_oracle": true,
+    "http_status_counts": {
+      "201": 1200
+    },
+    "last_failure": null
+  },
+  "b2-burst": {
+    "status": "FAIL",
+    "observed_peak_process_rss_mib": 54.421875,
+    "go_samples": 119,
+    "thermal_warnings": 0,
+    "stage_seconds": null,
+    "attempted": 2909,
+    "accepted": 1380,
+    "unsent": 91,
+    "rejected": 1529,
+    "p95_scheduled_commit_ms": 109.214,
+    "p99_scheduled_commit_ms": 124.051333,
+    "pending": null,
+    "local_retained": null,
+    "correctness_oracle": null,
+    "http_status_counts": {
+      "201": 1380,
+      "409": 1,
+      "503": 1528
+    },
+    "last_failure": "context deadline exceeded"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "removed_task_created_caches": [
+    "/private/tmp/auditproof-slice2-go-cache",
+    "/private/tmp/auditproof-slice2-cli-cache"
+  ],
+  "existing_project_cache_preserved": true
+}

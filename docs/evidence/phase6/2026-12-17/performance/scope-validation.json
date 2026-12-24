@@ -1,0 +1,13 @@
+{
+  "corrected_race_packages_passing": 21,
+  "test_actions": {
+    "pass": 1112,
+    "skip": 18
+  },
+  "excluded_patterns": "Recovery|Process|Restart|Crash|Kill|Deployment|Backup|Restore|PITR",
+  "excluded_patterns_executed_in_corrected_run": [],
+  "interrupted_unfiltered_run": "not counted as full pass; scope error retained in attempt-notes.txt",
+  "calibration_test": "skipped in race suite; independently passed non-race2s+600s",
+  "browser_tests": "not run",
+  "handoff_pure_race": "passed from archive extraction on Mac only"
+}

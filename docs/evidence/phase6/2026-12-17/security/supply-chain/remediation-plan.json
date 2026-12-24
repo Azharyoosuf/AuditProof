@@ -1,0 +1,33 @@
+{
+  "approval": "PENDING; no software installed, no toolchain/config changed",
+  "target": "go1.26.12",
+  "reason": "ProjectdeclaredGo1.26series; securitymaintenancepatch reportedfixed by officialadvisoryranges andverifiedstable officialrelease metadata",
+  "alternative": "go1.27.5 for currenthostbranch; notselectedautomatically",
+  "archive": {
+    "filename": "go1.26.12.darwin-arm64.tar.gz",
+    "os": "darwin",
+    "arch": "arm64",
+    "version": "go1.26.12",
+    "sha256": "8b4ad658d0e26c675a8ea1577dd19720e0abaa71d1b74745fb780e271889674d",
+    "size": 64828905,
+    "kind": "archive"
+  },
+  "download_url": "https://go.dev/dl/go1.26.12.darwin-arm64.tar.gz",
+  "install_location": ".local/toolchains/go1.26.12",
+  "global_go": "Preserve existing Go1.27.4 installation and globalPATH/config",
+  "module_changes": "Only after approval/testing: minimumsupportedpatchedGo1.26baseline and consistentCI/buildrecipes; no dependencyupgrade or cryptoformat change",
+  "verification": [
+    "VerifyarchiveSHA256against officialmanifest before extraction",
+    "Confirm exactGo version/GOROOT and buildmetadata on rebuiltcandidate",
+    "Re-run native/Linuxpackage andtest-inclusivescans; fail on findings regardlessJSONexit0",
+    "Compatibility/vectors/format/vet/build and affectedserialracechecks underfixedtoolchain",
+    "Fresh1CPU768MiBcachedPG18/localHTTP-TLSfixtureonlywithseparatestartupapproval; no crash/load/cloud",
+    "Removeonlyownedfixtures; preserve unrelatedDockerresources and existingcaches"
+  ],
+  "remaining_unavailable": [
+    "Full sourceSSA stopped on512MiB threshold",
+    "CurrentGo1.26toolchainnotinstalled",
+    "Linuxhardeningfixture requiresnewisolatedguestapproval; noexistingOrbStackmachine",
+    "IndependentAWS/deployment/custodyacceptance remains separate"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "httpapi_and_probe_race_exit_code": 0,
+  "export_parent_and_default_budget_race_exit_code": 0,
+  "vet_exit_code": 0,
+  "native_api_build_exit_code": 0,
+  "live_aws_authenticated": false,
+  "cloud_writes": false,
+  "new_services": false,
+  "live_export_accepted": false
+}

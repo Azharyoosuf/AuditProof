@@ -1,0 +1,6 @@
+=== RUN   TestHealthyAWSJournalExportCreatesParent
+    aws_healthy_budget_test.go:113: create recovered artifact directory
+--- FAIL: TestHealthyAWSJournalExportCreatesParent (0.00s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	0.490s
+FAIL

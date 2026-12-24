@@ -1,0 +1,10 @@
+{
+  "actual_reports_validated": [
+    "binary-auditproof",
+    "binary-auditproof-signer",
+    "binary-auditproof-publisher",
+    "binary-auditproof-vault"
+  ],
+  "synthetic_rejections": 6,
+  "binary_hashes_match": true
+}

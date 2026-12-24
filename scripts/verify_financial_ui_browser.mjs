@@ -39,15 +39,22 @@ async function until(expression, label) {
 }
 async function click(selector) {
   await until(`(() => {const e=document.querySelector(${JSON.stringify(selector)});return Boolean(e&&!e.disabled&&!e.hidden&&e.getBoundingClientRect().width&&e.getBoundingClientRect().height)})()`, `visible enabled control ${selector}`);
-  const point = await evaluate(`(() => {const e=document.querySelector(${JSON.stringify(selector)});if(!e||e.disabled||e.hidden)throw Error('Unavailable control '+${JSON.stringify(selector)});e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();if(!r.width||!r.height)throw Error('Invisible control');return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+  await evaluate(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'center',behavior:'instant'})`);
+  await until(`(()=>{const e=document.querySelector(${JSON.stringify(selector)}),r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,h=document.elementFromPoint(x,y);return x>=0&&y>=0&&x<innerWidth&&y<innerHeight&&(h===e||e.contains(h))})()`, `unobstructed control ${selector}`);
+  const point = await evaluate(`(() => {const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
   await send('Input.dispatchMouseEvent', {type: 'mousePressed', button: 'left', clickCount: 1, ...point});
   await send('Input.dispatchMouseEvent', {type: 'mouseReleased', button: 'left', clickCount: 1, ...point});
 }
 async function type(selector, value) {
   await click(selector);
-  await send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'a', code: 'KeyA', modifiers: 4});
+  assert(await evaluate(`document.activeElement===document.querySelector(${JSON.stringify(selector)})`),`typing focus ${selector}`);
+  if (selector === '#review-reason') checks.push({probe:'review typing focus',focused:await evaluate(`document.activeElement===document.querySelector('#review-reason')`)});
+  await send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'a', code: 'KeyA', modifiers: 4, commands:['selectAll']});
   await send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'a', code: 'KeyA', modifiers: 4});
+  assert(await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});return e.selectionStart===0&&e.selectionEnd===e.value.length})()`),`select all ${selector}`);
   await send('Input.insertText', {text: value});
+  assert(await evaluate(`document.querySelector(${JSON.stringify(selector)}).value===${JSON.stringify(value)}`),`typed value ${selector}`);
+  if (selector === '#review-reason') checks.push({probe:'review typing result',matches:await evaluate(`document.querySelector('#review-reason').value===${JSON.stringify(value)}`)});
 }
 async function select(selector, value) {
   // Equivalent to a browser automation selectOption operation. Native macOS
@@ -140,10 +147,12 @@ try {
   }
   await click('#run-create');
   await until(`document.querySelector('#run-result').textContent.includes('90999999999999.09 INR')`,'immutable run loaded');
+  await evaluate(`(()=>{const f=document.querySelector('#review-form');window.__financialReviewProbe={submit:0,invalid:[]};f.addEventListener('submit',()=>window.__financialReviewProbe.submit++,true);f.addEventListener('invalid',e=>window.__financialReviewProbe.invalid.push(e.target.id),true);})()`);
   const runID=await evaluate(`document.querySelector('#run-id').value`);assert.match(runID,/^[0-9a-f-]{36}$/);
   assert(await evaluate(`document.querySelector('#run-result').textContent.includes('100 shown / 182 total · truncated')`),'bounded results explicitly disclose truncation');
   await select('#review-kind','proposal');await select('#review-target','invoice:91');
   await type('#review-reason','Investigate the one paise balance');await click('#review-submit');
+  await until(`window.__financialReviewProbe.submit>0`,'native review submission');
   await until(`document.querySelector('#run-result').textContent.includes('Investigate the one paise balance')`,'proposal persisted and read');
   checks.push('run creation, exact summary, exception proposal');
   const measurements=[];
@@ -185,6 +194,12 @@ try {
   writeFileSync(join(out,'financial-browser.json'),JSON.stringify({browser:version.product,checks,measurements,responses,consoleRuntimeExceptions:exceptions,passed:true},null,2)+'\n');
   passed=true;console.log('Actual Chrome financial UI journeys passed');
 } finally {
+  let diagnosticState=null,diagnosticError=null;
+  try {
+    diagnosticState=await evaluate(`({active:document.activeElement?.id,reasonLength:document.querySelector('#review-reason')?.value.length,probe:window.__financialReviewProbe||null})`);
+    if(!passed)writeFileSync(join(out,'financial-failure.png'),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+  } catch(error) { diagnosticError=String(error); }
+  writeFileSync(join(out,'financial-probes.json'),JSON.stringify({checks,responses,consoleRuntimeExceptions:exceptions,state:diagnosticState,diagnosticError},null,2)+'\n');
   writeFileSync(join(out,'chrome-stderr.txt'),stderr);
   for(const p of pending.values()){clearTimeout(p.timer);p.reject(new Error('browser closing'));}pending.clear();
   socket?.close();chrome.kill();

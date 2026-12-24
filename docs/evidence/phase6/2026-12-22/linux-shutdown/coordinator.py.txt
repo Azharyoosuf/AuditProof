@@ -1,0 +1,75 @@
+from pathlib import Path
+import subprocess,json,os,time,hashlib,secrets,signal
+ROOT=Path.cwd();BASE=ROOT/'.local/phase64a-linux-20261222';STAGE=BASE/'stage';LOG=BASE/'logs-run3';LOG.mkdir(exist_ok=True)
+ORB='/usr/local/bin/orbctl';NAME='auditproof-local64a-'+secrets.token_hex(6);created=False;guest_deadline=None
+report={'date':'2026-12-22','name':NAME,'commands':[],'scope':'local reference/systemd normal drain and deadline exhaustion; no AWS','started':time.time()}
+def save():(BASE/'result-run3.json').write_text(json.dumps(report,indent=2)+'\n')
+def call(label,args,timeout=30,check=True,env=None):
+ start=time.monotonic()
+ if guest_deadline is not None:
+  remaining=guest_deadline-time.monotonic()
+  if remaining<=0: raise RuntimeError('global guest lifecycle deadline')
+  timeout=min(timeout,remaining)
+ try:
+  p=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=timeout,env=env);out=p.stdout;code=p.returncode
+ except subprocess.TimeoutExpired as e:out=e.stdout or b'';code=124
+ (LOG/(label+'.txt')).write_bytes(out);report['commands'].append({'label':label,'exit':code,'seconds':round(time.monotonic()-start,3)});save();print(label+': '+str(code),flush=True)
+ if check and code:raise RuntimeError(label+' failed; bounded private log retained')
+ return out,code
+def guest(label,script,timeout=30,check=True):return call(label,[ORB,'run','-m',NAME,'-u','root','sh','-eu','-c',script],timeout,check)
+def inventory(label):
+ m,_=call(label+'-machines',[ORB,'list','--format','json']);c,_=call(label+'-containers',['docker','ps','-aq','--no-trunc']);v,_=call(label+'-volumes',['docker','volume','ls','-q']);return {'machines':json.loads(m),'containers':sorted(c.decode().split()),'volumes':sorted(v.decode().split())}
+try:
+ before=inventory('before');report['before']=before;assert not any(x.get('name')==NAME for x in before['machines'])
+ paths=subprocess.check_output(['git','ls-files','-co','--exclude-standard','-z']).decode().split('\0');report['source']={f:hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in sorted(set(paths)) if f and Path(f).is_file() and (f.endswith(('.go','.sql')) or f in ('go.mod','go.sum') or f.startswith('web/'))}
+ env=dict(os.environ,PATH=str(ROOT/'.local/toolchains/go1.26.12/bin')+':'+os.environ['PATH'],GOTOOLCHAIN='local',GOPROXY='off',GOSUMDB='off',GOMAXPROCS='1',GOOS='linux',GOARCH='arm64',CGO_ENABLED='0',GOFLAGS='-p=1')
+ call('build-api',['go','build','-trimpath','-o',str(STAGE/'auditproof'),'./cmd/auditproof'],180,env=env)
+ call('build-tests',['go','test','-c','-o',str(STAGE/'integration.test'),'./internal/integration'],180,env=env)
+ report['stage_hashes']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in STAGE.iterdir() if p.is_file()};save()
+ created=True;guest_started=time.monotonic();guest_deadline=guest_started+540
+ call('create',[ORB,'create','--arch','arm64','--cpus','1','--memory','1G','--disk','8G','--isolated','--isolate-network','--mount',str(STAGE)+':/mnt/fixture','ubuntu:24.04',NAME],240)
+ guest('identity','hostname; uname -srmo; systemd --version; systemd-detect-virt; cat /sys/fs/cgroup/memory.max; cat /sys/fs/cgroup/cpu.max')
+ guest('install',r'''
+export DEBIAN_FRONTEND=noninteractive
+mkdir -p /etc/auditproof-fixture
+printf 'phase64a-local-shutdown-20261222\n' > /etc/auditproof-fixture/owned
+apt-get update -qq
+apt-get install -y --no-install-recommends ca-certificates curl gnupg python3 postgresql-common
+install -d /usr/share/postgresql-common/pgdg
+curl --fail --silent --show-error --connect-timeout 15 --max-time 45 https://www.postgresql.org/media/keys/ACCC4CF8.asc -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc
+printf 'deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main\n' > /etc/apt/sources.list.d/pgdg.list
+apt-get update -qq
+apt-get install -y --no-install-recommends postgresql-18 postgresql-client-18
+pg_ctlcluster 18 main start || true
+runuser -u postgres -- psql -v ON_ERROR_STOP=1 -c "ALTER USER postgres PASSWORD 'synthetic_only_64a_guest';"
+id auditproof-api >/dev/null 2>&1 || useradd --system --home-dir /nonexistent --shell /usr/sbin/nologin auditproof-api
+install -d /opt/auditproof/bin
+install -m 0755 /mnt/fixture/auditproof /opt/auditproof/bin/auditproof
+install -m 0755 /mnt/fixture/integration.test /opt/auditproof/bin/integration.test
+install -m 0755 /mnt/fixture/shutdown-service.py /opt/auditproof/bin/shutdown-service
+runuser -u postgres -- psql -At -c 'SHOW server_version; SHOW fsync; SHOW synchronous_commit; SHOW full_page_writes;'
+''',480)
+ start=time.monotonic()
+ guest('systemd-acceptance',r'''
+cd /opt/auditproof/bin
+export AUDITPROOF_TEST_DATABASE_URL='postgres://postgres:synthetic_only_64a_guest@127.0.0.1:5432/postgres?sslmode=disable'
+export AUDITPROOF_TEST_CLI_BINARY=/opt/auditproof/bin/shutdown-service
+export GOMAXPROCS=1
+/opt/auditproof/bin/integration.test -test.v -test.count=1 -test.run '^TestDeployment(InFlightShutdown|ShutdownDeadline)Postgres$' -test.timeout 210s
+''',230)
+ report['active_seconds']=time.monotonic()-start;assert report['active_seconds']<600
+ guest('final-units',"systemctl list-units --all --no-legend 'auditproof-shutdown-*'; test -z \"$(find /var/lib -maxdepth 1 -name 'auditproof-shutdown-*' -print)\"")
+ report['bounded_pass']=True
+except BaseException as e:report.update(bounded_pass=False,error=str(e));print('STOP: '+str(e),flush=True)
+finally:
+ if created:
+  guest_deadline=guest_started+600
+  try: guest('owned-stop',"systemctl stop 'auditproof-shutdown-*.service' 'auditproof-shutdown-*.target' || true",20,False)
+  except BaseException as e: report['stop_error']=str(e)
+  try:
+   _,rc=call('delete',[ORB,'delete','--force',NAME],40,False);report['owned_guest_removed']=rc==0
+  except BaseException as e: report['delete_error']=str(e)
+ try:report['after']=inventory('after');report['baseline_preserved']=report['after']==report.get('before')
+ except BaseException as e:report['inventory_error']=str(e)
+ report['elapsed_seconds']=time.time()-report['started'];report['pass']=report.get('bounded_pass',False) and report.get('owned_guest_removed',False) and report.get('baseline_preserved',False);save();print('FINAL '+str(report['pass']),flush=True)
+if not report['pass']:raise SystemExit(1)

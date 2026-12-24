@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "name": "finish",
+      "command": [
+        "make",
+        "finish-check"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0
+    }
+  ],
+  "gate_unit_tests": "7pass; rootandindependentreviewer",
+  "tooling": "PASS after existingGo-cache escalation; initial sandboxdenialpreserved",
+  "source_hashes": {
+    "scripts/check_govulncheck_report.py": "126be267ef67423c873d3e3b89dae15c3aeb7862804ed81a5fb8f00f23f96d26",
+    "scripts/test_govulncheck_report.py": "41d61801b8c486712e0c06ef8e2de5c93631df8cbaa1b771e5e2ee23b3f391cc",
+    "Makefile": "66ec785e02fe1624d0d9bafda1109df5d4b8bb97964f07dda6d1660b1f55df87",
+    "go.mod": "ae4793b337270c726c05cfbc918ab63c445dde68ad291bc70004b557a5c9155c",
+    "go.sum": "9ee27559b7c56db1d6c886fa42fad1af8261c7fe9a70ffd613b03dfb3f4fd3e0"
+  },
+  "fixed_toolchain_installed": false,
+  "new_services_started": false,
+  "approval": "Download/rebuildandfreshfixturepending"
+}

@@ -1,0 +1,14 @@
+node:fs:627
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '[HOST_TEMP]/auditproof-diagnostic-regression-PtxJYK/financial-probes.json'
+    at readFileSync (node:fs:627:20)
+    at file://[WORKSPACE]/docs/evidence/phase6/2026-12-17/security/runtime/diagnostic-capture-check.mjs:15:29 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '[HOST_TEMP]/auditproof-diagnostic-regression-PtxJYK/financial-probes.json'
+}
+
+Node.js v26.14.0

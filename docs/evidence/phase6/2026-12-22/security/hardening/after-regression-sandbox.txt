@@ -1,0 +1,4 @@
+# ./internal/httpapi
+open [USER_HOME]/Library/Caches/go-build/9d/9dc0f502f5a4a77a1cd1789c985d6dbbf1ad7dca77baf6d4cbd52493c224f3c5-d: operation not permitted
+FAIL	./internal/httpapi [setup failed]
+FAIL

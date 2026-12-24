@@ -1,0 +1,9 @@
+MainPID=0
+Result=signal
+ExecMainStartTimestampMonotonic=676677032
+ExecMainExitTimestampMonotonic=677732053
+ExecMainPID=5530
+ExecMainCode=2
+ExecMainStatus=9
+ActiveState=activating
+SubState=auto-restart

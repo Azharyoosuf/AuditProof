@@ -1,0 +1,11 @@
+{
+  "runtime_pass": false,
+  "owned_guest_removed": true,
+  "baseline_preserved": true,
+  "retained_object_versions": 6,
+  "retained_bytes": 6296,
+  "cumulative_retained_versions": 18,
+  "cumulative_retained_bytes": 18887,
+  "cloud_budget_confirmed": true,
+  "error": "RuntimeError: driver failed; details remain private"
+}

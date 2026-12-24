@@ -1,0 +1,460 @@
+{
+  "status": "OPEN_TOOLCHAIN_VULNERABILITIES",
+  "scans": [
+    {
+      "scan": "darwin-packages",
+      "config": {
+        "protocol_version": "v1.0.0",
+        "scanner_name": "govulncheck",
+        "scanner_version": "v1.10.0",
+        "db": "https://vuln.go.dev",
+        "db_last_modified": "2026-12-16T21:59:06Z",
+        "go_version": "go1.27.4",
+        "scan_level": "package",
+        "scan_mode": "source"
+      },
+      "module_count": 26,
+      "third_party_modules": 24,
+      "advisories": {
+        "GO-2026-7037": [
+          "module",
+          "package"
+        ],
+        "GO-2026-7038": [
+          "module",
+          "package"
+        ],
+        "GO-2026-7039": [
+          "module",
+          "package"
+        ],
+        "GO-2026-7049": [
+          "module",
+          "package"
+        ],
+        "GO-2026-7051": [
+          "module",
+          "package"
+        ],
+        "GO-2026-7052": [
+          "module",
+          "package"
+        ]
+      },
+      "third_party_findings": [],
+      "symbol_findings": []
+    },
+    {
+      "scan": "linux-packages",
+      "config": {
+        "protocol_version": "v1.0.0",
+        "scanner_name": "govulncheck",
+        "scanner_version": "v1.10.0",
+        "db": "https://vuln.go.dev",
+        "db_last_modified": "2026-12-16T21:59:06Z",
+        "go_version": "go1.27.4",
+        "scan_level": "package",
+        "scan_mode": "source"
+      },
+      "module_count": 26,
+      "third_party_modules": 24,
+      "advisories": {
+        "GO-2026-7037": [
+          "module",
+          "package"
+        ],
+        "GO-2026-7038": [
+          "module",
+          "package"
+        ],
+        "GO-2026-7039": [
+          "module",
+          "package"
+        ],
+        "GO-2026-7049": [
+          "module",
+          "package"
+        ],
+        "GO-2026-7051": [
+          "module",
+          "package"
+        ],
+        "GO-2026-7052": [
+          "module",
+          "package"
+        ]
+      },
+      "third_party_findings": [],
+      "symbol_findings": []
+    },
+    {
+      "scan": "darwin-test-packages",
+      "config": {
+        "protocol_version": "v1.0.0",
+        "scanner_name": "govulncheck",
+        "scanner_version": "v1.10.0",
+        "db": "https://vuln.go.dev",
+        "db_last_modified": "2026-12-16T21:59:06Z",
+        "go_version": "go1.27.4",
+        "scan_level": "package",
+        "scan_mode": "source"
+      },
+      "module_count": 26,
+      "third_party_modules": 24,
+      "advisories": {
+        "GO-2026-7037": [
+          "module",
+          "package"
+        ],
+        "GO-2026-7038": [
+          "module",
+          "package"
+        ],
+        "GO-2026-7039": [
+          "module",
+          "package"
+        ],
+        "GO-2026-7049": [
+          "module",
+          "package"
+        ],
+        "GO-2026-7051": [
+          "module",
+          "package"
+        ],
+        "GO-2026-7052": [
+          "module",
+          "package"
+        ]
+      },
+      "third_party_findings": [],
+      "symbol_findings": []
+    },
+    {
+      "scan": "core-symbols",
+      "config": {
+        "protocol_version": "v1.0.0",
+        "scanner_name": "govulncheck",
+        "scanner_version": "v1.10.0",
+        "db": "https://vuln.go.dev",
+        "db_last_modified": "2026-12-16T21:59:06Z",
+        "go_version": "go1.27.4",
+        "scan_level": "symbol",
+        "scan_mode": "source"
+      },
+      "module_count": 2,
+      "third_party_modules": 0,
+      "advisories": {
+        "GO-2026-7037": [
+          "module"
+        ],
+        "GO-2026-7038": [
+          "module",
+          "package",
+          "symbol"
+        ],
+        "GO-2026-7039": [
+          "module"
+        ],
+        "GO-2026-7049": [
+          "module"
+        ],
+        "GO-2026-7051": [
+          "module"
+        ],
+        "GO-2026-7052": [
+          "module"
+        ]
+      },
+      "third_party_findings": [],
+      "symbol_findings": [
+        {
+          "osv": "GO-2026-7038",
+          "fixed_version": "v1.27.5",
+          "trace": [
+            {
+              "module": "stdlib",
+              "version": "v1.27.4",
+              "package": "encoding/json",
+              "function": "Decode",
+              "receiver": "*Decoder",
+              "position": {
+                "filename": "src/encoding/json/v2_stream.go",
+                "offset": 2294,
+                "line": 74,
+                "column": 21
+              }
+            },
+            {
+              "module": "github.com/azharyoosuf/auditproof",
+              "package": "github.com/azharyoosuf/auditproof/internal/finance",
+              "function": "Decode",
+              "position": {
+                "filename": "internal/finance/manifest.go",
+                "offset": 12204,
+                "line": 375,
+                "column": 13
+              }
+            }
+          ]
+        },
+        {
+          "osv": "GO-2026-7038",
+          "fixed_version": "v1.27.5",
+          "trace": [
+            {
+              "module": "stdlib",
+              "version": "v1.27.4",
+              "package": "encoding/json/v2",
+              "function": "Unmarshal",
+              "position": {
+                "filename": "src/encoding/json/v2/arshal.go",
+                "offset": 18004,
+                "line": 386,
+                "column": 6
+              }
+            },
+            {
+              "module": "stdlib",
+              "version": "v1.27.4",
+              "package": "encoding/json",
+              "function": "Unmarshal",
+              "position": {
+                "filename": "src/encoding/json/v2_decode.go",
+                "offset": 4811,
+                "line": 111,
+                "column": 25
+              }
+            },
+            {
+              "module": "github.com/azharyoosuf/auditproof",
+              "package": "github.com/azharyoosuf/auditproof/internal/finance",
+              "function": "Decode",
+              "position": {
+                "filename": "internal/finance/manifest.go",
+                "offset": 11255,
+                "line": 331,
+                "column": 19
+              }
+            }
+          ]
+        },
+        {
+          "osv": "GO-2026-7038",
+          "fixed_version": "v1.27.5",
+          "trace": [
+            {
+              "module": "stdlib",
+              "version": "v1.27.4",
+              "package": "encoding/json/v2",
+              "function": "Unmarshal",
+              "position": {
+                "filename": "src/encoding/json/v2/arshal.go",
+                "offset": 18004,
+                "line": 386,
+                "column": 6
+              }
+            },
+            {
+              "module": "stdlib",
+              "version": "v1.27.4",
+              "package": "encoding/json",
+              "function": "Unmarshal",
+              "position": {
+                "filename": "src/encoding/json/v2_decode.go",
+                "offset": 4811,
+                "line": 111,
+                "column": 25
+              }
+            },
+            {
+              "module": "github.com/azharyoosuf/auditproof",
+              "package": "github.com/azharyoosuf/auditproof/internal/finance",
+              "function": "Decode",
+              "position": {
+                "filename": "internal/finance/manifest.go",
+                "offset": 11255,
+                "line": 331,
+                "column": 19
+              }
+            }
+          ]
+        },
+        {
+          "osv": "GO-2026-7038",
+          "fixed_version": "v1.27.5",
+          "trace": [
+            {
+              "module": "stdlib",
+              "version": "v1.27.4",
+              "package": "encoding/json/v2",
+              "function": "Marshal",
+              "position": {
+                "filename": "src/encoding/json/v2/arshal.go",
+                "offset": 7353,
+                "line": 163,
+                "column": 6
+              }
+            },
+            {
+              "module": "stdlib",
+              "version": "v1.27.4",
+              "package": "encoding/json",
+              "function": "Marshal",
+              "position": {
+                "filename": "src/encoding/json/v2_encode.go",
+                "offset": 7871,
+                "line": 186,
+                "column": 23
+              }
+            },
+            {
+              "module": "github.com/azharyoosuf/auditproof",
+              "package": "github.com/azharyoosuf/auditproof/internal/finance",
+              "function": "RequestDigest",
+              "position": {
+                "filename": "internal/finance/manifest.go",
+                "offset": 13034,
+                "line": 412,
+                "column": 22
+              }
+            }
+          ]
+        },
+        {
+          "osv": "GO-2026-7038",
+          "fixed_version": "v1.27.5",
+          "trace": [
+            {
+              "module": "stdlib",
+              "version": "v1.27.4",
+              "package": "encoding/json/v2",
+              "function": "Marshal",
+              "position": {
+                "filename": "src/encoding/json/v2/arshal.go",
+                "offset": 7353,
+                "line": 163,
+                "column": 6
+              }
+            },
+            {
+              "module": "stdlib",
+              "version": "v1.27.4",
+              "package": "encoding/json",
+              "function": "Marshal",
+              "position": {
+                "filename": "src/encoding/json/v2_encode.go",
+                "offset": 7871,
+                "line": 186,
+                "column": 23
+              }
+            },
+            {
+              "module": "github.com/azharyoosuf/auditproof",
+              "package": "github.com/azharyoosuf/auditproof/internal/finance",
+              "function": "RequestDigest",
+              "position": {
+                "filename": "internal/finance/manifest.go",
+                "offset": 13034,
+                "line": 412,
+                "column": 22
+              }
+            }
+          ]
+        },
+        {
+          "osv": "GO-2026-7038",
+          "fixed_version": "v1.27.5",
+          "trace": [
+            {
+              "module": "stdlib",
+              "version": "v1.27.4",
+              "package": "encoding/json",
+              "function": "Decode",
+              "receiver": "*Decoder",
+              "position": {
+                "filename": "src/encoding/json/v2_stream.go",
+                "offset": 2294,
+                "line": 74,
+                "column": 21
+              }
+            },
+            {
+              "module": "github.com/azharyoosuf/auditproof",
+              "package": "github.com/azharyoosuf/auditproof/internal/finance",
+              "function": "Decode",
+              "position": {
+                "filename": "internal/finance/manifest.go",
+                "offset": 12204,
+                "line": 375,
+                "column": 13
+              }
+            }
+          ]
+        },
+        {
+          "osv": "GO-2026-7038",
+          "fixed_version": "v1.27.5",
+          "trace": [
+            {
+              "module": "stdlib",
+              "version": "v1.27.4",
+              "package": "encoding/json",
+              "function": "Unmarshal",
+              "position": {
+                "filename": "src/encoding/json/v2_decode.go",
+                "offset": 4749,
+                "line": 110,
+                "column": 6
+              }
+            },
+            {
+              "module": "github.com/azharyoosuf/auditproof",
+              "package": "github.com/azharyoosuf/auditproof/internal/finance",
+              "function": "Decode",
+              "position": {
+                "filename": "internal/finance/manifest.go",
+                "offset": 11255,
+                "line": 331,
+                "column": 19
+              }
+            }
+          ]
+        },
+        {
+          "osv": "GO-2026-7038",
+          "fixed_version": "v1.27.5",
+          "trace": [
+            {
+              "module": "stdlib",
+              "version": "v1.27.4",
+              "package": "encoding/json",
+              "function": "Unmarshal",
+              "position": {
+                "filename": "src/encoding/json/v2_decode.go",
+                "offset": 4749,
+                "line": 110,
+                "column": 6
+              }
+            },
+            {
+              "module": "github.com/azharyoosuf/auditproof",
+              "package": "github.com/azharyoosuf/auditproof/internal/finance",
+              "function": "Decode",
+              "position": {
+                "filename": "internal/finance/manifest.go",
+                "offset": 11255,
+                "line": 331,
+                "column": 19
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "JSON_exit_zero_is_not_clean": true,
+  "full_project_symbol_scan": "STOPPED_RSS_THRESHOLD; not complete",
+  "proposed_fixed_baseline": "Go1.26.12; approval/rebuild/retest pending",
+  "alternative_current_branch": "Go1.27.5"
+}

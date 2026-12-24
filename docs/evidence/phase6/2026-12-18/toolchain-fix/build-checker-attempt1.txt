@@ -1,0 +1,1 @@
+go: golang.org/x/vuln/cmd/govulncheck@v1.10.0: loading deprecation for golang.org/x/vuln: module lookup disabled by GOPROXY=off

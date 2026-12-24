@@ -1,0 +1,4 @@
+=== RUN   TestSignerPostgres
+--- PASS: TestSignerPostgres (17.38s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/cmd/auditproof-signer	18.966s

@@ -1,0 +1,19 @@
+{
+  "base_revision_matches": true,
+  "candidate_frozen": false,
+  "database_browser_security_runtime": "not run; separate approval/final evidence pending",
+  "forbidden_runtime_paths_in_manifest": false,
+  "full_go_tests": "not run; documentation-only task",
+  "local_document_links_checked": 50,
+  "new_artifact_builds": 0,
+  "packaging_safety_tests": {
+    "failed": 0,
+    "passed": 4,
+    "runtime_services": false
+  },
+  "public_release_ready": false,
+  "scope": "documentation/source identity only",
+  "selected_inputs_match_current_bytes": true,
+  "source_digest_matches": true,
+  "source_input_count": 301
+}

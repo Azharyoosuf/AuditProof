@@ -1,0 +1,9 @@
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=813705928
+ExecMainExitTimestampMonotonic=825500962
+ExecMainPID=5771
+ExecMainCode=1
+ExecMainStatus=0
+ActiveState=inactive
+SubState=dead

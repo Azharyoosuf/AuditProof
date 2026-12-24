@@ -1,0 +1,10 @@
+{
+  "command": [
+    "[USER_HOME]/go/bin/govulncheck",
+    "-json",
+    "-scan=module"
+  ],
+  "exit": 0,
+  "seconds": 1.693,
+  "limits": "module/version scan; not completed fullsource symbolanalysis"
+}

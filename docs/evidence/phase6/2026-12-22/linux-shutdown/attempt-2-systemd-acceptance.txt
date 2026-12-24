@@ -1,0 +1,11 @@
+=== RUN   TestDeploymentInFlightShutdownPostgres
+    shutdown_acceptance_test.go:36: Using operator-supplied executable or execution launcher; SHA256 below binds the selected child, API binary provenance is runner-owned
+    shutdown_acceptance_test.go:36: selected child executable sha256=869d1075b3f5e36e97085646475c21c76e3aa2ee36cfce4e728a73671684c45c test-runtime=go1.26.12 target=linux/arm64
+    shutdown_acceptance_test.go:36: process exited before health
+--- FAIL: TestDeploymentInFlightShutdownPostgres (0.26s)
+=== RUN   TestDeploymentShutdownDeadlinePostgres
+    shutdown_acceptance_test.go:40: Using operator-supplied executable or execution launcher; SHA256 below binds the selected child, API binary provenance is runner-owned
+    shutdown_acceptance_test.go:40: selected child executable sha256=869d1075b3f5e36e97085646475c21c76e3aa2ee36cfce4e728a73671684c45c test-runtime=go1.26.12 target=linux/arm64
+    shutdown_acceptance_test.go:40: process exited before health
+--- FAIL: TestDeploymentShutdownDeadlinePostgres (0.24s)
+FAIL

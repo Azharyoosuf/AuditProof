@@ -63,7 +63,10 @@ func (e Event) Record() auditproof.ChainRecord {
 	}}
 }
 
-type Store struct{ pool *pgxpool.Pool }
+type Store struct {
+	pool      *pgxpool.Pool
+	streamSem chan struct{}
+}
 
 // New refuses privileged connections so a web-service misconfiguration cannot
 // silently turn an append-only integration into a table-owner connection.
@@ -121,7 +124,11 @@ func newStore(ctx context.Context, databaseURL string, allowPublisher bool) (*St
 		pool.Close()
 		return nil, errors.New("auditproof refuses database superuser, owner, direct accepted-state writes, or publication-worker capabilities; use a restricted auditproof_app or auditproof_reader login")
 	}
-	return &Store{pool: pool}, nil
+	maxStreamConns := int(config.MaxConns) - 2
+	if maxStreamConns < 1 {
+		maxStreamConns = 1
+	}
+	return &Store{pool: pool, streamSem: make(chan struct{}, maxStreamConns)}, nil
 }
 
 func (s *Store) Close()                         { s.pool.Close() }
@@ -149,6 +156,101 @@ func (s *Store) AppendChecked(ctx context.Context, tenantID string, in Input, ch
 		return Event{}, fmt.Errorf("%w: history check is required", ErrInvalidInput)
 	}
 	return s.append(ctx, tenantID, in, check)
+}
+
+// AppendStreamChecked serializes writers across processes with the tenant's
+// transaction advisory lock, streams and verifies the existing history in a
+// single pass without materializing an []Event slice, runs check against the
+// sealed immutable HistorySummary, preserves exact idempotency/conflict
+// semantics, and atomically appends the event and durable publication work.
+func (s *Store) AppendStreamChecked(ctx context.Context, tenantID string, in Input, opts StreamOptions, check func(HistorySummary) error) (Event, error) {
+	if s == nil || s.pool == nil {
+		return Event{}, errors.New("store is not initialized")
+	}
+	if check == nil {
+		return Event{}, fmt.Errorf("%w: history check is required", ErrInvalidInput)
+	}
+	in, err := ValidateInput(tenantID, in)
+	if err != nil {
+		return Event{}, err
+	}
+	opts.MatchEventID = in.ID
+	if err := validateStreamOptions(tenantID, opts); err != nil {
+		return Event{}, err
+	}
+	timeout := opts.Timeout
+	if timeout == 0 {
+		timeout = DefaultStreamTimeout
+	}
+	ctx, cancel := context.WithTimeout(ctx, timeout)
+	defer cancel()
+	tx, err := s.pool.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.ReadCommitted})
+	if err != nil {
+		return Event{}, fmt.Errorf("begin append: %w", err)
+	}
+	defer func() {
+		rbCtx, rbCancel := context.WithTimeout(context.WithoutCancel(ctx), rollbackTimeout)
+		defer rbCancel()
+		_ = tx.Rollback(rbCtx)
+	}()
+	if _, err = tx.Exec(ctx, `SELECT pg_advisory_xact_lock($1)`, auditproof.AdvisoryLockKey("auditproof.events", tenantID)); err != nil {
+		return Event{}, fmt.Errorf("lock tenant chain: %w", err)
+	}
+	summary, err := streamVerifyQuery(ctx, tx, tenantID, opts, nil)
+	if err != nil {
+		return Event{}, err
+	}
+	if !summary.IsSealed() || summary.TenantID() != tenantID || summary.MatchEventID() != in.ID {
+		return Event{}, fmt.Errorf("%w: unsealed or mismatched stream summary", ErrIntegrity)
+	}
+	if err := check(summary); err != nil {
+		return Event{}, fmt.Errorf("check trusted history: %w", err)
+	}
+	if err := ctx.Err(); err != nil {
+		return Event{}, err
+	}
+	if existing, ok := summary.MatchedEvent(); ok {
+		if existing.Actor != in.Actor || existing.Action != in.Action || existing.Resource != in.Resource || !bytes.Equal(existing.Data, in.Data) {
+			return Event{}, ErrConflict
+		}
+		if err := tx.Commit(ctx); err != nil {
+			return Event{}, fmt.Errorf("commit idempotent append: %w", err)
+		}
+		return existing, nil
+	}
+	sequence := int64(1)
+	previous := auditproof.GenesisHash
+	if summary.VerifiedCount() > 0 {
+		if summary.HeadSequence() == math.MaxInt64 {
+			return Event{}, fmt.Errorf("%w: sequence exhausted", ErrIntegrity)
+		}
+		sequence = summary.HeadSequence() + 1
+		previous = summary.HeadHash()
+	}
+	event := Event{TenantID: tenantID, Sequence: sequence, ID: in.ID, Actor: in.Actor, Action: in.Action, Resource: in.Resource, OccurredAt: auditproof.NormalizeTimestampUTC(time.Now()), Data: in.Data}
+	event.HashChain = auditproof.ComputeHashV2(Domain(tenantID), previous, event.Record().Fields...)
+	_, err = tx.Exec(ctx, `SELECT auditproof.append_event_v1($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+		event.TenantID, event.Sequence, event.ID, event.Actor, event.Action, event.Resource,
+		event.OccurredAt, string(event.Data), event.HashChain, previous)
+	if err != nil {
+		var pgerr *pgconn.PgError
+		if errors.As(err, &pgerr) && pgerr.Code == "23505" {
+			return Event{}, ErrConflict
+		}
+		if errors.As(err, &pgerr) {
+			switch pgerr.Code {
+			case "AP001":
+				return Event{}, fmt.Errorf("%w: append predecessor changed", ErrIntegrity)
+			case "AP002":
+				return Event{}, ErrBackpressure
+			}
+		}
+		return Event{}, fmt.Errorf("append event and publication work: %w", err)
+	}
+	if err = tx.Commit(ctx); err != nil {
+		return Event{}, fmt.Errorf("commit event: %w", err)
+	}
+	return event, nil
 }
 
 func (s *Store) append(ctx context.Context, tenantID string, in Input, check func([]Event) error) (Event, error) {

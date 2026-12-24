@@ -1,0 +1,39 @@
+import json,os,pathlib,signal,subprocess,sys,time
+root=pathlib.Path.cwd();base=root/'.local/browser-regression-20261224'
+case=json.loads((base/'PLAN-retry.json').read_text())['lanes'][int(sys.argv[1])]
+markers=pathlib.Path(sys.argv[2]);out=pathlib.Path(sys.argv[3]);markers.mkdir(mode=0o700);out.mkdir()
+env=dict(os.environ);env[case['marker_env']]=str(markers)
+driver=(root/case['driver']) if case['name']=='system-user' else (base/'drivers'/(case['name']+'.mjs'))
+report={'test':case['test'],'go_exit':None,'browser_exit':None};fixture=browser=None
+try:
+ with (out/'go.txt').open('w') as log:
+  fixture=subprocess.Popen(['go','test','-p','1','-race','-count=1','-v','-run','^'+case['test']+'$','./internal/integration'],env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+  until=time.monotonic()+90
+  while not (markers/'ready.json').exists():
+   if fixture.poll() is not None:raise RuntimeError('Go fixture ended before ready')
+   if time.monotonic()>until:raise RuntimeError('Go fixture readiness timeout')
+   time.sleep(.05)
+  commands=None
+  if case['name']=='system-user':commands='\n'.join(json.dumps(c) for c in json.loads((base/'person-commands.json').read_text()))+'\n'
+  with (out/'driver.txt').open('w') as log:
+   browser=subprocess.Popen(['node',str(driver),str(markers),str(out)],env=env,stdin=subprocess.PIPE if commands is not None else subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True,text=True)
+   browser.communicate(input=commands,timeout=180 if commands else 110);report['browser_exit']=browser.returncode
+  report['go_exit']=fixture.wait(timeout=30)
+except BaseException as e:report['error']=str(e)
+finally:
+ (markers/'done').write_text('PASS\n' if report['browser_exit']==report['go_exit']==0 else 'FAIL\n')
+ for p in [browser,fixture]:
+  if p is not None and p.poll() is None:
+   try:p.wait(timeout=10)
+   except subprocess.TimeoutExpired:
+    try:os.killpg(p.pid,signal.SIGTERM)
+    except ProcessLookupError:pass
+    try:p.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+     try:os.killpg(p.pid,signal.SIGKILL)
+     except ProcessLookupError:pass
+     p.wait(timeout=5)
+ if fixture is not None:report['go_exit']=fixture.returncode
+ (out/'result.json').write_text(json.dumps(report,indent=2)+'\n')
+ print(json.dumps(report),flush=True)
+sys.exit(0 if report['browser_exit']==report['go_exit']==0 else 1)

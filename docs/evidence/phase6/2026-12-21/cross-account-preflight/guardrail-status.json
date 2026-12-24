@@ -1,0 +1,10 @@
+{
+  "read_only": true,
+  "checks": [
+    {
+      "name": "custodian-organization-roots",
+      "success": false,
+      "error_code": "AccessDeniedException"
+    }
+  ]
+}

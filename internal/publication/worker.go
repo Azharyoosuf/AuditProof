@@ -80,8 +80,73 @@ func (w *Worker) snapshot(ctx context.Context) ([]ledger.Event, error) {
 	}
 	return events, nil
 }
-func matchingLease(lease ledger.PublicationLease, events []ledger.Event, tenant, owner string, now time.Time) error {
-	if lease.TenantID != tenant || lease.Owner != owner || lease.Fence <= 0 || lease.Sequence < 0 || lease.ExpiresAt.IsZero() || !lease.ExpiresAt.After(now) {
+
+type streamQueue interface {
+	StreamVerify(context.Context, string, ledger.StreamOptions) (ledger.HistorySummary, error)
+}
+
+func (w *Worker) streamSummary(ctx context.Context, opts ledger.StreamOptions) (ledger.HistorySummary, error) {
+	if sq, ok := w.Queue.(streamQueue); ok {
+		summary, err := sq.StreamVerify(ctx, w.TenantID, opts)
+		if err != nil {
+			if errors.Is(err, ledger.ErrSnapshotLimit) || errors.Is(err, ledger.ErrIntegrity) {
+				return ledger.HistorySummary{}, ErrTrust
+			}
+			return ledger.HistorySummary{}, err
+		}
+		return summary, nil
+	}
+	events, e := w.snapshot(ctx)
+	if e != nil {
+		return ledger.HistorySummary{}, e
+	}
+	summary, e := ledger.SummarizeEvents(w.TenantID, events, opts)
+	if e != nil {
+		return ledger.HistorySummary{}, ErrTrust
+	}
+	return summary, nil
+}
+func workerStreamOptions(lease ledger.PublicationLease, current Accepted) ledger.StreamOptions {
+	opts := ledger.StreamOptions{
+		MaxEvents: ledger.DefaultStreamMaxEvents,
+		MaxBytes:  ledger.DefaultStreamMaxBytes,
+	}
+	addTarget := func(t int64) {
+		if t >= 0 && len(opts.PrefixTargets) < ledger.MaxPrefixTargets {
+			opts.PrefixTargets = append(opts.PrefixTargets, t)
+		}
+	}
+	var seqs []int64
+	addSeq := func(seq int64) {
+		if seq > 0 {
+			seqs = append(seqs, seq)
+		}
+	}
+	addTarget(current.State.Checkpoint.RecordCount)
+	addSeq(current.State.Receipt.Sequence)
+	if lease.Sequence > 0 {
+		addTarget(lease.Sequence)
+		addSeq(lease.Sequence)
+	}
+	if len(seqs) > 0 {
+		minSeq, maxSeq := seqs[0], seqs[0]
+		for _, seq := range seqs[1:] {
+			if seq < minSeq {
+				minSeq = seq
+			}
+			if seq > maxSeq {
+				maxSeq = seq
+			}
+		}
+		if maxSeq-minSeq < ledger.MaxReceiptRefEntries {
+			opts.CaptureSeqFrom = minSeq
+			opts.CaptureSeqTo = maxSeq
+		}
+	}
+	return opts
+}
+func matchingLeaseSummary(lease ledger.PublicationLease, summary ledger.HistorySummary, tenant, owner string, now time.Time) error {
+	if !summary.IsSealed() || summary.TenantID() != tenant || lease.TenantID != tenant || lease.Owner != owner || lease.Fence <= 0 || lease.Sequence < 0 || lease.ExpiresAt.IsZero() || !lease.ExpiresAt.After(now) {
 		return ErrTrust
 	}
 	if lease.Sequence == 0 {
@@ -90,18 +155,21 @@ func matchingLease(lease ledger.PublicationLease, events []ledger.Event, tenant,
 		}
 		return nil
 	}
-	if lease.Sequence > int64(len(events)) {
+	if lease.Sequence > summary.VerifiedCount() {
 		return ErrTrust
 	}
-	event := events[lease.Sequence-1]
-	if event.TenantID != tenant || event.Sequence != lease.Sequence || event.HashChain != lease.EventHash {
+	ref, ok := summary.EventRef(lease.Sequence)
+	if !ok || ref.TenantID != tenant || ref.Sequence != lease.Sequence || ref.HashChain != lease.EventHash {
 		return ErrTrust
 	}
 	return nil
 }
-func receiptForLease(lease ledger.PublicationLease, r signer.Result, events []ledger.Event) error {
+func receiptForLeaseSummary(lease ledger.PublicationLease, r signer.Result, summary ledger.HistorySummary) error {
+	if !summary.IsSealed() || summary.TenantID() != lease.TenantID {
+		return ErrTrust
+	}
 	if lease.Sequence == 0 {
-		if len(r.Receipts) != 0 || r.State.Receipt.Sequence != int64(len(events)) {
+		if len(r.Receipts) != 0 || r.State.Receipt.Sequence != summary.VerifiedCount() {
 			return ErrTrust
 		}
 		return nil
@@ -110,8 +178,8 @@ func receiptForLease(lease ledger.PublicationLease, r signer.Result, events []le
 		return ErrTrust
 	}
 	p := r.Receipts[0].Payload
-	event := events[lease.Sequence-1]
-	if p.EventSequence != lease.Sequence || p.RecordCount != lease.Sequence || p.HeadHash != lease.EventHash || p.EventID != event.ID {
+	ref, ok := summary.EventRef(lease.Sequence)
+	if !ok || ref.TenantID != lease.TenantID || ref.Sequence != lease.Sequence || ref.HashChain != lease.EventHash || p.EventSequence != lease.Sequence || p.RecordCount != lease.Sequence || p.HeadHash != lease.EventHash || p.EventID != ref.ID {
 		return ErrTrust
 	}
 	return nil
@@ -169,24 +237,21 @@ func (w *Worker) RunOnce(ctx context.Context) (result Accepted, err error) {
 		}
 	}()
 
-	events, e := w.snapshot(ctx)
+	current, currentErr := w.Journal.Current(ctx, w.TenantID)
+	if currentErr != nil {
+		return Accepted{}, workerFailure(ctx, currentErr)
+	}
+	if e = ValidateAccepted(current); e != nil || current.State.TenantID != w.TenantID {
+		return Accepted{}, ErrTrust
+	}
+	summary, e := w.streamSummary(ctx, workerStreamOptions(lease, current))
 	if e != nil {
 		return Accepted{}, e
 	}
-	if e = matchingLease(lease, events, w.TenantID, w.Owner, policy.Now); e != nil {
+	if e = matchingLeaseSummary(lease, summary, w.TenantID, w.Owner, policy.Now); e != nil {
 		return Accepted{}, e
 	}
-	current, e := w.Journal.Current(ctx, w.TenantID)
-	if e != nil {
-		return Accepted{}, workerFailure(ctx, e)
-	}
-	if e = ValidateAccepted(current); e != nil {
-		return Accepted{}, ErrTrust
-	}
-	if current.State.TenantID != w.TenantID {
-		return Accepted{}, ErrTrust
-	}
-	if e = ValidateHistory(current, events, policy, false); e != nil {
+	if e = ValidateHistorySummary(current, summary, policy, false); e != nil {
 		return Accepted{}, ErrTrust
 	}
 	if e = VerifyAccepted(ctx, current, w.Custody, w.RetainUntil); e != nil {
@@ -213,7 +278,7 @@ func (w *Worker) RunOnce(ctx context.Context) (result Accepted, err error) {
 	} else if !workerDigest(floor) || floorCycle < 1 {
 		return Accepted{}, ErrTrust
 	}
-	if lease.CompletedSequence < 0 || lease.CompletedSequence > int64(len(events)) || floorCycle == math.MaxInt64 {
+	if lease.CompletedSequence < 0 || lease.CompletedSequence > summary.VerifiedCount() || floorCycle == math.MaxInt64 {
 		return Accepted{}, ErrTrust
 	}
 	if lease.Sequence > 0 && (lease.CompletedSequence == math.MaxInt64 || lease.Sequence != lease.CompletedSequence+1) {
@@ -229,7 +294,7 @@ func (w *Worker) RunOnce(ctx context.Context) (result Accepted, err error) {
 			if current.State.Receipt.Sequence != lease.CompletedSequence {
 				return Accepted{}, ErrTrust
 			}
-		} else if receiptForLease(lease, *current.Result, events) != nil || current.State.Receipt.Sequence != lease.Sequence {
+		} else if receiptForLeaseSummary(lease, *current.Result, summary) != nil || current.State.Receipt.Sequence != lease.Sequence {
 			return Accepted{}, ErrTrust
 		}
 		if e = w.complete(ctx, lease, current); e != nil {
@@ -240,15 +305,15 @@ func (w *Worker) RunOnce(ctx context.Context) (result Accepted, err error) {
 	if current.State.Receipt.Sequence != lease.CompletedSequence || current.State.Checkpoint.Sequence != floorCycle {
 		return Accepted{}, ErrTrust
 	}
-	if lease.Sequence == 0 && current.State.Receipt.Sequence != int64(len(events)) {
+	if lease.Sequence == 0 && current.State.Receipt.Sequence != summary.VerifiedCount() {
 		return Accepted{}, ErrTrust
 	}
-	frozen, e := w.Source.Result(previous, policySHA)
-	if e != nil {
-		if errors.Is(e, os.ErrNotExist) || errors.Is(e, signer.ErrMissing) {
+	frozen, frozenErr := w.Source.Result(previous, policySHA)
+	if frozenErr != nil {
+		if errors.Is(frozenErr, os.ErrNotExist) || errors.Is(frozenErr, signer.ErrMissing) {
 			return Accepted{}, ErrPending
 		}
-		return Accepted{}, workerFailure(ctx, e)
+		return Accepted{}, workerFailure(ctx, frozenErr)
 	}
 	// Round-trip the frozen canonical result before use, isolating caller-owned
 	// slices and rejecting any nonversioned or oversized result representation.
@@ -260,10 +325,10 @@ func (w *Worker) RunOnce(ctx context.Context) (result Accepted, err error) {
 	if e != nil || frozen.PreviousStateSHA256 != previous || frozen.State.KeyringSHA256 != policySHA {
 		return Accepted{}, ErrTrust
 	}
-	if e = receiptForLease(lease, frozen, events); e != nil {
+	if e = receiptForLeaseSummary(lease, frozen, summary); e != nil {
 		return Accepted{}, e
 	}
-	recovered, e := truststate.RecoverAdvance(current.State, frozen.Receipts, frozen.State.Checkpoint, events, policy)
+	recovered, e := truststate.RecoverAdvanceStream(current.State, frozen.Receipts, frozen.State.Checkpoint, summary, policy)
 	if e != nil {
 		return Accepted{}, ErrTrust
 	}
@@ -273,6 +338,9 @@ func (w *Worker) RunOnce(ctx context.Context) (result Accepted, err error) {
 	}
 	stateBytes, e := truststate.Encode(frozen.State)
 	if e != nil || !bytes.Equal(recoveredBytes, stateBytes) {
+		return Accepted{}, ErrTrust
+	}
+	if current.State.Checkpoint.Sequence == math.MaxInt64 || frozen.State.Checkpoint.Sequence != current.State.Checkpoint.Sequence+1 || workerSHA(stateBytes) == previous {
 		return Accepted{}, ErrTrust
 	}
 	receipt := current.Receipt
@@ -327,7 +395,7 @@ func (w *Worker) RunOnce(ctx context.Context) (result Accepted, err error) {
 	if e = ValidateAccepted(next); e != nil {
 		return Accepted{}, ErrTrust
 	}
-	if e = ValidateHistory(next, events, policy, false); e != nil {
+	if e = ValidateHistorySummary(next, summary, policy, false); e != nil {
 		return Accepted{}, ErrTrust
 	}
 	if e = VerifyAccepted(ctx, next, w.Custody, w.RetainUntil); e != nil {

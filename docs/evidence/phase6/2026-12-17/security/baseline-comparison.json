@@ -1,0 +1,13 @@
+{
+  "snapshot_timing": "Working-tree source snapshot during initial regression authoring, not pristine HEAD.",
+  "changed_snapshot_files": [
+    "internal/httpapi/decode_security_test.go",
+    "internal/httpapi/server.go"
+  ],
+  "owned_fix_scope": [
+    "internal/httpapi/decode.go",
+    "internal/httpapi/decode_security_test.go",
+    "internal/httpapi/server.go"
+  ],
+  "unrelated_snapshot_files_preserved": true
+}

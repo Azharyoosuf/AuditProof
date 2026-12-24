@@ -1,0 +1,11 @@
+{
+  "path": "[USER_HOME]/go/bin/govulncheck",
+  "preexisting_for_this_continuation": true,
+  "lookup_limit": "Earlier availability check used PATH only; not found there did not establish absence from system.",
+  "tool_sha256": "9831fedb8e444d4e016831481603bc65c088ea9e757527ffcbc100df813f53f6",
+  "module_version": "golang.org/x/vuln v1.10.0",
+  "built_with": "go1.27.4",
+  "global_settings_changed": false,
+  "software_installed_or_downloaded": false,
+  "read_only_network": "OfficialGoDB/releasemetadata only; source/customerdata notuploaded"
+}

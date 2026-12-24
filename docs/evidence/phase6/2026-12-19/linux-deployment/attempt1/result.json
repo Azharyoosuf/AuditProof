@@ -1,0 +1,104 @@
+{
+  "scope": "synthetic Linux systemd isolation, TLS, outage readiness, process restart and clean exit",
+  "date": "2026-12-19",
+  "healthy_aws_verified": false,
+  "independent_custody_verified": false,
+  "physical_power_loss_verified": false,
+  "commands": [
+    {
+      "label": "before-machines",
+      "exit_code": 0,
+      "seconds": 0.11
+    },
+    {
+      "label": "before-containers",
+      "exit_code": 0,
+      "seconds": 0.468
+    },
+    {
+      "label": "before-volumes",
+      "exit_code": 0,
+      "seconds": 0.024
+    },
+    {
+      "label": "create",
+      "exit_code": 0,
+      "seconds": 60.218
+    },
+    {
+      "label": "guest-identity",
+      "exit_code": 1,
+      "seconds": 0.016
+    },
+    {
+      "label": "failure-unit",
+      "exit_code": 1,
+      "seconds": 0.013
+    },
+    {
+      "label": "guest-stop",
+      "exit_code": 1,
+      "seconds": 0.011
+    },
+    {
+      "label": "delete",
+      "exit_code": 0,
+      "seconds": 0.101
+    },
+    {
+      "label": "after-machines",
+      "exit_code": 0,
+      "seconds": 0.01
+    },
+    {
+      "label": "after-containers",
+      "exit_code": 0,
+      "seconds": 0.139
+    },
+    {
+      "label": "after-volumes",
+      "exit_code": 0,
+      "seconds": 0.017
+    }
+  ],
+  "before": {
+    "machines": {
+      "count": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "containers": {
+      "count": 9,
+      "identity_set_sha256": "c28df53d1166d14ae3b6582181c0e83ad39272ae24db232cbf69befb798648da"
+    },
+    "volumes": {
+      "count": 9,
+      "identity_set_sha256": "d2882364928b8a23889f60b168041eed64b136821e5d96be833d850871bab9c2"
+    }
+  },
+  "stage_sha256": {
+    "integration.test": "547d8299a5283b59228f1fab8659daa25252e3905d55879e0fcfc4a0d65cb45c",
+    "verify_linux_service.sh": "75994e7b8af5e79880032a21a3462dceb07a5f1c8d72f03e442c226b2cb4ed44",
+    "auditproof-api.service": "18c1e4f426dc17026a6fec3a32a2514c1d8177bb300a614b2c81aa0d6363fc9d",
+    "auditproof": "1ea61497ca331a0cc0d6eb0b4051f2eaf9f29eea093ccd0c18fb427453107d6f"
+  },
+  "error": "guest-identity failed; see private log",
+  "bounded_checks_passed": false,
+  "owned_guest_removed": true,
+  "after": {
+    "machines": {
+      "count": 0,
+      "identity_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "containers": {
+      "count": 9,
+      "identity_set_sha256": "c28df53d1166d14ae3b6582181c0e83ad39272ae24db232cbf69befb798648da"
+    },
+    "volumes": {
+      "count": 9,
+      "identity_set_sha256": "d2882364928b8a23889f60b168041eed64b136821e5d96be833d850871bab9c2"
+    }
+  },
+  "baseline_preserved": true,
+  "pass": false,
+  "private_raw_sha256": "0184f9c945f150d4417b4ce1cd5d57a9efb7577e4d8e31472ed06d4b62fcfc4d"
+}

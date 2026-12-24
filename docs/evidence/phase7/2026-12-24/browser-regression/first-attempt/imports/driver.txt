@@ -1,0 +1,10 @@
+file://[WORKSPACE]/.local/browser-regression-20261224/drivers/imports.mjs:16
+ const evaluate=async expression=>{const value=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true},session);if(value.exceptionDetails)throw new Error(JSON.stringify(value.exceptionDetails));return value.result.value;};
+                                                                                                                                                                        ^
+
+Error: {"exceptionId":1,"text":"Uncaught (in promise) Error: browser wait: reviewer","lineNumber":1,"columnNumber":123,"scriptId":"3","stackTrace":{"callFrames":[{"functionName":"wait","scriptId":"3","url":"","lineNumber":0,"columnNumber":122}]},"exception":{"type":"object","subtype":"error","className":"Error","description":"Error: browser wait: reviewer\n    at wait (<anonymous>:1:123)\n    at async <anonymous>:17:28","objectId":"-4877597635800766094.2.1"}}
+    at evaluate (file://[WORKSPACE]/.local/browser-regression-20261224/drivers/imports.mjs:16:169)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file://[WORKSPACE]/.local/browser-regression-20261224/drivers/imports.mjs:18:15
+
+Node.js v26.14.0

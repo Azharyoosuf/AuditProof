@@ -1,0 +1,6 @@
+=== RUN   TestFinancialExportBrowser
+    financial_export_browser_test.go:88: durable counts events/pending/completed: got 5/0/5 want 8/0/8
+--- FAIL: TestFinancialExportBrowser (12.57s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	12.789s
+FAIL

@@ -1,0 +1,5 @@
+=== RUN   TestUIAcceptanceBrowser
+    ui_acceptance_browser_test.go:140: Actual Chrome native keyboard/AX/reflow/download-manager acceptance; four retained raw files and source-built pinned-trust offline verifiers; no native OS save dialog or human screen-reader claim
+--- PASS: TestUIAcceptanceBrowser (90.35s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	91.594s

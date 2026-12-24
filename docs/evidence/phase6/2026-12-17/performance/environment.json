@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-17",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "architecture": "arm64",
+  "go": "go version go1.27.4 darwin/arm64",
+  "go_mod_directive": "go 1.26.0",
+  "cpu": "unavailable",
+  "memory_bytes": "unavailable",
+  "head": "05b3a898bcbeab552ff304cfef48803f725c96b9",
+  "source_state": "Uncommitted streaming baseline plus calibration test/tooling changes; see source-hashes.json, not HEAD alone.",
+  "fixture": {
+    "container": "codex-phase64b-e8db37e5bb",
+    "id": "ca027fe7cb1e8072732c2f1b0eb16b8be35c6f33288ddb5183298f8391481ffd",
+    "volume": "codex-phase64b-e8db37e5bb-data",
+    "image": "sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280",
+    "version": "postgres (PostgreSQL) 18.6 (Debian 18.6-1.pgdg13+2)",
+    "limits": "1 CPU / 768MiB"
+  },
+  "GOMAXPROCS": "1",
+  "GOTOOLCHAIN": "local",
+  "GOPROXY": "off",
+  "GOSUMDB": "off",
+  "thermal_monitor": "pmset report, not direct temperature/hardware-failure proof",
+  "approval": "2s smoke +600s1Hz, one cached PG18 fixture1CPU768MiB; no cloud/downloads/crash tests"
+}

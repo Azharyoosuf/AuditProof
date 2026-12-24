@@ -1,0 +1,16 @@
+{
+  "read_only": true,
+  "checks": [
+    {
+      "profile": "auditproof-dev",
+      "organization_read_succeeded": true,
+      "error_code": null
+    },
+    {
+      "profile": "auditproof-custodian",
+      "organization_read_succeeded": true,
+      "error_code": null
+    }
+  ],
+  "same_organization": false
+}

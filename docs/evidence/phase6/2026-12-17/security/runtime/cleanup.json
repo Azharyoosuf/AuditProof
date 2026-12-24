@@ -1,0 +1,10 @@
+{
+  "owned_container_removed": true,
+  "owned_named_volume_removed": true,
+  "private_dsn_removed": true,
+  "baseline_inventory_restored": true,
+  "baseline_containers": 9,
+  "baseline_volumes": 9,
+  "browser_profile_process_matches_remaining": 0,
+  "reviewer_cache": "Previous offline reviewer cache preserved because exclusive ownership was not established."
+}

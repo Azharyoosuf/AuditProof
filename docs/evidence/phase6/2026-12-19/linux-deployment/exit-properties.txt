@@ -1,0 +1,13 @@
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=687906834
+ExecMainExitTimestampMonotonic=688961617
+ExecMainPID=5595
+ExecMainCode=1
+ExecMainStatus=0
+ActiveState=inactive
+SubState=dead
+MemoryMax=536870912
+TasksMax=128
+LimitNOFILE=4096
+User=auditproof-api

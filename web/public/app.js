@@ -1,3 +1,4 @@
+import { connectWithMFA, mfaError } from '/mfa.mjs';
 import { eventMatches, integrityState, parseEventData, readableError, shortHash } from '/helpers.mjs';
 import { createFinanceConsole } from '/finance.mjs';
 import { createReportsConsole } from '/reports.mjs';
@@ -35,7 +36,7 @@ async function api(path, options = {}) {
   const headers = new Headers(options.headers);
   headers.set('Accept', 'application/json');
   if (options.body && !(options.body instanceof FormData)) headers.set('Content-Type', 'application/json');
-  if (options.method && !['GET', 'HEAD'].includes(options.method) && state.session?.csrf_token) {
+  if (options.method && !['GET', 'HEAD'].includes(options.method) && state.session?.csrf_token && !headers.has('X-CSRF-Token')) {
     headers.set('X-CSRF-Token', state.session.csrf_token);
   }
   let response;
@@ -134,6 +135,7 @@ function clearSession() {
   $('event-data').textContent = '';
   $('event-search').value = '';
   $('token').value = '';
+  $('enrollment-ticket').value = '';
   clearTimeout(notificationTimer);
   $('notification').textContent = '';
   $('notification').hidden = true;
@@ -327,19 +329,31 @@ async function busy(button, work) {
 
 $('login-form').addEventListener('submit', async event => {
   event.preventDefault();
-  if (state.signingOut) return;
+  if (state.signingOut || $('login-submit').disabled) return;
   $('login-error').textContent = '';
-  await busy(event.submitter, async () => {
+  const token = $('token').value;
+  const enrollmentTicket = $('enrollment-ticket').value;
+  $('token').value = '';
+  $('enrollment-ticket').value = '';
+  $('token').disabled = true;
+  $('enrollment-ticket').disabled = true;
+  await busy($('login-submit'), async () => {
     try {
-      const token = $('token').value.trim();
-      await api('/api/session', { method: 'POST', body: JSON.stringify({ token }) });
-      $('token').value = '';
-      const session = await api('/api/session');
+      const session = await connectWithMFA({ api, token, enrollmentTicket, onPrompt: enrolling => {
+        $('login-progress').textContent = enrolling ? 'Follow your browser’s instructions to enroll a passkey. Sign-in verification follows enrollment.' : 'Verify with your passkey to finish connecting.';
+      } });
       state.generation++;
       applySession(session);
       await refresh();
     } catch (error) {
-      $('login-error').textContent = error.message;
+      $('login-error').textContent = mfaError(error);
+    } finally {
+      $('token').value = '';
+      $('enrollment-ticket').value = '';
+      $('token').disabled = false;
+      $('enrollment-ticket').disabled = false;
+      $('login-progress').textContent = '';
+      if (!state.session) $('token').focus();
     }
   });
 });

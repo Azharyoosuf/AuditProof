@@ -1,0 +1,30 @@
+=== RUN   TestHealthyAWSBudget
+=== RUN   TestHealthyAWSBudget/admission_persisted_before_publish
+=== RUN   TestHealthyAWSBudget/twenty_attempt_cap
+=== RUN   TestHealthyAWSBudget/remaining_budget_is_enforced
+=== RUN   TestHealthyAWSBudget/byte_cap
+=== RUN   TestHealthyAWSBudget/retention_and_tenant_bound
+=== RUN   TestHealthyAWSBudget/inventory_failure_prevents_cloud_call
+--- PASS: TestHealthyAWSBudget (0.46s)
+    --- PASS: TestHealthyAWSBudget/admission_persisted_before_publish (0.02s)
+    --- PASS: TestHealthyAWSBudget/twenty_attempt_cap (0.39s)
+    --- PASS: TestHealthyAWSBudget/remaining_budget_is_enforced (0.02s)
+    --- PASS: TestHealthyAWSBudget/byte_cap (0.02s)
+    --- PASS: TestHealthyAWSBudget/retention_and_tenant_bound (0.00s)
+    --- PASS: TestHealthyAWSBudget/inventory_failure_prevents_cloud_call (0.00s)
+=== RUN   TestHealthyAWSInventoryCannotBeReused
+--- PASS: TestHealthyAWSInventoryCannotBeReused (0.01s)
+=== RUN   TestHealthyAWSJournalExportCreatesParent
+--- PASS: TestHealthyAWSJournalExportCreatesParent (0.00s)
+=== RUN   TestHealthyAWSRefreshReuseAndScope
+--- PASS: TestHealthyAWSRefreshReuseAndScope (0.00s)
+=== RUN   TestHealthyAWSRefreshTwoNewObjectCap
+--- PASS: TestHealthyAWSRefreshTwoNewObjectCap (0.04s)
+=== RUN   TestHealthyAWSRecoveryCannotPublish
+--- PASS: TestHealthyAWSRecoveryCannotPublish (0.00s)
+=== RUN   TestHealthyAWSSignerOracleExistsPrivately
+--- PASS: TestHealthyAWSSignerOracleExistsPrivately (0.00s)
+=== RUN   TestHealthyAWSProbeInputsPrivate
+--- PASS: TestHealthyAWSProbeInputsPrivate (0.03s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	2.022s

@@ -1,0 +1,34 @@
+from pathlib import Path
+import os,subprocess,json,time,hashlib,signal,sys
+root=Path.cwd();out=root/'docs/evidence/phase6/2026-12-22/security/scans';out.mkdir(exist_ok=True)
+tool=root/'.local/verification-20261218-toolchain/tools/govulncheck'
+env=dict(os.environ,PATH=str(root/'.local/toolchains/go1.26.12/bin')+':'+os.environ['PATH'],GOTOOLCHAIN='local',GOPROXY='off',GOSUMDB='off',GOMAXPROCS='1',GOMEMLIMIT='384MiB',GOFLAGS='-p=1',GOTELEMETRY='off')
+report={'scanner_sha256':hashlib.sha256(tool.read_bytes()).hexdigest(),'checks':[],'source_go_sum_before':{f:hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in ['go.mod','go.sum']},'limits':'1 Go thread,384MiB softheap,512MiB observed process-tree RSS stop,180s per scan; no services/install/source upload','full_source_ssa':'not repeated: prior resource-bound failure remains open; binary symbol analysis is separate'}
+def rss(pid):
+ p=subprocess.run(['ps','-axo','pid=,ppid=,rss='],capture_output=True,text=True);rows=[tuple(map(int,l.split())) for l in p.stdout.splitlines() if len(l.split())==3];ids={pid}
+ for _ in range(8):
+  nex=ids|{i for i,parent,r in rows if parent in ids}
+  if nex==ids:break
+  ids=nex
+ return sum(r for i,parent,r in rows if i in ids)*1024
+jobs=[('darwin-packages',['-scan=package','./...'],{}),('linux-packages',['-scan=package','./...'],{'GOOS':'linux','GOARCH':'amd64','CGO_ENABLED':'0'})]+[('binary-'+n,['-mode=binary',str(root/'.local/phase65-20261222/bin'/n)],{}) for n in ['auditproof','auditproof-signer','auditproof-publisher','auditproof-vault']]
+for name,flags,platform in jobs:
+ start=time.monotonic();peak=0;stopped=None
+ with (out/(name+'.jsonstream')).open('w') as log,(out/(name+'.stderr.txt')).open('w') as err:
+  p=subprocess.Popen([str(tool),'-json',*flags],env={**env,**platform},stdout=log,stderr=err,start_new_session=True)
+  while p.poll() is None:
+   peak=max(peak,rss(p.pid))
+   if peak>512*1024*1024:stopped='process-tree RSS exceeded512MiB'
+   if time.monotonic()-start>180:stopped='180s scan deadline'
+   if stopped:
+    os.killpg(p.pid,signal.SIGTERM)
+    try:p.wait(timeout=5)
+    except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);p.wait()
+    break
+   time.sleep(.4)
+ row={'name':name,'args':flags,'platform':platform,'exit':p.returncode,'seconds':round(time.monotonic()-start,3),'peak_process_tree_rss_bytes':peak,'stop':stopped}
+ if name.startswith('binary-'):row['binary_sha256']=hashlib.sha256(Path(flags[1]).read_bytes()).hexdigest()
+ if not name.startswith('binary-'):
+  gate=subprocess.run(['python3','scripts/check_govulncheck_report.py',str(out/(name+'.jsonstream')),'--scanner-exit-code',str(p.returncode)],capture_output=True,text=True);row['gate_exit']=gate.returncode;(out/(name+'-gate.json')).write_text(gate.stdout)
+ report['checks'].append(row);report['module_files_unchanged']=all(hashlib.sha256(Path(f).read_bytes()).hexdigest()==h for f,h in report['source_go_sum_before'].items());(out/'execution.json').write_text(json.dumps(report,indent=2)+'\n');print(name,p.returncode,round(peak/1048576,1),stopped,flush=True)
+ if stopped:break

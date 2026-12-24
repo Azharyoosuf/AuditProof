@@ -1,0 +1,102 @@
+[
+  {
+    "name": "format",
+    "command": [
+      "gofmt",
+      "-l",
+      "internal/httpapi/server.go",
+      "internal/httpapi/decode.go",
+      "internal/httpapi/decode_security_test.go"
+    ],
+    "exit": 0,
+    "seconds": 0.011
+  },
+  {
+    "name": "vet",
+    "command": [
+      "go",
+      "vet",
+      "./..."
+    ],
+    "exit": 0,
+    "seconds": 1.089
+  },
+  {
+    "name": "offline-race",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-p",
+      "1",
+      "-race",
+      "-count=1",
+      "-skip",
+      "TestStreamingExportRealHTTPTransport|TestStreamingExportAllowsHTTPConnectionReuse",
+      ".",
+      "./internal/httpapi",
+      "./internal/finance",
+      "./internal/financeevidence",
+      "./internal/reports",
+      "./internal/reportevidence",
+      "./internal/receipts",
+      "./internal/truststate",
+      "./internal/publication",
+      "./internal/evidence"
+    ],
+    "exit": 0,
+    "seconds": 32.453,
+    "test_actions": {
+      "pass": 722,
+      "skip": 2
+    },
+    "skips": [
+      {
+        "package": "github.com/azharyoosuf/auditproof",
+        "test": "TestMerkleExtremeTreeSizesChild"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/internal/financeevidence",
+        "test": "TestWriteSyntheticFixture"
+      }
+    ]
+  },
+  {
+    "name": "build",
+    "command": [
+      "go",
+      "build",
+      "./..."
+    ],
+    "exit": 0,
+    "seconds": 2.136
+  },
+  {
+    "name": "tooling",
+    "command": [
+      "make",
+      "tooling-test"
+    ],
+    "exit": 0,
+    "seconds": 2.211
+  },
+  {
+    "name": "finish",
+    "command": [
+      "make",
+      "finish-check"
+    ],
+    "exit": 0,
+    "seconds": 0.096
+  },
+  {
+    "name": "diff",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.011
+  }
+]

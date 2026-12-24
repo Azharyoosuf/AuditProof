@@ -1,0 +1,12 @@
+test_bad_streams_and_metadata (test_govulncheck_report.GateTests.test_bad_streams_and_metadata) ... ok
+test_deduplicates_and_sorts_advisories (test_govulncheck_report.GateTests.test_deduplicates_and_sorts_advisories) ... ok
+test_exit_code_argument_required (test_govulncheck_report.GateTests.test_exit_code_argument_required) ... ok
+test_exit_zero_with_finding_fails (test_govulncheck_report.GateTests.test_exit_zero_with_finding_fails) ... ok
+test_failed_scanner_rejects_valid_prefix (test_govulncheck_report.GateTests.test_failed_scanner_rejects_valid_prefix) ... ok
+test_invalid_findings (test_govulncheck_report.GateTests.test_invalid_findings) ... ok
+test_synthetic_clean (test_govulncheck_report.GateTests.test_synthetic_clean) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.775s
+
+OK

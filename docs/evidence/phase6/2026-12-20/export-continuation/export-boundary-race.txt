@@ -1,0 +1,10 @@
+=== RUN   TestRetainedExportPreservesParentBoundary
+=== RUN   TestRetainedExportPreservesParentBoundary/short_parent
+=== RUN   TestRetainedExportPreservesParentBoundary/canceled_parent
+--- PASS: TestRetainedExportPreservesParentBoundary (0.04s)
+    --- PASS: TestRetainedExportPreservesParentBoundary/short_parent (0.02s)
+    --- PASS: TestRetainedExportPreservesParentBoundary/canceled_parent (0.01s)
+=== RUN   TestRetainedExportAllowsBothBoundedTrustReads
+--- PASS: TestRetainedExportAllowsBothBoundedTrustReads (0.02s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/httpapi	1.536s

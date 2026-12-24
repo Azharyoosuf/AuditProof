@@ -1,0 +1,15 @@
+{
+  "selected_build_source_hashes_match": true,
+  "selected_build_inputs": 255,
+  "candidate_binaries": 12,
+  "documentation_local_links_valid": true,
+  "candidate_runtime_verified": false,
+  "public_release_ready": false,
+  "new_services_started": false,
+  "phase6_blockers_preserved": true,
+  "updated_tooling_source_sha256": {
+    "Makefile": "2f790a15ca335c66cb69a36b998f63f6249f6304c4c4173db8325cd293858b79",
+    "scripts/check_go_format.py": "e8b5a660c2cbb28e2e718b8ace32f42450ade504a8c4eb9ebeb2726e2bfd5c48",
+    "scripts/test_go_format.py": "d54054b6808ea0e78b497678d3334b9f8bea7fee3b693c31dabee361ff44cf4b"
+  }
+}

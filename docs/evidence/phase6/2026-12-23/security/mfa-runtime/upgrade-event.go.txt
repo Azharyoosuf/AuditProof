@@ -1,0 +1,17 @@
+package main
+
+import (
+ "context"
+ "encoding/json"
+ "os"
+ "time"
+ "github.com/azharyoosuf/auditproof/internal/ledger"
+)
+
+func main() {
+ ctx,cancel:=context.WithTimeout(context.Background(),10*time.Second); defer cancel()
+ store,err:=ledger.New(ctx,os.Getenv("AUDITPROOF_DATABASE_URL")); if err!=nil { panic(err) }; defer store.Close()
+ event,err:=store.Append(ctx,"mfa-upgrade",ledger.Input{ID:"before-mfa",Actor:"synthetic-operator",Action:"fixture.recorded",Resource:"synthetic-upgrade",Data:json.RawMessage(`{"source":"schema8"}`)})
+ if err!=nil {panic(err)}
+ if err=json.NewEncoder(os.Stdout).Encode(event);err!=nil {panic(err)}
+}

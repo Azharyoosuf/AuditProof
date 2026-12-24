@@ -76,6 +76,31 @@ func Verify(tenant string, events []ledger.Event, cp proof.Checkpoint, pub ed255
 	return nil
 }
 
+// VerifySummary preserves legacy-checkpoint Verify semantics against a sealed,
+// context-bound, metadata-validated ledger.HistorySummary without materializing
+// an []Event slice. Callers must scan with StreamOptions{ValidateEventMetadata: true}.
+func VerifySummary(tenant string, summary ledger.HistorySummary, cp proof.Checkpoint, pub ed25519.PublicKey, maxAge time.Duration, now time.Time) error {
+	if tenant == "" || !summary.IsSealed() || !summary.MetadataValidated() || summary.TenantID() != tenant || summary.Domain() != ledger.Domain(tenant) {
+		return errors.New("unsealed, unvalidated or mismatched history summary")
+	}
+	if maxAge == 0 {
+		if cp.TenantID != tenant || cp.KeyID != "local-ed25519-1" || cp.IssuedAt.IsZero() || cp.IssuedAt.After(now.Add(time.Minute)) {
+			return errors.New("invalid historical checkpoint context")
+		}
+		res := proof.VerifyCheckpointAgainstSummary(ledger.Domain(tenant), summary.ChainSummary(), cp, pub)
+		if !res.Valid {
+			return errors.New(res.ErrorMessage)
+		}
+		return nil
+	}
+	policy := proof.CheckpointPolicy{Domain: ledger.Domain(tenant), TenantID: tenant, KeyID: "local-ed25519-1", MaxAge: maxAge, MaxFutureSkew: time.Minute, Now: now}
+	res := proof.VerifyCheckpointPolicyAgainstSummary(ledger.Domain(tenant), summary.ChainSummary(), cp, pub, policy)
+	if !res.Valid {
+		return errors.New(res.ErrorMessage)
+	}
+	return nil
+}
+
 func VerifyBundle(b Bundle, expectedTenant string, pub ed25519.PublicKey, minSequence int64) error {
 	if b.Format != Format || b.TenantID != expectedTenant {
 		return errors.New("export format or tenant mismatch")

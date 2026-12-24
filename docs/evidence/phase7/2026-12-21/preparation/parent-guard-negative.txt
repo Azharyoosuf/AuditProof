@@ -1,0 +1,1 @@
+Negative overlay: removing only the intermediate-path check copies three synthetic private sentinels through the directory symlink. Current regression rejects before copying; no real private file was used.

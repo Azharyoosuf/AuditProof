@@ -1,0 +1,5 @@
+--- FAIL: TestProbeSlowReadinessAndParentCancellation (5.03s)
+    probe_test.go:50: valid slow readiness failed probe transport failed
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/cmd/auditproof	5.223s
+FAIL

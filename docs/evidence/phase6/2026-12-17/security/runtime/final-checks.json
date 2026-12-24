@@ -1,0 +1,45 @@
+{
+  "checks": [
+    {
+      "name": "node-syntax",
+      "command": [
+        "node",
+        "--check",
+        "scripts/verify_financial_ui_browser.mjs"
+      ],
+      "exit": 0,
+      "seconds": 0.041
+    },
+    {
+      "name": "diagnostic-regression",
+      "command": [
+        "node",
+        "docs/evidence/phase6/2026-12-17/security/runtime/diagnostic-capture-check.mjs"
+      ],
+      "exit": 0,
+      "seconds": 0.039
+    },
+    {
+      "name": "finish",
+      "command": [
+        "make",
+        "finish-check"
+      ],
+      "exit": 0,
+      "seconds": 0.09
+    },
+    {
+      "name": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.012
+    }
+  ],
+  "source_fingerprints_match": true,
+  "local_evidence_links_valid": true,
+  "no_task_fixture_dsn": true
+}

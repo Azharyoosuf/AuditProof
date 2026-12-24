@@ -95,10 +95,10 @@ func runWithClock(ctx context.Context, args []string, out io.Writer, clock func(
 		return errors.New("invalid freshness policy")
 	}
 	policy := truststate.Policy{Keyring: ring, Now: now, MaxAge: *maxAge, MaxFutureSkew: *skew}
-	live := func(state truststate.State, events []ledger.Event) bool {
+	live := func(state truststate.State, summary ledger.HistorySummary) bool {
 		current := policy
 		current.Now = clock()
-		return truststate.VerifyLive(state, events, current) == nil
+		return truststate.VerifyStreamLive(state, summary, current) == nil
 	}
 	active, err := truststate.ActiveKey(ring)
 	if err != nil {
@@ -143,13 +143,17 @@ func runWithClock(ctx context.Context, args []string, out io.Writer, clock func(
 		return err
 	}
 	defer db.Close()
-	events, err := db.ReaderSnapshot(ctx, *tenant, 10000, 16*1024*1024)
-	if err != nil {
-		return err
-	}
 	store := signer.LocalStore{Dir: *stateDir}
 	if mode == "bootstrap" {
-		if len(events) != 0 {
+		summary, err := db.StreamVerify(ctx, *tenant, ledger.StreamOptions{
+			PrefixTargets: []int64{0},
+			MaxEvents:     ledger.DefaultStreamMaxEvents,
+			MaxBytes:      ledger.DefaultStreamMaxBytes,
+		})
+		if err != nil {
+			return err
+		}
+		if summary.VerifiedCount() != 0 {
 			return errors.New("refuse nonempty-history bootstrap")
 		}
 		receipt, e := genesis()
@@ -165,7 +169,7 @@ func runWithClock(ctx context.Context, args []string, out io.Writer, clock func(
 			return e
 		}
 		policy.Now = clock()
-		state, e := truststate.Bootstrap(receipt, cp, events, policy, *genesisSHA)
+		state, e := truststate.Bootstrap(receipt, cp, nil, policy, *genesisSHA)
 		if e != nil {
 			return e
 		}
@@ -176,7 +180,7 @@ func runWithClock(ctx context.Context, args []string, out io.Writer, clock func(
 		if e != nil {
 			return e
 		}
-		return json.NewEncoder(out).Encode(output{Status: "locally_signed_pending_custody", Live: live(state, events), StateSHA256: digest, State: &state, Receipt: &receipt})
+		return json.NewEncoder(out).Encode(output{Status: "locally_signed_pending_custody", Live: live(state, summary), StateSHA256: digest, State: &state, Receipt: &receipt})
 	}
 	// Exact request identity includes the independently pinned policy epoch. A new
 	// policy can quarantine an unaccepted old-policy result without overwriting it.
@@ -189,8 +193,13 @@ func runWithClock(ctx context.Context, args []string, out io.Writer, clock func(
 		if e != nil {
 			return e
 		}
+		opts := signerRetryStreamOptions(previous, saved)
+		summary, e := db.StreamVerify(ctx, *tenant, opts)
+		if e != nil {
+			return e
+		}
 		policy.Now = clock()
-		recovered, e := truststate.RecoverAdvance(previous, saved.Receipts, saved.State.Checkpoint, events, policy)
+		recovered, e := truststate.RecoverAdvanceStream(previous, saved.Receipts, saved.State.Checkpoint, summary, policy)
 		if e != nil {
 			return e
 		}
@@ -205,7 +214,7 @@ func runWithClock(ctx context.Context, args []string, out io.Writer, clock func(
 		if e = store.CommitResult(ctx, *expected, saved); e != nil {
 			return e
 		}
-		return json.NewEncoder(out).Encode(output{Status: "locally_signed_pending_custody", Live: live(saved.State, events), StateSHA256: stored, Result: &saved})
+		return json.NewEncoder(out).Encode(output{Status: "locally_signed_pending_custody", Live: live(saved.State, summary), StateSHA256: stored, Result: &saved})
 	}
 	if !errors.Is(err, signer.ErrMissing) {
 		return err
@@ -214,7 +223,11 @@ func runWithClock(ctx context.Context, args []string, out io.Writer, clock func(
 	if err != nil {
 		return err
 	}
-	if err = truststate.VerifyHistorical(previous, events, ring); err != nil {
+	summary, err := db.StreamVerify(ctx, *tenant, signerAdvanceStreamOptions(previous))
+	if err != nil {
+		return err
+	}
+	if err = truststate.VerifyStreamHistorical(previous, summary, ring); err != nil {
 		return err
 	}
 	key, err := loadPrivate()
@@ -223,7 +236,7 @@ func runWithClock(ctx context.Context, args []string, out io.Writer, clock func(
 	}
 	additions := []receipts.Receipt{}
 	count := previous.Receipt.Sequence
-	if count < int64(len(events)) {
+	if count < summary.VerifiedCount() {
 		if count == math.MaxInt64 {
 			return errors.New("receipt sequence exhausted")
 		}
@@ -231,8 +244,11 @@ func runWithClock(ctx context.Context, args []string, out io.Writer, clock func(
 		if e != nil || selected.ID != active.ID || selected.Status != "active" {
 			return errors.New("new receipt requires active policy key")
 		}
-		event := events[count]
-		receipt, e := receipts.Sign(receipts.Payload{Format: receipts.Format, Domain: ring.Domain, TenantID: ring.TenantID, EventSequence: count + 1, RecordCount: count + 1, EventID: event.ID, HeadHash: event.HashChain, PreviousReceiptSHA256: previous.Receipt.ReceiptSHA256, KeyID: active.ID}, key)
+		eventRef, ok := summary.EventRef(count + 1)
+		if !ok {
+			return errors.New("missing streamed event reference for next receipt")
+		}
+		receipt, e := receipts.Sign(receipts.Payload{Format: receipts.Format, Domain: ring.Domain, TenantID: ring.TenantID, EventSequence: count + 1, RecordCount: count + 1, EventID: eventRef.ID, HeadHash: eventRef.HashChain, PreviousReceiptSHA256: previous.Receipt.ReceiptSHA256, KeyID: active.ID}, key)
 		if e != nil {
 			return e
 		}
@@ -242,20 +258,16 @@ func runWithClock(ctx context.Context, args []string, out io.Writer, clock func(
 	if previous.Checkpoint.Sequence == math.MaxInt64 {
 		return errors.New("checkpoint cycle exhausted")
 	}
-	hashes := make([]string, int(count))
-	for i := range hashes {
-		hashes[i] = events[i].HashChain
+	commitment, ok := summary.Prefix(count)
+	if !ok {
+		return errors.New("missing streamed prefix commitment for checkpoint")
 	}
-	head := proof.GenesisHash
-	if count > 0 {
-		head = events[count-1].HashChain
-	}
-	cp, err := proof.SignCheckpoint(proof.Checkpoint{Domain: ring.Domain, TenantID: ring.TenantID, Sequence: previous.Checkpoint.Sequence + 1, HeadHash: head, MerkleRoot: proof.CalculateMerkleRoot(hashes), RecordCount: count, IssuedAt: issuedAt, KeyID: active.ID}, key)
+	cp, err := proof.SignCheckpoint(proof.Checkpoint{Domain: ring.Domain, TenantID: ring.TenantID, Sequence: previous.Checkpoint.Sequence + 1, HeadHash: commitment.HeadHash, MerkleRoot: commitment.MerkleRoot, RecordCount: count, IssuedAt: issuedAt, KeyID: active.ID}, key)
 	if err != nil {
 		return err
 	}
 	policy.Now = clock()
-	next, err := truststate.Advance(previous, additions, cp, events, policy)
+	next, err := truststate.AdvanceStream(previous, additions, cp, summary, policy)
 	if err != nil {
 		return err
 	}
@@ -267,5 +279,67 @@ func runWithClock(ctx context.Context, args []string, out io.Writer, clock func(
 	if err != nil {
 		return err
 	}
-	return json.NewEncoder(out).Encode(output{Status: "locally_signed_pending_custody", Live: live(next, events), StateSHA256: digest, Result: &result})
+	return json.NewEncoder(out).Encode(output{Status: "locally_signed_pending_custody", Live: live(next, summary), StateSHA256: digest, Result: &result})
+}
+
+func signerRetryStreamOptions(previous truststate.State, saved signer.Result) ledger.StreamOptions {
+	opts := ledger.StreamOptions{
+		MaxEvents: ledger.DefaultStreamMaxEvents,
+		MaxBytes:  ledger.DefaultStreamMaxBytes,
+	}
+	if previous.Checkpoint.RecordCount >= 0 {
+		opts.PrefixTargets = append(opts.PrefixTargets, previous.Checkpoint.RecordCount)
+	}
+	if saved.State.Checkpoint.RecordCount >= 0 {
+		opts.PrefixTargets = append(opts.PrefixTargets, saved.State.Checkpoint.RecordCount)
+	}
+	var minSeq, maxSeq int64
+	addSeq := func(seq int64) {
+		if seq <= 0 {
+			return
+		}
+		if minSeq == 0 || seq < minSeq {
+			minSeq = seq
+		}
+		if seq > maxSeq {
+			maxSeq = seq
+		}
+	}
+	addSeq(previous.Receipt.Sequence)
+	addSeq(saved.State.Receipt.Sequence)
+	for _, r := range saved.Receipts {
+		addSeq(r.Payload.EventSequence)
+	}
+	if minSeq > 0 && maxSeq-minSeq < ledger.MaxReceiptRefEntries {
+		opts.CaptureSeqFrom = minSeq
+		opts.CaptureSeqTo = maxSeq
+	}
+	return opts
+}
+
+func signerAdvanceStreamOptions(previous truststate.State) ledger.StreamOptions {
+	opts := ledger.StreamOptions{
+		MaxEvents: ledger.DefaultStreamMaxEvents,
+		MaxBytes:  ledger.DefaultStreamMaxBytes,
+	}
+	if previous.Checkpoint.RecordCount >= 0 {
+		opts.PrefixTargets = append(opts.PrefixTargets, previous.Checkpoint.RecordCount)
+	}
+	seq := previous.Receipt.Sequence
+	if seq >= 0 {
+		if seq < math.MaxInt64 {
+			opts.PrefixTargets = append(opts.PrefixTargets, seq+1)
+			if seq == 0 {
+				opts.CaptureSeqFrom = 1
+				opts.CaptureSeqTo = 1
+			} else {
+				opts.CaptureSeqFrom = seq
+				opts.CaptureSeqTo = seq + 1
+			}
+		} else if seq > 0 {
+			opts.CaptureSeqFrom = seq
+			opts.CaptureSeqTo = seq
+		}
+	}
+	return opts
 }

@@ -1,0 +1,6 @@
+=== RUN   TestReportUIBrowser
+    report_ui_browser_test.go:199: Phase5.5 controls: four schedules/twelve events and completed publication tasks; empty issue-due produced no extra report; server policy revocation/restoration handshake completed
+    report_ui_browser_test.go:283: Actual report controls, synthetic closed capture setup, distinct human roles, exact durable counts, nullable/zero summaries, predecessor/version binding, raw Blob byte equality and source-built offline verification; no OS save or independent deployment custody claim
+--- PASS: TestReportUIBrowser (6.45s)
+PASS
+ok  	github.com/azharyoosuf/auditproof/internal/integration	7.675s

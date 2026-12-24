@@ -1,0 +1,135 @@
+import os,json,subprocess,time,secrets,pathlib,socket,signal,hashlib,re
+ROOT=pathlib.Path.cwd();BASE=ROOT/'.local/session-hardening-20261222/runtime';BASE.mkdir(mode=0o700,exist_ok=False)
+OUT=ROOT/'docs/evidence/phase6/2026-12-22/security/hardening/runtime';OUT.mkdir(exist_ok=False)
+report={'scope':'isolated cachedPG18/security HTTP TLS/browser; no failure/load/cloud tests','steps':[]};started=time.monotonic();deadline=started+600;cid=None;volume_created=False;token=secrets.token_hex(7);name='ap65-'+token;vol=name+'-data';password=secrets.token_urlsafe(24)
+def cancel(signum,frame):raise KeyboardInterrupt('coordinator cancelled')
+signal.signal(signal.SIGTERM,cancel)
+def save():(BASE/'coordinator.json').write_text(json.dumps(report,indent=2)+'\n')
+def docker(args,check=True):
+ r=subprocess.run(['docker',*args],capture_output=True,text=True,timeout=min(25,max(1,deadline-time.monotonic())))
+ if check and r.returncode:raise RuntimeError('Docker command failed: '+args[0])
+ return r
+def inventory():return {'containers':sorted(docker(['ps','-aq','--no-trunc']).stdout.split()),'volumes':sorted(docker(['volume','ls','-q']).stdout.split())}
+def process_snapshot():
+ r=subprocess.run(['ps','-axo','pid=,ppid=,lstart=,command='],capture_output=True,text=True,timeout=5)
+ rows={}
+ for line in r.stdout.splitlines():
+  a=line.split(None,7)
+  if len(a)==8 and a[0].isdigit() and a[1].isdigit():rows[int(a[0])]={'parent':int(a[1]),'birth':' '.join(a[2:7]),'command':a[7]}
+ return rows
+def lane(label,args,env,timeout):
+ limit=min(timeout,deadline-time.monotonic()-110)
+ if limit<20:report['steps'].append({'label':label,'status':'NOT_RUN','reason':'insufficient remaining budget'});save();return
+ begin=time.monotonic();p=None;tracked={};code=124;cleanup_errors=[]
+ def observe():
+  rows=process_snapshot();ids={pid for pid,row in tracked.items() if pid in rows and rows[pid]['birth']==row['birth']}
+  if p.poll() is None:ids.add(p.pid)
+  for _ in range(12):
+   nxt=ids|{pid for pid,row in rows.items() if row['parent'] in ids}
+   if nxt==ids:break
+   ids=nxt
+  for pid in ids:
+   if pid in rows and pid not in tracked:tracked[pid]=rows[pid]
+  return rows
+ def survivors():
+  rows=process_snapshot()
+  return {pid:row for pid,row in tracked.items() if pid in rows and rows[pid]['birth']==row['birth']}
+ with (OUT/(label+'.txt')).open('w') as log:
+  p=subprocess.Popen(args,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+  try:
+   while p.poll() is None:
+    observe()
+    if time.monotonic()-begin>limit:break
+    time.sleep(.35)
+   if p.poll() is not None:code=p.returncode
+  finally:
+   observe()
+   if p.poll() is None:
+    os.kill(p.pid,signal.SIGINT)
+    end=time.monotonic()+75
+    while p.poll() is None and time.monotonic()<end:observe();time.sleep(.25)
+   # Each identity was observed as this invocation's descendant; do not touch a
+   # personal Safari application process. Its driver owns session deletion.
+   for sig in (signal.SIGTERM,signal.SIGKILL):
+    for pid,row in reversed(list(survivors().items())):
+     if '/Safari.app/Contents/MacOS/Safari' in row['command']:continue
+     try:os.kill(pid,sig)
+     except ProcessLookupError:pass
+    time.sleep(.5)
+   if p.poll() is None:p.wait(timeout=5)
+   remaining=survivors()
+   cleanup_errors=[{'pid':pid,'birth':row['birth']} for pid,row in remaining.items() if '/Safari.app/Contents/MacOS/Safari' not in row['command']]
+ report['steps'].append({'label':label,'args':args,'exit':code,'seconds':time.monotonic()-begin,'observed_owned_processes':len(tracked),'remaining_owned_processes':cleanup_errors});save();print(label+': '+str(code),flush=True)
+ if cleanup_errors:raise RuntimeError(label+' owned process cleanup incomplete')
+ if code and not label.startswith('browser-'):raise RuntimeError(label+' failed')
+
+try:
+ report['baseline']=inventory();im=json.loads(docker(['image','inspect','postgres:18']).stdout)[0];assert 'PG_MAJOR=18' in im['Config']['Env'];report['image']=im['Id']
+ paths=subprocess.check_output(['git','ls-files','-co','--exclude-standard','-z']).decode().split('\0');report['source_before']={f:hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest() for f in sorted(set(paths)) if f and pathlib.Path(f).is_file() and (f.endswith(('.go','.sql')) or f in ('go.mod','go.sum') or f.startswith(('web/','scripts/')))}
+ report['owned_container']=name;report['owned_volume']=vol;report['label']=token;save()
+ volume_created=True;docker(['volume','create','--label','auditproof.task='+token,vol])
+ env0=dict(os.environ,POSTGRES_PASSWORD=password)
+ p=subprocess.run(['docker','run','-d','--pull=never','--name',name,'--label','auditproof.task='+token,'--cpus','1','--memory','768m','-e','POSTGRES_PASSWORD','-p','127.0.0.1::5432','-v',vol+':/var/lib/postgresql',im['Id']],env=env0,capture_output=True,text=True,timeout=30)
+ if p.returncode:raise RuntimeError('owned PG startup failed')
+ cid=p.stdout.strip()
+ for _ in range(80):
+  if docker(['exec',cid,'pg_isready','-h','127.0.0.1','-U','postgres'],False).returncode==0:break
+  if time.monotonic()>deadline-60:raise RuntimeError('PG ready deadline')
+  time.sleep(.25)
+ else:raise RuntimeError('PG ready timeout')
+ port=docker(['port',cid,'5432/tcp']).stdout.strip().rsplit(':',1)[1]
+ # Synthetic fixture TLS: IP SAN only, so the named wrong-hostname test is real.
+ cfg=BASE/'openssl.cnf';cfg.write_text('[req]\ndistinguished_name=dn\nx509_extensions=ext\nprompt=no\n[dn]\nCN=Auditproof synthetic local test CA\n[ext]\nsubjectAltName=IP:127.0.0.1\nbasicConstraints=critical,CA:true\nkeyUsage=critical,digitalSignature,keyEncipherment,keyCertSign\nextendedKeyUsage=serverAuth\n')
+ key=BASE/'server.key';cert=BASE/'server.crt'
+ with (BASE/'openssl.txt').open('w') as log:subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-days','1','-config',str(cfg),'-keyout',str(key),'-out',str(cert)],stdout=log,stderr=subprocess.STDOUT,check=True,timeout=20)
+ key.chmod(0o600)
+ docker(['cp',str(key),cid+':/var/lib/postgresql/test-server.key']);docker(['cp',str(cert),cid+':/var/lib/postgresql/test-server.crt'])
+ docker(['exec',cid,'sh','-eu','-c','chown postgres:postgres /var/lib/postgresql/test-server.key /var/lib/postgresql/test-server.crt; chmod 600 /var/lib/postgresql/test-server.key; chmod 644 /var/lib/postgresql/test-server.crt'])
+ for sql in ["ALTER SYSTEM SET ssl_cert_file='/var/lib/postgresql/test-server.crt'","ALTER SYSTEM SET ssl_key_file='/var/lib/postgresql/test-server.key'","ALTER SYSTEM SET ssl='on'","SELECT pg_reload_conf()"]:docker(['exec',cid,'psql','-U','postgres','-v','ON_ERROR_STOP=1','-c',sql])
+ for _ in range(30):
+  tls=docker(['exec',cid,'psql','-U','postgres','-At','-c','SHOW ssl'],False)
+  if tls.returncode==0 and tls.stdout.strip()=='on':break
+  time.sleep(.1)
+ else:raise RuntimeError('fixture TLS not enabled')
+ report['settings']=docker(['exec',cid,'psql','-U','postgres','-At','-c','SHOW server_version; SHOW fsync; SHOW synchronous_commit; SHOW full_page_writes; SHOW ssl']).stdout.splitlines();assert report['settings'][1:]==['on']*4
+ dsn=f'postgres://postgres:{password}@127.0.0.1:{port}/postgres?sslmode=disable'
+ env={k:v for k,v in os.environ.items() if not k.startswith(('AUDITPROOF_','AWS_'))};env.update(PATH=str(ROOT/'.local/toolchains/go1.26.12/bin')+':'+os.environ['PATH'],GOTOOLCHAIN='local',GOPROXY='off',GOSUMDB='off',GOMAXPROCS='1',GOFLAGS='-p=1',AUDITPROOF_TEST_DATABASE_URL=dsn,AUDITPROOF_TEST_DATABASE_CA_FILE=str(cert),AWS_EC2_METADATA_DISABLED='true')
+ pattern=json.loads((OUT.parent.parent/'proposed-runtime-selection.json').read_text())['excluded_regex']
+ packages=subprocess.check_output(['go','list','./...'],env=env,text=True).splitlines();pure={'github.com/azharyoosuf/auditproof'+s for s in ('','/internal/finance','/internal/reports','/internal/receipts','/internal/truststate')};packages=[p for p in packages if p not in pure]
+ lane('race',['go','test','-json','-p','1','-race','-count=1','-skip',pattern,*packages],env,240)
+ focused='^Test(PrepareHardenedDeployment|DeploymentConfigurationRejectsUnsafeInputs|DeploymentPrivateFiles|ReferenceDeploymentCompatibility|DeploymentPrivateKeyAndReadOnlySecret|DeploymentFileOwnershipPolicy|ProbeTLSAndTruthfulReadiness|ProbeRejectsCredentialBearingOrigins|ProbeRejectsReplaceableCATrust|DeploymentReadinessPostgres|DeploymentDatabaseTLSPostgres|DeploymentServeTLSProcessPostgres)$'
+ lane('tls-security',['go','test','-json','-p','1','-race','-count=1','-run',focused,'./cmd/auditproof','./internal/integration'],env,100)
+ lanes=[('acceptance','scripts/verify_ui_acceptance_browser.py',140),('financial','scripts/verify_financial_ui_browser.py',110),('reports','scripts/verify_report_ui_browser.py',110),('layout','scripts/verify_layout_browser.py',75),('safari','scripts/verify_safari_console.py',100)]
+ for label,script,seconds in lanes:
+  browserenv=dict(env)
+  if label=='reports':browserenv['AUDITPROOF_PHASE55_REPORT_CONTROLS']='1'
+  lane('browser-'+label,['python3',script,'--output',str(OUT/('browser-'+label))],browserenv,seconds)
+ report['fixture_health']=json.loads(docker(['inspect',cid]).stdout)[0]['State'];report['outcome']='PASS' if all(s.get('exit')==0 for s in report['steps']) else 'PARTIAL_OR_FAILED'
+except BaseException as e:report['outcome']='FAIL';report['error']=str(e);print('STOP '+str(e),flush=True)
+finally:
+ try:report['source_unchanged']=all(hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()==h for f,h in report.get('source_before',{}).items())
+ except BaseException as e:report['source_check_error']=str(e)
+ try:
+  info=docker(['inspect',cid or name],False)
+  if info.returncode==0 and json.loads(info.stdout)[0]['Config']['Labels'].get('auditproof.task')==token:report['container_removed']=docker(['rm','-f',cid or name],False).returncode==0
+ except BaseException as e:report['container_cleanup_error']=str(e)
+ try:
+  if volume_created:
+   info=docker(['volume','inspect',vol],False)
+   if info.returncode==0 and json.loads(info.stdout)[0]['Labels'].get('auditproof.task')==token:report['volume_removed']=docker(['volume','rm',vol],False).returncode==0
+ except BaseException as e:report['volume_cleanup_error']=str(e)
+ finally:
+  for f in [BASE/'server.key',BASE/'server.crt',BASE/'openssl.cnf']:f.unlink(missing_ok=True)
+  report['synthetic_key_removed']=not (BASE/'server.key').exists()
+ try:report['after']=inventory();report['baseline_preserved']=report['after']==report.get('baseline')
+ except BaseException as e:report['inventory_error']=str(e)
+ report['elapsed_seconds']=time.monotonic()-started
+ leaks=[]
+ for f in OUT.rglob('*'):
+  if f.is_file() and f.stat().st_size<8*1024*1024:
+   data=f.read_bytes()
+   if password.encode() in data:
+    leaks.append(str(f.relative_to(OUT)));raw=BASE/('private-redacted-'+hashlib.sha256(str(f).encode()).hexdigest());raw.write_bytes(data);raw.chmod(0o600);f.write_bytes(data.replace(password.encode(),b'[REDACTED_FIXTURE_PASSWORD]'))
+ report['password_redacted_paths']=leaks;save();print(json.dumps({k:report.get(k) for k in ('outcome','error','elapsed_seconds','container_removed','volume_removed','baseline_preserved','source_unchanged','password_redacted_paths')}),flush=True)
+
+if report.get('outcome')!='PASS' or not report.get('baseline_preserved') or not report.get('container_removed') or not report.get('volume_removed'):raise SystemExit(1)

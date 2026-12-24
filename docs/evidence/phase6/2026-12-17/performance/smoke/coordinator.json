@@ -1,0 +1,67 @@
+{
+  "status": "PASS_CALIBRATION_ONLY",
+  "seconds_requested": 2,
+  "fixture_image_id": "sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280",
+  "resource_samples": [
+    {
+      "elapsed_seconds": 0.002,
+      "sampled_at_utc": "2026-12-17T07:57:14.517508+00:00",
+      "combined_go_rss_bytes": 32768,
+      "combined_go_ps_cpu_percent": 0.0,
+      "cpu_scope": "OS ps instantaneous/decayed estimate; not integrated one-core CPU proof",
+      "postgres": {
+        "CPUPerc": "10.58%",
+        "MemUsage": "52.48MiB / 768MiB",
+        "MemPerc": "6.83%",
+        "BlockIO": "96.5MB / 52.3MB",
+        "PIDs": "13"
+      },
+      "postgres_data_bytes": 44523520,
+      "thermal_telemetry_available": true,
+      "thermal_speed_limit_percent": null,
+      "thermal_warning_detected": false,
+      "go_progress": {
+        "accepted": 1,
+        "attempted": 1,
+        "data_bytes_per_event": 1024,
+        "duration_requested_seconds": 2,
+        "elapsed_seconds": 0.129743708,
+        "goroutines": 12,
+        "heap_alloc_bytes": 1960528,
+        "in_flight": 0,
+        "initial_events": 0,
+        "limits": [
+          "In-process streaming signer adapter, not CLI deployment performance.",
+          "API/signer/publication/driver share one Go process; resource samples cannot isolate service overhead.",
+          "Synthetic local custody, not independently administered AWS or B1 acceptance.",
+          "Resource cap is not a measured heap claim."
+        ],
+        "local_retained": 1,
+        "offered": 2,
+        "offered_so_far": 1,
+        "pending": 0,
+        "rate_events_per_second": 1,
+        "rejected": 0,
+        "status": "FAIL",
+        "tenants": 1,
+        "timeouts": 0,
+        "transport_errors": 0,
+        "unsent": 0,
+        "utc_start": "2026-12-17T07:57:15.341124Z",
+        "utc_window_end": "2026-12-17T07:57:17.341124Z"
+      }
+    }
+  ],
+  "coordinator_started_at_utc": "2026-12-17T07:57:11.593330+00:00",
+  "limits": [
+    "Single tenant1event/s calibration; not60minB1/24hB4 acceptance.",
+    "Go API/driver/signer/worker share one process. PG sampled separately.",
+    "Local synthetic custody; no AWS performance or independent anchoring claim."
+  ],
+  "test_process_started_at_utc": "2026-12-17T07:57:14.458093+00:00",
+  "go_exit": 0,
+  "peak_combined_go_rss_bytes": 32768,
+  "wall_seconds": 3.081,
+  "coordinator_finished_at_utc": "2026-12-17T07:57:17.539097+00:00",
+  "private_fixture_files_removed": true
+}

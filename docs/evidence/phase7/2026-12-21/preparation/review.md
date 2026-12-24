@@ -1,0 +1,5 @@
+# Independent source/artifact review
+
+The release/reliability reviewer inspected the new builder/guards, sample oracle, README/demo/release/submission documents, then the actual local candidates and sanitized manifests. Independently reran4packaging tests, verified all255sourcehashes and target checksums/content/platform/compiler metadata. It accepted12binaries/3targets as local build preparation only. Initial source-input coverage recommendation was implemented: builder/test scripts and the three sample inputs enter pre/post hashes. No runtime/clean-install/freeze/license/publication sign-off. No binaries/services/cloud were executed by reviewer.
+
+Root's first makecheck failure came from recursive formatting of ignored localGo compiler-test fixtures. Reviewer inspected replacement package-scoped nonrecursive formatter and independently reran2regressions: passes for spacedpaths/cache/testdata exclusion and foreign/symlink rejection. It preserves vet/modules and notes discovery follows active go list ./... configuration. No production source or artifact bytes changed from this tooling fix.

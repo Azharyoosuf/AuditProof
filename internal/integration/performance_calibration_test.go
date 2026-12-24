@@ -15,6 +15,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -68,31 +69,81 @@ func TestPerformanceCalibration(t *testing.T) {
 	server := httptest.NewServer(f.Server)
 	defer server.Close()
 	client := &http.Client{Timeout: 3 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
-	type sample struct {
-		Index     int     `json:"index"`
-		Status    int     `json:"status"`
-		LatencyMS float64 `json:"scheduled_commit_ms"`
-		PublishMS float64 `json:"local_publish_ms"`
-		Skipped   bool    `json:"skipped"`
-		Error     bool    `json:"transport_error"`
+	samples := make([]calibrationSample, seconds)
+	for i := range samples {
+		samples[i].Index = i
 	}
-	samples := make([]sample, 0, seconds)
 	latencies := []float64{}
 	accepted := map[string]ledger.Event{}
 	attempted := map[string]string{}
 	started := time.Now()
-	result := map[string]any{"status": "FAIL", "duration_requested_seconds": seconds, "offered": seconds, "rate_events_per_second": 1, "tenants": 1, "initial_events": 0, "data_bytes_per_event": 1024, "limits": []string{"Short single-tenant1/s calibration, not B1/B4/million-event acceptance.", "API/signer/worker/driver share one Go test process; combined resource samples cannot isolate service overhead.", "Custody transport is synthetic local storage, not independently administered AWS.", "No race instrumentation in timed lane; correctness checks run separately."}}
-	defer func() {
-		result["elapsed_seconds"] = time.Since(started).Seconds()
-		b, e := json.MarshalIndent(result, "", "  ")
-		if e != nil {
-			t.Error("encode calibration result")
-			return
+	var mu sync.Mutex
+	result := map[string]any{"status": "FAIL", "duration_requested_seconds": seconds, "offered": seconds, "rate_events_per_second": 1, "tenants": 1, "initial_events": 0, "data_bytes_per_event": 1024, "utc_start": started.UTC().Format(time.RFC3339Nano), "utc_window_end": started.Add(time.Duration(seconds) * time.Second).UTC().Format(time.RFC3339Nano), "limits": []string{"In-process streaming signer adapter, not CLI deployment performance.", "API/signer/publication/driver share one Go process; resource samples cannot isolate service overhead.", "Synthetic local custody, not independently administered AWS or B1 acceptance.", "Resource cap is not a measured heap claim."}}
+	persist := func() error {
+		result["samples"] = samples
+		result["attempted"] = len(attempted)
+		result["accepted"] = len(accepted)
+		offered, unsent, timeouts, errors, rejected, retained, inflight := 0, 0, 0, 0, 0, 0, 0
+		for _, s := range samples {
+			if s.Attempted || s.Skipped {
+				offered++
+			}
+			if s.Skipped {
+				unsent++
+			}
+			if s.Timeout {
+				timeouts++
+			}
+			if s.Error {
+				errors++
+			}
+			if s.Attempted && !s.Completed {
+				inflight++
+			}
+			if s.Completed && !s.Accepted && !s.Error {
+				rejected++
+			}
+			if s.Retained {
+				retained++
+			}
 		}
-		if e = os.WriteFile(filepath.Join(dir, "result.json"), append(b, '\n'), 0600); e != nil {
-			t.Error("write calibration result")
+		result["offered_so_far"], result["unsent"], result["timeouts"], result["transport_errors"], result["rejected"] = offered, unsent, timeouts, errors, rejected
+		result["in_flight"] = inflight
+		result["pending"] = len(accepted) - retained
+		result["local_retained"] = retained
+		var m runtime.MemStats
+		runtime.ReadMemStats(&m)
+		result["heap_alloc_bytes"], result["goroutines"] = m.HeapAlloc, runtime.NumGoroutine()
+		result["elapsed_seconds"] = time.Since(started).Seconds()
+		if e := calibrationAtomicJSON(filepath.Join(dir, "progress.json"), result); e != nil {
+			return e
+		}
+		return calibrationAtomicJSON(filepath.Join(dir, "result.json"), result)
+	}
+	defer func() {
+		mu.Lock()
+		defer mu.Unlock()
+		if t.Failed() {
+			if _, ok := result["last_failure"]; !ok {
+				result["last_failure"] = "final calibration assertion failed; see Go test output"
+			}
+		}
+		result["utc_end"] = time.Now().UTC().Format(time.RFC3339Nano)
+		if e := persist(); e != nil {
+			t.Error(e)
 		}
 	}()
+	recordError := func(e error) {
+		mu.Lock()
+		defer mu.Unlock()
+		result["last_failure"] = e.Error()
+		if err := persist(); err != nil {
+			result["last_failure"] = err.Error()
+		}
+	}
+	if e := persist(); e != nil {
+		t.Fatal(e)
+	}
 	post := func(body string) (int, ledger.Event, error) {
 		req, e := http.NewRequestWithContext(ctx, "POST", server.URL+"/api/events", strings.NewReader(body))
 		if e != nil {
@@ -120,60 +171,110 @@ func TestPerformanceCalibration(t *testing.T) {
 	if len(data) != 1024 {
 		t.Fatal("literal payload size")
 	}
-	for i := 0; i < seconds; i++ {
-		due := started.Add(time.Duration(i) * time.Second)
-		if wait := time.Until(due); wait > 0 {
-			timer := time.NewTimer(wait)
-			select {
-			case <-timer.C:
-			case <-ctx.Done():
-				timer.Stop()
-				t.Fatal("calibration canceled")
-			}
+	type retainedTiming struct {
+		at               time.Time
+		signMS, workerMS float64
+	}
+	retained := map[int64]retainedTiming{}
+	applyRetained := func(i int, event ledger.Event) {
+		if r, ok := retained[event.Sequence]; ok {
+			s := &samples[i]
+			s.Retained = true
+			s.SignMS = r.signMS
+			s.WorkerMS = r.workerMS
+			s.PublishMS = float64(r.at.Sub(started.Add(time.Duration(i)*time.Second))) / float64(time.Millisecond)
 		}
-		s := sample{Index: i}
-		if time.Since(due) >= time.Second {
-			s.Skipped = true
-			samples = append(samples, s)
-			continue
-		}
+	}
+	var workerFailure error
+	calibrationDispatch(ctx, seconds, time.Second, started, func(requestCtx context.Context, i int, due time.Time) {
 		id := fmt.Sprintf("calibration-%06d", i)
 		body := fmt.Sprintf(`{"id":%q,"actor":"synthetic-calibration","action":"calibration.append","resource":"local-load","data":%s}`, id, data)
+		mu.Lock()
 		attempted[id] = body
+		samples[i].Attempted = true
+		if e := persist(); e != nil {
+			workerFailure = e
+		}
+		mu.Unlock()
 		status, event, e := post(body)
+		mu.Lock()
+		defer mu.Unlock()
+		s := &samples[i]
+		s.Completed = true
 		s.Status = status
 		s.Error = e != nil
 		s.LatencyMS = float64(time.Since(due)) / float64(time.Millisecond)
+		if e != nil {
+			result["last_failure"] = e.Error()
+			if ne, ok := e.(interface{ Timeout() bool }); ok {
+				s.Timeout = ne.Timeout()
+			}
+		}
 		latencies = append(latencies, s.LatencyMS)
 		if e == nil && status == 201 {
 			if event.ID != id || event.TenantID != f.Tenant || !bytes.Equal(event.Data, []byte(data)) {
-				t.Fatal("response differs from submitted semantic fields")
-			}
-			accepted[id] = event
-			publicationStarted := time.Now()
-			f.Policy.Now = time.Now().UTC()
-			f.Sign(t, true)
-			work, e := f.Worker(strings.Repeat("b", 64)).RunOnce(ctx)
-			if e != nil || work.Result == nil {
-				t.Fatal("local durable publication failed")
-			}
-			s.PublishMS = float64(time.Since(publicationStarted)) / float64(time.Millisecond)
-		}
-		samples = append(samples, s)
-		if i%10 == 0 {
-			var m runtime.MemStats
-			runtime.ReadMemStats(&m)
-			progress := map[string]any{"offered_so_far": i + 1, "accepted": len(accepted), "heap_alloc_bytes": m.HeapAlloc, "goroutines": runtime.NumGoroutine()}
-			b, _ := json.Marshal(progress)
-			if e = os.WriteFile(filepath.Join(dir, "progress.json"), b, 0600); e != nil {
-				t.Fatal("write calibration progress")
+				workerFailure = fmt.Errorf("response differs from submitted semantic fields")
+			} else {
+				accepted[id] = event
+				s.Accepted = true
+				applyRetained(i, event)
 			}
 		}
+		if e := persist(); e != nil {
+			workerFailure = e
+		}
+	}, func(i int) {
+		mu.Lock()
+		defer mu.Unlock()
+		samples[i].Skipped = true
+		if e := persist(); e != nil {
+			workerFailure = e
+		}
+	}, func(workerCtx context.Context) error {
+		mu.Lock()
+		pending := len(accepted) > len(retained)
+		mu.Unlock()
+		if !pending {
+			return nil
+		}
+		signStart := time.Now()
+		if e := calibrationSign(workerCtx, f); e != nil {
+			return e
+		}
+		signMS := float64(time.Since(signStart)) / float64(time.Millisecond)
+		workerStart := time.Now()
+		work, e := f.Worker(strings.Repeat("b", 64)).RunOnce(workerCtx)
+		if e != nil {
+			return e
+		}
+		if work.Result == nil {
+			return fmt.Errorf("local durable publication missing result")
+		}
+		mu.Lock()
+		defer mu.Unlock()
+		// Publication is serialized in history sequence, independent of HTTP response order.
+		sequence := work.Result.State.Receipt.Sequence
+		retained[sequence] = retainedTiming{at: time.Now(), signMS: signMS, workerMS: float64(time.Since(workerStart)) / float64(time.Millisecond)}
+		for id, event := range accepted {
+			if event.Sequence == sequence {
+				var i int
+				if _, e := fmt.Sscanf(id, "calibration-%06d", &i); e != nil {
+					return e
+				}
+				applyRetained(i, event)
+			}
+		}
+		return persist()
+	}, func(e error) { recordError(e); mu.Lock(); workerFailure = e; mu.Unlock(); cancel() })
+	if workerFailure != nil {
+		result["last_failure"] = workerFailure.Error()
+		t.Fatal(workerFailure)
 	}
 	// Keep the observation window fixed; don't stop just after the last request.
 	if wait := time.Until(started.Add(time.Duration(seconds) * time.Second)); wait > 0 {
 		time.Sleep(wait)
 	}
+	result["utc_final_check_start"] = time.Now().UTC().Format(time.RFC3339Nano)
 	events, e := f.Reader.ReaderSnapshot(ctx, f.Tenant, 10000, 16<<20)
 	if e != nil || ledger.VerifyEvents(f.Tenant, events) != nil {
 		t.Fatal("final committed history invalid")

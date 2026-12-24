@@ -1,0 +1,1 @@
+{"probe":"readiness","status":"ok"}

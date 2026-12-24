@@ -1,0 +1,38 @@
+{
+  "status": "PASS_LOCAL_BUILD_AND_CONTENT_CHECKS_ONLY",
+  "public_release_ready": false,
+  "manifest_sha256": "e090c22a17a916a923d3b9074d36e26bb489163c6cabaf7839c5e4cedf29df53",
+  "source_files_hashed": 255,
+  "targets": [
+    {
+      "target": "darwin-arm64",
+      "files": 15,
+      "binary_count": 4,
+      "all_checksums_match": true,
+      "compiler_and_platform_metadata_match": true,
+      "synthetic_inputs_match": true,
+      "runtime_verified": false,
+      "directory_bytes": 72280719
+    },
+    {
+      "target": "linux-arm64",
+      "files": 15,
+      "binary_count": 4,
+      "all_checksums_match": true,
+      "compiler_and_platform_metadata_match": true,
+      "synthetic_inputs_match": true,
+      "runtime_verified": false,
+      "directory_bytes": 69666702
+    },
+    {
+      "target": "linux-amd64",
+      "files": 15,
+      "binary_count": 4,
+      "all_checksums_match": true,
+      "compiler_and_platform_metadata_match": true,
+      "synthetic_inputs_match": true,
+      "runtime_verified": false,
+      "directory_bytes": 74709640
+    }
+  ]
+}

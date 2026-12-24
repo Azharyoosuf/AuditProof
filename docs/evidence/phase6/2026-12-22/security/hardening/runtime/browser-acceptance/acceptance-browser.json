@@ -1,0 +1,3182 @@
+{
+  "browser": "Chrome/159.0.8154.113",
+  "checks": [
+    {
+      "message": "signed out AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "signed out rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #token",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"reports\"]",
+      "passed": true
+    },
+    {
+      "message": "first Tab reaches skip link",
+      "passed": true
+    },
+    {
+      "message": "skip link visible on focus",
+      "passed": true
+    },
+    {
+      "message": "skip link keeps Reports and focuses main",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"reports\"]",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #schedule-kind",
+      "passed": true
+    },
+    {
+      "message": "native select #schedule-kind chooses 30_day",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #schedule-kind",
+      "passed": true
+    },
+    {
+      "message": "native select #schedule-kind chooses year",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #schedule-kind",
+      "passed": true
+    },
+    {
+      "message": "native select #schedule-kind chooses week",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #schedule-first-from",
+      "passed": true
+    },
+    {
+      "message": "native date ArrowUp changes date without type/value mutation",
+      "passed": true
+    },
+    {
+      "message": "Shift Tab returns to date",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"events\"]",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #events-body button",
+      "passed": true
+    },
+    {
+      "message": "dialog initial focus",
+      "passed": true
+    },
+    {
+      "message": "Escape returns dialog focus",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"reconciliation\"]",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #run-load",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"reports\"]",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #reports-load",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #report-load",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"overview\"]",
+      "passed": true
+    },
+    {
+      "message": "320 overview page reflow",
+      "passed": true
+    },
+    {
+      "message": "320 overview local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "320 overview AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "320 overview rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"events\"]",
+      "passed": true
+    },
+    {
+      "message": "320 events page reflow",
+      "passed": true
+    },
+    {
+      "message": "320 events local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "320 events AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "320 events rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"imports\"]",
+      "passed": true
+    },
+    {
+      "message": "320 imports page reflow",
+      "passed": true
+    },
+    {
+      "message": "320 imports local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "320 imports AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "320 imports rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"reconciliation\"]",
+      "passed": true
+    },
+    {
+      "message": "320 reconciliation page reflow",
+      "passed": true
+    },
+    {
+      "message": "320 reconciliation local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "320 reconciliation AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "320 reconciliation rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"reports\"]",
+      "passed": true
+    },
+    {
+      "message": "320 reports page reflow",
+      "passed": true
+    },
+    {
+      "message": "320 reports local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "320 reports AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "320 reports rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"verify\"]",
+      "passed": true
+    },
+    {
+      "message": "320 verify page reflow",
+      "passed": true
+    },
+    {
+      "message": "320 verify local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "320 verify AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "320 verify rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"security\"]",
+      "passed": true
+    },
+    {
+      "message": "320 security page reflow",
+      "passed": true
+    },
+    {
+      "message": "320 security local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "320 security AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "320 security rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "320 mobile/desktop sign out visible",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"overview\"]",
+      "passed": true
+    },
+    {
+      "message": "390 overview page reflow",
+      "passed": true
+    },
+    {
+      "message": "390 overview local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "390 overview AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "390 overview rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"events\"]",
+      "passed": true
+    },
+    {
+      "message": "390 events page reflow",
+      "passed": true
+    },
+    {
+      "message": "390 events local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "390 events AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "390 events rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"imports\"]",
+      "passed": true
+    },
+    {
+      "message": "390 imports page reflow",
+      "passed": true
+    },
+    {
+      "message": "390 imports local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "390 imports AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "390 imports rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"reconciliation\"]",
+      "passed": true
+    },
+    {
+      "message": "390 reconciliation page reflow",
+      "passed": true
+    },
+    {
+      "message": "390 reconciliation local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "390 reconciliation AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "390 reconciliation rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"reports\"]",
+      "passed": true
+    },
+    {
+      "message": "390 reports page reflow",
+      "passed": true
+    },
+    {
+      "message": "390 reports local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "390 reports AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "390 reports rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"verify\"]",
+      "passed": true
+    },
+    {
+      "message": "390 verify page reflow",
+      "passed": true
+    },
+    {
+      "message": "390 verify local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "390 verify AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "390 verify rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"security\"]",
+      "passed": true
+    },
+    {
+      "message": "390 security page reflow",
+      "passed": true
+    },
+    {
+      "message": "390 security local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "390 security AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "390 security rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "390 mobile/desktop sign out visible",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"overview\"]",
+      "passed": true
+    },
+    {
+      "message": "768 overview page reflow",
+      "passed": true
+    },
+    {
+      "message": "768 overview local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "768 overview AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "768 overview rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"events\"]",
+      "passed": true
+    },
+    {
+      "message": "768 events page reflow",
+      "passed": true
+    },
+    {
+      "message": "768 events local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "768 events AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "768 events rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"imports\"]",
+      "passed": true
+    },
+    {
+      "message": "768 imports page reflow",
+      "passed": true
+    },
+    {
+      "message": "768 imports local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "768 imports AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "768 imports rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"reconciliation\"]",
+      "passed": true
+    },
+    {
+      "message": "768 reconciliation page reflow",
+      "passed": true
+    },
+    {
+      "message": "768 reconciliation local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "768 reconciliation AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "768 reconciliation rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"reports\"]",
+      "passed": true
+    },
+    {
+      "message": "768 reports page reflow",
+      "passed": true
+    },
+    {
+      "message": "768 reports local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "768 reports AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "768 reports rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"verify\"]",
+      "passed": true
+    },
+    {
+      "message": "768 verify page reflow",
+      "passed": true
+    },
+    {
+      "message": "768 verify local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "768 verify AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "768 verify rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"security\"]",
+      "passed": true
+    },
+    {
+      "message": "768 security page reflow",
+      "passed": true
+    },
+    {
+      "message": "768 security local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "768 security AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "768 security rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "768 mobile/desktop sign out visible",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"overview\"]",
+      "passed": true
+    },
+    {
+      "message": "1440 overview page reflow",
+      "passed": true
+    },
+    {
+      "message": "1440 overview local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "1440 overview AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "1440 overview rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"events\"]",
+      "passed": true
+    },
+    {
+      "message": "1440 events page reflow",
+      "passed": true
+    },
+    {
+      "message": "1440 events local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "1440 events AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "1440 events rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"imports\"]",
+      "passed": true
+    },
+    {
+      "message": "1440 imports page reflow",
+      "passed": true
+    },
+    {
+      "message": "1440 imports local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "1440 imports AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "1440 imports rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"reconciliation\"]",
+      "passed": true
+    },
+    {
+      "message": "1440 reconciliation page reflow",
+      "passed": true
+    },
+    {
+      "message": "1440 reconciliation local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "1440 reconciliation AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "1440 reconciliation rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"reports\"]",
+      "passed": true
+    },
+    {
+      "message": "1440 reports page reflow",
+      "passed": true
+    },
+    {
+      "message": "1440 reports local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "1440 reports AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "1440 reports rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"verify\"]",
+      "passed": true
+    },
+    {
+      "message": "1440 verify page reflow",
+      "passed": true
+    },
+    {
+      "message": "1440 verify local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "1440 verify AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "1440 verify rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"security\"]",
+      "passed": true
+    },
+    {
+      "message": "1440 security page reflow",
+      "passed": true
+    },
+    {
+      "message": "1440 security local table scrolling",
+      "passed": true
+    },
+    {
+      "message": "1440 security AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "1440 security rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "1440 mobile/desktop sign out visible",
+      "passed": true
+    },
+    {
+      "message": "reduced motion suppresses transitions",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus [data-view=\"reports\"]",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #report-status-refresh",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #report-status-refresh",
+      "passed": true
+    },
+    {
+      "message": "network failure clears prior publication success",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #report-export-format",
+      "passed": true
+    },
+    {
+      "message": "native select #report-export-format chooses json",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #report-export-format",
+      "passed": true
+    },
+    {
+      "message": "native select #report-export-format chooses csv",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #run-export-format",
+      "passed": true
+    },
+    {
+      "message": "native select #run-export-format chooses json",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #run-export-format",
+      "passed": true
+    },
+    {
+      "message": "native select #run-export-format chooses csv",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #logout",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #token",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #login-form button[type=submit]",
+      "passed": true
+    },
+    {
+      "message": "named preparer AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "named preparer rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #logout",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #token",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #login-form button[type=submit]",
+      "passed": true
+    },
+    {
+      "message": "named auditor AX interactive names",
+      "passed": true
+    },
+    {
+      "message": "named auditor rendered text contrast",
+      "passed": true
+    },
+    {
+      "message": "visible keyboard focus #logout",
+      "passed": true
+    },
+    {
+      "message": "credentials absent from browser storage and URL",
+      "passed": true
+    },
+    {
+      "message": "no runtime exceptions",
+      "passed": true
+    }
+  ],
+  "samples": [
+    {
+      "label": "signed out",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 0,
+        "visibleViewsBefore": [],
+        "visibleViewsAfter": [],
+        "timedOut": false
+      }
+    },
+    {
+      "label": "signed out",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 24,
+        "excluded": [
+          "H2",
+          "P",
+          "LABEL",
+          "token",
+          "login-submit",
+          "SMALL"
+        ],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#token",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 999,
+          "y": 500.890625,
+          "width": 360,
+          "height": 43.5
+        }
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"reports\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 22,
+          "y": 377.390625,
+          "width": 199,
+          "height": 48
+        }
+      }
+    },
+    {
+      "beforeSkip": {
+        "hasFocus": false,
+        "activeTag": "BODY",
+        "activeId": ""
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"reports\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 22,
+          "y": 377.390625,
+          "width": 199,
+          "height": 48
+        }
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#schedule-kind",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 316,
+          "y": 731.984375,
+          "width": 488.5,
+          "height": 43
+        }
+      }
+    },
+    {
+      "nativeSelect": {
+        "selector": "#schedule-kind",
+        "expected": "30_day",
+        "actual": "30_day",
+        "strategy": "native printable typeahead then Tab"
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#schedule-kind",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 316,
+          "y": 731.984375,
+          "width": 488.5,
+          "height": 43
+        }
+      }
+    },
+    {
+      "nativeSelect": {
+        "selector": "#schedule-kind",
+        "expected": "year",
+        "actual": "year",
+        "strategy": "native printable typeahead then Tab"
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#schedule-kind",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 316,
+          "y": 731.984375,
+          "width": 488.5,
+          "height": 43
+        }
+      }
+    },
+    {
+      "nativeSelect": {
+        "selector": "#schedule-kind",
+        "expected": "week",
+        "actual": "week",
+        "strategy": "native printable typeahead then Tab"
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#schedule-first-from",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 316,
+          "y": 476.984375,
+          "width": 488.5,
+          "height": 45.5
+        }
+      }
+    },
+    {
+      "nativeDate": {
+        "type": "date",
+        "value": "2026-01-01"
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"events\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 22,
+          "y": 215.390625,
+          "width": 199,
+          "height": 48
+        }
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#events-body button",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 1293.578125,
+          "y": 270.890625,
+          "width": 47.796875,
+          "height": 21
+        }
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"reconciliation\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 22,
+          "y": 323.390625,
+          "width": 199,
+          "height": 48
+        }
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#run-load",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 879.5,
+          "y": 558.3513793945312,
+          "width": 90.375,
+          "height": 41.59375
+        }
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"reports\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 22,
+          "y": 377.390625,
+          "width": 199,
+          "height": 48
+        }
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#reports-load",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 316,
+          "y": 541.765625,
+          "width": 159.640625,
+          "height": 41.59375
+        }
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#report-load",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 879.5,
+          "y": 541.1395263671875,
+          "width": 150.34375,
+          "height": 41.59375
+        }
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"overview\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 23,
+          "y": 81.59375,
+          "width": 122.671875,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 320,
+      "view": "overview",
+      "scroll": 320,
+      "tables": []
+    },
+    {
+      "label": "320 overview",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-overview",
+            "opacity": "0.704132"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-overview",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "320 overview",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 78,
+        "excluded": [
+          "SPAN",
+          "integrity-title",
+          "integrity-summary",
+          "A"
+        ],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"events\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 151.671875,
+          "y": 81.59375,
+          "width": 143.875,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 320,
+      "view": "events",
+      "scroll": 320,
+      "tables": [
+        {
+          "client": 230,
+          "scroll": 720,
+          "moved": 100
+        }
+      ]
+    },
+    {
+      "label": "320 events",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-events",
+            "opacity": "0.75125"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-events",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "320 events",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 71,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"imports\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 103.546875,
+          "y": 81.59375,
+          "width": 112,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 320,
+      "view": "imports",
+      "scroll": 320,
+      "tables": []
+    },
+    {
+      "label": "320 imports",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-imports",
+            "opacity": "0.75125"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-imports",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "320 imports",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 24,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"reconciliation\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 221.546875,
+          "y": 81.59375,
+          "width": 153.546875,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 320,
+      "view": "reconciliation",
+      "scroll": 320,
+      "tables": [
+        {
+          "client": 238,
+          "scroll": 680,
+          "moved": 100
+        },
+        {
+          "client": 238,
+          "scroll": 680,
+          "moved": 100
+        },
+        {
+          "client": 238,
+          "scroll": 680,
+          "moved": 100
+        },
+        {
+          "client": 238,
+          "scroll": 680,
+          "moved": 100
+        }
+      ]
+    },
+    {
+      "label": "320 reconciliation",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-reconciliation",
+            "opacity": "0.75125"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-reconciliation",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "320 reconciliation",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 276,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"reports\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 104.09375,
+          "y": 81.59375,
+          "width": 112.796875,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 320,
+      "view": "reports",
+      "scroll": 320,
+      "tables": [
+        {
+          "client": 238,
+          "scroll": 680,
+          "moved": 100
+        }
+      ]
+    },
+    {
+      "label": "320 reports",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-reports",
+            "opacity": "0.75125"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-reports",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "320 reports",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 247,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"verify\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 222.890625,
+          "y": 81.59375,
+          "width": 159.578125,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 320,
+      "view": "verify",
+      "scroll": 320,
+      "tables": []
+    },
+    {
+      "label": "320 verify",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-verify",
+            "opacity": "0.75125"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-verify",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "320 verify",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 43,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"security\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 136.46875,
+          "y": 81.59375,
+          "width": 160.21875,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 320,
+      "view": "security",
+      "scroll": 320,
+      "tables": []
+    },
+    {
+      "label": "320 security",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-security",
+            "opacity": "0.75125"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-security",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "320 security",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 40,
+        "excluded": [
+          "SPAN",
+          "H2",
+          "P"
+        ],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"overview\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 23,
+          "y": 81.59375,
+          "width": 122.671875,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 390,
+      "view": "overview",
+      "scroll": 390,
+      "tables": []
+    },
+    {
+      "label": "390 overview",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-overview",
+            "opacity": "0.75125"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-overview",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "390 overview",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 78,
+        "excluded": [
+          "SPAN",
+          "integrity-title",
+          "integrity-summary",
+          "A"
+        ],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"events\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 151.671875,
+          "y": 81.59375,
+          "width": 143.875,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 390,
+      "view": "events",
+      "scroll": 390,
+      "tables": [
+        {
+          "client": 300,
+          "scroll": 720,
+          "moved": 100
+        }
+      ]
+    },
+    {
+      "label": "390 events",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-events",
+            "opacity": "0.75125"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-events",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "390 events",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 71,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"imports\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 301.546875,
+          "y": 81.59375,
+          "width": 112,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 390,
+      "view": "imports",
+      "scroll": 390,
+      "tables": []
+    },
+    {
+      "label": "390 imports",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-imports",
+            "opacity": "0.704132"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-imports",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "390 imports",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 24,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"reconciliation\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 118.546875,
+          "y": 81.59375,
+          "width": 153.546875,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 390,
+      "view": "reconciliation",
+      "scroll": 390,
+      "tables": [
+        {
+          "client": 308,
+          "scroll": 680,
+          "moved": 100
+        },
+        {
+          "client": 308,
+          "scroll": 680,
+          "moved": 100
+        },
+        {
+          "client": 308,
+          "scroll": 680,
+          "moved": 100
+        },
+        {
+          "client": 308,
+          "scroll": 680,
+          "moved": 100
+        }
+      ]
+    },
+    {
+      "label": "390 reconciliation",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-reconciliation",
+            "opacity": "0.704132"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-reconciliation",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "390 reconciliation",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 276,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"reports\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 278.09375,
+          "y": 81.59375,
+          "width": 112.796875,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 390,
+      "view": "reports",
+      "scroll": 390,
+      "tables": [
+        {
+          "client": 308,
+          "scroll": 680,
+          "moved": 100
+        }
+      ]
+    },
+    {
+      "label": "390 reports",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-reports",
+            "opacity": "0.75125"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-reports",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "390 reports",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 247,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"verify\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 114.890625,
+          "y": 81.59375,
+          "width": 159.578125,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 390,
+      "view": "verify",
+      "scroll": 390,
+      "tables": []
+    },
+    {
+      "label": "390 verify",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-verify",
+            "opacity": "0.75125"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-verify",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "390 verify",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 43,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"security\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 280.46875,
+          "y": 81.59375,
+          "width": 160.21875,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 390,
+      "view": "security",
+      "scroll": 390,
+      "tables": []
+    },
+    {
+      "label": "390 security",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-security",
+            "opacity": "0.704132"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-security",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "390 security",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 40,
+        "excluded": [
+          "SPAN",
+          "H2",
+          "P"
+        ],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"overview\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 23,
+          "y": 81.59375,
+          "width": 122.671875,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 768,
+      "view": "overview",
+      "scroll": 768,
+      "tables": []
+    },
+    {
+      "label": "768 overview",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-overview",
+            "opacity": "0.75125"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-overview",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "768 overview",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 78,
+        "excluded": [
+          "SPAN",
+          "integrity-title",
+          "integrity-summary",
+          "A"
+        ],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"events\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 151.671875,
+          "y": 81.59375,
+          "width": 143.875,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 768,
+      "view": "events",
+      "scroll": 768,
+      "tables": [
+        {
+          "client": 678,
+          "scroll": 720,
+          "moved": 42
+        }
+      ]
+    },
+    {
+      "label": "768 events",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-events",
+            "opacity": "0.75125"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-events",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "768 events",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 71,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"imports\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 301.546875,
+          "y": 81.59375,
+          "width": 112,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 768,
+      "view": "imports",
+      "scroll": 768,
+      "tables": []
+    },
+    {
+      "label": "768 imports",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-imports",
+            "opacity": "0.704132"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-imports",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "768 imports",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 24,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"reconciliation\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 419.546875,
+          "y": 81.59375,
+          "width": 153.546875,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 768,
+      "view": "reconciliation",
+      "scroll": 768,
+      "tables": [
+        {
+          "client": 678,
+          "scroll": 680,
+          "moved": 2
+        },
+        {
+          "client": 678,
+          "scroll": 680,
+          "moved": 2
+        },
+        {
+          "client": 678,
+          "scroll": 680,
+          "moved": 2
+        },
+        {
+          "client": 678,
+          "scroll": 680,
+          "moved": 2
+        }
+      ]
+    },
+    {
+      "label": "768 reconciliation",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-reconciliation",
+            "opacity": "0.75125"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-reconciliation",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "768 reconciliation",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 276,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"reports\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 579.09375,
+          "y": 81.59375,
+          "width": 112.796875,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 768,
+      "view": "reports",
+      "scroll": 768,
+      "tables": [
+        {
+          "client": 678,
+          "scroll": 680,
+          "moved": 2
+        }
+      ]
+    },
+    {
+      "label": "768 reports",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-reports",
+            "opacity": "0.75125"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-reports",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "768 reports",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 247,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"verify\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 697.890625,
+          "y": 81.59375,
+          "width": 159.578125,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 768,
+      "view": "verify",
+      "scroll": 768,
+      "tables": []
+    },
+    {
+      "label": "768 verify",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-verify",
+            "opacity": "0.704132"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-verify",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "768 verify",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 43,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"security\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 584.46875,
+          "y": 81.59375,
+          "width": 160.21875,
+          "height": 41
+        }
+      }
+    },
+    {
+      "width": 768,
+      "view": "security",
+      "scroll": 768,
+      "tables": []
+    },
+    {
+      "label": "768 security",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-security",
+            "opacity": "0.75125"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-security",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "768 security",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 40,
+        "excluded": [
+          "SPAN",
+          "H2",
+          "P"
+        ],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"overview\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 22,
+          "y": 161.390625,
+          "width": 199,
+          "height": 48
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "view": "overview",
+      "scroll": 1440,
+      "tables": []
+    },
+    {
+      "label": "1440 overview",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-overview",
+            "opacity": "0.75125"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-overview",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "1440 overview",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 81,
+        "excluded": [
+          "SPAN",
+          "integrity-title",
+          "integrity-summary",
+          "A"
+        ],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"events\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 22,
+          "y": 215.390625,
+          "width": 199,
+          "height": 48
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "view": "events",
+      "scroll": 1440,
+      "tables": [
+        {
+          "client": 1052,
+          "scroll": 1052,
+          "moved": 0
+        }
+      ]
+    },
+    {
+      "label": "1440 events",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-events",
+            "opacity": "0.704132"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-events",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "1440 events",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 74,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"imports\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 22,
+          "y": 269.390625,
+          "width": 199,
+          "height": 48
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "view": "imports",
+      "scroll": 1440,
+      "tables": []
+    },
+    {
+      "label": "1440 imports",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-imports",
+            "opacity": "0.75125"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-imports",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "1440 imports",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 27,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"reconciliation\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 22,
+          "y": 323.390625,
+          "width": 199,
+          "height": 48
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "view": "reconciliation",
+      "scroll": 1440,
+      "tables": [
+        {
+          "client": 1052,
+          "scroll": 1052,
+          "moved": 0
+        },
+        {
+          "client": 1052,
+          "scroll": 1052,
+          "moved": 0
+        },
+        {
+          "client": 1052,
+          "scroll": 1052,
+          "moved": 0
+        },
+        {
+          "client": 1052,
+          "scroll": 1052,
+          "moved": 0
+        }
+      ]
+    },
+    {
+      "label": "1440 reconciliation",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-reconciliation",
+            "opacity": "0.704132"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-reconciliation",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "1440 reconciliation",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 279,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"reports\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 22,
+          "y": 377.390625,
+          "width": 199,
+          "height": 48
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "view": "reports",
+      "scroll": 1440,
+      "tables": [
+        {
+          "client": 1052,
+          "scroll": 1052,
+          "moved": 0
+        }
+      ]
+    },
+    {
+      "label": "1440 reports",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-reports",
+            "opacity": "0.704132"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-reports",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "1440 reports",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 250,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"verify\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 22,
+          "y": 431.390625,
+          "width": 199,
+          "height": 48
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "view": "verify",
+      "scroll": 1440,
+      "tables": []
+    },
+    {
+      "label": "1440 verify",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-verify",
+            "opacity": "0.704132"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-verify",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "1440 verify",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 46,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"security\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 22,
+          "y": 485.390625,
+          "width": 199,
+          "height": 48
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "view": "security",
+      "scroll": 1440,
+      "tables": []
+    },
+    {
+      "label": "1440 security",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 11,
+        "visibleViewsBefore": [
+          {
+            "id": "view-security",
+            "opacity": "0.75125"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-security",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": true
+      }
+    },
+    {
+      "label": "1440 security",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 43,
+        "excluded": [
+          "SPAN",
+          "H2",
+          "P"
+        ],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "[data-view=\"reports\"]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 22,
+          "y": 377.390625,
+          "width": 199,
+          "height": 48
+        }
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#report-status-refresh",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 316,
+          "y": 501.390625,
+          "width": 206.765625,
+          "height": 41.59375
+        }
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#report-status-refresh",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 316,
+          "y": 479.390625,
+          "width": 206.765625,
+          "height": 41.59375
+        }
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#report-export-format",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 316,
+          "y": 701.234375,
+          "width": 514.5,
+          "height": 43
+        }
+      }
+    },
+    {
+      "nativeSelect": {
+        "selector": "#report-export-format",
+        "expected": "json",
+        "actual": "json",
+        "strategy": "native printable typeahead then Tab"
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#report-export-format",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 316,
+          "y": 701.234375,
+          "width": 514.5,
+          "height": 43
+        }
+      }
+    },
+    {
+      "nativeSelect": {
+        "selector": "#report-export-format",
+        "expected": "csv",
+        "actual": "csv",
+        "strategy": "native printable typeahead then Tab"
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#run-export-format",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 853.5,
+          "y": 701.234375,
+          "width": 514.5,
+          "height": 43
+        }
+      }
+    },
+    {
+      "nativeSelect": {
+        "selector": "#run-export-format",
+        "expected": "json",
+        "actual": "json",
+        "strategy": "native printable typeahead then Tab"
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#run-export-format",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 853.5,
+          "y": 701.234375,
+          "width": 514.5,
+          "height": 43
+        }
+      }
+    },
+    {
+      "nativeSelect": {
+        "selector": "#run-export-format",
+        "expected": "csv",
+        "actual": "csv",
+        "strategy": "native printable typeahead then Tab"
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#logout",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 34,
+          "y": 944,
+          "width": 53.34375,
+          "height": 21
+        }
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#token",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 999,
+          "y": 500.890625,
+          "width": 360,
+          "height": 43.5
+        }
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#login-form button[type=submit]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 999,
+          "y": 562.390625,
+          "width": 360,
+          "height": 41.59375
+        }
+      }
+    },
+    {
+      "label": "named preparer",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 0,
+        "visibleViewsBefore": [
+          {
+            "id": "view-reports",
+            "opacity": "1"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-reports",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": false
+      }
+    },
+    {
+      "label": "named preparer",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 47,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#logout",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 34,
+          "y": 944,
+          "width": 53.34375,
+          "height": 21
+        }
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#token",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 999,
+          "y": 500.890625,
+          "width": 360,
+          "height": 43.5
+        }
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#login-form button[type=submit]",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 999,
+          "y": 562.390625,
+          "width": 360,
+          "height": 41.59375
+        }
+      }
+    },
+    {
+      "label": "named auditor",
+      "animationSettlement": {
+        "finiteAnimationsBefore": 0,
+        "visibleViewsBefore": [
+          {
+            "id": "view-reports",
+            "opacity": "1"
+          }
+        ],
+        "visibleViewsAfter": [
+          {
+            "id": "view-reports",
+            "opacity": "1"
+          }
+        ],
+        "timedOut": false
+      }
+    },
+    {
+      "label": "named auditor",
+      "unnamedAX": [],
+      "contrast": {
+        "tested": 57,
+        "excluded": [],
+        "fails": []
+      }
+    },
+    {
+      "keyboardFocus": {
+        "selector": "#logout",
+        "active": true,
+        "focus": true,
+        "focusVisible": true,
+        "documentHasFocus": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(92, 227, 186)",
+        "enabled": true,
+        "rect": {
+          "x": 35,
+          "y": 134.59375,
+          "width": 53.34375,
+          "height": 21
+        }
+      }
+    }
+  ],
+  "downloads": [
+    {
+      "frameId": "FEE3666F4F08B6E5D482FB9D0634DFC6",
+      "guid": "18262ae4-4203-4a61-8313-f40d202231c5",
+      "url": "blob:http://127.0.0.1:55475/7f089ccb-003f-4cbf-b113-d35eb3bc549a",
+      "suggestedFilename": "auditproof-report-01a29d61-82ea-71c8-8ce9-348bca66f708.json",
+      "state": "completed",
+      "totalBytes": 21636,
+      "receivedBytes": 21636,
+      "filePath": "[HOST_TEMP]/auditproof-ui-acceptance-_nzah9rj/downloads/18262ae4-4203-4a61-8313-f40d202231c5",
+      "kind": "report",
+      "format": "json"
+    },
+    {
+      "frameId": "FEE3666F4F08B6E5D482FB9D0634DFC6",
+      "guid": "739f6e8d-6c6d-4978-91f9-08bb25fd6e82",
+      "url": "blob:http://127.0.0.1:55475/2c879fe2-f367-46d2-abe7-ad2334364783",
+      "suggestedFilename": "auditproof-report-01a29d61-82ea-71c8-8ce9-348bca66f708.csv",
+      "state": "completed",
+      "totalBytes": 9450,
+      "receivedBytes": 9450,
+      "filePath": "[HOST_TEMP]/auditproof-ui-acceptance-_nzah9rj/downloads/739f6e8d-6c6d-4978-91f9-08bb25fd6e82",
+      "kind": "report",
+      "format": "csv"
+    },
+    {
+      "frameId": "FEE3666F4F08B6E5D482FB9D0634DFC6",
+      "guid": "c17ea1a8-a65f-4a0a-a70e-bd68d6eb5f99",
+      "url": "blob:http://127.0.0.1:55475/6d133b92-bfa9-4fa6-a591-82595b242117",
+      "suggestedFilename": "auditproof-run-01a29d61-8139-7914-adf3-b5719a23c7da.json",
+      "state": "completed",
+      "totalBytes": 19254,
+      "receivedBytes": 19254,
+      "filePath": "[HOST_TEMP]/auditproof-ui-acceptance-_nzah9rj/downloads/c17ea1a8-a65f-4a0a-a70e-bd68d6eb5f99",
+      "kind": "run",
+      "format": "json"
+    },
+    {
+      "frameId": "FEE3666F4F08B6E5D482FB9D0634DFC6",
+      "guid": "5e0e74e7-b79e-42a6-b7ff-7485c9c18536",
+      "url": "blob:http://127.0.0.1:55475/09ddcd62-7874-4e7f-a1c9-73536582ca50",
+      "suggestedFilename": "auditproof-run-01a29d61-8139-7914-adf3-b5719a23c7da.csv",
+      "state": "completed",
+      "totalBytes": 4840,
+      "receivedBytes": 4840,
+      "filePath": "[HOST_TEMP]/auditproof-ui-acceptance-_nzah9rj/downloads/5e0e74e7-b79e-42a6-b7ff-7485c9c18536",
+      "kind": "run",
+      "format": "csv"
+    }
+  ],
+  "failures": [],
+  "exceptions": [],
+  "limitations": [
+    "Computed contrast excludes background images, opacity, blend modes, disabled and decorative nodes.",
+    "Screenshots require human inspection; no screen reader or native OS Save dialog claim.",
+    "Schedule kind/date keyboard interaction does not by itself assert creation or issue-due."
+  ]
+}

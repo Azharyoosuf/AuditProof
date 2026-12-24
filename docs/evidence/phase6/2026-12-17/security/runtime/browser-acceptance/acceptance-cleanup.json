@@ -1,0 +1,7 @@
+{
+  "termSent": true,
+  "killSent": false,
+  "exited": true,
+  "profileRemoved": true,
+  "profileRemovalMaxRetries": 10
+}

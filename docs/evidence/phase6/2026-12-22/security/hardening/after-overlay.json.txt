@@ -1,0 +1,1 @@
+{"Replace": {"[WORKSPACE]/internal/httpapi/session_hardening_test.go": "[WORKSPACE]/.local/session-hardening-20261222/compatible_regression_test.go"}}

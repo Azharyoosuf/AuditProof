@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-19",
+  "profile": "auditproof-dev",
+  "region": "ap-southeast-2",
+  "authenticated": true,
+  "matches_recorded_account": true,
+  "stack_status": "CREATE_COMPLETE",
+  "key_state": "Enabled",
+  "checks": [
+    {
+      "check": "identity",
+      "exit_code": 0
+    },
+    {
+      "check": "stack",
+      "exit_code": 0
+    },
+    {
+      "check": "key",
+      "exit_code": 0
+    },
+    {
+      "check": "location",
+      "exit_code": 0
+    },
+    {
+      "check": "versioning",
+      "exit_code": 0
+    },
+    {
+      "check": "object-lock",
+      "exit_code": 0
+    },
+    {
+      "check": "public-block",
+      "exit_code": 0
+    },
+    {
+      "check": "encryption",
+      "exit_code": 0
+    },
+    {
+      "check": "ownership",
+      "exit_code": 0
+    },
+    {
+      "check": "bucket-policy",
+      "exit_code": 0
+    },
+    {
+      "check": "role-pub-source",
+      "exit_code": 0
+    },
+    {
+      "check": "role-verify-source",
+      "exit_code": 0
+    },
+    {
+      "check": "role-publisher",
+      "exit_code": 0
+    },
+    {
+      "check": "role-verifier",
+      "exit_code": 0
+    }
+  ],
+  "guardrails": {
+    "authenticated_expected_account": true,
+    "expected_bucket_region": true,
+    "versioning_enabled": true,
+    "object_lock_enabled": true,
+    "all_public_blocks_enabled": true,
+    "owner_enforced": true,
+    "kms_default_pinned": true,
+    "bucket_policy_matches_previous_inspection": true,
+    "key_enabled": true,
+    "expected_roles_present": true
+  },
+  "cloud_mutations": false,
+  "new_services": false,
+  "scoped_execution_approval": "pending",
+  "independent_custody": "owner will supply separate access later"
+}

@@ -1,0 +1,92 @@
+{
+  "test_actions": {
+    "pass": 740,
+    "skip": 16
+  },
+  "skips": [
+    {
+      "package": "github.com/azharyoosuf/auditproof/cmd/auditproof-signer",
+      "test": "TestSignerCommandWorker"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/financeevidence",
+      "test": "TestWriteSyntheticFixture"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestAccessBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestDashboardBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestFinancialExportBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestFinancialCommandChild"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestFinancialUIBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestImportBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestReconciliationBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestReport62CommandChild"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestReportUIBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestSafariConsoleBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestSystemUserBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestSystemLayoutBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestUIAcceptanceBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/ledger",
+      "test": "TestPublicationQueueChild"
+    }
+  ],
+  "failures": [],
+  "packages_passed": [
+    "github.com/azharyoosuf/auditproof/cmd/auditproof",
+    "github.com/azharyoosuf/auditproof/cmd/auditproof-publisher",
+    "github.com/azharyoosuf/auditproof/cmd/auditproof-signer",
+    "github.com/azharyoosuf/auditproof/cmd/auditproof-vault",
+    "github.com/azharyoosuf/auditproof/internal/evidence",
+    "github.com/azharyoosuf/auditproof/internal/financeevidence",
+    "github.com/azharyoosuf/auditproof/internal/httpapi",
+    "github.com/azharyoosuf/auditproof/internal/integration",
+    "github.com/azharyoosuf/auditproof/internal/ledger",
+    "github.com/azharyoosuf/auditproof/internal/publication",
+    "github.com/azharyoosuf/auditproof/internal/reportevidence",
+    "github.com/azharyoosuf/auditproof/internal/signer",
+    "github.com/azharyoosuf/auditproof/internal/vault",
+    "github.com/azharyoosuf/auditproof/migrations",
+    "github.com/azharyoosuf/auditproof/scripts/fixturecrypt",
+    "github.com/azharyoosuf/auditproof/web"
+  ],
+  "forbidden_pattern_executed": []
+}

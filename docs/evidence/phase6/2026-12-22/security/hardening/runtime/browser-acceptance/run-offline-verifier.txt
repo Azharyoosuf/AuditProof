@@ -1,0 +1,2 @@
+Verified financial run 01a29d61-8139-7914-adf3-b5719a23c7da across 6 retained events. Due=64000 paise; applied=50000 paise; variance=14000 paise. Approved=false; exceptions=8; unresolved=8.
+Historical selected-run evidence only: latest state, live freshness, independent custody and source truth are not established.

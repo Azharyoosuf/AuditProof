@@ -1,0 +1,6 @@
+=== RUN   TestReconciliationBrowser
+    reconciliation_browser_test.go:66: durable counts events/pending/completed: got 5/5/0 want 8/8/0
+--- FAIL: TestReconciliationBrowser (11.71s)
+FAIL
+FAIL	github.com/azharyoosuf/auditproof/internal/integration	11.935s
+FAIL

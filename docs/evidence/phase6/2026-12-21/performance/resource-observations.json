@@ -1,0 +1,3574 @@
+[
+  {
+    "combined_go_rss_bytes": 22757376,
+    "process_tree_ps_cpu_percent": 14.8,
+    "observed_processes": 1,
+    "profile": "smoke",
+    "elapsed_seconds": 1.04
+  },
+  {
+    "profile": "smoke",
+    "elapsed_seconds": 0.002,
+    "postgres_data_bytes": 40730624,
+    "postgres": {
+      "BlockIO": "78.2MB / 50.8MB",
+      "CPUPerc": "10.39%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "6.76%",
+      "MemUsage": "51.92MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "135kB / 19.7kB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 10,
+      "wal_bytes": 12127173
+    }
+  },
+  {
+    "combined_go_rss_bytes": 23166976,
+    "process_tree_ps_cpu_percent": 5.0,
+    "observed_processes": 1,
+    "profile": "smoke",
+    "elapsed_seconds": 2.077
+  },
+  {
+    "profile": "smoke",
+    "elapsed_seconds": 2.216
+  },
+  {
+    "combined_go_rss_bytes": 0,
+    "process_tree_ps_cpu_percent": 0.0,
+    "observed_processes": 1,
+    "profile": "smoke",
+    "elapsed_seconds": 3.115
+  },
+  {
+    "combined_go_rss_bytes": 32505856,
+    "process_tree_ps_cpu_percent": 32.7,
+    "observed_processes": 1,
+    "profile": "f1",
+    "elapsed_seconds": 4.249
+  },
+  {
+    "profile": "f1",
+    "elapsed_seconds": 3.23,
+    "postgres_data_bytes": 60964864,
+    "postgres": {
+      "BlockIO": "80.4MB / 76.1MB",
+      "CPUPerc": "38.57%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "8.70%",
+      "MemUsage": "66.79MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "1.34MB / 3.91MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 10,
+      "wal_bytes": 19765670
+    }
+  },
+  {
+    "combined_go_rss_bytes": 35733504,
+    "process_tree_ps_cpu_percent": 42.3,
+    "observed_processes": 1,
+    "profile": "f1",
+    "elapsed_seconds": 5.269
+  },
+  {
+    "profile": "f1",
+    "elapsed_seconds": 5.433
+  },
+  {
+    "combined_go_rss_bytes": 40517632,
+    "process_tree_ps_cpu_percent": 34.4,
+    "observed_processes": 1,
+    "profile": "f1",
+    "elapsed_seconds": 6.287
+  },
+  {
+    "combined_go_rss_bytes": 20365312,
+    "process_tree_ps_cpu_percent": 21.4,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 7.483
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 6.445,
+    "postgres_data_bytes": 60989440,
+    "postgres": {
+      "BlockIO": "83MB / 86MB",
+      "CPUPerc": "2.50%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "7.59%",
+      "MemUsage": "58.29MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "1.9MB / 30.3MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 30,
+      "wal_bytes": 26567948
+    }
+  },
+  {
+    "combined_go_rss_bytes": 29720576,
+    "process_tree_ps_cpu_percent": 31.0,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 8.52
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 8.651
+  },
+  {
+    "combined_go_rss_bytes": 30064640,
+    "process_tree_ps_cpu_percent": 31.9,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 9.553
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 9.656
+  },
+  {
+    "combined_go_rss_bytes": 30425088,
+    "process_tree_ps_cpu_percent": 33.6,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 10.585
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 10.664
+  },
+  {
+    "combined_go_rss_bytes": 31145984,
+    "process_tree_ps_cpu_percent": 32.1,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 11.62
+  },
+  {
+    "combined_go_rss_bytes": 31244288,
+    "process_tree_ps_cpu_percent": 29.7,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 12.658
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 11.672,
+    "postgres_data_bytes": 61251584,
+    "postgres": {
+      "BlockIO": "91.1MB / 88.1MB",
+      "CPUPerc": "5.16%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "7.84%",
+      "MemUsage": "60.24MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "2.47MB / 30.9MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 25,
+      "wal_bytes": 26826559
+    }
+  },
+  {
+    "combined_go_rss_bytes": 31424512,
+    "process_tree_ps_cpu_percent": 30.2,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 13.692
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 13.889
+  },
+  {
+    "combined_go_rss_bytes": 31473664,
+    "process_tree_ps_cpu_percent": 30.7,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 14.728
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 14.895
+  },
+  {
+    "combined_go_rss_bytes": 31588352,
+    "process_tree_ps_cpu_percent": 30.2,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 15.765
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 15.906
+  },
+  {
+    "combined_go_rss_bytes": 31604736,
+    "process_tree_ps_cpu_percent": 30.6,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 16.801
+  },
+  {
+    "combined_go_rss_bytes": 31637504,
+    "process_tree_ps_cpu_percent": 29.7,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 17.838
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 16.914,
+    "postgres_data_bytes": 61456384,
+    "postgres": {
+      "BlockIO": "91.1MB / 90.3MB",
+      "CPUPerc": "6.07%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "7.78%",
+      "MemUsage": "59.76MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "3.04MB / 32.5MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 10,
+      "wal_bytes": 27072130
+    }
+  },
+  {
+    "combined_go_rss_bytes": 31653888,
+    "process_tree_ps_cpu_percent": 24.2,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 18.869
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 19.198
+  },
+  {
+    "combined_go_rss_bytes": 31670272,
+    "process_tree_ps_cpu_percent": 21.8,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 19.906
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 20.205
+  },
+  {
+    "combined_go_rss_bytes": 31670272,
+    "process_tree_ps_cpu_percent": 31.6,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 20.94
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 21.213
+  },
+  {
+    "combined_go_rss_bytes": 31883264,
+    "process_tree_ps_cpu_percent": 35.1,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 21.978
+  },
+  {
+    "combined_go_rss_bytes": 31916032,
+    "process_tree_ps_cpu_percent": 28.2,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 23.012
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 22.218,
+    "postgres_data_bytes": 61652992,
+    "postgres": {
+      "BlockIO": "91.1MB / 92.4MB",
+      "CPUPerc": "5.32%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "7.72%",
+      "MemUsage": "59.27MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "3.61MB / 35MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 10,
+      "wal_bytes": 27303043
+    }
+  },
+  {
+    "combined_go_rss_bytes": 31916032,
+    "process_tree_ps_cpu_percent": 25.9,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 24.051
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 24.445
+  },
+  {
+    "combined_go_rss_bytes": 31932416,
+    "process_tree_ps_cpu_percent": 34.1,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 25.086
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 25.452
+  },
+  {
+    "combined_go_rss_bytes": 31932416,
+    "process_tree_ps_cpu_percent": 31.6,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 26.119
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 26.455
+  },
+  {
+    "combined_go_rss_bytes": 32358400,
+    "process_tree_ps_cpu_percent": 18.9,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 27.152
+  },
+  {
+    "combined_go_rss_bytes": 32374784,
+    "process_tree_ps_cpu_percent": 25.5,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 28.189
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 27.459,
+    "postgres_data_bytes": 61906944,
+    "postgres": {
+      "BlockIO": "91.1MB / 94.6MB",
+      "CPUPerc": "5.86%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "7.74%",
+      "MemUsage": "59.48MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "4.18MB / 38.5MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 10,
+      "wal_bytes": 27598210
+    }
+  },
+  {
+    "combined_go_rss_bytes": 32423936,
+    "process_tree_ps_cpu_percent": 27.7,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 29.225
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 29.705
+  },
+  {
+    "combined_go_rss_bytes": 32440320,
+    "process_tree_ps_cpu_percent": 29.6,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 30.261
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 30.71
+  },
+  {
+    "combined_go_rss_bytes": 32505856,
+    "process_tree_ps_cpu_percent": 33.4,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 31.295
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 31.715
+  },
+  {
+    "combined_go_rss_bytes": 32522240,
+    "process_tree_ps_cpu_percent": 31.3,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 32.328
+  },
+  {
+    "combined_go_rss_bytes": 32735232,
+    "process_tree_ps_cpu_percent": 24.5,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 33.363
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 32.723,
+    "postgres_data_bytes": 62140416,
+    "postgres": {
+      "BlockIO": "91.1MB / 97.3MB",
+      "CPUPerc": "5.61%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "7.75%",
+      "MemUsage": "59.53MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "4.76MB / 42.9MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 10,
+      "wal_bytes": 28211559
+    }
+  },
+  {
+    "combined_go_rss_bytes": 32751616,
+    "process_tree_ps_cpu_percent": 29.7,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 34.399
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 34.978
+  },
+  {
+    "combined_go_rss_bytes": 32751616,
+    "process_tree_ps_cpu_percent": 32.2,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 35.431
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 35.987
+  },
+  {
+    "combined_go_rss_bytes": 32768000,
+    "process_tree_ps_cpu_percent": 33.5,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 36.468
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 36.993
+  },
+  {
+    "combined_go_rss_bytes": 33112064,
+    "process_tree_ps_cpu_percent": 32.0,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 37.502
+  },
+  {
+    "combined_go_rss_bytes": 33112064,
+    "process_tree_ps_cpu_percent": 20.4,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 38.547
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 38.002,
+    "postgres_data_bytes": 62332928,
+    "postgres": {
+      "BlockIO": "91.1MB / 101MB",
+      "CPUPerc": "5.28%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "7.78%",
+      "MemUsage": "59.78MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "5.33MB / 48.3MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 10,
+      "wal_bytes": 28437473
+    }
+  },
+  {
+    "combined_go_rss_bytes": 33128448,
+    "process_tree_ps_cpu_percent": 24.3,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 39.585
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 40.243
+  },
+  {
+    "combined_go_rss_bytes": 33128448,
+    "process_tree_ps_cpu_percent": 30.5,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 40.618
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 41.247
+  },
+  {
+    "combined_go_rss_bytes": 33177600,
+    "process_tree_ps_cpu_percent": 32.6,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 41.654
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 42.249
+  },
+  {
+    "combined_go_rss_bytes": 33193984,
+    "process_tree_ps_cpu_percent": 36.3,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 42.691
+  },
+  {
+    "combined_go_rss_bytes": 33193984,
+    "process_tree_ps_cpu_percent": 21.4,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 43.725
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 43.256,
+    "postgres_data_bytes": 62513152,
+    "postgres": {
+      "BlockIO": "91.1MB / 103MB",
+      "CPUPerc": "5.56%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "7.77%",
+      "MemUsage": "59.71MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "5.9MB / 54.6MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 29,
+      "wal_bytes": 28693446
+    }
+  },
+  {
+    "combined_go_rss_bytes": 33210368,
+    "process_tree_ps_cpu_percent": 22.5,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 44.747
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 45.495
+  },
+  {
+    "combined_go_rss_bytes": 33210368,
+    "process_tree_ps_cpu_percent": 33.1,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 45.784
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 46.499
+  },
+  {
+    "combined_go_rss_bytes": 33259520,
+    "process_tree_ps_cpu_percent": 32.4,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 46.821
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 47.505
+  },
+  {
+    "combined_go_rss_bytes": 33259520,
+    "process_tree_ps_cpu_percent": 33.7,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 47.856
+  },
+  {
+    "combined_go_rss_bytes": 33275904,
+    "process_tree_ps_cpu_percent": 21.6,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 48.886
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 48.513,
+    "postgres_data_bytes": 62693376,
+    "postgres": {
+      "BlockIO": "91.1MB / 105MB",
+      "CPUPerc": "6.16%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "7.85%",
+      "MemUsage": "60.29MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "6.47MB / 61.9MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 25,
+      "wal_bytes": 28970965
+    }
+  },
+  {
+    "combined_go_rss_bytes": 33275904,
+    "process_tree_ps_cpu_percent": 19.7,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 49.912
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 50.745
+  },
+  {
+    "combined_go_rss_bytes": 33292288,
+    "process_tree_ps_cpu_percent": 32.1,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 50.937
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 51.751
+  },
+  {
+    "combined_go_rss_bytes": 33800192,
+    "process_tree_ps_cpu_percent": 33.1,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 51.974
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 52.758
+  },
+  {
+    "combined_go_rss_bytes": 33816576,
+    "process_tree_ps_cpu_percent": 32.3,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 53.002
+  },
+  {
+    "combined_go_rss_bytes": 33816576,
+    "process_tree_ps_cpu_percent": 21.7,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 54.024
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 53.765,
+    "postgres_data_bytes": 62865408,
+    "postgres": {
+      "BlockIO": "91.3MB / 107MB",
+      "CPUPerc": "6.43%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "7.41%",
+      "MemUsage": "56.94MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "7.05MB / 70.2MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 25,
+      "wal_bytes": 29223270
+    }
+  },
+  {
+    "combined_go_rss_bytes": 33832960,
+    "process_tree_ps_cpu_percent": 23.9,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 55.042
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 56.026
+  },
+  {
+    "combined_go_rss_bytes": 33849344,
+    "process_tree_ps_cpu_percent": 33.8,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 56.076
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 57.034
+  },
+  {
+    "combined_go_rss_bytes": 33849344,
+    "process_tree_ps_cpu_percent": 35.7,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 57.111
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 58.042
+  },
+  {
+    "combined_go_rss_bytes": 33849344,
+    "process_tree_ps_cpu_percent": 28.2,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 58.139
+  },
+  {
+    "combined_go_rss_bytes": 33865728,
+    "process_tree_ps_cpu_percent": 31.5,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 59.154
+  },
+  {
+    "combined_go_rss_bytes": 33865728,
+    "process_tree_ps_cpu_percent": 26.4,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 60.193
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 59.051,
+    "postgres_data_bytes": 63029248,
+    "postgres": {
+      "BlockIO": "98.8MB / 109MB",
+      "CPUPerc": "6.44%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "7.40%",
+      "MemUsage": "56.85MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "7.62MB / 79.4MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 10,
+      "wal_bytes": 29464241
+    }
+  },
+  {
+    "combined_go_rss_bytes": 33882112,
+    "process_tree_ps_cpu_percent": 32.5,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 61.229
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 61.274
+  },
+  {
+    "combined_go_rss_bytes": 33882112,
+    "process_tree_ps_cpu_percent": 32.4,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 62.267
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 62.277
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 63.283
+  },
+  {
+    "combined_go_rss_bytes": 33898496,
+    "process_tree_ps_cpu_percent": 34.4,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 63.304
+  },
+  {
+    "combined_go_rss_bytes": 33914880,
+    "process_tree_ps_cpu_percent": 27.9,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 64.329
+  },
+  {
+    "combined_go_rss_bytes": 33914880,
+    "process_tree_ps_cpu_percent": 28.2,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 65.365
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 64.289,
+    "postgres_data_bytes": 63201280,
+    "postgres": {
+      "BlockIO": "98.8MB / 111MB",
+      "CPUPerc": "6.58%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "7.45%",
+      "MemUsage": "57.2MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "8.19MB / 89.5MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 10,
+      "wal_bytes": 29715924
+    }
+  },
+  {
+    "combined_go_rss_bytes": 33931264,
+    "process_tree_ps_cpu_percent": 30.5,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 66.403
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 66.524
+  },
+  {
+    "combined_go_rss_bytes": 33931264,
+    "process_tree_ps_cpu_percent": 36.5,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 67.441
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 67.529
+  },
+  {
+    "combined_go_rss_bytes": 33931264,
+    "process_tree_ps_cpu_percent": 35.5,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 68.478
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 68.535
+  },
+  {
+    "combined_go_rss_bytes": 33964032,
+    "process_tree_ps_cpu_percent": 24.8,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 69.503
+  },
+  {
+    "combined_go_rss_bytes": 33964032,
+    "process_tree_ps_cpu_percent": 31.7,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 70.539
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 69.539,
+    "postgres_data_bytes": 63406080,
+    "postgres": {
+      "BlockIO": "98.8MB / 114MB",
+      "CPUPerc": "5.87%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "7.46%",
+      "MemUsage": "57.3MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "8.77MB / 101MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 10,
+      "wal_bytes": 29982617
+    }
+  },
+  {
+    "combined_go_rss_bytes": 33980416,
+    "process_tree_ps_cpu_percent": 34.3,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 71.577
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 71.75
+  },
+  {
+    "combined_go_rss_bytes": 33980416,
+    "process_tree_ps_cpu_percent": 34.6,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 72.614
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 72.753
+  },
+  {
+    "combined_go_rss_bytes": 33980416,
+    "process_tree_ps_cpu_percent": 34.6,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 73.648
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 73.757
+  },
+  {
+    "combined_go_rss_bytes": 33996800,
+    "process_tree_ps_cpu_percent": 33.5,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 74.684
+  },
+  {
+    "combined_go_rss_bytes": 34504704,
+    "process_tree_ps_cpu_percent": 25.1,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 75.704
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 74.764,
+    "postgres_data_bytes": 63553536,
+    "postgres": {
+      "BlockIO": "98.8MB / 116MB",
+      "CPUPerc": "6.68%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "7.48%",
+      "MemUsage": "57.43MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "9.34MB / 112MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 27,
+      "wal_bytes": 30223502
+    }
+  },
+  {
+    "combined_go_rss_bytes": 34521088,
+    "process_tree_ps_cpu_percent": 33.3,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 76.742
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 76.989
+  },
+  {
+    "combined_go_rss_bytes": 34537472,
+    "process_tree_ps_cpu_percent": 34.7,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 77.776
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 77.991
+  },
+  {
+    "combined_go_rss_bytes": 34553856,
+    "process_tree_ps_cpu_percent": 35.3,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 78.807
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 78.997
+  },
+  {
+    "combined_go_rss_bytes": 34553856,
+    "process_tree_ps_cpu_percent": 37.1,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 79.842
+  },
+  {
+    "combined_go_rss_bytes": 34570240,
+    "process_tree_ps_cpu_percent": 32.7,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 80.879
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 80.006,
+    "postgres_data_bytes": 63725568,
+    "postgres": {
+      "BlockIO": "98.8MB / 118MB",
+      "CPUPerc": "6.39%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "7.53%",
+      "MemUsage": "57.8MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "9.91MB / 125MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 10,
+      "wal_bytes": 30466866
+    }
+  },
+  {
+    "combined_go_rss_bytes": 34570240,
+    "process_tree_ps_cpu_percent": 32.1,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 81.916
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 82.226
+  },
+  {
+    "combined_go_rss_bytes": 34586624,
+    "process_tree_ps_cpu_percent": 29.8,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 82.952
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 83.231
+  },
+  {
+    "combined_go_rss_bytes": 34586624,
+    "process_tree_ps_cpu_percent": 34.0,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 83.988
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 84.239
+  },
+  {
+    "combined_go_rss_bytes": 34619392,
+    "process_tree_ps_cpu_percent": 32.4,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 85.023
+  },
+  {
+    "combined_go_rss_bytes": 34635776,
+    "process_tree_ps_cpu_percent": 31.6,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 86.061
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 85.246,
+    "postgres_data_bytes": 63938560,
+    "postgres": {
+      "BlockIO": "98.8MB / 121MB",
+      "CPUPerc": "5.66%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "7.56%",
+      "MemUsage": "58.04MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "10.5MB / 139MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 11,
+      "wal_bytes": 30739776
+    }
+  },
+  {
+    "combined_go_rss_bytes": 34635776,
+    "process_tree_ps_cpu_percent": 26.7,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 87.099
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 87.49
+  },
+  {
+    "combined_go_rss_bytes": 34652160,
+    "process_tree_ps_cpu_percent": 34.9,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 88.133
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 88.498
+  },
+  {
+    "combined_go_rss_bytes": 34652160,
+    "process_tree_ps_cpu_percent": 35.2,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 89.171
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 89.502
+  },
+  {
+    "combined_go_rss_bytes": 34652160,
+    "process_tree_ps_cpu_percent": 34.7,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 90.208
+  },
+  {
+    "combined_go_rss_bytes": 34668544,
+    "process_tree_ps_cpu_percent": 31.0,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 91.244
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 90.508,
+    "postgres_data_bytes": 64040960,
+    "postgres": {
+      "BlockIO": "98.9MB / 123MB",
+      "CPUPerc": "6.56%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "7.57%",
+      "MemUsage": "58.14MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "11.1MB / 154MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 10,
+      "wal_bytes": 31128640
+    }
+  },
+  {
+    "combined_go_rss_bytes": 34668544,
+    "process_tree_ps_cpu_percent": 27.8,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 92.281
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 92.737
+  },
+  {
+    "combined_go_rss_bytes": 34684928,
+    "process_tree_ps_cpu_percent": 34.3,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 93.317
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 93.741
+  },
+  {
+    "combined_go_rss_bytes": 34684928,
+    "process_tree_ps_cpu_percent": 35.1,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 94.353
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 94.747
+  },
+  {
+    "combined_go_rss_bytes": 34701312,
+    "process_tree_ps_cpu_percent": 32.8,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 95.386
+  },
+  {
+    "combined_go_rss_bytes": 34701312,
+    "process_tree_ps_cpu_percent": 26.4,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 96.424
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 95.754,
+    "postgres_data_bytes": 64225280,
+    "postgres": {
+      "BlockIO": "98.9MB / 126MB",
+      "CPUPerc": "7.36%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "8.01%",
+      "MemUsage": "61.5MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "11.7MB / 170MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 10,
+      "wal_bytes": 31395079
+    }
+  },
+  {
+    "combined_go_rss_bytes": 34701312,
+    "process_tree_ps_cpu_percent": 25.2,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 97.46
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 97.999
+  },
+  {
+    "combined_go_rss_bytes": 34734080,
+    "process_tree_ps_cpu_percent": 34.9,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 98.496
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 99.002
+  },
+  {
+    "combined_go_rss_bytes": 34734080,
+    "process_tree_ps_cpu_percent": 35.4,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 99.532
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 100.009
+  },
+  {
+    "combined_go_rss_bytes": 34734080,
+    "process_tree_ps_cpu_percent": 20.2,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 100.552
+  },
+  {
+    "combined_go_rss_bytes": 34750464,
+    "process_tree_ps_cpu_percent": 24.0,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 101.588
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 101.014,
+    "postgres_data_bytes": 64380928,
+    "postgres": {
+      "BlockIO": "107MB / 128MB",
+      "CPUPerc": "5.97%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "8.02%",
+      "MemUsage": "61.57MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "12.3MB / 186MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 23,
+      "wal_bytes": 31631243
+    }
+  },
+  {
+    "combined_go_rss_bytes": 34766848,
+    "process_tree_ps_cpu_percent": 26.6,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 102.618
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 103.241
+  },
+  {
+    "combined_go_rss_bytes": 34766848,
+    "process_tree_ps_cpu_percent": 34.2,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 103.653
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 104.247
+  },
+  {
+    "combined_go_rss_bytes": 34783232,
+    "process_tree_ps_cpu_percent": 34.4,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 104.69
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 105.253
+  },
+  {
+    "combined_go_rss_bytes": 34783232,
+    "process_tree_ps_cpu_percent": 32.3,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 105.726
+  },
+  {
+    "combined_go_rss_bytes": 34783232,
+    "process_tree_ps_cpu_percent": 24.8,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 106.763
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 106.26,
+    "postgres_data_bytes": 64544768,
+    "postgres": {
+      "BlockIO": "107MB / 131MB",
+      "CPUPerc": "6.56%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "8.08%",
+      "MemUsage": "62.06MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "12.9MB / 204MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 10,
+      "wal_bytes": 31877311
+    }
+  },
+  {
+    "combined_go_rss_bytes": 34799616,
+    "process_tree_ps_cpu_percent": 26.6,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 107.797
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 108.504
+  },
+  {
+    "combined_go_rss_bytes": 34799616,
+    "process_tree_ps_cpu_percent": 32.5,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 108.833
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 109.507
+  },
+  {
+    "combined_go_rss_bytes": 34979840,
+    "process_tree_ps_cpu_percent": 34.3,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 109.869
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 110.509
+  },
+  {
+    "combined_go_rss_bytes": 35012608,
+    "process_tree_ps_cpu_percent": 34.8,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 110.902
+  },
+  {
+    "combined_go_rss_bytes": 35012608,
+    "process_tree_ps_cpu_percent": 22.1,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 111.933
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 111.512,
+    "postgres_data_bytes": 64704512,
+    "postgres": {
+      "BlockIO": "107MB / 133MB",
+      "CPUPerc": "6.42%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "8.09%",
+      "MemUsage": "62.1MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "13.4MB / 223MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 10,
+      "wal_bytes": 32146543
+    }
+  },
+  {
+    "combined_go_rss_bytes": 35028992,
+    "process_tree_ps_cpu_percent": 19.5,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 112.964
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 113.742
+  },
+  {
+    "combined_go_rss_bytes": 35028992,
+    "process_tree_ps_cpu_percent": 33.1,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 114.001
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 114.747
+  },
+  {
+    "combined_go_rss_bytes": 35028992,
+    "process_tree_ps_cpu_percent": 36.0,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 115.035
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 115.754
+  },
+  {
+    "combined_go_rss_bytes": 35045376,
+    "process_tree_ps_cpu_percent": 33.7,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 116.072
+  },
+  {
+    "combined_go_rss_bytes": 35045376,
+    "process_tree_ps_cpu_percent": 24.2,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 117.101
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 116.759,
+    "postgres_data_bytes": 64872448,
+    "postgres": {
+      "BlockIO": "107MB / 135MB",
+      "CPUPerc": "7.46%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "8.12%",
+      "MemUsage": "62.35MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "14MB / 242MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 10,
+      "wal_bytes": 32386745
+    }
+  },
+  {
+    "combined_go_rss_bytes": 35045376,
+    "process_tree_ps_cpu_percent": 18.4,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 118.13
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 118.987
+  },
+  {
+    "combined_go_rss_bytes": 35061760,
+    "process_tree_ps_cpu_percent": 34.0,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 119.164
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 119.993
+  },
+  {
+    "combined_go_rss_bytes": 35241984,
+    "process_tree_ps_cpu_percent": 36.5,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 120.198
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 120.999
+  },
+  {
+    "combined_go_rss_bytes": 35291136,
+    "process_tree_ps_cpu_percent": 34.7,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 121.231
+  },
+  {
+    "combined_go_rss_bytes": 35307520,
+    "process_tree_ps_cpu_percent": 26.5,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 122.253
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 122.002,
+    "postgres_data_bytes": 65060864,
+    "postgres": {
+      "BlockIO": "107MB / 137MB",
+      "CPUPerc": "7.42%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "8.12%",
+      "MemUsage": "62.33MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "14.6MB / 262MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 10,
+      "wal_bytes": 32643095
+    }
+  },
+  {
+    "combined_go_rss_bytes": 35307520,
+    "process_tree_ps_cpu_percent": 29.1,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 123.272
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 124.256
+  },
+  {
+    "combined_go_rss_bytes": 35307520,
+    "process_tree_ps_cpu_percent": 34.1,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 124.311
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 125.261
+  },
+  {
+    "combined_go_rss_bytes": 35323904,
+    "process_tree_ps_cpu_percent": 33.7,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 125.348
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 126.27
+  },
+  {
+    "combined_go_rss_bytes": 35323904,
+    "process_tree_ps_cpu_percent": 34.3,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 126.385
+  },
+  {
+    "combined_go_rss_bytes": 35913728,
+    "process_tree_ps_cpu_percent": 34.5,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 127.404
+  },
+  {
+    "combined_go_rss_bytes": 35930112,
+    "process_tree_ps_cpu_percent": 24.9,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 128.442
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 127.278,
+    "postgres_data_bytes": 65290240,
+    "postgres": {
+      "BlockIO": "107MB / 139MB",
+      "CPUPerc": "5.57%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "8.14%",
+      "MemUsage": "62.48MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "15.2MB / 282MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 12,
+      "wal_bytes": 32889304
+    }
+  },
+  {
+    "combined_go_rss_bytes": 35930112,
+    "process_tree_ps_cpu_percent": 32.5,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 129.478
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 129.526
+  },
+  {
+    "combined_go_rss_bytes": 35930112,
+    "process_tree_ps_cpu_percent": 32.1,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 130.512
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 130.533
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 131.539
+  },
+  {
+    "combined_go_rss_bytes": 35946496,
+    "process_tree_ps_cpu_percent": 31.8,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 131.546
+  },
+  {
+    "combined_go_rss_bytes": 35946496,
+    "process_tree_ps_cpu_percent": 32.7,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 132.578
+  },
+  {
+    "combined_go_rss_bytes": 35946496,
+    "process_tree_ps_cpu_percent": 25.1,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 133.599
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 132.546,
+    "postgres_data_bytes": 65355776,
+    "postgres": {
+      "BlockIO": "107MB / 141MB",
+      "CPUPerc": "5.66%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "8.13%",
+      "MemUsage": "62.44MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "15.6MB / 296MB",
+      "PIDs": "13"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 13,
+      "locks": 10,
+      "wal_bytes": 33012443
+    }
+  },
+  {
+    "combined_go_rss_bytes": 35946496,
+    "process_tree_ps_cpu_percent": 31.6,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 134.633
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 134.762
+  },
+  {
+    "combined_go_rss_bytes": 35946496,
+    "process_tree_ps_cpu_percent": 31.6,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 135.669
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 135.768
+  },
+  {
+    "combined_go_rss_bytes": 35979264,
+    "process_tree_ps_cpu_percent": 31.2,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 136.691
+  },
+  {
+    "profile": "b1-short",
+    "elapsed_seconds": 136.775
+  },
+  {
+    "combined_go_rss_bytes": 0,
+    "process_tree_ps_cpu_percent": 0.0,
+    "observed_processes": 1,
+    "profile": "b1-short",
+    "elapsed_seconds": 137.73
+  },
+  {
+    "combined_go_rss_bytes": 36962304,
+    "process_tree_ps_cpu_percent": 28.9,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 138.818
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 137.794,
+    "postgres_data_bytes": 60981248,
+    "postgres": {
+      "BlockIO": "108MB / 149MB",
+      "CPUPerc": "14.99%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "9.18%",
+      "MemUsage": "70.5MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "16.2MB / 310MB",
+      "PIDs": "16"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 16,
+      "locks": 16,
+      "wal_bytes": 38786468
+    }
+  },
+  {
+    "combined_go_rss_bytes": 40058880,
+    "process_tree_ps_cpu_percent": 30.8,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 139.845
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 139.985
+  },
+  {
+    "combined_go_rss_bytes": 41795584,
+    "process_tree_ps_cpu_percent": 31.8,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 140.871
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 140.989
+  },
+  {
+    "combined_go_rss_bytes": 41877504,
+    "process_tree_ps_cpu_percent": 33.2,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 141.898
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 141.995
+  },
+  {
+    "combined_go_rss_bytes": 41959424,
+    "process_tree_ps_cpu_percent": 32.3,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 142.921
+  },
+  {
+    "combined_go_rss_bytes": 42074112,
+    "process_tree_ps_cpu_percent": 28.6,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 143.945
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 143.004,
+    "postgres_data_bytes": 61865984,
+    "postgres": {
+      "BlockIO": "109MB / 155MB",
+      "CPUPerc": "17.08%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "9.45%",
+      "MemUsage": "72.56MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "17.3MB / 377MB",
+      "PIDs": "18"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 18,
+      "locks": 12,
+      "wal_bytes": 39486904
+    }
+  },
+  {
+    "combined_go_rss_bytes": 43188224,
+    "process_tree_ps_cpu_percent": 32.8,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 144.967
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 145.2
+  },
+  {
+    "combined_go_rss_bytes": 43892736,
+    "process_tree_ps_cpu_percent": 33.4,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 145.989
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 146.209
+  },
+  {
+    "combined_go_rss_bytes": 44728320,
+    "process_tree_ps_cpu_percent": 34.9,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 147.011
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 147.215
+  },
+  {
+    "combined_go_rss_bytes": 45875200,
+    "process_tree_ps_cpu_percent": 33.1,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 148.032
+  },
+  {
+    "combined_go_rss_bytes": 45907968,
+    "process_tree_ps_cpu_percent": 34.3,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 149.054
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 148.218,
+    "postgres_data_bytes": 62382080,
+    "postgres": {
+      "BlockIO": "116MB / 159MB",
+      "CPUPerc": "22.84%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "9.49%",
+      "MemUsage": "72.86MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "18.5MB / 542MB",
+      "PIDs": "18"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 18,
+      "locks": 33,
+      "wal_bytes": 40155829
+    }
+  },
+  {
+    "combined_go_rss_bytes": 46415872,
+    "process_tree_ps_cpu_percent": 35.5,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 150.079
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 150.417
+  },
+  {
+    "combined_go_rss_bytes": 46465024,
+    "process_tree_ps_cpu_percent": 35.0,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 151.102
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 151.42
+  },
+  {
+    "combined_go_rss_bytes": 47579136,
+    "process_tree_ps_cpu_percent": 35.4,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 152.127
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 152.423
+  },
+  {
+    "combined_go_rss_bytes": 47611904,
+    "process_tree_ps_cpu_percent": 36.8,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 153.15
+  },
+  {
+    "combined_go_rss_bytes": 49020928,
+    "process_tree_ps_cpu_percent": 33.8,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 154.172
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 153.431,
+    "postgres_data_bytes": 62853120,
+    "postgres": {
+      "BlockIO": "116MB / 164MB",
+      "CPUPerc": "27.71%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "9.93%",
+      "MemUsage": "76.29MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "19.9MB / 801MB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 34,
+      "wal_bytes": 40959722
+    }
+  },
+  {
+    "combined_go_rss_bytes": 49020928,
+    "process_tree_ps_cpu_percent": 38.0,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 155.188
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 155.629
+  },
+  {
+    "combined_go_rss_bytes": 49037312,
+    "process_tree_ps_cpu_percent": 35.7,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 156.211
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 156.635
+  },
+  {
+    "combined_go_rss_bytes": 49807360,
+    "process_tree_ps_cpu_percent": 37.9,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 157.227
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 157.641
+  },
+  {
+    "combined_go_rss_bytes": 50905088,
+    "process_tree_ps_cpu_percent": 37.4,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 158.243
+  },
+  {
+    "combined_go_rss_bytes": 51445760,
+    "process_tree_ps_cpu_percent": 37.6,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 159.264
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 158.647,
+    "postgres_data_bytes": 63569920,
+    "postgres": {
+      "BlockIO": "116MB / 174MB",
+      "CPUPerc": "28.81%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "10.04%",
+      "MemUsage": "77.12MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "21.6MB / 1.15GB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 29,
+      "wal_bytes": 41628002
+    }
+  },
+  {
+    "combined_go_rss_bytes": 52690944,
+    "process_tree_ps_cpu_percent": 38.0,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 160.284
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 160.833
+  },
+  {
+    "combined_go_rss_bytes": 52690944,
+    "process_tree_ps_cpu_percent": 36.7,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 161.3
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 161.842
+  },
+  {
+    "combined_go_rss_bytes": 53313536,
+    "process_tree_ps_cpu_percent": 40.5,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 162.321
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 162.846
+  },
+  {
+    "combined_go_rss_bytes": 53329920,
+    "process_tree_ps_cpu_percent": 42.5,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 163.341
+  },
+  {
+    "combined_go_rss_bytes": 53346304,
+    "process_tree_ps_cpu_percent": 39.2,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 164.36
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 163.852,
+    "postgres_data_bytes": 63913984,
+    "postgres": {
+      "BlockIO": "116MB / 176MB",
+      "CPUPerc": "30.63%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "9.95%",
+      "MemUsage": "76.41MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "23.5MB / 1.59GB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 17,
+      "wal_bytes": 42019162
+    }
+  },
+  {
+    "combined_go_rss_bytes": 53379072,
+    "process_tree_ps_cpu_percent": 38.2,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 165.378
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 166.04
+  },
+  {
+    "combined_go_rss_bytes": 53395456,
+    "process_tree_ps_cpu_percent": 40.4,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 166.398
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 167.045
+  },
+  {
+    "combined_go_rss_bytes": 53411840,
+    "process_tree_ps_cpu_percent": 40.1,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 167.419
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 168.053
+  },
+  {
+    "combined_go_rss_bytes": 55492608,
+    "process_tree_ps_cpu_percent": 40.6,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 168.436
+  },
+  {
+    "combined_go_rss_bytes": 55492608,
+    "process_tree_ps_cpu_percent": 39.3,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 169.456
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 169.056,
+    "postgres_data_bytes": 64045056,
+    "postgres": {
+      "BlockIO": "116MB / 178MB",
+      "CPUPerc": "33.86%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "9.84%",
+      "MemUsage": "75.57MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "25.7MB / 2.05GB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 21,
+      "wal_bytes": 42214017
+    }
+  },
+  {
+    "combined_go_rss_bytes": 55508992,
+    "process_tree_ps_cpu_percent": 37.1,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 170.477
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 171.24
+  },
+  {
+    "combined_go_rss_bytes": 56573952,
+    "process_tree_ps_cpu_percent": 41.2,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 171.497
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 172.25
+  },
+  {
+    "combined_go_rss_bytes": 56573952,
+    "process_tree_ps_cpu_percent": 40.8,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 172.512
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 173.256
+  },
+  {
+    "combined_go_rss_bytes": 56590336,
+    "process_tree_ps_cpu_percent": 40.7,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 173.531
+  },
+  {
+    "combined_go_rss_bytes": 56606720,
+    "process_tree_ps_cpu_percent": 37.9,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 174.546
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 174.262,
+    "postgres_data_bytes": 64315392,
+    "postgres": {
+      "BlockIO": "116MB / 180MB",
+      "CPUPerc": "32.80%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "9.97%",
+      "MemUsage": "76.55MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "27.8MB / 2.53GB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 16,
+      "wal_bytes": 42391482
+    }
+  },
+  {
+    "combined_go_rss_bytes": 56623104,
+    "process_tree_ps_cpu_percent": 40.4,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 175.565
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 176.425
+  },
+  {
+    "combined_go_rss_bytes": 56623104,
+    "process_tree_ps_cpu_percent": 41.4,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 176.585
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 177.431
+  },
+  {
+    "combined_go_rss_bytes": 56639488,
+    "process_tree_ps_cpu_percent": 38.5,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 177.604
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 178.439
+  },
+  {
+    "combined_go_rss_bytes": 56639488,
+    "process_tree_ps_cpu_percent": 40.6,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 178.624
+  },
+  {
+    "combined_go_rss_bytes": 56672256,
+    "process_tree_ps_cpu_percent": 41.3,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 179.642
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 179.446,
+    "postgres_data_bytes": 64421888,
+    "postgres": {
+      "BlockIO": "116MB / 181MB",
+      "CPUPerc": "31.87%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "9.98%",
+      "MemUsage": "76.66MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "29.9MB / 3GB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 14,
+      "wal_bytes": 42572315
+    }
+  },
+  {
+    "combined_go_rss_bytes": 56688640,
+    "process_tree_ps_cpu_percent": 40.3,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 180.654
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 181.618
+  },
+  {
+    "combined_go_rss_bytes": 56688640,
+    "process_tree_ps_cpu_percent": 40.3,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 181.674
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 182.624
+  },
+  {
+    "combined_go_rss_bytes": 56705024,
+    "process_tree_ps_cpu_percent": 42.4,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 182.688
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 183.629
+  },
+  {
+    "combined_go_rss_bytes": 56705024,
+    "process_tree_ps_cpu_percent": 41.3,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 183.708
+  },
+  {
+    "combined_go_rss_bytes": 56721408,
+    "process_tree_ps_cpu_percent": 39.8,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 184.726
+  },
+  {
+    "combined_go_rss_bytes": 56737792,
+    "process_tree_ps_cpu_percent": 39.7,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 185.746
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 184.635,
+    "postgres_data_bytes": 64536576,
+    "postgres": {
+      "BlockIO": "116MB / 183MB",
+      "CPUPerc": "33.03%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "9.91%",
+      "MemUsage": "76.1MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "32.2MB / 3.49GB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 18,
+      "wal_bytes": 42750525
+    }
+  },
+  {
+    "combined_go_rss_bytes": 56737792,
+    "process_tree_ps_cpu_percent": 41.8,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 186.761
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 186.825
+  },
+  {
+    "combined_go_rss_bytes": 56754176,
+    "process_tree_ps_cpu_percent": 41.1,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 187.782
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 187.834
+  },
+  {
+    "combined_go_rss_bytes": 56754176,
+    "process_tree_ps_cpu_percent": 38.6,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 188.801
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 188.843
+  },
+  {
+    "combined_go_rss_bytes": 56770560,
+    "process_tree_ps_cpu_percent": 42.6,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 189.818
+  },
+  {
+    "combined_go_rss_bytes": 56770560,
+    "process_tree_ps_cpu_percent": 41.7,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 190.838
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 189.848,
+    "postgres_data_bytes": 64659456,
+    "postgres": {
+      "BlockIO": "116MB / 184MB",
+      "CPUPerc": "31.49%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "9.91%",
+      "MemUsage": "76.13MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "34.5MB / 3.99GB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 17,
+      "wal_bytes": 42928038
+    }
+  },
+  {
+    "combined_go_rss_bytes": 56786944,
+    "process_tree_ps_cpu_percent": 42.0,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 191.858
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 192.032
+  },
+  {
+    "combined_go_rss_bytes": 56803328,
+    "process_tree_ps_cpu_percent": 40.9,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 192.877
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 193.037
+  },
+  {
+    "combined_go_rss_bytes": 56803328,
+    "process_tree_ps_cpu_percent": 41.9,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 193.898
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 194.044
+  },
+  {
+    "combined_go_rss_bytes": 56819712,
+    "process_tree_ps_cpu_percent": 42.8,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 194.913
+  },
+  {
+    "combined_go_rss_bytes": 56819712,
+    "process_tree_ps_cpu_percent": 42.2,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 195.932
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 195.045,
+    "postgres_data_bytes": 64749568,
+    "postgres": {
+      "BlockIO": "123MB / 186MB",
+      "CPUPerc": "32.63%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "10.12%",
+      "MemUsage": "77.74MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "36.7MB / 4.5GB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 15,
+      "wal_bytes": 43106899
+    }
+  },
+  {
+    "combined_go_rss_bytes": 56836096,
+    "process_tree_ps_cpu_percent": 42.6,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 196.953
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 197.221
+  },
+  {
+    "combined_go_rss_bytes": 56836096,
+    "process_tree_ps_cpu_percent": 40.8,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 197.969
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 198.224
+  },
+  {
+    "combined_go_rss_bytes": 56852480,
+    "process_tree_ps_cpu_percent": 30.6,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 198.996
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 199.23
+  },
+  {
+    "combined_go_rss_bytes": 56852480,
+    "process_tree_ps_cpu_percent": 31.6,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 200.024
+  },
+  {
+    "combined_go_rss_bytes": 56852480,
+    "process_tree_ps_cpu_percent": 29.9,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 201.052
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 200.24,
+    "postgres_data_bytes": 64815104,
+    "postgres": {
+      "BlockIO": "123MB / 187MB",
+      "CPUPerc": "12.75%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "9.99%",
+      "MemUsage": "76.73MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "38.1MB / 4.78GB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 23,
+      "wal_bytes": 43236373
+    }
+  },
+  {
+    "combined_go_rss_bytes": 56852480,
+    "process_tree_ps_cpu_percent": 29.0,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 202.078
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 202.441
+  },
+  {
+    "combined_go_rss_bytes": 56868864,
+    "process_tree_ps_cpu_percent": 28.8,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 203.1
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 203.449
+  },
+  {
+    "combined_go_rss_bytes": 56868864,
+    "process_tree_ps_cpu_percent": 31.9,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 204.127
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 204.452
+  },
+  {
+    "combined_go_rss_bytes": 56868864,
+    "process_tree_ps_cpu_percent": 31.0,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 205.154
+  },
+  {
+    "combined_go_rss_bytes": 56885248,
+    "process_tree_ps_cpu_percent": 26.9,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 206.183
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 205.456,
+    "postgres_data_bytes": 64872448,
+    "postgres": {
+      "BlockIO": "123MB / 190MB",
+      "CPUPerc": "13.56%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "10.03%",
+      "MemUsage": "77.02MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "38.8MB / 4.91GB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 10,
+      "wal_bytes": 43340400
+    }
+  },
+  {
+    "combined_go_rss_bytes": 56885248,
+    "process_tree_ps_cpu_percent": 29.8,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 207.206
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 207.664
+  },
+  {
+    "combined_go_rss_bytes": 56885248,
+    "process_tree_ps_cpu_percent": 29.0,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 208.231
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 208.666
+  },
+  {
+    "combined_go_rss_bytes": 56885248,
+    "process_tree_ps_cpu_percent": 30.9,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 209.257
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 209.672
+  },
+  {
+    "combined_go_rss_bytes": 56901632,
+    "process_tree_ps_cpu_percent": 29.4,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 210.282
+  },
+  {
+    "combined_go_rss_bytes": 56901632,
+    "process_tree_ps_cpu_percent": 26.3,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 211.309
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 210.678,
+    "postgres_data_bytes": 65019904,
+    "postgres": {
+      "BlockIO": "124MB / 191MB",
+      "CPUPerc": "13.06%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "10.13%",
+      "MemUsage": "77.77MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "39.5MB / 5.04GB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 10,
+      "wal_bytes": 43608552
+    }
+  },
+  {
+    "combined_go_rss_bytes": 56901632,
+    "process_tree_ps_cpu_percent": 28.1,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 212.335
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 212.888
+  },
+  {
+    "combined_go_rss_bytes": 56901632,
+    "process_tree_ps_cpu_percent": 30.7,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 213.357
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 213.897
+  },
+  {
+    "combined_go_rss_bytes": 56901632,
+    "process_tree_ps_cpu_percent": 29.5,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 214.382
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 214.905
+  },
+  {
+    "combined_go_rss_bytes": 56918016,
+    "process_tree_ps_cpu_percent": 31.0,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 215.408
+  },
+  {
+    "combined_go_rss_bytes": 56918016,
+    "process_tree_ps_cpu_percent": 27.0,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 216.436
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 215.911,
+    "postgres_data_bytes": 65069056,
+    "postgres": {
+      "BlockIO": "124MB / 192MB",
+      "CPUPerc": "13.62%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "10.22%",
+      "MemUsage": "78.52MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "40.2MB / 5.18GB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 10,
+      "wal_bytes": 43709499
+    }
+  },
+  {
+    "combined_go_rss_bytes": 56918016,
+    "process_tree_ps_cpu_percent": 27.2,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 217.462
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 218.131
+  },
+  {
+    "combined_go_rss_bytes": 56918016,
+    "process_tree_ps_cpu_percent": 31.1,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 218.486
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 219.138
+  },
+  {
+    "combined_go_rss_bytes": 56934400,
+    "process_tree_ps_cpu_percent": 32.6,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 219.517
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 220.14
+  },
+  {
+    "combined_go_rss_bytes": 56934400,
+    "process_tree_ps_cpu_percent": 29.0,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 220.539
+  },
+  {
+    "combined_go_rss_bytes": 56934400,
+    "process_tree_ps_cpu_percent": 25.9,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 221.564
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 221.147,
+    "postgres_data_bytes": 65126400,
+    "postgres": {
+      "BlockIO": "124MB / 193MB",
+      "CPUPerc": "13.29%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "10.02%",
+      "MemUsage": "76.98MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "40.9MB / 5.31GB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 14,
+      "wal_bytes": 43809339
+    }
+  },
+  {
+    "combined_go_rss_bytes": 56934400,
+    "process_tree_ps_cpu_percent": 27.1,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 222.586
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 223.348
+  },
+  {
+    "combined_go_rss_bytes": 56950784,
+    "process_tree_ps_cpu_percent": 30.6,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 223.614
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 224.354
+  },
+  {
+    "combined_go_rss_bytes": 56950784,
+    "process_tree_ps_cpu_percent": 29.3,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 224.64
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 225.36
+  },
+  {
+    "combined_go_rss_bytes": 56950784,
+    "process_tree_ps_cpu_percent": 28.9,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 225.668
+  },
+  {
+    "combined_go_rss_bytes": 56950784,
+    "process_tree_ps_cpu_percent": 25.4,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 226.686
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 226.367,
+    "postgres_data_bytes": 65200128,
+    "postgres": {
+      "BlockIO": "124MB / 194MB",
+      "CPUPerc": "14.00%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "10.05%",
+      "MemUsage": "77.16MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "41.6MB / 5.45GB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 10,
+      "wal_bytes": 43914697
+    }
+  },
+  {
+    "combined_go_rss_bytes": 56967168,
+    "process_tree_ps_cpu_percent": 29.0,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 227.705
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 228.604
+  },
+  {
+    "combined_go_rss_bytes": 56967168,
+    "process_tree_ps_cpu_percent": 29.8,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 228.733
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 229.61
+  },
+  {
+    "combined_go_rss_bytes": 56967168,
+    "process_tree_ps_cpu_percent": 32.0,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 229.759
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 230.621
+  },
+  {
+    "combined_go_rss_bytes": 56967168,
+    "process_tree_ps_cpu_percent": 30.5,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 230.789
+  },
+  {
+    "combined_go_rss_bytes": 56983552,
+    "process_tree_ps_cpu_percent": 28.4,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 231.808
+  },
+  {
+    "combined_go_rss_bytes": 56983552,
+    "process_tree_ps_cpu_percent": 30.3,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 232.829
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 231.627,
+    "postgres_data_bytes": 65249280,
+    "postgres": {
+      "BlockIO": "124MB / 195MB",
+      "CPUPerc": "12.97%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "10.04%",
+      "MemUsage": "77.12MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "42.3MB / 5.58GB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 10,
+      "wal_bytes": 44015141
+    }
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 233.837
+  },
+  {
+    "combined_go_rss_bytes": 56983552,
+    "process_tree_ps_cpu_percent": 30.0,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 233.855
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 234.843
+  },
+  {
+    "combined_go_rss_bytes": 56983552,
+    "process_tree_ps_cpu_percent": 28.1,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 234.886
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 235.85
+  },
+  {
+    "combined_go_rss_bytes": 56983552,
+    "process_tree_ps_cpu_percent": 33.0,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 235.913
+  },
+  {
+    "combined_go_rss_bytes": 56999936,
+    "process_tree_ps_cpu_percent": 31.0,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 236.926
+  },
+  {
+    "combined_go_rss_bytes": 56999936,
+    "process_tree_ps_cpu_percent": 30.3,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 237.951
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 236.855,
+    "postgres_data_bytes": 65306624,
+    "postgres": {
+      "BlockIO": "131MB / 197MB",
+      "CPUPerc": "12.66%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "9.93%",
+      "MemUsage": "76.26MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "43MB / 5.71GB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 10,
+      "wal_bytes": 44136813
+    }
+  },
+  {
+    "combined_go_rss_bytes": 56999936,
+    "process_tree_ps_cpu_percent": 30.6,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 238.977
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 239.035
+  },
+  {
+    "combined_go_rss_bytes": 56999936,
+    "process_tree_ps_cpu_percent": 31.4,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 240.004
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 240.043
+  },
+  {
+    "combined_go_rss_bytes": 56999936,
+    "process_tree_ps_cpu_percent": 31.6,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 241.028
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 241.049
+  },
+  {
+    "combined_go_rss_bytes": 57016320,
+    "process_tree_ps_cpu_percent": 29.5,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 242.057
+  },
+  {
+    "combined_go_rss_bytes": 57016320,
+    "process_tree_ps_cpu_percent": 32.0,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 243.087
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 242.055,
+    "postgres_data_bytes": 65355776,
+    "postgres": {
+      "BlockIO": "131MB / 198MB",
+      "CPUPerc": "12.84%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "10.01%",
+      "MemUsage": "76.89MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "43.7MB / 5.84GB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 10,
+      "wal_bytes": 44240431
+    }
+  },
+  {
+    "combined_go_rss_bytes": 57016320,
+    "process_tree_ps_cpu_percent": 29.8,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 244.115
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 244.251
+  },
+  {
+    "combined_go_rss_bytes": 57016320,
+    "process_tree_ps_cpu_percent": 33.2,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 245.143
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 245.257
+  },
+  {
+    "combined_go_rss_bytes": 57032704,
+    "process_tree_ps_cpu_percent": 30.4,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 246.169
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 246.264
+  },
+  {
+    "combined_go_rss_bytes": 57032704,
+    "process_tree_ps_cpu_percent": 25.6,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 247.195
+  },
+  {
+    "combined_go_rss_bytes": 57032704,
+    "process_tree_ps_cpu_percent": 30.8,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 248.217
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 247.269,
+    "postgres_data_bytes": 65429504,
+    "postgres": {
+      "BlockIO": "131MB / 199MB",
+      "CPUPerc": "13.15%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "9.99%",
+      "MemUsage": "76.69MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "44.4MB / 5.97GB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 10,
+      "wal_bytes": 44340791
+    }
+  },
+  {
+    "combined_go_rss_bytes": 57032704,
+    "process_tree_ps_cpu_percent": 30.7,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 249.236
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 249.485
+  },
+  {
+    "combined_go_rss_bytes": 57049088,
+    "process_tree_ps_cpu_percent": 30.1,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 250.264
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 250.491
+  },
+  {
+    "combined_go_rss_bytes": 57049088,
+    "process_tree_ps_cpu_percent": 32.2,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 251.288
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 251.496
+  },
+  {
+    "combined_go_rss_bytes": 57049088,
+    "process_tree_ps_cpu_percent": 30.0,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 252.315
+  },
+  {
+    "combined_go_rss_bytes": 57049088,
+    "process_tree_ps_cpu_percent": 30.3,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 253.339
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 252.504,
+    "postgres_data_bytes": 65486848,
+    "postgres": {
+      "BlockIO": "131MB / 200MB",
+      "CPUPerc": "13.66%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "9.99%",
+      "MemUsage": "76.76MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "45.1MB / 6.1GB",
+      "PIDs": "19"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 19,
+      "locks": 10,
+      "wal_bytes": 44442699
+    }
+  },
+  {
+    "combined_go_rss_bytes": 57049088,
+    "process_tree_ps_cpu_percent": 26.4,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 254.365
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 254.716
+  },
+  {
+    "combined_go_rss_bytes": 57065472,
+    "process_tree_ps_cpu_percent": 29.2,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 255.383
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 255.725
+  },
+  {
+    "combined_go_rss_bytes": 57065472,
+    "process_tree_ps_cpu_percent": 30.5,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 256.412
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 256.732
+  },
+  {
+    "combined_go_rss_bytes": 57065472,
+    "process_tree_ps_cpu_percent": 32.3,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 257.438
+  },
+  {
+    "combined_go_rss_bytes": 0,
+    "process_tree_ps_cpu_percent": 0.0,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 258.477
+  },
+  {
+    "profile": "b2-burst",
+    "elapsed_seconds": 257.74,
+    "postgres_data_bytes": 65536000,
+    "postgres": {
+      "BlockIO": "131MB / 201MB",
+      "CPUPerc": "4.26%",
+      "Container": "6c28c88a79056b615e768de2c455b1a965122f0b68c1041d46e345a3c741c4e6",
+      "ID": "6c28c88a7905",
+      "MemPerc": "5.89%",
+      "MemUsage": "45.25MiB / 768MiB",
+      "Name": "auditproof-perf64b-efc1cbfa4588632efe1f0c81",
+      "NetIO": "45.7MB / 6.21GB",
+      "PIDs": "9"
+    },
+    "thermal_telemetry_available": true,
+    "thermal_speed_limit_percent": null,
+    "thermal_warning_detected": false,
+    "postgres_activity": {
+      "connections": 9,
+      "locks": 10,
+      "wal_bytes": 44544672
+    }
+  },
+  {
+    "combined_go_rss_bytes": 0,
+    "process_tree_ps_cpu_percent": 0.0,
+    "observed_processes": 1,
+    "profile": "b2-burst",
+    "elapsed_seconds": 259.514
+  }
+]

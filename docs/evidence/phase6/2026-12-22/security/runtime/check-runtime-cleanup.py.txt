@@ -1,0 +1,26 @@
+import ast,tempfile,types,signal,subprocess
+from pathlib import Path
+source=Path('.local/phase65-20261222/runtime.py').read_text();tree=ast.parse(source);fn=next(x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name=='lane')
+for reused in (False,True):
+ state={'complete':False,'removed':False,'time':0.0};kills=[]
+ def snapshot():
+  rows={999:{'parent':1,'birth':'foreign','command':'personal-browser'}}
+  if not state['complete']:rows.update({101:{'parent':1,'birth':'parent','command':'coordinator'},102:{'parent':101,'birth':'owned','command':'go-test'}})
+  elif not state['removed']:rows[102]={'parent':1,'birth':'reused' if reused else 'owned','command':'different-process' if reused else 'go-test'}
+  return rows
+ def kill(pid,sig):
+  assert pid==102 and not reused,'attempted unrelated or reused PID'
+  kills.append(pid);state['removed']=True
+ def sleep(seconds):state.update(time=state['time']+seconds,complete=True)
+ class Proc:
+  pid=101
+  returncode=0
+  def poll(self):return 0 if state['complete'] else None
+  def wait(self,timeout):return 0
+ with tempfile.TemporaryDirectory(prefix='auditproof-security-cleanup-') as tmp:
+  report={'steps':[]};namespace={'process_snapshot':snapshot,'time':types.SimpleNamespace(monotonic=lambda:state['time'],sleep=sleep),'deadline':1000,'OUT':Path(tmp),'subprocess':types.SimpleNamespace(Popen=lambda *a,**k:Proc(),TimeoutExpired=subprocess.TimeoutExpired,STDOUT=subprocess.STDOUT),'signal':signal,'os':types.SimpleNamespace(kill=kill),'report':report,'save':lambda:None}
+  exec(compile(ast.Module(body=[fn],type_ignores=[]),'<actual-lane-function>','exec'),namespace)
+  namespace['lane']('guard',[],{},100)
+  assert report['steps'][0]['remaining_owned_processes']==[]
+  assert kills==([] if reused else [102])
+print('PASS: actual lane cleans detached owned child; foreign and reused PID remain untouched')
