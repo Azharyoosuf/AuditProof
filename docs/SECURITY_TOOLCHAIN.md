@@ -19,3 +19,7 @@ The existing pinned govulncheckv1.10.0 can be built with this compiler. CI insta
 Rebuild every candidate executable and inspect `go version -m` metadata. Old test artifacts remain historical, are not fixed by source edits and must not be shipped as patched binaries. Do not automatically select a new major/series or disable checks to silence findings. Future supported security patches require compatibility verification, scans and refreshed build pins. Container digests and CI configuration do not prove a container build or remote workflow ran locally.
 
 [Initial upstream findings](evidence/phase6/2026-12-17/security/supply-chain/README.md) and [patched-toolchain verification](evidence/phase6/2026-12-18/toolchain-fix/README.md) record actual results and open gates. No ASVS certification, external audit, independent custody, source-truth or production-readiness guarantee follows from a clean vulnerability scan.
+
+## December 29 dependency follow-up
+
+The compatible selected graph now uses x/crypto0.59.0 with required x/sys0.50.0, x/text0.44.0 and x/sync0.25.0. The compiler remains1.26.12 and the strict any-finding policy is unchanged. Native/Linux package scans clear the four previous module advisories; local regression/build/notice results and remaining skips are in the [dependency update record](evidence/ci-dependency-update/2026-12-29/README.md). Older binaries/source evidence remain historical; rebuild artifacts before distribution. Hosted verification is a separate observation.

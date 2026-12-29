@@ -1,0 +1,81 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-json",
+    "-p",
+    "1",
+    "-race",
+    "-count=1",
+    "./internal/mfastore",
+    "./migrations"
+  ],
+  "exit": 0,
+  "scope": "owned separately migrated MFA test database; restricted runtime and MFA-admin identities",
+  "environment_selectors": [
+    "AUDITPROOF_MFA_DISPOSABLE_FIXTURE_APPROVED=yes",
+    "AUDITPROOF_MFA_TEST_RUNTIME_URL=[owned restricted runtime connection]",
+    "AUDITPROOF_MFA_TEST_ADMIN_URL=[owned restricted admin connection]",
+    "AUDITPROOF_MFA_TEST_MIGRATION_URL=[owned migration connection]"
+  ],
+  "setup_steps": [
+    {
+      "step": "mfa-create-database",
+      "exit": 0,
+      "seconds": 0.167
+    },
+    {
+      "step": "mfa-migrate",
+      "exit": 0,
+      "seconds": 0.613
+    },
+    {
+      "step": "mfa-create-restricted-roles",
+      "exit": 0,
+      "seconds": 0.058
+    },
+    {
+      "step": "mfa-init",
+      "exit": 0,
+      "seconds": 0.038
+    },
+    {
+      "step": "mfa-state-key",
+      "exit": 0,
+      "seconds": 0.019
+    },
+    {
+      "step": "mfa-enable",
+      "exit": 0,
+      "seconds": 0.031
+    },
+    {
+      "step": "mfa-db-race",
+      "exit": 0,
+      "seconds": 5.508
+    }
+  ],
+  "result": {
+    "passes": 34,
+    "skips": [
+      {
+        "package": "github.com/azharyoosuf/auditproof/migrations",
+        "test": "TestImportMigrationFreshAndUpgradePostgres"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/migrations",
+        "test": "TestApprovalMigrationSchema5AndCollisionPostgres"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/migrations",
+        "test": "TestReportScheduleMigrationPostgres"
+      },
+      {
+        "package": "github.com/azharyoosuf/auditproof/migrations",
+        "test": "TestReportSnapshotMigrationPostgres"
+      }
+    ],
+    "failures": [],
+    "database": "owned separately initialized MFA test database"
+  }
+}

@@ -1,8 +1,10 @@
 # Current project state
 
-Updated December 28, 2026 (Asia/Kolkata). This is a recovery summary, not authorization or release certification. Read once at task start; open only the linked material relevant to the task.
+Updated December 29, 2026 (Asia/Kolkata). This is a recovery summary, not authorization or release certification. Read once at task start; open only the linked material relevant to the task.
 
 ## Current outcome
+
+December29 focused CI follow-up: the sanitized development main was published privately at0b1c8e8; the initial workflow blocked four module-level dependency advisories. The compatible dependency update now passes unchanged native/Linux advisory gates, real-PG race/MFA checks and builds locally. [Source-bound evidence/skips](evidence/ci-dependency-update/2026-12-29/README.md); final hosted CI verification is pending the fix push at this capture. The original private Git history remains device-only. Broader release acceptance remains open.
 
 **Phase 6 and final release acceptance remain open.** December28 [Phase7.5 handoff](RELEASE_HANDOFF.md) prepares the local deliverables/identity and explicit open-gate decision; candidate freeze and publication approval remain withheld. Phase 7 local preparation was authorized ahead of those gates; it did not waive them. The [release readiness matrix](RELEASE_READINESS.md) is the current completion/blocker index. Requirements remain in the phase contracts and R1–R6/FIN acceptance documents.
 

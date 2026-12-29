@@ -1,0 +1,7 @@
+{
+  "postgres_version": "postgres (PostgreSQL) 18.6 (Debian 18.6-1.pgdg13+2)",
+  "OOMKilled": false,
+  "restart_count": 0,
+  "CPU_limit": 2.0,
+  "memory_limit_bytes": 805306368
+}

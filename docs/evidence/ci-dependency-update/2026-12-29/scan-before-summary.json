@@ -1,0 +1,12 @@
+{
+  "advisories": [
+    "GO-2026-5932",
+    "GO-2026-6303",
+    "GO-2026-6354",
+    "GO-2026-6355"
+  ],
+  "db_last_modified": "2026-12-16T21:59:06Z",
+  "go_version": "go1.26.12",
+  "scan_level": "package",
+  "unique_advisories": 4
+}

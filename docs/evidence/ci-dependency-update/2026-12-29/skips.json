@@ -1,0 +1,192 @@
+{
+  "full_race_skips": 46,
+  "later_passed_in_MFA_lane": [
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/mfastore",
+      "test": "TestPostgresSingleConsumptionAndRecovery"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/mfastore",
+      "test": "TestPostgresRejectsCrossSchemaFunctionMisgrants"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/mfastore",
+      "test": "TestPostgresAdmissionAndExpiryAfterLockWait"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/mfastore",
+      "test": "TestPostgresConcurrentDuplicateFinish"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/mfastore",
+      "test": "TestPostgresWrongCookieAndCSRFConsumeChallenge/cookie"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/mfastore",
+      "test": "TestPostgresWrongCookieAndCSRFConsumeChallenge/csrf"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/mfastore",
+      "test": "TestPostgresPrincipalChallengeQuota"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/mfastore",
+      "test": "TestPostgresMonotonicCountersIncludingZero"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/mfastore",
+      "test": "TestPostgresCanceledFinishRollsBackConsumption"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/mfastore",
+      "test": "TestPostgresRecoveryInvalidatesPendingCeremony"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/migrations",
+      "test": "TestHumanMFASharedRoleAcrossFreshDatabasesPostgres"
+    }
+  ],
+  "remaining_optin_or_helper_skips": [
+    {
+      "package": "github.com/azharyoosuf/auditproof",
+      "test": "TestMerkleExtremeTreeSizesChild"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/cmd/auditproof-signer",
+      "test": "TestSignerCommandWorker"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/financeevidence",
+      "test": "TestWriteSyntheticFixture"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestAccessBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestAWSHealthyDeploymentFixture"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestAWSHealthyVerifierOnly"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestAWSHealthyRefreshFixture"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestAWSHealthyRecoverFixture"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestBackupRestoreAcceptance"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestFreshClusterRestoreAcceptance"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestDashboardBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestDeploymentDatabaseTLSPostgres"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestFinancialExportBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestFinancialCommandChild"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestFinancialDatabaseRestart"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestFinancialUIBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestImportBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestLinuxDeploymentFixture"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestPerformanceCalibration"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestPerformanceFinanceWorkflow"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestPerformanceLoadIncrement"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestPhysicalRecoveryAcceptance"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestReconciliationBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestRecoveryProcessChild"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestPublicationDatabaseRestart"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestReport62CommandChild"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestReportDatabaseRestart"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestReportUIBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestSafariConsoleBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestSystemUserBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestSystemLayoutBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestSystemReportRecovery"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/integration",
+      "test": "TestUIAcceptanceBrowser"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/ledger",
+      "test": "TestAppendProcessWorker"
+    },
+    {
+      "package": "github.com/azharyoosuf/auditproof/internal/ledger",
+      "test": "TestPublicationQueueChild"
+    }
+  ],
+  "MFA_lane_other_migration_skips": "Four unrelated migration cases omitted because general database URL unset in dedicated MFA lane; full race suite had already exercised them."
+}

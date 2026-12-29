@@ -12,3 +12,8 @@ The Phase7.3 artifact directories/checksums remain unchanged; this notice set is
 
 
 License-choice amendment: the manifest's original `project_license_selected: false` records the earlier collection state and is preserved as history. The owner's later [MIT application](../docs/evidence/phase7/2026-12-28/mit-license/README.md) supersedes that pending-choice observation; third-party license texts are unchanged.
+
+
+## December 29 dependency notice update
+
+The current MANIFEST.json now records the resolved command package graphs after the compatible x/crypto dependency update. The four updated module versions have fresh verbatim LICENSE/PATENTS copies and SHA-256 checks; older notice directories remain for historical artifacts. The [December 28 manifest](../docs/evidence/ci-dependency-update/2026-12-29/notices-before.json) preserves the earlier twelve-candidate inventory and original pending-license observation. Earlier collection paragraphs above describe that historical inventory, not the current dependency graph. These graph/notice checks are separate from platform runtime and legal compatibility acceptance. The MIT project-license choice remains in force.

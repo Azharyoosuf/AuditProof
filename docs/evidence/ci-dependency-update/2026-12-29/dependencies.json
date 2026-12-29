@@ -1,0 +1,26 @@
+{
+  "updated_modules": [
+    {
+      "module": "golang.org/x/crypto",
+      "from": "v0.52.0",
+      "to": "v0.59.0"
+    },
+    {
+      "module": "golang.org/x/sync",
+      "from": "v0.22.0",
+      "to": "v0.25.0"
+    },
+    {
+      "module": "golang.org/x/sys",
+      "from": "v0.45.0",
+      "to": "v0.50.0"
+    },
+    {
+      "module": "golang.org/x/text",
+      "from": "v0.41.0",
+      "to": "v0.44.0"
+    }
+  ],
+  "go": "1.26.12",
+  "gate_policy_unchanged": true
+}

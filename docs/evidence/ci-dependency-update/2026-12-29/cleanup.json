@@ -1,0 +1,7 @@
+{
+  "owned_container_removed": true,
+  "owned_volume_removed": true,
+  "temporary_DSN_removed": true,
+  "MFA_test_keys_config_credentials_removed": true,
+  "unrelated_container_volume_inventory_restored": true
+}

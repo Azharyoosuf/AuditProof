@@ -1,5 +1,5 @@
 {
-  "scope": "36 actual compiled Go modules; cached top-level notices plus Go compiler and development skill notices",
+  "scope": "36 selected production Go modules in resolved darwin-arm64/linux-amd64/linux-arm64 command package graphs; current dependency notice inventory",
   "module_count": 36,
   "go_compiler": "go1.26.12",
   "modules": [
@@ -559,7 +559,7 @@
     },
     {
       "module": "golang.org/x/crypto",
-      "version": "v0.52.0",
+      "version": "v0.59.0",
       "direct": false,
       "compiled_targets": [
         "darwin-arm64",
@@ -569,19 +569,19 @@
       "notices": [
         {
           "upstream_path": "LICENSE",
-          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__crypto@v0.52.0/LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__crypto@v0.59.0/LICENSE",
           "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
         },
         {
           "upstream_path": "PATENTS",
-          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__crypto@v0.52.0/PATENTS",
+          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__crypto@v0.59.0/PATENTS",
           "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
         }
       ]
     },
     {
       "module": "golang.org/x/sync",
-      "version": "v0.22.0",
+      "version": "v0.25.0",
       "direct": false,
       "compiled_targets": [
         "darwin-arm64",
@@ -591,19 +591,19 @@
       "notices": [
         {
           "upstream_path": "LICENSE",
-          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__sync@v0.22.0/LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__sync@v0.25.0/LICENSE",
           "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
         },
         {
           "upstream_path": "PATENTS",
-          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__sync@v0.22.0/PATENTS",
+          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__sync@v0.25.0/PATENTS",
           "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
         }
       ]
     },
     {
       "module": "golang.org/x/sys",
-      "version": "v0.45.0",
+      "version": "v0.50.0",
       "direct": false,
       "compiled_targets": [
         "darwin-arm64",
@@ -613,19 +613,19 @@
       "notices": [
         {
           "upstream_path": "LICENSE",
-          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__sys@v0.45.0/LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__sys@v0.50.0/LICENSE",
           "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
         },
         {
           "upstream_path": "PATENTS",
-          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__sys@v0.45.0/PATENTS",
+          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__sys@v0.50.0/PATENTS",
           "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
         }
       ]
     },
     {
       "module": "golang.org/x/text",
-      "version": "v0.41.0",
+      "version": "v0.44.0",
       "direct": false,
       "compiled_targets": [
         "darwin-arm64",
@@ -635,12 +635,12 @@
       "notices": [
         {
           "upstream_path": "LICENSE",
-          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__text@v0.41.0/LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__text@v0.44.0/LICENSE",
           "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
         },
         {
           "upstream_path": "PATENTS",
-          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__text@v0.41.0/PATENTS",
+          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__text@v0.44.0/PATENTS",
           "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
         }
       ]
@@ -690,12 +690,15 @@
       "pinned_license_source": "https://github.com/vercel-labs/skills/blob/281623211e5a315d8c60dc08bf5cd911c1d8fd46/LICENSE"
     }
   ],
-  "project_license_selected": false,
+  "project_license_selected": true,
   "license_compatibility_certified": false,
   "limitations": [
-    "Full go list -m all failed offline on uncached graph metadata; this inventory uses go.mod and exact12binary BUILD_INFO dependency sets, which agree.",
     "Top-level module notices preserved; package-specific exceptions and distribution form still need owner review.",
-    "This does not license AuditProof source or certify legal compatibility.",
-    "PostgreSQL/Docker/browser/OS distributions and future datasets are not bundled; assess separately if redistributed."
-  ]
+    "PostgreSQL/Docker/browser/OS distributions and future datasets are not bundled; assess separately if redistributed.",
+    "December28 candidate binaries and historical BUILD_INFO files remain unchanged and do not carry this dependency update. Rebuild artifacts before distribution."
+  ],
+  "updated": "2026-12-29",
+  "inventory_method": "offline go list -deps on ./cmd/... for three targets; builds verified separately",
+  "historical_manifest": "docs/evidence/ci-dependency-update/2026-12-29/notices-before.json",
+  "project_license": "MIT"
 }

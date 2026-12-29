@@ -197,3 +197,7 @@ December22 [final boundedhardening verification](evidence/phase6/2026-12-22/secu
 ## December 29 isolated publication preparation
 
 The [sanitized-copy record](evidence/publication/2026-12-29/README.md) records current source equivalence, targeted history/privacy checks and explicit scanner triage. [Redaction consequences](../PUBLIC_HISTORY_REDACTIONS.md) qualify historical hashes, source IDs and withheld screenshots. Original device history/evidence remains unchanged; this copy has rewritten object identities. This work ran no application services and did not close open release gates or publish anything.
+
+## December 29 CI dependency advisory remediation
+
+The first hosted CI run blocked four module-level x/crypto advisories. The focused dependency update preserves the strict gate, refreshes affected notices and passes local package scans, full real-PG race checks, separate MFA persistence checks, frontend/tooling and native/Linux builds. [Observed results, exact skips, source identities and limits](evidence/ci-dependency-update/2026-12-29/README.md). Hosted verification is pending the fix push at this evidence capture; historical failures and broader release gaps remain.
