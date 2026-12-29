@@ -1,0 +1,26 @@
+{
+  "prepared_date": "2026-12-29",
+  "filtered_base_commit": "4fdb4a026c67adf5c23cbb259de07c4907d6b226",
+  "scope": "local publication sanitation only",
+  "preserved_original_development_commits": 5,
+  "real_current_checkpoint_commits": 1,
+  "final_documentation_commit": "separate subsequent commit",
+  "history_tree_comparison": "PASS",
+  "targeted_privacy_checks": "PASS",
+  "retained_image_unique_hashes": 4,
+  "retained_current_image_paths": 10,
+  "current_json_parses_before_final_docs": 875,
+  "secret_scan": {
+    "tool": "gitleaks 8.30.1",
+    "history_exit": 1,
+    "history_candidates": 1962,
+    "current_exit": 1,
+    "current_candidates": 1677,
+    "unclassified_candidates": 0,
+    "interpretation": "reviewed false positives; not scanner exit-zero or universal clearance"
+  },
+  "original_preserved": true,
+  "services_started": false,
+  "remote_writes": false,
+  "release_acceptance": "WITHHELD"
+}

@@ -43,3 +43,7 @@ Sources checked 2026-11-30: [organizer form](https://docs.google.com/forms/d/e/1
 ## December28 local publication review
 
 Use the [operator handoff](OPERATOR_HANDOFF.md), [third-party notice inventory](../THIRD_PARTY_NOTICES/README.md) and [Phase7.4 evidence](evidence/phase7/2026-12-28/operations/README.md). Current private planning was preserved outside the public tree and replaced by neutral pointers; historical copies and personal home paths remain an owner-disposition gate. Pattern scans and Git-eligible snapshots do not certify an entire repository free of confidential information. No history rewrite or publication occurred. The owner subsequently selected [MIT](../LICENSE), copyright 2026 Azhar Yoosuf Sadiq, for AuditProof code. Third-party notice/distribution review and privacy/publication gates remain open.
+
+## December 29 sanitized-copy update
+
+This publication copy supersedes the earlier local privacy-disposition status only for the transformations in [public history redactions](../PUBLIC_HISTORY_REDACTIONS.md). The owner selected MIT; third-party attribution remains intact. A read-only connected GitHub check now reported the repository private, size zero and no branches; the older 404 observation remains historical. No remote write or visibility change occurred. Original private history remains on the device, outside this publication copy. Publication and broader release acceptance remain separate owner gates.

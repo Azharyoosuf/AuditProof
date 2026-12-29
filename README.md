@@ -4,6 +4,8 @@
 
 AuditProof is a customer-hosted audit-integrity application with invoice/payment reconciliation, an embedded dashboard, immutable report versions and an offline verifier. It connects recorded results to their source snapshots and review history. PostgreSQL 18 stores application data; signed commitments and customer-controlled retained storage support verification beyond the database.
 
+[Public history and evidence redactions](PUBLIC_HISTORY_REDACTIONS.md)
+
 [Get started](docs/GETTING_STARTED.md) · [Synthetic demo](docs/DEMO_WALKTHROUGH.md) · [Operator handoff](docs/OPERATOR_HANDOFF.md) · [Evidence Pack](docs/BUILD_EVIDENCE.md) · [MIT license](LICENSE)
 
 > **Development candidate.** Local builds and scoped workflows have verification evidence. Complete retained-MFA installation, independent custody, final security/reliability/performance acceptance and publication remain open. See [release readiness](docs/RELEASE_READINESS.md).

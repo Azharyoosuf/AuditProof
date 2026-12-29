@@ -193,3 +193,7 @@ December22 [approved6.5runtime](evidence/phase6/2026-12-22/security/runtime/READ
 December22 [bounded sessionhardening](evidence/phase6/2026-12-22/security/hardening/README.md): ownerdecisions/contract, workerimplementation, independentreview andexactbefore/currentregressions. Newruntimepending; lowerheapfullSSA stoppedatbound, notclean. MFA/custody/finalgatesremainopen.
 
 December22 [final boundedhardening verification](evidence/phase6/2026-12-22/security/hardening/README.md): completednativefullsourceanalysis/current4binaryscans, actualrevisedTLS/PG/race/browserproof and exactcleanup, independentlyreviewed. Priornegativeattempts preserved. OldPhase7candidatesmarkedstale; MFA/custody/ASVS/finalreleasegatesremainexplicit. No publication.
+
+## December 29 isolated publication preparation
+
+The [sanitized-copy record](evidence/publication/2026-12-29/README.md) records current source equivalence, targeted history/privacy checks and explicit scanner triage. [Redaction consequences](../PUBLIC_HISTORY_REDACTIONS.md) qualify historical hashes, source IDs and withheld screenshots. Original device history/evidence remains unchanged; this copy has rewritten object identities. This work ran no application services and did not close open release gates or publish anything.
