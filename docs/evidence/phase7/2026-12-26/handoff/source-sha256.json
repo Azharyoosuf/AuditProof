@@ -1,0 +1,27 @@
+{
+  "base_commit": "dd66a47dafd350c383e26481c1ec1da133d27cfc",
+  "working_tree_changes": true,
+  "files": {
+    "README.md": "d02b9d4ee6160a24c59c20a57da215364ca68bd7db6ace68c74c41214b938300",
+    "docs/ACCESS_OPERATIONS.md": "e5f65fa67895af1292955ac5bac7d7093bf520d554497f80e2405d34b1518a6a",
+    "docs/BUILD_EVIDENCE.md": "637fa6fd502992ed5a11bc0b54edff4035d0432a1d8b3cd912475b3385a94c3e",
+    "docs/DATABASE_MIGRATIONS.md": "3b416d2ae0906722f6da7b939ba25d96be966999a887ac7ae7317903fd971b3e",
+    "docs/DEMO_WALKTHROUGH.md": "c9304ca792b94b52d2df2deb4bac8976847a9496a7859e82facacb1241994918",
+    "docs/DEPLOYMENT_OPERATIONS.md": "7b3987f42aa41a1679a1b5982f260f1b410a7ae8d19a2d2a2722d87895d38748",
+    "docs/GETTING_STARTED.md": "9d6e4e2d9717921e62213a5012e026583d0250f5f066c4b677b7aeb6bae165a4",
+    "docs/PROJECT_STATE.md": "54846f4c687f6b99b87c8f9901be9a823618625864520ef62c82f1f043030fe7",
+    "docs/PUBLICATION_OPERATIONS.md": "5fa86ef13ee7f9c5ba2f0794785fd78e40b609cc8df7a853933d7ae38bee5366",
+    "docs/RELEASE_READINESS.md": "e5cc3ff3d66e2639fb16d4b42dde38007f9b083c3edaff4f69bf3209203d3ca9",
+    "docs/SECURITY_TOOLCHAIN.md": "76f7a918c96c330619c245fddabeed266cdd06f555feae38bf40986995f85d2d",
+    "docs/SIGNER_OPERATIONS.md": "8d86de1798c19ad03aec27b9a4ebeb60431ee6b5de87f58f734259ec373f2402",
+    "docs/evidence/ACTIVITY_LOG.md": "593a91ac21a9d5e1a767a5c42be524b0ad80f9ab545776f045826f7d2c1c20ed",
+    "docs/evidence/SUBMISSION.md": "3b5e227c632299418ae88017265d6c5269967dde6302f0db4adc7dd092551e1c",
+    "docs/evidence/VALIDATION.md": "2221a173b079b6643adf0a1c5dbcdfb5059f9805145ec7489d213b6480eafb03",
+    "docs/verification/bug-regressions.md": "af05c4f5fdd39385a6ce1c4d8427313229161c58e71f48e7289de632f6389a8c",
+    "handoff/windows-calibration/HANDOFF.md": "bd96f85d3016a0aa2c8d5f578d3dce9100a07d8dcf16536ab756b225b14b7d02",
+    "handoff/windows-calibration/PROMPT.md": "e7d9428839b16024b4523fc47d91eb5c4f1cdaaf973caa730cef01706419ef6e",
+    "internal/httpapi/mfa_test.go": "912dbc4a5bc0b47efb00756f925b98bdccb3328ba35e92ce40ac78f40f1e3d1d",
+    "scripts/prepare-trust-inputs/main.go": "2ad5847279e05af3838143ac8abd6a5156a45fabcdbcc110cce997b6a70fc607",
+    "scripts/prepare-trust-inputs/main_test.go": "0aaf18ece1fd924937c61074721f439c3719d40d3af053b7939d7c0d8e6106fd"
+  }
+}

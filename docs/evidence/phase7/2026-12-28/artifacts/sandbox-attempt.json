@@ -1,0 +1,11 @@
+{
+  "scope": "Phase7.3 private artifact preparation; no services or release acceptance",
+  "steps": [],
+  "authority": "owner7.3go2026-12-28; local reversible build/package checks only",
+  "outcome": "FAILED_OR_BLOCKED",
+  "error": "[Errno 1] Operation not permitted: 'ps'",
+  "seconds": 0.005492582999977458,
+  "services_started": 0,
+  "public_release_ready": false,
+  "candidate_frozen": false
+}

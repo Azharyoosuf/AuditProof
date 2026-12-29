@@ -1,0 +1,120 @@
+{
+  "decision": "HANDOFF_PREPARED_RELEASE_ACCEPTANCE_WITHHELD",
+  "candidate_frozen": false,
+  "public_release_ready": false,
+  "production_release_accepted": false,
+  "publication_approved": false,
+  "submission_performed": false,
+  "gates": [
+    {
+      "id": "PRIVACY_HISTORY",
+      "status": "OPEN_OWNER_DISPOSITION",
+      "observation": "Historical planning versions and personal paths remain",
+      "next_action": "Owner-approved treatment keeping private ideas out; no automatic history rewrite",
+      "owner": "owner and assigned verifier; no new action authorized",
+      "requirement_waived": false,
+      "evidence_and_requirements": [
+        "docs/evidence/phase7/2026-12-28/operations/privacy-summary.json",
+        "docs/REPOSITORY_POLICY.md"
+      ]
+    },
+    {
+      "id": "SOURCE_LICENSE",
+      "status": "OPEN_OWNER_DECISION",
+      "observation": "No project source license/distribution approval; notices prepared separately",
+      "next_action": "Owner chooses terms/reviews applicable notice and packaging obligations",
+      "owner": "owner and assigned verifier; no new action authorized",
+      "requirement_waived": false,
+      "evidence_and_requirements": [
+        "THIRD_PARTY_NOTICES/MANIFEST.json",
+        "docs/REPOSITORY_POLICY.md"
+      ]
+    },
+    {
+      "id": "CUSTODY_BACKEND",
+      "status": "BLOCKED_UNVERIFIED",
+      "observation": "Owner AWS access blocked/not sure; independent administration unverified",
+      "next_action": "Approved real retention/KMS/custodian and recovery evidence",
+      "owner": "owner and assigned verifier; no new action authorized",
+      "requirement_waived": false,
+      "evidence_and_requirements": [
+        "docs/evidence/phase6/2026-12-21/cross-account-preflight/README.md",
+        "docs/PHASE3_VAULT_CONTRACT.md"
+      ]
+    },
+    {
+      "id": "RETAINED_MFA_INSTALL",
+      "status": "NOT_RUN_INTEGRATED",
+      "observation": "Local reference/test-custody subsets do not establish combined final installation",
+      "next_action": "Approved fresh environment/backend and complete final-candidate journey",
+      "owner": "owner and assigned verifier; no new action authorized",
+      "requirement_waived": false,
+      "evidence_and_requirements": [
+        "docs/GETTING_STARTED.md",
+        "docs/evidence/phase7/2026-12-27/local-runtime/README.md"
+      ]
+    },
+    {
+      "id": "RELIABILITY_RECOVERY",
+      "status": "OPEN_PARTIAL",
+      "observation": "Scoped reference/local recovery passes; broader contract gates remain",
+      "next_action": "Final R1\u2013R6/hardened-retained-MFA/lost-response and representative objectives/physical limits",
+      "owner": "owner and assigned verifier; no new action authorized",
+      "requirement_waived": false,
+      "evidence_and_requirements": [
+        "docs/RELIABILITY_ACCEPTANCE.md",
+        "docs/PHASE6_RECOVERY_EXTENSION_CONTRACT.md",
+        "docs/evidence/reviews/2026-12-27-shutdown-fix/README.md"
+      ]
+    },
+    {
+      "id": "PERFORMANCE",
+      "status": "FAILED_INCOMPLETE",
+      "observation": "B2 final drain/durability incomplete; long/large/soak targets unverified",
+      "next_action": "Diagnose B2 and execute explicit original workload/resource contracts",
+      "owner": "owner and assigned verifier; no new action authorized",
+      "requirement_waived": false,
+      "evidence_and_requirements": [
+        "docs/PHASE6_PERFORMANCE_CONTRACT.md",
+        "docs/evidence/phase6/2026-12-21/performance/README.md"
+      ]
+    },
+    {
+      "id": "SECURITY_ACCEPTANCE",
+      "status": "OPEN_PARTIAL",
+      "observation": "Historical scans/source assessments/MFA subsets do not close final acceptance",
+      "next_action": "Final-candidate scans, assessed gaps/operator and remaining MFA coverage",
+      "owner": "owner and assigned verifier; no new action authorized",
+      "requirement_waived": false,
+      "evidence_and_requirements": [
+        "docs/PHASE6_SECURITY_CONTRACT.md",
+        "docs/DEFERRED_SECURITY_VALIDATION.md",
+        "docs/MFA_OPERATIONS.md"
+      ]
+    },
+    {
+      "id": "CANDIDATE_PLATFORM_FREEZE",
+      "status": "OPEN_UNFROZEN",
+      "observation": "276build inputs bound to modified working tree; no accepted frozen source/platform runtime",
+      "next_action": "Resolve gates/select identity; rebuild when compiled or VCS identity changes; affected validation",
+      "owner": "owner and assigned verifier; no new action authorized",
+      "requirement_waived": false,
+      "evidence_and_requirements": [
+        "docs/PHASE7_CANDIDATE_SCOPE.md",
+        "docs/evidence/phase7/2026-12-28/artifacts/build-manifest.json"
+      ]
+    },
+    {
+      "id": "OWNER_PUBLICATION_SUBMISSION",
+      "status": "NOT_PERFORMED",
+      "observation": "Current repository/release/form reachability and owner signoff not established here",
+      "next_action": "Owner validates actual requirements/links/identity and controls commit/publication/submission",
+      "owner": "owner and assigned verifier; no new action authorized",
+      "requirement_waived": false,
+      "evidence_and_requirements": [
+        "docs/evidence/SUBMISSION.md",
+        "docs/RELEASE_HANDOFF.md"
+      ]
+    }
+  ]
+}

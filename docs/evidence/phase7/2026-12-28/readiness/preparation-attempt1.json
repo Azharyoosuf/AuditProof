@@ -1,0 +1,6 @@
+{
+  "status": "FAILED_GENERATION_ORDER",
+  "observation": "Link verification ran before source-manifest.json and final-checks.json generation; no final manifest was accepted",
+  "runtime_or_application_failure": false,
+  "correction": "Permit only the two exact to-be-generated output targets during generation, then require existence and valid JSON after writing"
+}

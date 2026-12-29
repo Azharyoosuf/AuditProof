@@ -1,0 +1,30 @@
+{
+  "base_revision_matches": true,
+  "builder_input_count": 276,
+  "candidate_frozen": false,
+  "final_candidate_runtime_verified": false,
+  "git_diff_check": "PASS",
+  "historical_hash_count": 9,
+  "historical_records_unchanged": true,
+  "independent_review": "PASS: final360-file identity/digest,276builder+84supplemental coverage,259runtime-source binding,9historical hashes and acceptance flags independently verified; no remaining finding",
+  "local_document_file_links_checked": 178,
+  "make_finish_check": "PASS",
+  "mandatory_blocker_groups": 7,
+  "new_release_builds": 0,
+  "new_runtime_tests": "not run in this identity task",
+  "owner_waivers": [],
+  "packaging_safety_tests": {
+    "failed": 0,
+    "passed": 4,
+    "services_started": 0
+  },
+  "pre_review_capture_preserved": true,
+  "public_release_ready": false,
+  "scope": "Phase7.1 selected identity/blocker preparation only",
+  "scoped_reference_shutdown_source_binding": true,
+  "selected_bytes_match": true,
+  "source_digest_matches": true,
+  "source_input_count": 360,
+  "source_inputs_digest_sha256": "718c27c645a558edf5ca106ab827f3ece0c89c934e345b9de296a1076a9a8d66",
+  "supplemental_input_count": 84
+}

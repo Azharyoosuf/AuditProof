@@ -1,0 +1,12 @@
+{
+  "base_commit": "dd66a47dafd350c383e26481c1ec1da133d27cfc",
+  "working_tree_changes": true,
+  "source_sha256": {
+    "cmd/auditproof/main.go": "831001324418312be93d5a622dc5e7ae718c227db17a44140cc7ccacbf924758",
+    "cmd/auditproof/shutdown.go": "c4345696ae1d43e1fefec154acbd346ab81f8799c2d00a0e6b948fbc7cc84ffb",
+    "cmd/auditproof/shutdown_test.go": "c07c19472c1c608caad7e8754c3f7e92aea077ea1541276df5a64968b2d5ce57",
+    "internal/integration/shutdown_acceptance_test.go": "0206c2229e5b41702486667a83b8389c2d18bf77d329d2401a7af09615a97479",
+    "docs/PHASE6_SHUTDOWN_CONTRACT.md": "8b927e66dd0ce917c3afe58c80abe05b2b3c2a8756501921979cc59c7c582f9e"
+  },
+  "candidate_frozen": false
+}

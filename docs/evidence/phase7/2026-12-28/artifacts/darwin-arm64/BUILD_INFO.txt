@@ -1,0 +1,149 @@
+auditproof: go1.26.12
+	path	github.com/azharyoosuf/auditproof/cmd/auditproof
+	mod	github.com/azharyoosuf/auditproof	v0.0.0-20261224045041-dd66a47dafd3+dirty	
+	dep	github.com/aws/aws-sdk-go-v2	v1.41.11	h1:9PRf7jyTMEUM6fuNRAJa2mO/skJfrF50rENJwf2LXqw=
+	dep	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream	v1.7.10	h1:gx1AwW1Iyk9Z9dD9F4akX5gnN3QZwUB20GGKH/I+Rho=
+	dep	github.com/aws/aws-sdk-go-v2/config	v1.32.22	h1:Vfvp7+fYKsVCADcWOEllqEV47aIBXhNchvyDFu1B5fY=
+	dep	github.com/aws/aws-sdk-go-v2/credentials	v1.19.21	h1:0+HscFXtNa4+3buV4IlG6v5lnOdzi5TrpicFGjKHgh4=
+	dep	github.com/aws/aws-sdk-go-v2/feature/ec2/imds	v1.18.27	h1:BEfN1sjtiKEdikRDxYkjZNE4tyvw/YbGWCbl3xDZgRw=
+	dep	github.com/aws/aws-sdk-go-v2/internal/configsources	v1.4.27	h1:8sPbKi1/KRHwl5oR3qN9mUXestCeHuaRutxylnr/eVY=
+	dep	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2	v2.7.27	h1:9d8AoASQY9UwrOSmiJ7uSM0MGUPFhnenwSvpaFfat2c=
+	dep	github.com/aws/aws-sdk-go-v2/internal/v4a	v1.4.28	h1:eaS9vwQ5ym4Y9S6+G/K3d3lgZhxs9Sldcn/YS7cmdKY=
+	dep	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding	v1.13.11	h1:rFSsqDfCMPAmG70JOsYqFZCHXkyatoGa1K4YEt/BggQ=
+	dep	github.com/aws/aws-sdk-go-v2/service/internal/checksum	v1.9.16	h1:tX68nPDCoX0s2ksM7CipWP0QFw2hGDWwUdxI6+eT9ZU=
+	dep	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url	v1.13.27	h1:2/pUo42hhVmQcM21ttZoBOLHQymyUH8qEnZGTIuGBT8=
+	dep	github.com/aws/aws-sdk-go-v2/service/internal/s3shared	v1.19.23	h1:03xatSQO4+AM1lTAbnRg5OK528EUg744nW7F73U8DKw=
+	dep	github.com/aws/aws-sdk-go-v2/service/s3	v1.102.0	h1:gfPQ6do5PZTCc5n/vZUHz/G8McrNrfERGSO+iHvVbCA=
+	dep	github.com/aws/aws-sdk-go-v2/service/signin	v1.1.3	h1:t6U7sowMfOjTeZXtDOtgEJXsoJyX4MDag+sfWGwUM9M=
+	dep	github.com/aws/aws-sdk-go-v2/service/sso	v1.31.1	h1:TUV8oytPCX1PfVgZn0N8/sPZx7T0YasaMCBHox1erlw=
+	dep	github.com/aws/aws-sdk-go-v2/service/ssooidc	v1.36.4	h1:p9+Fizo2sUB6wI5Yb3K5lmykQAGs5JrKLBV/me6613Y=
+	dep	github.com/aws/aws-sdk-go-v2/service/sts	v1.43.1	h1:r/vUkpLilfCA3sxbRnkHbJejaoVHEdj4FEhv+Zva4DU=
+	dep	github.com/aws/smithy-go	v1.27.0	h1:ZoFioDKJxkSIW2otF9T0aPtNlUwhdVCcuZh/rzH9Hus=
+	dep	github.com/fxamacker/cbor/v2	v2.9.2	h1:X4Ksno9+x3cz0TZv69ec1hxP/+tymuR8PXQJyDwfh78=
+	dep	github.com/go-viper/mapstructure/v2	v2.5.0	h1:vM5IJoUAy3d7zRSVtIwQgBj7BiWtMPfmPEgAXnvj1Ro=
+	dep	github.com/go-webauthn/webauthn	v0.17.4	h1:KFTSz3R2RYDiUn/0cDi3XTJgFenSG74eKTTHlqWhlxk=
+	dep	github.com/go-webauthn/x	v0.2.6	h1:TEyDuQAIiEgYpx60nKiBJIX/5nSUC8LxNbH+uf5U9uk=
+	dep	github.com/golang-jwt/jwt/v5	v5.3.1	h1:kYf81DTWFe7t+1VvL7eS+jKFVWaUnK9cB1qbwn63YCY=
+	dep	github.com/google/go-tpm	v0.9.8	h1:slArAR9Ft+1ybZu0lBwpSmpwhRXaa85hWtMinMyRAWo=
+	dep	github.com/google/uuid	v1.6.0	h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
+	dep	github.com/jackc/pgpassfile	v1.0.0	h1:/6Hmqy13Ss2zCq62VdNG8tM1wchn8zjSGOBJ6icpsIM=
+	dep	github.com/jackc/pgservicefile	v0.0.0-20240606120523-5a60cdf6a761	h1:iCEnooe7UlwOQYpKFhBabPMi4aNAfoODPEFNiAnClxo=
+	dep	github.com/jackc/pgx/v5	v5.13.0	h1:Hl08k64maU0nrRyVUEbwCnK6/gT0EhMrtAqBHz9/gA4=
+	dep	github.com/jackc/puddle/v2	v2.2.3	h1:f8HoREISb3l5eO9coPgK7U3hKLhWGokOFVcThl5jrao=
+	dep	github.com/philhofer/fwd	v1.2.0	h1:e6DnBTl7vGY+Gz322/ASL4Gyp1FspeMvx1RNDoToZuM=
+	dep	github.com/tinylib/msgp	v1.6.4	h1:mOwYbyYDLPj35mkA2BjjYejgJk9BuHxDdvRnb6v2ZcQ=
+	dep	github.com/x448/float16	v0.8.4	h1:qLwI1I70+NjRFUR3zs1JPUCgaCXSh3SW62uAKT1mSBM=
+	dep	golang.org/x/crypto	v0.52.0	h1:RMs7fP2rXdep0CftQlK8Uf+kibLm7qkCcradZWYz988=
+	dep	golang.org/x/sync	v0.22.0	h1:SZjpbeLmrCk4xhRSZFNZW5gFUeCeFgjekvI/+gfScek=
+	dep	golang.org/x/sys	v0.45.0	h1:dO4czNzziLiiXplLQgBCEpCvXQ3dnkn0SdaZSYdQ+FY=
+	dep	golang.org/x/text	v0.41.0	h1:vz/seA0lnX87Othu2f/0L24RcgrXD9/YFTSuGjj3rH8=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=arm64
+	build	GOOS=darwin
+	build	GOARM64=v8.0
+	build	vcs=git
+	build	vcs.revision=dd66a47dafd350c383e26481c1ec1da133d27cfc
+	build	vcs.time=2026-12-24T04:50:41Z
+	build	vcs.modified=true
+
+auditproof-signer: go1.26.12
+	path	github.com/azharyoosuf/auditproof/cmd/auditproof-signer
+	mod	github.com/azharyoosuf/auditproof	v0.0.0-20261224045041-dd66a47dafd3+dirty	
+	dep	github.com/jackc/pgpassfile	v1.0.0	h1:/6Hmqy13Ss2zCq62VdNG8tM1wchn8zjSGOBJ6icpsIM=
+	dep	github.com/jackc/pgservicefile	v0.0.0-20240606120523-5a60cdf6a761	h1:iCEnooe7UlwOQYpKFhBabPMi4aNAfoODPEFNiAnClxo=
+	dep	github.com/jackc/pgx/v5	v5.13.0	h1:Hl08k64maU0nrRyVUEbwCnK6/gT0EhMrtAqBHz9/gA4=
+	dep	github.com/jackc/puddle/v2	v2.2.3	h1:f8HoREISb3l5eO9coPgK7U3hKLhWGokOFVcThl5jrao=
+	dep	golang.org/x/sync	v0.22.0	h1:SZjpbeLmrCk4xhRSZFNZW5gFUeCeFgjekvI/+gfScek=
+	dep	golang.org/x/text	v0.41.0	h1:vz/seA0lnX87Othu2f/0L24RcgrXD9/YFTSuGjj3rH8=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=arm64
+	build	GOOS=darwin
+	build	GOARM64=v8.0
+	build	vcs=git
+	build	vcs.revision=dd66a47dafd350c383e26481c1ec1da133d27cfc
+	build	vcs.time=2026-12-24T04:50:41Z
+	build	vcs.modified=true
+
+auditproof-publisher: go1.26.12
+	path	github.com/azharyoosuf/auditproof/cmd/auditproof-publisher
+	mod	github.com/azharyoosuf/auditproof	v0.0.0-20261224045041-dd66a47dafd3+dirty	
+	dep	github.com/aws/aws-sdk-go-v2	v1.41.11	h1:9PRf7jyTMEUM6fuNRAJa2mO/skJfrF50rENJwf2LXqw=
+	dep	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream	v1.7.10	h1:gx1AwW1Iyk9Z9dD9F4akX5gnN3QZwUB20GGKH/I+Rho=
+	dep	github.com/aws/aws-sdk-go-v2/config	v1.32.22	h1:Vfvp7+fYKsVCADcWOEllqEV47aIBXhNchvyDFu1B5fY=
+	dep	github.com/aws/aws-sdk-go-v2/credentials	v1.19.21	h1:0+HscFXtNa4+3buV4IlG6v5lnOdzi5TrpicFGjKHgh4=
+	dep	github.com/aws/aws-sdk-go-v2/feature/ec2/imds	v1.18.27	h1:BEfN1sjtiKEdikRDxYkjZNE4tyvw/YbGWCbl3xDZgRw=
+	dep	github.com/aws/aws-sdk-go-v2/internal/configsources	v1.4.27	h1:8sPbKi1/KRHwl5oR3qN9mUXestCeHuaRutxylnr/eVY=
+	dep	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2	v2.7.27	h1:9d8AoASQY9UwrOSmiJ7uSM0MGUPFhnenwSvpaFfat2c=
+	dep	github.com/aws/aws-sdk-go-v2/internal/v4a	v1.4.28	h1:eaS9vwQ5ym4Y9S6+G/K3d3lgZhxs9Sldcn/YS7cmdKY=
+	dep	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding	v1.13.11	h1:rFSsqDfCMPAmG70JOsYqFZCHXkyatoGa1K4YEt/BggQ=
+	dep	github.com/aws/aws-sdk-go-v2/service/internal/checksum	v1.9.16	h1:tX68nPDCoX0s2ksM7CipWP0QFw2hGDWwUdxI6+eT9ZU=
+	dep	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url	v1.13.27	h1:2/pUo42hhVmQcM21ttZoBOLHQymyUH8qEnZGTIuGBT8=
+	dep	github.com/aws/aws-sdk-go-v2/service/internal/s3shared	v1.19.23	h1:03xatSQO4+AM1lTAbnRg5OK528EUg744nW7F73U8DKw=
+	dep	github.com/aws/aws-sdk-go-v2/service/s3	v1.102.0	h1:gfPQ6do5PZTCc5n/vZUHz/G8McrNrfERGSO+iHvVbCA=
+	dep	github.com/aws/aws-sdk-go-v2/service/signin	v1.1.3	h1:t6U7sowMfOjTeZXtDOtgEJXsoJyX4MDag+sfWGwUM9M=
+	dep	github.com/aws/aws-sdk-go-v2/service/sso	v1.31.1	h1:TUV8oytPCX1PfVgZn0N8/sPZx7T0YasaMCBHox1erlw=
+	dep	github.com/aws/aws-sdk-go-v2/service/ssooidc	v1.36.4	h1:p9+Fizo2sUB6wI5Yb3K5lmykQAGs5JrKLBV/me6613Y=
+	dep	github.com/aws/aws-sdk-go-v2/service/sts	v1.43.1	h1:r/vUkpLilfCA3sxbRnkHbJejaoVHEdj4FEhv+Zva4DU=
+	dep	github.com/aws/smithy-go	v1.27.0	h1:ZoFioDKJxkSIW2otF9T0aPtNlUwhdVCcuZh/rzH9Hus=
+	dep	github.com/jackc/pgpassfile	v1.0.0	h1:/6Hmqy13Ss2zCq62VdNG8tM1wchn8zjSGOBJ6icpsIM=
+	dep	github.com/jackc/pgservicefile	v0.0.0-20240606120523-5a60cdf6a761	h1:iCEnooe7UlwOQYpKFhBabPMi4aNAfoODPEFNiAnClxo=
+	dep	github.com/jackc/pgx/v5	v5.13.0	h1:Hl08k64maU0nrRyVUEbwCnK6/gT0EhMrtAqBHz9/gA4=
+	dep	github.com/jackc/puddle/v2	v2.2.3	h1:f8HoREISb3l5eO9coPgK7U3hKLhWGokOFVcThl5jrao=
+	dep	golang.org/x/sync	v0.22.0	h1:SZjpbeLmrCk4xhRSZFNZW5gFUeCeFgjekvI/+gfScek=
+	dep	golang.org/x/text	v0.41.0	h1:vz/seA0lnX87Othu2f/0L24RcgrXD9/YFTSuGjj3rH8=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=arm64
+	build	GOOS=darwin
+	build	GOARM64=v8.0
+	build	vcs=git
+	build	vcs.revision=dd66a47dafd350c383e26481c1ec1da133d27cfc
+	build	vcs.time=2026-12-24T04:50:41Z
+	build	vcs.modified=true
+
+auditproof-vault: go1.26.12
+	path	github.com/azharyoosuf/auditproof/cmd/auditproof-vault
+	mod	github.com/azharyoosuf/auditproof	v0.0.0-20261224045041-dd66a47dafd3+dirty	
+	dep	github.com/aws/aws-sdk-go-v2	v1.41.11	h1:9PRf7jyTMEUM6fuNRAJa2mO/skJfrF50rENJwf2LXqw=
+	dep	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream	v1.7.10	h1:gx1AwW1Iyk9Z9dD9F4akX5gnN3QZwUB20GGKH/I+Rho=
+	dep	github.com/aws/aws-sdk-go-v2/config	v1.32.22	h1:Vfvp7+fYKsVCADcWOEllqEV47aIBXhNchvyDFu1B5fY=
+	dep	github.com/aws/aws-sdk-go-v2/credentials	v1.19.21	h1:0+HscFXtNa4+3buV4IlG6v5lnOdzi5TrpicFGjKHgh4=
+	dep	github.com/aws/aws-sdk-go-v2/feature/ec2/imds	v1.18.27	h1:BEfN1sjtiKEdikRDxYkjZNE4tyvw/YbGWCbl3xDZgRw=
+	dep	github.com/aws/aws-sdk-go-v2/internal/configsources	v1.4.27	h1:8sPbKi1/KRHwl5oR3qN9mUXestCeHuaRutxylnr/eVY=
+	dep	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2	v2.7.27	h1:9d8AoASQY9UwrOSmiJ7uSM0MGUPFhnenwSvpaFfat2c=
+	dep	github.com/aws/aws-sdk-go-v2/internal/v4a	v1.4.28	h1:eaS9vwQ5ym4Y9S6+G/K3d3lgZhxs9Sldcn/YS7cmdKY=
+	dep	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding	v1.13.11	h1:rFSsqDfCMPAmG70JOsYqFZCHXkyatoGa1K4YEt/BggQ=
+	dep	github.com/aws/aws-sdk-go-v2/service/internal/checksum	v1.9.16	h1:tX68nPDCoX0s2ksM7CipWP0QFw2hGDWwUdxI6+eT9ZU=
+	dep	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url	v1.13.27	h1:2/pUo42hhVmQcM21ttZoBOLHQymyUH8qEnZGTIuGBT8=
+	dep	github.com/aws/aws-sdk-go-v2/service/internal/s3shared	v1.19.23	h1:03xatSQO4+AM1lTAbnRg5OK528EUg744nW7F73U8DKw=
+	dep	github.com/aws/aws-sdk-go-v2/service/s3	v1.102.0	h1:gfPQ6do5PZTCc5n/vZUHz/G8McrNrfERGSO+iHvVbCA=
+	dep	github.com/aws/aws-sdk-go-v2/service/signin	v1.1.3	h1:t6U7sowMfOjTeZXtDOtgEJXsoJyX4MDag+sfWGwUM9M=
+	dep	github.com/aws/aws-sdk-go-v2/service/sso	v1.31.1	h1:TUV8oytPCX1PfVgZn0N8/sPZx7T0YasaMCBHox1erlw=
+	dep	github.com/aws/aws-sdk-go-v2/service/ssooidc	v1.36.4	h1:p9+Fizo2sUB6wI5Yb3K5lmykQAGs5JrKLBV/me6613Y=
+	dep	github.com/aws/aws-sdk-go-v2/service/sts	v1.43.1	h1:r/vUkpLilfCA3sxbRnkHbJejaoVHEdj4FEhv+Zva4DU=
+	dep	github.com/aws/smithy-go	v1.27.0	h1:ZoFioDKJxkSIW2otF9T0aPtNlUwhdVCcuZh/rzH9Hus=
+	dep	github.com/jackc/pgpassfile	v1.0.0	h1:/6Hmqy13Ss2zCq62VdNG8tM1wchn8zjSGOBJ6icpsIM=
+	dep	github.com/jackc/pgservicefile	v0.0.0-20240606120523-5a60cdf6a761	h1:iCEnooe7UlwOQYpKFhBabPMi4aNAfoODPEFNiAnClxo=
+	dep	github.com/jackc/pgx/v5	v5.13.0	h1:Hl08k64maU0nrRyVUEbwCnK6/gT0EhMrtAqBHz9/gA4=
+	dep	github.com/jackc/puddle/v2	v2.2.3	h1:f8HoREISb3l5eO9coPgK7U3hKLhWGokOFVcThl5jrao=
+	dep	golang.org/x/sync	v0.22.0	h1:SZjpbeLmrCk4xhRSZFNZW5gFUeCeFgjekvI/+gfScek=
+	dep	golang.org/x/text	v0.41.0	h1:vz/seA0lnX87Othu2f/0L24RcgrXD9/YFTSuGjj3rH8=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=arm64
+	build	GOOS=darwin
+	build	GOARM64=v8.0
+	build	vcs=git
+	build	vcs.revision=dd66a47dafd350c383e26481c1ec1da133d27cfc
+	build	vcs.time=2026-12-24T04:50:41Z
+	build	vcs.modified=true

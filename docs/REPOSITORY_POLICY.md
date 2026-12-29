@@ -2,7 +2,7 @@
 
 Owner-supplied repository: `git@github.com:Azharyoosuf/AuditProof.git`.
 
-Owner instruction: the agent may create local commits; the owner performs every push. Agent pushes and remote branch writes, including API/connector workarounds, are prohibited. No push, remote commit API, PR publication, release publication or public deployment is authorized by permission to commit locally. The owner has initialized local Git and created initial commit 6e08b55. The connected GitHub lookup returned 404, so repository metadata/visibility remain unverified; this does not prove the owner-supplied repository is absent. No remote settings were changed.
+Current authority: local commits require an explicit task authorization; there is no standing commit permission. The owner performs every push. Agent pushes and remote branch writes, including API/connector workarounds, are prohibited. No push, remote commit API, PR publication, release publication or public deployment is authorized by permission to commit locally. The owner has initialized local Git and created initial commit 6e08b55. The connected GitHub lookup returned 404, so repository metadata/visibility remain unverified; this does not prove the owner-supplied repository is absent. No remote settings were changed.
 
 ## Files intended for version control
 
@@ -31,10 +31,15 @@ Gitignore only affects untracked files; it does not erase a previously committed
 
 ## Release option for the challenge
 
-The linked organizer form offers a live URL **or** runnable release with clear setup instructions. A publicly reachable running service is not demanded by that alternative wording. Proposed delivery: an owner-published GitHub release at a real tag, reviewed binaries/archives and checksums where appropriate, and tested PostgreSQL 18/Compose setup instructions. A source-only repo that has not been shown to run is not the completed runnable release we intend to provide.
+The linked organizer form offers a live URL **or** runnable release with clear setup instructions. A publicly reachable running service is not demanded by that alternative wording. Proposed delivery: an owner-published GitHub release at a real tag, reviewed binaries and checksums where appropriate, and source-matched PostgreSQL18/retained-mode setup instructions. The legacy Compose example is not the financial/MFA retained-mode installer. A source-only repo that has not been shown to run is not the completed runnable release we intend to provide.
 
 The reviewer should be able to download, initialize local test credentials, start the stack, append a synthetic event, publish a checkpoint, export/verify it and stop the stack. Setup must not depend on the owner's private credentials or existing local data. The final link can be a real GitHub release URL once the owner publishes it; no release currently exists or is claimed.
 
 Public hosting is optional scope for later review. If chosen, use an explicitly designed synthetic-data demo with scoped access and reset/abuse policies, not anonymous administrator access to a real audit system. Marketplace/MCP publication is separate and not required by the form.
 
 Sources checked 2026-11-30: [organizer form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform), [GitHub releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases). Recheck organizer requirements before submission.
+
+
+## December28 local publication review
+
+Use the [operator handoff](OPERATOR_HANDOFF.md), [third-party notice inventory](../THIRD_PARTY_NOTICES/README.md) and [Phase7.4 evidence](evidence/phase7/2026-12-28/operations/README.md). Current private planning was preserved outside the public tree and replaced by neutral pointers; historical copies and personal home paths remain an owner-disposition gate. Pattern scans and Git-eligible snapshots do not certify an entire repository free of confidential information. No history rewrite or publication occurred. The owner subsequently selected [MIT](../LICENSE), copyright 2026 Azhar Yoosuf Sadiq, for AuditProof code. Third-party notice/distribution review and privacy/publication gates remain open.

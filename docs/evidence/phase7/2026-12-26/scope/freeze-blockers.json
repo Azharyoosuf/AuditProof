@@ -1,0 +1,65 @@
+{
+  "as_of": "2026-12-26",
+  "candidate_frozen": false,
+  "freeze_eligible": false,
+  "owner_waivers_recorded_by_this_task": [],
+  "mandatory_requirements_unchanged": true,
+  "blockers": [
+    {
+      "id": "DEPLOYMENT_RECOVERY",
+      "gates": ["6.4a", "R1-R6"],
+      "status": "partial historical proof; later Linux harness failed before health",
+      "remaining": "BUG-073 diagnostics; hardened retained/systemd in-flight drain/deadline; representative recovery objectives and physical/kernel/fsync durability",
+      "next_action": "Review harness diagnostics and define separately approved owned recovery fixtures; do not rerun the failed fixture path unchanged",
+      "evidence": "docs/RELEASE_READINESS.md"
+    },
+    {
+      "id": "B2_BURST",
+      "gates": ["6.4b"],
+      "status": "failed/incomplete",
+      "remaining": "Rejection causes, final pending count, drain and acknowledged-history durability were not established",
+      "next_action": "Diagnose and reproduce the final oracles within an approved workload/resource budget",
+      "evidence": "docs/evidence/phase6/2026-12-21/performance/README.md"
+    },
+    {
+      "id": "LONG_SCALE_SOAK",
+      "gates": ["6.4b"],
+      "status": "not verified",
+      "remaining": "Original 60-minute load, large-history/year, 24-hour soak and separate-service/AWS resource measurements",
+      "next_action": "Agree workload, machine, thermal/resource limits and owned cleanup before execution; no long-run authorization inferred",
+      "evidence": "docs/PHASE6_PERFORMANCE_CONTRACT.md"
+    },
+    {
+      "id": "INDEPENDENT_CUSTODY",
+      "gates": ["3.3", "6.3", "6.4a", "6.5"],
+      "status": "blocked or owner-administered; no resolved access evidence",
+      "remaining": "Independently administered custody/recovery and trusted restart floors; two owner-controlled accounts do not establish independence",
+      "next_action": "Owner supplies resolved backend access and a distinct administrator before scoped verification; no account changes authorized here",
+      "evidence": "docs/DEFERRED_SECURITY_VALIDATION.md"
+    },
+    {
+      "id": "FINAL_SECURITY_PROFILE",
+      "gates": ["6.5"],
+      "status": "bounded local MFA and historical scans passed; final acceptance open",
+      "remaining": "MFA TLS/physical-device/Safari/outage/concurrent recovery and integrated workflows; assessed ASVS gaps/operator evidence; refreshed final-source/dependency scans",
+      "next_action": "Bind remaining security checks to the selected final profile; retain existing passes at their original dates/scopes and do not claim ASVS compliance",
+      "evidence": "docs/PHASE6_SECURITY_CONTRACT.md"
+    },
+    {
+      "id": "FINAL_REPRODUCTION_ARTIFACTS",
+      "gates": ["7.2", "7.3", "7.5"],
+      "status": "prepared; final candidate unverified",
+      "remaining": "Clean installation and MFA-enabled human/financial/report/export/offline workflow, supported-platform acceptance and final-source rebuilt binaries",
+      "next_action": "Prepare separately authorized clean reproduction and final artifact builds; stale December21 binaries cannot be handed off as current",
+      "evidence": "docs/GETTING_STARTED.md"
+    },
+    {
+      "id": "PROVENANCE_PRIVACY_HANDOFF",
+      "gates": ["7.4", "7.5"],
+      "status": "pending owner review and final acceptance",
+      "remaining": "Source/dependency licensing/provenance, full repository/history privacy review, final accepted identity and owner publication/submission",
+      "next_action": "Complete release-content review without copying private planning/runtime material; local hashes do not prove authenticity, licensing or secret-free history",
+      "evidence": "docs/evidence/SUBMISSION.md"
+    }
+  ]
+}

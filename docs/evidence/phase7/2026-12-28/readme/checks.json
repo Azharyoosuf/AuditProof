@@ -1,0 +1,54 @@
+{
+  "scope": "README content/link/image/source checks only",
+  "README_sha256": "be7e72a64c49c0b99719ddd62e4d1b80857a36b682de146fd1d1d1ba65c2d608",
+  "local_references_checked": 50,
+  "image_count": 4,
+  "screenshots": [
+    {
+      "path": "docs/evidence/phase7/2026-12-27/local-runtime/mfa-authenticated.png",
+      "sha256": "b7947ccf1a82f7d9bd3d9c4685f255d289d28349cdf041f87b66bd9297c46927",
+      "width": 1280,
+      "height": 1000,
+      "bytes": 185603,
+      "source_date": "2026-12-27",
+      "review": "visually inspected by root; synthetic local fixture; no image editing or new capture"
+    },
+    {
+      "path": "docs/evidence/phase7/2026-12-27/local-runtime/imports-desktop.png",
+      "sha256": "fa29b2798d170f6ab3e600edc86b3cf2c7911d3c64759b67764ecb76e5c52ffe",
+      "width": 1440,
+      "height": 900,
+      "bytes": 165745,
+      "source_date": "2026-12-27",
+      "review": "visually inspected by root; synthetic local fixture; no image editing or new capture"
+    },
+    {
+      "path": "docs/evidence/phase7/2026-12-27/local-runtime/reconciliation-mobile.png",
+      "sha256": "f20b847d5973d81193d421696512356f6f65568ed68f933f83869cca76454cb1",
+      "width": 390,
+      "height": 900,
+      "bytes": 78398,
+      "source_date": "2026-12-27",
+      "review": "visually inspected by root; synthetic local fixture; no image editing or new capture"
+    },
+    {
+      "path": "docs/evidence/phase7/2026-12-27/local-runtime/reports-mobile.png",
+      "sha256": "68d5ad9fa5f504fc9b67155485ccfcb761d77b77769d3663c33fbd2209870745",
+      "width": 390,
+      "height": 900,
+      "bytes": 71397,
+      "source_date": "2026-12-27",
+      "review": "visually inspected by root; synthetic local fixture; no image editing or new capture"
+    }
+  ],
+  "all_images_have_alt_text": true,
+  "image_bytes_edited": false,
+  "new_browser_capture": false,
+  "new_runtime_tests_or_services": false,
+  "binary_build_inputs_unchanged": 276,
+  "independent_claims_commands_reference_review": "passed without material finding",
+  "image_pixel_review": "root inspected all four existing captures",
+  "GitHub_renderer_or_Mermaid_browser_render": "not executed",
+  "git_history_or_visibility_changed": false,
+  "publication_performed": false
+}

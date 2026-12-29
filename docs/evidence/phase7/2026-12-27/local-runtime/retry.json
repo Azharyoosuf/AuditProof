@@ -1,0 +1,246 @@
+{
+  "scope": "Phase7.2 local runtime subsets; reference finance/report and separate source-built MFA; AWS blocked",
+  "steps": [
+    {
+      "label": "compile-integration-race-binary",
+      "exit": 0,
+      "seconds": 2.6179861670025275,
+      "stop_reason": null,
+      "peak_sampled_owned_go_rss_mib": 397.66,
+      "observed_processes": 2,
+      "remaining_owned_processes": []
+    },
+    {
+      "label": "fresh-cli-db-mfa-setup",
+      "exit": 0,
+      "seconds": 4.046777874998952,
+      "stop_reason": null,
+      "peak_sampled_owned_go_rss_mib": 331.41,
+      "observed_processes": 6,
+      "remaining_owned_processes": []
+    },
+    {
+      "label": "mfa-db-migrations",
+      "exit": 0,
+      "seconds": 5.618179375000182,
+      "stop_reason": null,
+      "peak_sampled_owned_go_rss_mib": 115.38,
+      "observed_processes": 5,
+      "remaining_owned_processes": []
+    },
+    {
+      "label": "TestFinancialAcceptanceLiteralWorkflow",
+      "exit": 0,
+      "seconds": 16.771781584000564,
+      "stop_reason": null,
+      "peak_sampled_owned_go_rss_mib": 412.23,
+      "observed_processes": 6,
+      "remaining_owned_processes": []
+    },
+    {
+      "label": "TestFinancialExportHTTPPostgresOfflineCLI",
+      "exit": 0,
+      "seconds": 6.022351958003128,
+      "stop_reason": null,
+      "peak_sampled_owned_go_rss_mib": 460.59,
+      "observed_processes": 10,
+      "remaining_owned_processes": []
+    },
+    {
+      "label": "TestFinancialRecomputationNonemptyReportAmendmentAcceptance",
+      "exit": 0,
+      "seconds": 6.894634749998659,
+      "stop_reason": null,
+      "peak_sampled_owned_go_rss_mib": 412.92,
+      "observed_processes": 13,
+      "remaining_owned_processes": []
+    },
+    {
+      "label": "tls-reference-api",
+      "exit": 0,
+      "seconds": 3.2335948750005628,
+      "stop_reason": null,
+      "peak_sampled_owned_go_rss_mib": 397.98,
+      "observed_processes": 6,
+      "remaining_owned_processes": []
+    },
+    {
+      "label": "financial-ui",
+      "exit": 0,
+      "seconds": 8.053055832999235,
+      "stop_reason": null,
+      "peak_sampled_owned_go_rss_mib": 85.41,
+      "observed_processes": 18,
+      "remaining_owned_processes": []
+    },
+    {
+      "label": "report-ui",
+      "exit": 0,
+      "seconds": 13.609381916001439,
+      "stop_reason": null,
+      "peak_sampled_owned_go_rss_mib": 423.48,
+      "observed_processes": 24,
+      "remaining_owned_processes": []
+    },
+    {
+      "label": "mfa-serve",
+      "exit": 0
+    },
+    {
+      "label": "mfa-browser",
+      "exit": 0,
+      "seconds": 1.5011218330000702,
+      "stop_reason": null,
+      "peak_sampled_owned_go_rss_mib": 0.0,
+      "observed_processes": 2,
+      "remaining_owned_processes": []
+    },
+    {
+      "label": "mfa-recovery",
+      "exit": 0,
+      "seconds": 0.9904479999968316,
+      "stop_reason": null,
+      "peak_sampled_owned_go_rss_mib": 0.0,
+      "observed_processes": 1,
+      "remaining_owned_processes": []
+    }
+  ],
+  "authority": "owner ok do2026-12-27 to onePG18 1CPU768MiB localhost/browser proposal",
+  "integration_test_sha256": "7294e7a11f34db89acff4ea241c5e5dc56a74073363d0a8464f8ffcffeec7c9e",
+  "database": {
+    "image": "sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280",
+    "settings": [
+      "18.6 (Debian 18.6-1.pgdg13+2)",
+      "on",
+      "on",
+      "on"
+    ],
+    "cpu": 1,
+    "memory_mib": 768
+  },
+  "outcome": "PASS_LOCAL_SUBSETS",
+  "complete_phase72": false,
+  "cleanup_exit": 0,
+  "cleanup": {
+    "container_removed": true,
+    "volume_removed": true,
+    "baseline_preserved": true,
+    "remaining_owned_processes": [],
+    "remaining_profile_processes": 0,
+    "chrome_profile_removed": true
+  },
+  "mfa_recovery": {
+    "cookie_before_reset": 200,
+    "cookie_after_reset": 401,
+    "old_credentials_login": 401,
+    "before": {
+      "epoch": 2,
+      "active": 1,
+      "ciphertext_bytes": 1433
+    },
+    "after": {
+      "epoch": 3,
+      "active": 0
+    },
+    "authorization_statuses": {
+      "human-bearer /api/finance/runs/absent": 403,
+      "human-bearer /api/finance/schedules": 403,
+      "human-bearer /api/finance/reports/absent": 403,
+      "machine-run-passes-auth-reference-trust-unavailable": 503,
+      "machine-approval-denied": 403
+    }
+  },
+  "baseline_preserved": true,
+  "source_unchanged": true,
+  "seconds": 71.12660949999918,
+  "cleanup_verified": true,
+  "baseline_summary": {
+    "containers": 9,
+    "volumes": 9,
+    "inventory_sha256": "51d2d5fa373a1159d900ec87fb054c8a1a0cec2092ceac9865df0fb0ae8a6d46"
+  },
+  "after_summary": {
+    "containers": 9,
+    "volumes": 9,
+    "inventory_sha256": "51d2d5fa373a1159d900ec87fb054c8a1a0cec2092ceac9865df0fb0ae8a6d46"
+  },
+  "source_file_count": 303,
+  "source_map_sha256": "4717ae080a0dd581531c9a1172f290eb04f84718eee02eb912b44b0673c798a1",
+  "adapter_sha256": {
+    "run.py": "974ec156627389cf17504f3d12b22ae845b4a5dc3ed7e21794cca51c24d12bf8",
+    "fixture.py": "59a14310c9de6015bc6e89fe8e70930734f7e08b2821858d205b60c84c321a12",
+    "PLAN.json": "85308a70380c9c88092fdf6944ac271786200436d22b38fffc98c00efd8c2c83",
+    "run-integration.py": "4285922e989a1a42de86d28bc3ea6a76717e91ccd4a40426fec3932c6f292920",
+    "go": "673826e2e2dc9b703850fb3a2a3c85f1c39535064257ff2d2abd44ae6a608d1b"
+  },
+  "build_sha256": {
+    "auditproof": "b76b6b21d7c0b2875f2711840aa0a6588fd4654fd3eeae69c9bcae033cac18f5",
+    "integration.test": "7294e7a11f34db89acff4ea241c5e5dc56a74073363d0a8464f8ffcffeec7c9e"
+  },
+  "observed_test_json": {
+    "lanes/TestFinancialAcceptanceLiteralWorkflow.txt": {
+      "test_cases": {
+        "pass": 8
+      },
+      "packages": {
+        "pass": 1
+      },
+      "skips": []
+    },
+    "lanes/TestFinancialExportHTTPPostgresOfflineCLI.txt": {
+      "test_cases": {
+        "pass": 1
+      },
+      "packages": {
+        "pass": 1
+      },
+      "skips": []
+    },
+    "lanes/TestFinancialRecomputationNonemptyReportAmendmentAcceptance.txt": {
+      "test_cases": {
+        "pass": 1
+      },
+      "packages": {
+        "pass": 1
+      },
+      "skips": []
+    },
+    "lanes/financial-ui/go.txt": {
+      "test_cases": {
+        "pass": 1
+      },
+      "packages": {
+        "pass": 1
+      },
+      "skips": []
+    },
+    "lanes/report-ui/go.txt": {
+      "test_cases": {
+        "pass": 1
+      },
+      "packages": {
+        "pass": 1
+      },
+      "skips": []
+    },
+    "lanes/tls-reference-api.txt": {
+      "test_cases": {
+        "pass": 1
+      },
+      "packages": {
+        "pass": 1
+      },
+      "skips": []
+    },
+    "results/mfa-postgres-tests.txt": {
+      "test_cases": {
+        "pass": 48
+      },
+      "packages": {
+        "pass": 2
+      },
+      "skips": []
+    }
+  },
+  "owned_build_binaries_and_private_fixture_directories_removed": true
+}

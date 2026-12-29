@@ -1,0 +1,123 @@
+{
+  "scope": "artifact contents/metadata/checksums/native CLI load only",
+  "public_release_ready": false,
+  "candidate_frozen": false,
+  "manifest_sha256": "a62fc1f44afdcc90ebdda369f796eed28955b0ccac1b8afbe24413e2702a8c57",
+  "source_map_sha256": "ab055a673168b2e3bc432db6c1c44e94f640becc78124d996433622da74348e4",
+  "source_count": 276,
+  "targets": [
+    {
+      "target": "darwin-arm64",
+      "files": 15,
+      "checksums_checked": 14,
+      "samples_match": true,
+      "compiler_platform_flags_match": true,
+      "bytes": 74070120,
+      "binaries": {
+        "auditproof": {
+          "sha256": "9da914acf13ca27aa3b8c7b24e62864d4e8817750897df753c27fc683500cbc3",
+          "bytes": 24528562,
+          "executable": true,
+          "native_no_service_cli_smoke": {
+            "exit": 1,
+            "expected_exit": 1,
+            "mode": "missing-command rejection"
+          }
+        },
+        "auditproof-signer": {
+          "sha256": "d426d5fd8edd7a803ffae5425ef142d735df47296dbf740030332ad8f7545bba",
+          "bytes": 13897970,
+          "executable": true,
+          "native_no_service_cli_smoke": {
+            "exit": 1,
+            "expected_exit": 1,
+            "mode": "missing-command rejection"
+          }
+        },
+        "auditproof-publisher": {
+          "sha256": "940642aa49e80a28fea492c75d2474d7407aa55322238a13e7781b87a5183149",
+          "bytes": 20658914,
+          "executable": true,
+          "native_no_service_cli_smoke": {
+            "exit": 0,
+            "expected_exit": 0,
+            "mode": "help"
+          }
+        },
+        "auditproof-vault": {
+          "sha256": "658ea3909533572d69a6244605e657a1f7a1183d0db14d62ddc716fc2931b72c",
+          "bytes": 14969330,
+          "executable": true,
+          "native_no_service_cli_smoke": {
+            "exit": 0,
+            "expected_exit": 0,
+            "mode": "help"
+          }
+        }
+      },
+      "candidate_runtime_verified": false
+    },
+    {
+      "target": "linux-arm64",
+      "files": 15,
+      "checksums_checked": 14,
+      "samples_match": true,
+      "compiler_platform_flags_match": true,
+      "bytes": 71515204,
+      "binaries": {
+        "auditproof": {
+          "sha256": "3d77145d76991338fbd4ae0d39e9b95b018f356fe537179d74ea616aa4dca4fa",
+          "bytes": 23710846,
+          "executable": true
+        },
+        "auditproof-signer": {
+          "sha256": "6ece1152cbf1625f51a2d85fa9b3e835cb7a071a19f76682832f699a72281db5",
+          "bytes": 13381783,
+          "executable": true
+        },
+        "auditproof-publisher": {
+          "sha256": "c48881f322794bef1a73e856f0cdbf4b0717aa18338d9d9bf43c57ffe2487c10",
+          "bytes": 19930198,
+          "executable": true
+        },
+        "auditproof-vault": {
+          "sha256": "1957c294381bf42d60551c080126dbeb92eb8501b8ccce3c7cf079fbcf997f05",
+          "bytes": 14477038,
+          "executable": true
+        }
+      },
+      "candidate_runtime_verified": false
+    },
+    {
+      "target": "linux-amd64",
+      "files": 15,
+      "checksums_checked": 14,
+      "samples_match": true,
+      "compiler_platform_flags_match": true,
+      "bytes": 76628046,
+      "binaries": {
+        "auditproof": {
+          "sha256": "0a2778094ff200178001e013496a5c034560e1515028103a2b9efed86194755f",
+          "bytes": 25411118,
+          "executable": true
+        },
+        "auditproof-signer": {
+          "sha256": "376a357e6cc0872aaffc92338b8807be7e1f323761bc268b1014450e900f73b4",
+          "bytes": 14248000,
+          "executable": true
+        },
+        "auditproof-publisher": {
+          "sha256": "76b3895b15b0bd2efbbf72bafe1188db03dc608d36ef9e3841a28b1c4d89008b",
+          "bytes": 21287734,
+          "executable": true
+        },
+        "auditproof-vault": {
+          "sha256": "6f0ad9991d0e5950d0481c24130a572bc6e8e9da348b5c820c497764eb2298e4",
+          "bytes": 15665863,
+          "executable": true
+        }
+      },
+      "candidate_runtime_verified": false
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "Phase7.3 private artifact preparation; no services or release acceptance",
+  "steps": [
+    {
+      "label": "matched-literal-demo-oracle",
+      "exit": 0,
+      "seconds": 47.640981958,
+      "stop_reason": null,
+      "peak_sampled_owned_go_rss_mib": 501.61,
+      "observed_processes": 88,
+      "remaining_owned_processes": []
+    },
+    {
+      "label": "artifact-content-native-smoke",
+      "exit": 0,
+      "seconds": 2.934749709000016,
+      "stop_reason": null,
+      "peak_sampled_owned_go_rss_mib": 0.0,
+      "observed_processes": 5,
+      "remaining_owned_processes": []
+    }
+  ],
+  "authority": "owner7.3go2026-12-28; local reversible build/package checks only",
+  "exact_oracle_test_matched_and_passed": true,
+  "outcome": "PASS_POSTBUILD_SUBSET_ONLY",
+  "seconds": 50.57673008300003,
+  "services_started": 0,
+  "public_release_ready": false,
+  "candidate_frozen": false
+}

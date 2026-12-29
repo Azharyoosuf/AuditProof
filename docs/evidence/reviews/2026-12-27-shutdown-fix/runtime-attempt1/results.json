@@ -1,0 +1,37 @@
+{
+  "coordinator_accepted": false,
+  "coordinator_failure": "'actual_api_sha256'",
+  "before_deadline": "EXPECTED FAIL;15.170851776s Go elapsed; actual systemd timeout/Code2/Status9",
+  "fixed_go_cases": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  "fixed_deadline": {
+    "go_elapsed_seconds": 10.154789182,
+    "systemd_stop_seconds": 10.041075709000012,
+    "Result": "exit-code",
+    "ExecMainCode": 1,
+    "ExecMainStatus": 1,
+    "supervisor_kill": false
+  },
+  "remaining_harness_gap": "normal restart API completed before launcher identity convergence; no complete record, strict acceptance rejected",
+  "host_race": {
+    "passing_packages": 24,
+    "passing_tests_subtests": 1125,
+    "failures": 0,
+    "skipped_tests_subtests": 118,
+    "scope": "no DB/external optins; exact original skip list preserved"
+  },
+  "guest_lifecycle_seconds": 77.49926512499997,
+  "guest_removed": true,
+  "private_credentials_removed": true,
+  "baseline_preserved": true,
+  "host_groups_reaped": [
+    "host-noDB-race",
+    "build-api",
+    "build-tests"
+  ],
+  "production_fix_changed_after_run": false,
+  "harness_retest": "prepared/not run; requires fresh guest approval"
+}

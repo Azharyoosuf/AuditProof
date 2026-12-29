@@ -1,0 +1,9 @@
+test_checksums_bind_actual_files_and_do_not_include_themselves (test_release_candidates.ReleaseCandidateSafety.test_checksums_bind_actual_files_and_do_not_include_themselves) ... ok
+test_output_cannot_overwrite_or_escape_private_root (test_release_candidates.ReleaseCandidateSafety.test_output_cannot_overwrite_or_escape_private_root) ... ok
+test_sample_copy_uses_exact_allowlist_and_rejects_symlinks (test_release_candidates.ReleaseCandidateSafety.test_sample_copy_uses_exact_allowlist_and_rejects_symlinks) ... ok
+test_sample_parent_cannot_redirect_to_private_directory (test_release_candidates.ReleaseCandidateSafety.test_sample_parent_cannot_redirect_to_private_directory) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+OK

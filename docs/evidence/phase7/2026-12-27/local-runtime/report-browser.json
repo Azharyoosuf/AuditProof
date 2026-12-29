@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "browser": "Chrome/159.0.8154.113",
+  "checks": [
+    "real week/30_day/year registration201 typed IDs and empty future capture ticks; DOM selectOption and text ISO dates",
+    "actual issue-due limit1 empty advancing tick; durable counts establish no additional event",
+    "real schedule/list/capture controls; preclose empty tick; missing and zero reports; exact ambiguous replay; explicit amendment and history; pending export409",
+    "live policy reviewer\u2192preparer: fresh session hides export, no UI request/download; direct authenticated403; explicit refresh restores reviewer grant",
+    "published retained report/run raw Blob JSON/CSV; failure replaces status; historical original; auditor/preparer grants; 390/768/1440 screenshots and internal scroll; storage empty; object URLs revoked"
+  ],
+  "measurements": [
+    {
+      "width": 390,
+      "scroll": 390,
+      "tables": []
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "tables": []
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "tables": []
+    }
+  ],
+  "consoleRuntimeExceptions": [],
+  "limits": [
+    "Synthetic historical captures are fixture setup, not browser scheduling or clock manipulation.",
+    "Select uses DOM selectOption input/change; date controls use text ISO entry.",
+    "Blob interception proves constructed bytes, not OS save-dialog behavior.",
+    "No full accessibility audit or deployment-independent custody claim."
+  ],
+  "mode": "phase55"
+}

@@ -1,0 +1,701 @@
+{
+  "scope": "36 actual compiled Go modules; cached top-level notices plus Go compiler and development skill notices",
+  "module_count": 36,
+  "go_compiler": "go1.26.12",
+  "modules": [
+    {
+      "module": "github.com/aws/aws-sdk-go-v2",
+      "version": "v1.41.11",
+      "direct": true,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE.txt",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__aws-sdk-go-v2@v1.41.11/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "upstream_path": "NOTICE.txt",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__aws-sdk-go-v2@v1.41.11/NOTICE.txt",
+          "sha256": "a6e830174d62dafad3a718384772ea1f4c0e27989f050932dc442a5e3ddad080"
+        }
+      ]
+    },
+    {
+      "module": "github.com/aws/aws-sdk-go-v2/config",
+      "version": "v1.32.22",
+      "direct": true,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE.txt",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__aws-sdk-go-v2__config@v1.32.22/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "module": "github.com/aws/aws-sdk-go-v2/credentials",
+      "version": "v1.19.21",
+      "direct": true,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE.txt",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__aws-sdk-go-v2__credentials@v1.19.21/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "module": "github.com/aws/aws-sdk-go-v2/service/s3",
+      "version": "v1.102.0",
+      "direct": true,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE.txt",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__aws-sdk-go-v2__service__s3@v1.102.0/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "module": "github.com/aws/aws-sdk-go-v2/service/sts",
+      "version": "v1.43.1",
+      "direct": true,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE.txt",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__aws-sdk-go-v2__service__sts@v1.43.1/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "module": "github.com/aws/smithy-go",
+      "version": "v1.27.0",
+      "direct": true,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__smithy-go@v1.27.0/LICENSE",
+          "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+        },
+        {
+          "upstream_path": "NOTICE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__smithy-go@v1.27.0/NOTICE",
+          "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+        }
+      ]
+    },
+    {
+      "module": "github.com/go-webauthn/webauthn",
+      "version": "v0.17.4",
+      "direct": true,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__go-webauthn__webauthn@v0.17.4/LICENSE",
+          "sha256": "5e0435d30b066b2e518bc6e7b6980147f454044123bdc18fbe6a6c599160531c"
+        }
+      ]
+    },
+    {
+      "module": "github.com/jackc/pgx/v5",
+      "version": "v5.13.0",
+      "direct": true,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__jackc__pgx__v5@v5.13.0/LICENSE",
+          "sha256": "467f95e074fe23079a5623ed652619682692041b8551da27e3c2ddb9659a1507"
+        }
+      ]
+    },
+    {
+      "module": "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream",
+      "version": "v1.7.10",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE.txt",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__aws-sdk-go-v2__aws__protocol__eventstream@v1.7.10/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "module": "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
+      "version": "v1.18.27",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE.txt",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__aws-sdk-go-v2__feature__ec2__imds@v1.18.27/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "module": "github.com/aws/aws-sdk-go-v2/internal/configsources",
+      "version": "v1.4.27",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE.txt",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__aws-sdk-go-v2__internal__configsources@v1.4.27/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "module": "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
+      "version": "v2.7.27",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE.txt",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__aws-sdk-go-v2__internal__endpoints__v2@v2.7.27/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "module": "github.com/aws/aws-sdk-go-v2/internal/v4a",
+      "version": "v1.4.28",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE.txt",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__aws-sdk-go-v2__internal__v4a@v1.4.28/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "module": "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
+      "version": "v1.13.11",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE.txt",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__aws-sdk-go-v2__service__internal__accept-encoding@v1.13.11/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "module": "github.com/aws/aws-sdk-go-v2/service/internal/checksum",
+      "version": "v1.9.16",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE.txt",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__aws-sdk-go-v2__service__internal__checksum@v1.9.16/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "module": "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
+      "version": "v1.13.27",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE.txt",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__aws-sdk-go-v2__service__internal__presigned-url@v1.13.27/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "module": "github.com/aws/aws-sdk-go-v2/service/internal/s3shared",
+      "version": "v1.19.23",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE.txt",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__aws-sdk-go-v2__service__internal__s3shared@v1.19.23/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "module": "github.com/aws/aws-sdk-go-v2/service/signin",
+      "version": "v1.1.3",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE.txt",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__aws-sdk-go-v2__service__signin@v1.1.3/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "module": "github.com/aws/aws-sdk-go-v2/service/sso",
+      "version": "v1.31.1",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE.txt",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__aws-sdk-go-v2__service__sso@v1.31.1/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "module": "github.com/aws/aws-sdk-go-v2/service/ssooidc",
+      "version": "v1.36.4",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE.txt",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__aws__aws-sdk-go-v2__service__ssooidc@v1.36.4/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "module": "github.com/fxamacker/cbor/v2",
+      "version": "v2.9.2",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__fxamacker__cbor__v2@v2.9.2/LICENSE",
+          "sha256": "78cad457d5ea7318230f3d969d4cdf29cef45524a1fc8ca3a97646da1ad7a841"
+        }
+      ]
+    },
+    {
+      "module": "github.com/go-viper/mapstructure/v2",
+      "version": "v2.5.0",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__go-viper__mapstructure__v2@v2.5.0/LICENSE",
+          "sha256": "22adc4abdece712a737573672f082fd61ac2b21df878efb87ffcff4354a07f26"
+        }
+      ]
+    },
+    {
+      "module": "github.com/go-webauthn/x",
+      "version": "v0.2.6",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__go-webauthn__x@v0.2.6/LICENSE",
+          "sha256": "3b6f3112ab7231f5b47b7c6c2c626d0ed0622b787b508e732d2cecc4e448a463"
+        }
+      ]
+    },
+    {
+      "module": "github.com/golang-jwt/jwt/v5",
+      "version": "v5.3.1",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__golang-jwt__jwt__v5@v5.3.1/LICENSE",
+          "sha256": "fe26ca41577b9b2b4448050a24b25e5753af66b5d5945d5d36094e7790bfcb2f"
+        }
+      ]
+    },
+    {
+      "module": "github.com/google/go-tpm",
+      "version": "v0.9.8",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__google__go-tpm@v0.9.8/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "module": "github.com/google/uuid",
+      "version": "v1.6.0",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__google__uuid@v1.6.0/LICENSE",
+          "sha256": "0a8d61ed3cbfd5312326e8126c31ce9c627a283adc99131b56896d29ada04b2d"
+        }
+      ]
+    },
+    {
+      "module": "github.com/jackc/pgpassfile",
+      "version": "v1.0.0",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__jackc__pgpassfile@v1.0.0/LICENSE",
+          "sha256": "adb1663fda031df8f4344aa68f299fd87d80353e31339406742ded21dae65702"
+        }
+      ]
+    },
+    {
+      "module": "github.com/jackc/pgservicefile",
+      "version": "v0.0.0-20240606120523-5a60cdf6a761",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__jackc__pgservicefile@v0.0.0-20240606120523-5a60cdf6a761/LICENSE",
+          "sha256": "fc505773403fe869ed64cc2235cdd13988a427bb7e3a7e7004a3f4b27420f8fc"
+        }
+      ]
+    },
+    {
+      "module": "github.com/jackc/puddle/v2",
+      "version": "v2.2.3",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__jackc__puddle__v2@v2.2.3/LICENSE",
+          "sha256": "2d50e98a4900b4d6457a38d39c1432fdc156fc2f7b365f2e33ec9344acbb0057"
+        }
+      ]
+    },
+    {
+      "module": "github.com/philhofer/fwd",
+      "version": "v1.2.0",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE.md",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__philhofer__fwd@v1.2.0/LICENSE.md",
+          "sha256": "430da36bd967b28fc662f05e9245306da10941e93911052114a20ef10e4410f8"
+        }
+      ]
+    },
+    {
+      "module": "github.com/tinylib/msgp",
+      "version": "v1.6.4",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__tinylib__msgp@v1.6.4/LICENSE",
+          "sha256": "17df22e31ef6a84f70909eed5185f41443a03dd05b14e8dec319d5c2bd7d7b3b"
+        }
+      ]
+    },
+    {
+      "module": "github.com/x448/float16",
+      "version": "v0.8.4",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/github.com__x448__float16@v0.8.4/LICENSE",
+          "sha256": "a555f1194fdac34da70fb416968f7e2217b02352c26c1eac2fa45fcb4290ae8d"
+        }
+      ]
+    },
+    {
+      "module": "golang.org/x/crypto",
+      "version": "v0.52.0",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__crypto@v0.52.0/LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "upstream_path": "PATENTS",
+          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__crypto@v0.52.0/PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ]
+    },
+    {
+      "module": "golang.org/x/sync",
+      "version": "v0.22.0",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__sync@v0.22.0/LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "upstream_path": "PATENTS",
+          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__sync@v0.22.0/PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ]
+    },
+    {
+      "module": "golang.org/x/sys",
+      "version": "v0.45.0",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__sys@v0.45.0/LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "upstream_path": "PATENTS",
+          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__sys@v0.45.0/PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ]
+    },
+    {
+      "module": "golang.org/x/text",
+      "version": "v0.41.0",
+      "direct": false,
+      "compiled_targets": [
+        "darwin-arm64",
+        "linux-arm64",
+        "linux-amd64"
+      ],
+      "notices": [
+        {
+          "upstream_path": "LICENSE",
+          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__text@v0.41.0/LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "upstream_path": "PATENTS",
+          "file": "THIRD_PARTY_NOTICES/go-modules/golang.org__x__text@v0.41.0/PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ]
+    }
+  ],
+  "go_notices": [
+    {
+      "file": "THIRD_PARTY_NOTICES/go-toolchain/LICENSE",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+    },
+    {
+      "file": "THIRD_PARTY_NOTICES/go-toolchain/PATENTS",
+      "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+    }
+  ],
+  "development_skills": [
+    {
+      "skill": "emil-design-eng",
+      "scope": "development guidance, not product runtime",
+      "provenance": ".agents/skills/emil-design-eng/PROVENANCE.json",
+      "upstream": "https://github.com/emilkowalski/skills",
+      "revision": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "license_file": "THIRD_PARTY_NOTICES/development-skills/emil-design-eng/LICENSE",
+      "sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
+      "installed_files_match_provenance": true
+    },
+    {
+      "skill": "break-ui",
+      "scope": "development guidance, not product runtime",
+      "provenance": ".agents/skills/break-ui/PROVENANCE.json",
+      "upstream": "https://github.com/emilkowalski/skills",
+      "revision": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "license_file": "THIRD_PARTY_NOTICES/development-skills/break-ui/LICENSE",
+      "sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
+      "installed_files_match_provenance": true
+    },
+    {
+      "skill": "find-skills",
+      "scope": "development guidance, not product runtime",
+      "upstream": "https://github.com/vercel-labs/skills",
+      "matching_snapshot": "281623211e5a315d8c60dc08bf5cd911c1d8fd46",
+      "original_install_revision": "not recorded; recovered snapshot is byte-identical",
+      "source_path": "skills/find-skills/SKILL.md",
+      "installed_sha256": "c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f",
+      "license_file": "THIRD_PARTY_NOTICES/development-skills/find-skills/LICENSE",
+      "sha256": "661142e53c313d2bb5e1b055f5c0a39001450ff1b5e27b89dc4bc7de9a6352ca",
+      "pinned_license_source": "https://github.com/vercel-labs/skills/blob/281623211e5a315d8c60dc08bf5cd911c1d8fd46/LICENSE"
+    }
+  ],
+  "project_license_selected": false,
+  "license_compatibility_certified": false,
+  "limitations": [
+    "Full go list -m all failed offline on uncached graph metadata; this inventory uses go.mod and exact12binary BUILD_INFO dependency sets, which agree.",
+    "Top-level module notices preserved; package-specific exceptions and distribution form still need owner review.",
+    "This does not license AuditProof source or certify legal compatibility.",
+    "PostgreSQL/Docker/browser/OS distributions and future datasets are not bundled; assess separately if redistributed."
+  ]
+}

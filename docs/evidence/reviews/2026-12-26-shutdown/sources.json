@@ -1,0 +1,18 @@
+{
+  "scope": "source-only shutdown diagnosis; no new runtime execution",
+  "source_sha256": {
+    "cmd/auditproof/main.go": "b77d22b6d8d73ee0c04dbcffa887f4a151ad6d66a402d692c06dc7a281315b67",
+    "internal/httpapi/server.go": "e77630f6d23adfe812f2a00f49101e4367e7b9bf6f77471422ee54d48734e7ef",
+    "internal/ledger/store.go": "6b1a5c6cd95a9b92bc87d8b5bb3b08b7985de77233ec14e5cf7199e906a20dbe",
+    "internal/ledger/stream.go": "95bfc6f8bb77b028e443c1260a3f6c85dc3c1317f5e984a84abb2b93bf994cf0",
+    "internal/mfastore/store.go": "08a2862c0827494f2e1441827c757d6c7badf6d1d0d5615109433348434701bb",
+    "internal/integration/shutdown_acceptance_test.go": "3b00439ff78c05c788475fe0f6f416bb3e1092dffd40b398a63a4f0d2bfb38b8"
+  },
+  "cached_dependencies_inspected": [
+    "Go1.26.12 net/http/server.go",
+    "pgx/v5 v5.13.0 pgxpool/pool.go",
+    "puddle/v2 v2.2.3 pool.go"
+  ],
+  "application_modified": false,
+  "finding": "BUG-090 OPEN"
+}

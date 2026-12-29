@@ -1,0 +1,11 @@
+=== RUN   TestDeploymentInFlightShutdownPostgres
+    shutdown_acceptance_test.go:36: Using operator-supplied executable or execution launcher; SHA256 below binds the selected child, API binary provenance is runner-owned
+    shutdown_acceptance_test.go:36: selected child executable sha256=b2f309439938e03c75d38442f5b02907a08be963fb241acaa7be72dbb2c8fc67 test-runtime=go1.26.12 target=linux/arm64
+    shutdown_acceptance_test.go:36: Source-built reference-mode SIGTERM drains database-proven in-flight append; exact acknowledgement survives process restart and retry once. Retained/cloud custody and drain deadline exhaustion are outside this check.
+--- PASS: TestDeploymentInFlightShutdownPostgres (0.45s)
+=== RUN   TestDeploymentShutdownDeadlinePostgres
+    shutdown_acceptance_test.go:40: Using operator-supplied executable or execution launcher; SHA256 below binds the selected child, API binary provenance is runner-owned
+    shutdown_acceptance_test.go:40: selected child executable sha256=b2f309439938e03c75d38442f5b02907a08be963fb241acaa7be72dbb2c8fc67 test-runtime=go1.26.12 target=linux/arm64
+    shutdown_acceptance_test.go:40: deadline-exhausted shutdown elapsed=10.154789182s (configured grace=10s; shared cleanup budget=3s)
+--- PASS: TestDeploymentShutdownDeadlinePostgres (10.34s)
+PASS

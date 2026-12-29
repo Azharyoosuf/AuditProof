@@ -1,6 +1,6 @@
 # Operator trust and signer reference
 
-Implemented for Phase3.1/3.2 on2026-12-02; [contract](PHASE3_TRUST_SIGNER_CONTRACT.md). This is an isolated one-shot signer and local fsync/CAS reference, not a completed vault or publication service. Existing `auditproof serve/checkpoint/init` and Compose remain legacy/draft until3.4 adopts the new trust path. Do not claim the API currently enforces the new accepted-state/keyring contract.
+The isolated one-shot signer and local fsync/CAS journal originated in Phase3.1/3.2 on2026-12-02; [contract](PHASE3_TRUST_SIGNER_CONTRACT.md). The current explicit `serve --retained-config` path adopts the accepted-state/keyring contract through the separate [publication service](PUBLICATION_OPERATIONS.md). Legacy `serve` without retained configuration, `checkpoint`, `init` and Compose remain reference paths; they are not the retained financial installer. Local signing alone does not establish retained or independently administered custody.
 
 ## Separation and build
 
@@ -30,6 +30,8 @@ Loss/recovery: restore the correct private key from customer-controlled protecte
 
 ## Operator command sequence
 
+For a fresh installation, follow [getting started](GETTING_STARTED.md) first. Its bootstrap section includes the offline `prepare-trust-inputs` helper, complete keyring preparation and canonical receipt/state extraction commands. The helper formats public inputs using the existing encoders; it does not authenticate their source, sign or establish independent custody.
+
 These commands are examples, not authorization to create live keys/start services. Paths should be canonical physical paths outside the source/build tree, with existing private parent directories. Local adapter rejects symlink path components (including common symlinked temp aliases).
 
 ```sh
@@ -37,7 +39,7 @@ These commands are examples, not authorization to create live keys/start service
 auditproof-signer keygen --private-key /secure/signer/private.key --public-key /secure/operator/public.key
 ```
 
-Construct/review canonical public keyring with EncodeKeyring and independently retain its SHA256. The program never discovers policy from a receipt. Obtain the deterministic genesis receipt first, retain its digest through a trusted channel, then bootstrap only an empty database:
+Construct/review the initial canonical public keyring with `bin/prepare-trust-inputs keyring --tenant tenant-id --key-id signer-1 --public-key /secure/operator/public.key`, redirecting to a new protected file as shown in [getting started](GETTING_STARTED.md). This uses `EncodeKeyring`; independently retain its SHA256. The program never discovers policy from a receipt. Obtain the deterministic genesis receipt first, retain its digest through a trusted channel, then bootstrap only an empty database:
 
 ```sh
 auditproof-signer genesis --tenant tenant-id --keyring /public/keyring.json --policy-sha PINNED_POLICY_SHA --private-key /secure/signer/private.key
@@ -45,7 +47,7 @@ auditproof-signer genesis --tenant tenant-id --keyring /public/keyring.json --po
 auditproof-signer bootstrap --tenant tenant-id --keyring /public/keyring.json --policy-sha PINNED_POLICY_SHA --private-key /secure/signer/private.key --state-dir /secure/signer/journal --genesis-sha PINNED_GENESIS_SHA --issued-at STABLE_UTC_MICROSECOND_TIMESTAMP
 ```
 
-The signer returns state/digest, but local persistence alone is not independently accepted custody. Preserve/reconcile that digest through the later protected trust adapter; never derive authority solely from a mutable current pointer. Sign one next event receipt or an idle checkpoint:
+Signer stdout is a JSON envelope, not a canonical state/receipt file. Save `genesis` and `bootstrap` stdout to new operator files, then use `prepare-trust-inputs receipt --input FILE` or `prepare-trust-inputs state --input FILE` as appropriate. The helper emits exact canonical bytes without a newline; publisher bootstrap rejects the entire stdout envelope as an input artifact. See [getting started](GETTING_STARTED.md) for the ordered commands and digest comparison. Local persistence alone is not independently accepted custody. Preserve/reconcile the digest through the [protected publication adapter](PUBLICATION_OPERATIONS.md); never derive authority solely from a mutable current pointer. Sign one next event receipt or an idle checkpoint:
 
 ```sh
 auditproof-signer sign --tenant tenant-id --keyring /public/keyring.json --policy-sha PINNED_POLICY_SHA --private-key /secure/signer/private.key --state-dir /secure/signer/journal --expected-state-sha INDEPENDENTLY_EXPECTED_STATE_SHA --issued-at STABLE_UTC_MICROSECOND_TIMESTAMP
@@ -59,6 +61,6 @@ Accepted state format `auditproof-accepted-state-v1` commits checkpoint bytes/di
 
 The journal uses immutable `state-SHA.json` and `result-PREVIOUS-POLICY.json` objects plus an atomically replaced current pointer. Cross-process flock is context-cancellable; object writes/fsync precede no-clobber publication, directory fsync and pointer CAS. Same request returns identical signature/time/key bytes. A result published before pointer update recovers after restart even if its checkpoint is now stale: historical verification completes exact CAS and returns `live:false`, never refreshes that result. A subsequent fresh operation is required for live trust. Local filesystem syscalls themselves cannot be cancelled by Go context; power-loss/host-destruction claims require later drills.
 
-Output always says `locally_signed_pending_custody`, even when `live:true`. Live means the local observation passes configured signature/history/freshness checks now; it does not mean independently retained, source-true or capture-complete. Required live state fails closed when stale, malformed, missing or inconsistent. Errors are sanitized; API/queue/status adoption and true protected retention remain3.3/3.4. Compression/encryption/backup storage are not implemented by compact signed commitments.
+State-producing output says `locally_signed_pending_custody`, even when `live:true`. Live means the local observation passes configured signature/history/freshness checks now; it does not mean independently retained, source-true or capture-complete. Required live state fails closed when stale, malformed, missing or inconsistent. Errors are sanitized; current API/queue/status adoption uses the separate publication path, whose deployment/custody limits remain explicit. Compression/encryption/backup storage are not implemented by compact signed commitments.
 
 See [execution evidence](evidence/phase3/2026-12-02/trust-signer/README.md) for actual commands, failures, retests, supported adapters and remaining release gates.

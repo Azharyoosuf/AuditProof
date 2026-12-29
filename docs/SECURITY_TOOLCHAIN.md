@@ -2,7 +2,9 @@
 
 The project selects Go1.26.12 in its existingGo1.26series. go.mod expresses a minimum, not an allowed-version security policy: affectedGo1.27.4 also satisfies that minimum. CI pins1.26.12 and checks knownvulnerabilities; both Docker builder images pin the verified officialtag and multiarchdigest. A version directive alone does not repair existing binaries.
 
-For this owner-approved local setup, the checksum-verified compiler is under ignored .local/toolchains/go1.26.12. GlobalGo/PATH/config remain unchanged. Run from the repositoryroot with a per-command environment, for example:
+A fresh clone needs an operator-provided Go 1.26.12 toolchain before building. The compiler is not included in Git: the checksum-verified compiler under ignored `.local/toolchains/go1.26.12` belongs to the owner's existing local setup and will be absent from a fresh clone. See [getting started](GETTING_STARTED.md) for the ordered prerequisites. Obtain and verify the selected compiler through an authorized setup procedure; this document does not authorize a download or global installation.
+
+The examples below apply only when that project-local compiler has been provisioned. They select it per command; global Go, PATH and Go configuration remain unchanged. For another approved location, substitute its `bin` directory. Run from the repository root:
 
 ```sh
 PATH="$PWD/.local/toolchains/go1.26.12/bin:$PATH" GOTOOLCHAIN=local go version

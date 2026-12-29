@@ -1,16 +1,28 @@
 # Submission checklist
 
-Updated December 21, 2026. Public [challenge page](https://www.geeksforgeeks.org/build-with-codex-access-code) rechecked: public GitHub/history/AGENTS, Codex Evidence Pack and live URL or runnable release remain listed. Deadline is one month from the participant workshop date; that date is not verified here. The linkedGoogle Form was inaccessible in this recheck; historical form wording below is not newly verified. No form was filled or submitted.
+Updated December28,2026 for local preparation. External organizer requirements were last checked December26; no new form/repository reachability check occurred here. The public [challenge page](https://www.geeksforgeeks.org/build-with-codex-access-code) was last rechecked during the preceding handoff review: public GitHub/history/AGENTS, Codex Evidence Pack and live URL or runnable release remain listed. Deadline is one month from the participant workshop date; that date is not verified here. The linked Google Form was inaccessible in that check; historical form wording below is not newly verified. No form was filled or submitted.
+
+The [Phase7.5 handoff](../RELEASE_HANDOFF.md) supplies the current local inventory and open-gate decision. No accepted release/freeze, organizer approval, owner publication or submission is claimed.
+
+## What the owner supplies
+
+1. The accessible repository URL, identifying the final submission revision. A local commit alone is not an upload or submission.
+2. A repository link to `docs/BUILD_EVIDENCE.md`, the Evidence Pack entry point. Its lifecycle, usage, validation, decisions and dated artifacts substantiate actual Codex work. Unknown model/effort metadata stays unknown; the pack is not a full automatic prompt transcript or an OpenAI-certified template.
+3. A live URL **or** an owner-published runnable release/setup link. For this customer-hosted product, include the selected binaries/source revision, checksums, [fresh-checkout setup](../GETTING_STARTED.md), [synthetic demo](../DEMO_WALKTHROUGH.md), prerequisites and explicit remaining limits. A local build or calibration archive is not a published runnable release.
+
+Check the actual submission form before submitting for any additional fields or attachments; the inaccessible form cannot be replaced by an inferred specification. Do not include keys, DSNs, enrollment tickets, customer data or private planning. No universal requirement to upload full chat history was established by the checked public page.
+
+## Preparation status
 
 | Item | Current state |
 | --- | --- |
 |Public repository/history | Owner remote supplied; current external accessibility NOT rechecked. Local commits require authorization; owner alone pushes/publishes. |
-|Evidence Pack | [Working record](../BUILD_EVIDENCE.md) has actual build/review/test/failure evidence throughDec21. Unknown model/reasoning metadata remains unknown; no automatic full-prompt transcript export claimed. |
-|Runnable release/live URL | Local binary candidates being prepared; no published release/live URL or clean-install acceptance. Check [Phase 7 contract](../PHASE7_RELEASE_CONTRACT.md) and actual build evidence. |
-|Quality/readiness | F1/shortB1pass; B2failed/incomplete, independentcustody/long load/soak/whole-source SSA/final candidate gates open. |
-|Demo | Syntheticfinance [walkthrough](../DEMO_WALKTHROUGH.md) prepared. Pure sample arithmetic can be tested; browser/setup/report/approval demo is not executed by documentation. |
-|Privacy/publication | Private ideas/runtime/customer data must stay out. Existing tracked planning/history needs owner review; allowlistedbinary packaging does not certify the whole repo. |
-|License/provenance | Commerciallicensing deferred; source/dependency distribution rights/notice review remains an owner gate. No license selected. |
+|Evidence Pack | [Working record](../BUILD_EVIDENCE.md) includes current dated build/review/test/failure records; its latest links identify the scope of each result. Unknown model/reasoning metadata remains unknown; no automatic full-prompt transcript export claimed. |
+|Runnable release/live URL | December28 local12-binary candidates built and checked; no published release/live URL or final clean-install acceptance. Check [Phase 7 contract](../PHASE7_RELEASE_CONTRACT.md) and actual build evidence. |
+|Quality/readiness | F1/short B1 passed; B2 failed/incomplete. Broader browser and bounded MFA runtime evidence are linked in [current state](../PROJECT_STATE.md). Independent custody, long load/soak, refreshed final-candidate security and clean-install acceptance remain open. |
+|Demo | [Setup guide](../GETTING_STARTED.md) and synthetic finance [walkthrough](../DEMO_WALKTHROUGH.md) prepared. Documentation and the offline public-artifact helper do not establish a full clean-install/demo pass. |
+|Privacy/publication | Private ideas/runtime/customer data must stay out. Current future proposals preserved privately/replaced by neutral pointers; historical copies/personal paths need owner disposition. [Review](phase7/2026-12-28/operations/README.md); no publication-safe certification. |
+|License/provenance | [36compiled module notice/provenance inventory](../../THIRD_PARTY_NOTICES/README.md) prepared; owner-selected [MIT](../../LICENSE), copyright 2026 Azhar Yoosuf Sadiq, now applies to AuditProof code. Notice/distribution approval remains open. |
 |Deadline/identity | Owner targets Dec 28 with Dec 29 contingency; official participant workshop deadline and personal/contact details remain owner-confirmed/private. |
 
 Before submission: freeze an accepted source/artifact identity, reproduce setup and demo, reconcile mandatory blockers, verify public links and candidate checksums, attach actual Codex lifecycle/model evidence available, and obtain owner publication/submission instruction. No current row means production or organizer certification.

@@ -1,0 +1,13 @@
+{
+  "canonical_mit_body_matches": true,
+  "copyright_holder": "Azhar Yoosuf Sadiq",
+  "copyright_year": 2026,
+  "license_sha256": "3a055779d5616f2a6dd5b951208f6a785a3ad6262321011ad2bec74d7c3fed42",
+  "third_party_notice_bodies_unchanged": 47,
+  "binary_build_inputs_unchanged": 276,
+  "current_links_checked": 150,
+  "historical_manifests_preserved": true,
+  "runtime_tests_or_builds": false,
+  "git_history_or_visibility_changed": false,
+  "publication_or_release_approval": false
+}

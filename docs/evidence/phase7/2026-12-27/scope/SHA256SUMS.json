@@ -1,0 +1,11 @@
+{
+  "README.md": "170f729e7bc65dc1183a0460c3fa7a74988f6f490fba0b0be2c030b58dd19ee2",
+  "candidate-inputs.json": "4f1146d2b989de429cbaa9ef7d2d7ab6089bfdc9c68b9aa7e6d22fbecd9973f1",
+  "capture-inputs.py": "63014ab2c7456fd995dc2805e0a2eaa6cb54466b0db5027934869bdfb12dcf1d",
+  "freeze-blockers.json": "699834eb45c09a59c20edd2bedd4caa5e96d1a7b10040a16d160a489a835f8e0",
+  "historical-sha256.json": "4279f0994b8565e01d07b0f0889c9df1229616b7234d48373710ffc2c46ce19b",
+  "host-go-version.txt": "3b258fd372f01bb7158a0143ef0564be39fd484ee345eec16353e6fb53f4bbdd",
+  "pre-review/PROVENANCE.json": "0aac15943f6bbb91871c23c3805f7961a2e6460b155c93a2cc3bd88e77c13c94",
+  "pre-review/candidate-inputs.json": "84249cd02e1ed07c33885bfcef441f5c52e6e865a2c4f6bd9866ed6c4ee5c198",
+  "validation.json": "5c21b5d9f74ba69b49ac432979a60363c1b1595e408127057576e34cd89e5a5b"
+}

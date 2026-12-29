@@ -1,0 +1,9 @@
+{
+  "scope": "final metadata closure only; does not replace current/history/privacy review",
+  "handoff_source_hashes_current": 20,
+  "current_metadata_links_resolve": 184,
+  "metadata_json_valid": true,
+  "high_confidence_key_token_home_path_hits": 0,
+  "runtime_or_history_mutation": false,
+  "license_or_publication_approval": false
+}

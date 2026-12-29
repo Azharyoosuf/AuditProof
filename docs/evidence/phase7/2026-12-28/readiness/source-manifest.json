@@ -1,0 +1,68 @@
+{
+  "scope": "local readiness identity, not an accepted clean-source release or confidentiality certification",
+  "base_revision": "dd66a47dafd350c383e26481c1ec1da133d27cfc",
+  "working_tree_clean": false,
+  "git_eligible_current_snapshot": {
+    "files": 3370,
+    "bytes": 95899573,
+    "aggregate_sha256": "8175e3ca2e98c25690bc57016d161db3bfa19b0acdc8a06e287c527f557f6bea",
+    "algorithm": "SHA256 of UTF8 canonical JSON of sorted path to sha256/bytes/mode entries",
+    "private_full_map_retained": true,
+    "excluded": [
+      "Git metadata",
+      "Git-ignored working contents",
+      "docs/evidence/phase7/2026-12-28/readiness/ (separately bound below)"
+    ]
+  },
+  "binary_build_inputs": {
+    "count": 276,
+    "current": true,
+    "manifest": "docs/evidence/phase7/2026-12-28/artifacts/build-manifest.json",
+    "manifest_sha256": "a62fc1f44afdcc90ebdda369f796eed28955b0ccac1b8afbe24413e2702a8c57"
+  },
+  "handoff_material_sha256": {
+    "AGENTS.md": "fdfadac9b3ddb400ddf2c63a9efb71b5da46affec7af18141130ff30665aa950",
+    "README.md": "6115f3627f5548a33f34870a26d281e6434aa7c85b5c7168afb6cf9956e60ae7",
+    "THIRD_PARTY_NOTICES/MANIFEST.json": "f9d680892dd837e2d69cf7e5224889fcd42e96d736e32e6ecd820e68db3b62f3",
+    "THIRD_PARTY_NOTICES/README.md": "c77b73d48c2aa2cab3206e7b28b8b335a6fe09642079831e636cb46eaff1cfca",
+    "docs/ACCESS_OPERATIONS.md": "e5f65fa67895af1292955ac5bac7d7093bf520d554497f80e2405d34b1518a6a",
+    "docs/BACKUP_RESTORE_OPERATIONS.md": "fdcb43e7c74ae46f0d16e069135c719f309a6ad436f33f1f7b2548e2d5cf002a",
+    "docs/BUILD_EVIDENCE.md": "70f50c017959f40655f9105385dedcbb79f19acf4ad880c1abd88b66508f71d3",
+    "docs/DATABASE_MIGRATIONS.md": "b390d32854973c53ac4712a1e80fe30a3ce4fcb35d42bac7c4a3cf2a34e66e3c",
+    "docs/DEMO_WALKTHROUGH.md": "12f85351e8fed937fe3e117c285904f5c5c0198e0e1757386402633d82f3c774",
+    "docs/DEPLOYMENT_OPERATIONS.md": "0f1b9efea4e21ea73a5ad0c8ce46bb85494c9ff69b708252cfa451f888c1ee88",
+    "docs/GETTING_STARTED.md": "12fdcfaaa6317f4ebf712a2c6b7531c076bc9177648c22372895cf985bced461",
+    "docs/MFA_OPERATIONS.md": "81a28663fb6b5e41a7814320f80ff8950f4569bd9e1f0b312d260cf29108e6de",
+    "docs/OPERATOR_HANDOFF.md": "5a5867e51b33c054e29a7c0ed846cdb711d8f60fb8e41964eca3d86c82d55be8",
+    "docs/PHASE7_CANDIDATE_SCOPE.md": "c023377cd4d4e636f2e0b02d5431bb4ced358aca8f374a12a6d0461307ae3641",
+    "docs/PHASE7_RELEASE_CONTRACT.md": "91544b48159d55bf4e323f091e0bf8c6213503b67f331721607a38156ee3292d",
+    "docs/PROJECT_STATE.md": "af0c22ecc46cc28bbb539dcb126e0ff2f1961457b8c7daa6c5d2b3c18e3d27d7",
+    "docs/PUBLICATION_OPERATIONS.md": "5fa86ef13ee7f9c5ba2f0794785fd78e40b609cc8df7a853933d7ae38bee5366",
+    "docs/RELEASE_HANDOFF.md": "001e6f7cff8c47eace47ed69500827a220f47b0119f88a2e5a3b65254d8710ca",
+    "docs/RELEASE_READINESS.md": "7ebea0666dac2ad92fdecb868c419746f9f569eb3234070430b437a5c0cf6f58",
+    "docs/REPOSITORY_POLICY.md": "a0421b43409b3ff9943b2f36c74ce117eecffc786e87063adcc82b967170c93f",
+    "docs/SECURITY_MODEL.md": "59e9c518448f61aba2747df32a9e897dcd30b8e5b82e74222783caeee61596af",
+    "docs/SECURITY_TOOLCHAIN.md": "76f7a918c96c330619c245fddabeed266cdd06f555feae38bf40986995f85d2d",
+    "docs/SIGNER_OPERATIONS.md": "8d86de1798c19ad03aec27b9a4ebeb60431ee6b5de87f58f734259ec373f2402",
+    "docs/VAULT_AWS_SETUP.md": "a223258b71d255fd7a56ed3a212c51705d93a0157fe2084b1e5ddbb2a9f5e16f",
+    "docs/evidence/ACTIVITY_LOG.md": "fb0b695bc97c9a45945e6d54755d0f849ce6d8c8e4f35cac737bbe1035c37856",
+    "docs/evidence/SUBMISSION.md": "4fab56ee1fa3087e15fdd9315a527ebf0ab011963aaa89c9c3c67091726a2117",
+    "docs/evidence/VALIDATION.md": "bc5a518bc3f8a7a68da84da705fa4802fcaa918d8c281e6bd7cb453421beba10",
+    "docs/verification/bug-regressions.md": "39925c02ea7ba0142b5511f6f534f960d85eb534162e382af27f9a8fd7ca4e84",
+    "scripts/prepare-trust-inputs/main.go": "2ad5847279e05af3838143ac8abd6a5156a45fabcdbcc110cce997b6a70fc607",
+    "scripts/prepare-trust-inputs/main_test.go": "0aaf18ece1fd924937c61074721f439c3719d40d3af053b7939d7c0d8e6106fd"
+  },
+  "readiness_record_sha256": {
+    "README.md": "991fc9da4997c4799dddbf3883f48fa30bb04ca377cd5474d1795a67c9a03f7c",
+    "artifact-files.json": "0ad6bd3f6042311788d709f86581ff3f35d66343892069639d8232d7f4d7d558",
+    "gates.json": "aeb25475bbd2d2f01d6581ec87fd236f889ee01334b685a30decf22c0553468d",
+    "identity-checks.json": "7098d7c584890b163d7f451da58e7f8568c559b54146e94232126e58362da20e",
+    "preparation-attempt1.json": "5692ea18203250d97cfb28f0da5e24f735588e7664809824db2d57c94c2405af"
+  },
+  "artifact_map_sha256": "0ad6bd3f6042311788d709f86581ff3f35d66343892069639d8232d7f4d7d558",
+  "notice_file_count": 49,
+  "candidate_frozen": false,
+  "public_release_ready": false,
+  "production_release_accepted": false,
+  "publication_approved": false
+}

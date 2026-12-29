@@ -1,0 +1,8 @@
+{
+  "documents_checked": 13,
+  "relative_file_links_checked": 120,
+  "shell_blocks_syntax_checked": 24,
+  "missing_targets": [],
+  "shell_syntax_errors": [],
+  "meaning": "File targets and shell syntax only; no example commands executed or services started."
+}

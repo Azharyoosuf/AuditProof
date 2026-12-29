@@ -1,6 +1,6 @@
 # Named access and operator administration
 
-Phase4.1 adds named credentials and live authorization; [contract](PHASE4_ACCESS_CONTRACT.md) and [actual evidence](evidence/phase4/2026-12-07/access/README.md) define scope. Financial import/review/approval handlers follow in4.2–4.3. No signup/password/SSO/MFA/identity-provider service is introduced.
+Named credentials and live authorization originated in Phase4.1; its [contract](PHASE4_ACCESS_CONTRACT.md) and [evidence](evidence/phase4/2026-12-07/access/README.md) describe that historical scope. Financial handlers and explicit required-mode [built-in MFA](MFA_OPERATIONS.md) are now implemented separately. Start a new installation with [getting started](GETTING_STARTED.md). There is no public signup/password/SSO or external identity-provider service.
 
 ## Protected configuration
 
@@ -41,7 +41,7 @@ bin/auditproof identity add --policy /srv/auditproof/config/auth.json \
   --token-file /srv/auditproof/operator/importer-token
 ```
 
-Machine allowlist: events:append, finance:import, finance:run. Every grant is explicit; no browser login/read/export/review/approval scope. Import/run scopes are foundations for later handlers; they do not imply those endpoints already exist. Named human financial roles grant generic event reads, with evidence export only for reviewer/auditor. They do not grant direct generic append; financial service commands will append their own versioned attributed evidence. Future handlers use Server.AuthorizeNamed and then enforce exact immutable-data/maker-checker contracts under transaction locks.
+Machine allowlist: events:append, finance:import, finance:run, finance:schedule, finance:report. Every grant is explicit; no browser login/read/export/review/approval scope. The import/run/schedule/report handlers now exist; each enforces its own scope, current trust and business rules. Named human financial roles grant generic event reads, with evidence export only for reviewer/auditor. They do not grant direct generic append; financial service commands append their own versioned attributed evidence. Handlers use Server.AuthorizeNamed and enforce exact immutable-data/maker-checker contracts under transaction locks.
 
 Existing init still creates legacy unnamed reader/writer bootstrap credentials for the generic reference mode. They have no namedfinancialauthority and are not silently upgraded to people. The dashboard labels them Legacy; operator must add named identities deliberately. Legacy same-token hash cannot be reused in another record. Static Config.Credentials embedding is supported but is a snapshot with no FilePolicy live reload; production serve selects FilePolicy explicitly.
 

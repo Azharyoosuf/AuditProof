@@ -1,0 +1,8 @@
+{"Time":"2026-12-28T10:51:16.453826+05:30","Action":"start","Package":"github.com/azharyoosuf/auditproof/internal/integration"}
+{"Time":"2026-12-28T10:51:16.991663+05:30","Action":"run","Package":"github.com/azharyoosuf/auditproof/internal/integration","Test":"TestReleaseDemoLiteralOracle"}
+{"Time":"2026-12-28T10:51:16.991723+05:30","Action":"output","Package":"github.com/azharyoosuf/auditproof/internal/integration","Test":"TestReleaseDemoLiteralOracle","Output":"=== RUN   TestReleaseDemoLiteralOracle\n"}
+{"Time":"2026-12-28T10:51:16.996053+05:30","Action":"output","Package":"github.com/azharyoosuf/auditproof/internal/integration","Test":"TestReleaseDemoLiteralOracle","Output":"--- PASS: TestReleaseDemoLiteralOracle (0.00s)\n"}
+{"Time":"2026-12-28T10:51:16.99608+05:30","Action":"pass","Package":"github.com/azharyoosuf/auditproof/internal/integration","Test":"TestReleaseDemoLiteralOracle","Elapsed":0}
+{"Time":"2026-12-28T10:51:16.996103+05:30","Action":"output","Package":"github.com/azharyoosuf/auditproof/internal/integration","Output":"PASS\n"}
+{"Time":"2026-12-28T10:51:18.004047+05:30","Action":"output","Package":"github.com/azharyoosuf/auditproof/internal/integration","Output":"ok  \tgithub.com/azharyoosuf/auditproof/internal/integration\t1.550s\n"}
+{"Time":"2026-12-28T10:51:18.004163+05:30","Action":"pass","Package":"github.com/azharyoosuf/auditproof/internal/integration","Elapsed":1.55}

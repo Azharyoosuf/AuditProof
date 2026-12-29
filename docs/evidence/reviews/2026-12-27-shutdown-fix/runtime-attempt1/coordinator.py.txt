@@ -1,0 +1,147 @@
+from pathlib import Path
+import subprocess,json,os,time,hashlib,secrets,signal,shutil,sys
+ROOT=Path.cwd();BASE=ROOT/'.local/shutdown-fix-20261227';STAGE=BASE/'stage';LOG=BASE/'logs';LOG.mkdir(exist_ok=True)
+ORB='/usr/local/bin/orbctl';NAME='auditproof-local64a-'+secrets.token_hex(6);created=False;guest_deadline=None
+if sys.argv[1:]!=['--approved']:raise RuntimeError('fresh fixture startup approval required')
+if (BASE/'result.json').exists():raise RuntimeError('owned attempt already recorded; no automatic rerun')
+private=STAGE/'private';private.mkdir(mode=0o700)
+password=secrets.token_hex(24)
+(private/'pg-password').write_text(password);(private/'pg-password').chmod(0o600)
+(private/'admin-dsn').write_text('postgres://postgres:'+password+'@127.0.0.1:5432/postgres?sslmode=disable');(private/'admin-dsn').chmod(0o600)
+report={'date':'2026-12-27','name':NAME,'commands':[],'scope':'BUG090 before/fix reference-systemd shutdown and full host noDB race regression; no AWS','started':time.time()}
+def save():(BASE/'result.json').write_text(json.dumps(report,indent=2)+'\n')
+def owned_group_cleanup(process):
+ # Only the fresh session created for this invocation's Go command is signalled.
+ def present():
+  try:os.killpg(process.pid,0);return True
+  except ProcessLookupError:return False
+ if present():
+  os.killpg(process.pid,signal.SIGTERM)
+  end=time.monotonic()+2
+  while present() and time.monotonic()<end:time.sleep(.025)
+  if present():os.killpg(process.pid,signal.SIGKILL)
+ if process.poll() is None:process.wait(timeout=3)
+ end=time.monotonic()+2
+ while present() and time.monotonic()<end:time.sleep(.025)
+ if present():raise RuntimeError('owned host process group still present after cleanup')
+def call(label,args,timeout=30,check=True,env=None):
+ start=time.monotonic()
+ if guest_deadline is not None:
+  remaining=guest_deadline-time.monotonic()
+  if remaining<=0:raise RuntimeError('global guest lifecycle deadline')
+  timeout=min(timeout,remaining)
+ if args[0]=='go':
+  process=subprocess.Popen(args,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,env=env,start_new_session=True)
+  try:
+   try:out,_=process.communicate(timeout=timeout);code=process.returncode
+   except subprocess.TimeoutExpired:
+    owned_group_cleanup(process);out,_=process.communicate(timeout=3);code=124
+  finally:owned_group_cleanup(process)
+  report.setdefault('owned_host_groups_reaped',[]).append(label)
+ else:
+  try:
+   p=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=timeout,env=env);out=p.stdout;code=p.returncode
+  except subprocess.TimeoutExpired as e:out=e.stdout or b'';code=124
+ (LOG/(label+'.txt')).write_bytes(out);report['commands'].append({'label':label,'exit':code,'seconds':round(time.monotonic()-start,3)});save();print(label+': '+str(code),flush=True)
+ if check and code:raise RuntimeError(label+' failed; bounded private log retained')
+ return out,code
+def guest(label,script,timeout=30,check=True):return call(label,[ORB,'run','-m',NAME,'-u','root','sh','-eu','-c',script],timeout,check)
+def inventory(label):
+ m,_=call(label+'-machines',[ORB,'list','--format','json']);c,_=call(label+'-containers',['docker','ps','-aq','--no-trunc']);v,_=call(label+'-volumes',['docker','volume','ls','-q']);return {'machines':json.loads(m),'containers':sorted(c.decode().split()),'volumes':sorted(v.decode().split())}
+try:
+ paths=subprocess.check_output(['git','ls-files','-co','--exclude-standard','-z']).decode().split('\0');report['source']={f:hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in sorted(set(paths)) if f and Path(f).is_file() and (f.endswith(('.go','.sql')) or f in ('go.mod','go.sum') or f.startswith('web/'))}
+ hostenv=dict(os.environ,PATH=str(ROOT/'.local/toolchains/go1.26.12/bin')+':'+os.environ['PATH'],GOTOOLCHAIN='local',GOPROXY='off',GOSUMDB='off',GOCACHE='/private/tmp/auditproof-mfa-go-cache',GOMAXPROCS='1',GOMEMLIMIT='128MiB',GOGC='40')
+ for key in list(hostenv):
+  if key.startswith(('AUDITPROOF_','AWS_')):del hostenv[key]
+ call('host-noDB-race',['go','test','-p','1','-race','-count=1','-json','./...'],180,env=hostenv)
+ assert all(Path(f).is_file() and hashlib.sha256(Path(f).read_bytes()).hexdigest()==sha for f,sha in report['source'].items()), 'source changed during host regression'
+ before=inventory('before');report['before']=before;assert not any(x.get('name')==NAME for x in before['machines'])
+ env=dict(os.environ,PATH=str(ROOT/'.local/toolchains/go1.26.12/bin')+':'+os.environ['PATH'],GOTOOLCHAIN='local',GOPROXY='off',GOSUMDB='off',GOMAXPROCS='1',GOCACHE='/private/tmp/auditproof-mfa-go-cache',GOOS='linux',GOARCH='arm64',CGO_ENABLED='0',GOFLAGS='-p=1')
+ call('build-api',['go','build','-trimpath','-o',str(STAGE/'auditproof'),'./cmd/auditproof'],180,env=env)
+ call('build-tests',['go','test','-c','-o',str(STAGE/'integration.test'),'./internal/integration'],180,env=env)
+ report['stage_hashes']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in STAGE.iterdir() if p.is_file()};save()
+ report['before_api_sha256']='96c4224a17be43611aed94561c847983de788fa585db39cb19019db7bfdab4f9'
+ assert hashlib.sha256((STAGE/'auditproof-before').read_bytes()).hexdigest()==report['before_api_sha256']
+ created=True;guest_started=time.monotonic();guest_deadline=guest_started+540
+ call('create',[ORB,'create','--arch','arm64','--cpus','1','--memory','1G','--disk','8G','--isolated','--isolate-network','--mount',str(STAGE)+':/mnt/fixture','ubuntu:24.04',NAME],240)
+ guest('identity','hostname; uname -srmo; systemd --version; systemd-detect-virt; cat /sys/fs/cgroup/memory.max; cat /sys/fs/cgroup/cpu.max')
+ guest('install',r'''
+export DEBIAN_FRONTEND=noninteractive
+mkdir -p /etc/auditproof-fixture
+printf 'phase64a-shutdown-fix-20261227\n' > /etc/auditproof-fixture/owned
+apt-get update -qq
+apt-get install -y --no-install-recommends ca-certificates curl gnupg python3 postgresql-common
+install -d /usr/share/postgresql-common/pgdg
+curl --fail --silent --show-error --connect-timeout 15 --max-time 45 https://www.postgresql.org/media/keys/ACCC4CF8.asc -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc
+printf 'deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main\n' > /etc/apt/sources.list.d/pgdg.list
+apt-get update -qq
+apt-get install -y --no-install-recommends postgresql-18 postgresql-client-18
+pg_ctlcluster 18 main start || true
+python3 - <<'PYPG'
+from pathlib import Path
+import subprocess
+password=Path('/mnt/fixture/private/pg-password').read_text()
+subprocess.run(['runuser','-u','postgres','--','psql','-v','ON_ERROR_STOP=1'],input="ALTER USER postgres PASSWORD '"+password+"';",text=True,stdout=subprocess.DEVNULL,check=True)
+PYPG
+id auditproof-api >/dev/null 2>&1 || useradd --system --home-dir /nonexistent --shell /usr/sbin/nologin auditproof-api
+install -d /opt/auditproof/bin
+install -m 0755 /mnt/fixture/auditproof-before /opt/auditproof/bin/auditproof
+install -m 0755 /mnt/fixture/auditproof /opt/auditproof/bin/auditproof-after
+install -m 0755 /mnt/fixture/integration.test /opt/auditproof/bin/integration.test
+install -m 0755 /mnt/fixture/shutdown-service.py /opt/auditproof/bin/shutdown-service
+runuser -u postgres -- psql -At -c 'SHOW server_version; SHOW fsync; SHOW synchronous_commit; SHOW full_page_writes;'
+''',480)
+ start=time.monotonic()
+ before_out,before_rc=guest('before-deadline',r'''
+cd /opt/auditproof/bin
+export AUDITPROOF_TEST_DATABASE_URL="$(cat /mnt/fixture/private/admin-dsn)"
+export AUDITPROOF_TEST_CLI_BINARY=/opt/auditproof/bin/shutdown-service
+export GOMAXPROCS=1
+/opt/auditproof/bin/integration.test -test.v -test.count=1 -test.run '^TestDeploymentShutdownDeadlinePostgres$' -test.timeout 60s
+''',80,False)
+ before_units=[json.loads(line) for line in (STAGE/'service-results.jsonl').read_text().splitlines()]
+ assert before_rc==1 and b'process exceeded 10s drain plus 3s shared cleanup' in before_out, 'before test must fail on observed deadline bound'
+ assert len(before_units)==1 and before_units[0]['actual_api_sha256']==report['before_api_sha256']
+ before_props=dict(line.split('=',1) for line in before_units[0]['final_properties'].splitlines() if '=' in line)
+ assert before_props['Result']=='timeout' and before_props['ExecMainCode']=='2' and before_props['ExecMainStatus']=='9', 'before must reproduce supervisor-forced termination'
+ report['before_expected_failure']=True;save()
+ guest('install-fix','install -m 0755 /opt/auditproof/bin/auditproof-after /opt/auditproof/bin/auditproof')
+ guest('after-systemd-acceptance',r'''
+cd /opt/auditproof/bin
+export AUDITPROOF_TEST_DATABASE_URL="$(cat /mnt/fixture/private/admin-dsn)"
+export AUDITPROOF_TEST_CLI_BINARY=/opt/auditproof/bin/shutdown-service
+export GOMAXPROCS=1
+/opt/auditproof/bin/integration.test -test.v -test.count=1 -test.run '^TestDeployment(InFlightShutdown|ShutdownDeadline)Postgres$' -test.timeout 210s
+''',230)
+ all_units=[json.loads(line) for line in (STAGE/'service-results.jsonl').read_text().splitlines()]
+ assert len(all_units)==4,'expected one before unit plus three fixed units'
+ fixed_units=all_units[1:]
+ expected_api=hashlib.sha256((STAGE/'auditproof').read_bytes()).hexdigest()
+ for item in fixed_units:assert item['actual_api_sha256']==expected_api and item['stage']=='final-exit-proof'
+ for item in fixed_units[:2]:
+  props=dict(line.split('=',1) for line in item['final_properties'].splitlines() if '=' in line)
+  assert props['Result']=='success' and props['ExecMainCode']=='1' and props['ExecMainStatus']=='0','normal fixed stop must be clean'
+ props=dict(line.split('=',1) for line in fixed_units[2]['final_properties'].splitlines() if '=' in line)
+ assert props['Result']=='exit-code' and props['ExecMainCode']=='1' and props['ExecMainStatus']=='1','deadline must be application-owned exit1, never timeout/SIGKILL'
+ assert 9<=fixed_units[2]['stop_seconds']<14,'fixed deadline stop outside selected budget'
+ report['fixed_api_sha256']=expected_api;report['fixed_deadline_stop_seconds']=fixed_units[2]['stop_seconds'];report['actual_api_owned_deadline_exit']=True;save()
+ report['active_seconds']=time.monotonic()-start;assert report['active_seconds']<600
+ guest('final-units',"systemctl list-units --all --no-legend 'auditproof-shutdown-*'; test -z \"$(find /var/lib -maxdepth 1 -name 'auditproof-shutdown-*' -print)\"")
+ report['application_sources_unchanged']=all(Path(f).is_file() and hashlib.sha256(Path(f).read_bytes()).hexdigest()==sha for f,sha in report['source'].items())
+ assert report['application_sources_unchanged'], 'source changed during before/after verification'
+ report['bounded_pass']=True
+except BaseException as e:report.update(bounded_pass=False,error=str(e));print('STOP: '+str(e),flush=True)
+finally:
+ if created:
+  guest_deadline=guest_started+600
+  try: guest('owned-stop',"systemctl stop 'auditproof-shutdown-*.service' 'auditproof-shutdown-*.target' || true",20,False)
+  except BaseException as e: report['stop_error']=str(e)
+  guest_deadline=None
+  try:
+   _,rc=call('delete',[ORB,'delete','--force',NAME],min(40,max(1,guest_started+600-time.monotonic())),False);report['owned_guest_removed']=rc==0;report['guest_lifecycle_seconds']=time.monotonic()-guest_started
+  except BaseException as e: report['delete_error']=str(e)
+ guest_deadline=None
+ try:report['after']=inventory('after');report['baseline_preserved']=report['after']==report.get('before')
+ except BaseException as e:report['inventory_error']=str(e)
+ shutil.rmtree(STAGE/'private');report['private_fixture_credentials_removed']=not (STAGE/'private').exists();report['elapsed_seconds']=time.time()-report['started'];report['pass']=report.get('bounded_pass',False) and report.get('before_expected_failure',False) and report.get('actual_api_owned_deadline_exit',False) and report.get('owned_guest_removed',False) and report.get('baseline_preserved',False) and report.get('private_fixture_credentials_removed',False) and report.get('guest_lifecycle_seconds',601)<=600;save();print('FINAL '+str(report['pass']),flush=True)
+if not report['pass']:raise SystemExit(1)

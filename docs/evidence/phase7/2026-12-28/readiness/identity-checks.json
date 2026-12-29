@@ -1,0 +1,46 @@
+{
+  "scope": "read-only reconciliation of actual artifacts, recorded build inputs and notice files; no new runtime pass",
+  "base_revision": "dd66a47dafd350c383e26481c1ec1da133d27cfc",
+  "working_tree_clean": false,
+  "binary_build_input_count": 276,
+  "binary_build_inputs_current": true,
+  "targets": [
+    {
+      "target": "darwin-arm64",
+      "files": 15,
+      "checksums_verified": 14,
+      "binaries_verified": 4,
+      "unchanged_from_phase73": true,
+      "platform_runtime_accepted": false
+    },
+    {
+      "target": "linux-arm64",
+      "files": 15,
+      "checksums_verified": 14,
+      "binaries_verified": 4,
+      "unchanged_from_phase73": true,
+      "platform_runtime_accepted": false
+    },
+    {
+      "target": "linux-amd64",
+      "files": 15,
+      "checksums_verified": 14,
+      "binaries_verified": 4,
+      "unchanged_from_phase73": true,
+      "platform_runtime_accepted": false
+    }
+  ],
+  "binary_count": 12,
+  "artifact_checksums_verified": 42,
+  "artifact_files_verified": 45,
+  "notice_files_verified": 49,
+  "prior_scoped_runtime_results_relabelled_as_current_binaries": false,
+  "candidate_frozen": false,
+  "production_release_accepted": false,
+  "public_release_ready": false,
+  "publication_approved": false,
+  "new_runtime_tests": false,
+  "services_started": 0,
+  "new_builds": 0,
+  "git_history_rewritten": false
+}

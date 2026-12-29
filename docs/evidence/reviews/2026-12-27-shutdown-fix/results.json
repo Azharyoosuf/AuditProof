@@ -1,0 +1,42 @@
+{
+  "implementation": "applied and verified within controlled referenceSQL shutdown scope",
+  "pure_race_passes": 9,
+  "pure_race_functions": 6,
+  "pure_race_subtests": 3,
+  "pure_race_failures": 0,
+  "pure_race_skips": 0,
+  "make_check": "PASS",
+  "go_build_all": "PASS",
+  "finish_check": "PASS",
+  "diff_check": "PASS",
+  "independent_implementation_review": "no correctness finding; timing test budgets widened",
+  "fixture_startup_approved": true,
+  "postgres_linux_before_after": "OldAPI fails strengtheneddeadline; fixed-only retest passes all3strict service records and2Go cases",
+  "full_host_race_with_loopback_fixtures": {
+    "passing_packages": 24,
+    "passing_tests_subtests": 1125,
+    "failures": 0,
+    "skipped_tests_subtests": 118,
+    "scope": "no DB/external optins; exact original skip list preserved"
+  },
+  "broader_release_gates": "unchanged",
+  "committed": false,
+  "published": false,
+  "core_deadline_fix": "actual API exit1 at10.046692s, no supervisor kill",
+  "overall_runtime_acceptance": "PASS for scoped referenceSQL shutdown and launcher readiness",
+  "first_attempt": "runtime-attempt1/results.json",
+  "readiness_handshake_pure_race": {
+    "functions": 1,
+    "subtests": 5,
+    "passes": 6,
+    "failures": 0,
+    "skips": 0,
+    "runtime_retest": "PASS for all3unit proofs"
+  },
+  "runtime_retest": "runtime-retest/results.json",
+  "runtime_independent_review": "PASS",
+  "BUG090": "fixed and verified within referenceSQL scope",
+  "BUG091": "fixed and verified testlauncher handshake",
+  "host_race_version": "attempt1 before test-only handshake; identical production API binary, not a rerun",
+  "fixture_authorization_status": "consumed; both owned guests/credentials removed, no active startup authorization"
+}

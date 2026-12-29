@@ -4,7 +4,7 @@
 
 ## Identities and trust inputs
 
-Use separate PostgreSQL logins granted exactly one of auditproof_app, auditproof_reader or auditproof_publisher. Apply checksummed migrations through004 with a separate administrator using `auditproof migrate`; never replay001 over an upgraded schema. API/reader startup rejects queue function EXECUTE even if granted directly; publisher startup rejects app/reader/owner, role masking, privileged inheritance and direct table writes. Existing signed/history encodings are unchanged.
+Use separate PostgreSQL logins granted exactly one of auditproof_app, auditproof_reader or auditproof_publisher. For the current application, apply checksummed migrations through009 with a separate administrator using `auditproof migrate`; migration004 originally introduced this publication protocol. Never replay001 over an upgraded schema. API/reader startup rejects queue function EXECUTE even if granted directly; publisher startup rejects app/reader/owner, role masking, privileged inheritance and direct table writes. Existing signed/history encodings are unchanged. See [getting started](GETTING_STARTED.md) for ordered fresh setup and separate MFA administration.
 
 Keep these responsibilities separate:
 
@@ -53,7 +53,7 @@ Initial full-state SHA, public-policy SHA and genesis-receipt SHA must come from
 
 Build locally with `make build signer-build vault-build publisher-build`. None of the examples below was executed against a live AWS account for3.4; AWS writes/provisioning need their own scoped authorization. Use real owner-selected paths/profiles/retention, not placeholders. All environment URLs are provisioned privately; never paste passwords into logs or Git.
 
-1. Apply migration004 using the separate migration administrator. Provision the three restricted DB logins outside the application. Populate API credential hashes and public policy; bootstrap the separate signer as described in [signer operations](SIGNER_OPERATIONS.md). Do this on empty history before the API can accept the first event. The signer emits exact canonical public state and receipt; it does not establish custody.
+1. Apply current migrations through009 using the separate migration administrator. Provision the three restricted service DB logins outside the application and the separate MFA operator if enabling required-mode MFA. Populate API named credentials and public policy; bootstrap the separate signer as described in [getting started](GETTING_STARTED.md) and [signer operations](SIGNER_OPERATIONS.md). Do this on empty history before the API can accept the first event. Signer stdout wraps state/receipt in a JSON envelope. Extract the canonical fields with `prepare-trust-inputs state` and `receipt`; do not pass the whole envelope or newline-terminated/pretty-printed JSON to the publisher. These files do not establish custody.
 2. Set AUDITPROOF_PUBLISHER_DATABASE_URL privately and retain/verify the independently pinned genesis before enabling API intake:
 
 ```sh

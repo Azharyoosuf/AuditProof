@@ -1,0 +1,9 @@
+# README presentation and screenshot refresh
+
+December 28, 2026. Owner requested a clearer README with photos and practical detail. Root rewrote the project entry page with product purpose, implemented workflows, actual dashboard captures, a conceptual component diagram, job-specific prerequisites, build commands, offline verification, evidence/limits, operator documentation and the owner-selected MIT license.
+
+Four existing public screenshots were reused in place, with no editing or new capture: the empty reference ledger after virtual MFA login, desktop CSV imports, narrow reconciliation and a narrow report permission-change state. Root visually inspected each capture. Captions date them December27 and distinguish reference MFA from separate synthetic finance/report custody; no live AWS/final-release or all-device claim is made. All images have meaningful alternative text. The mobile gallery uses a collapsible section. Original evidence/images remain byte-preserved.
+
+[Checks](checks.json) bind README/image bytes, dimensions and50local references. Existing actual commands/flags were checked against setup/source. Independent read-only release review found no material claim/command/path mismatch. No runtime, UI implementation, browser service, image generator, external assets, dependencies, commit, history/visibility change or publication occurred. GitHub/Mermaid browser rendering was not executed; structural syntax, links and captures were inspected instead. Full runtime/release/privacy gates remain open in their existing decision records.
+
+All276binary build inputs still match the prior artifact manifest; this is a presentation-only change. Earlier document snapshots remain dated history. The old README is privately retained for comparison. No private future planning or raw credentials were added to the project entry page.

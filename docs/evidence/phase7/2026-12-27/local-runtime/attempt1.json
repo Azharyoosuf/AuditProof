@@ -1,0 +1,101 @@
+{
+  "scope": "Phase7.2 local runtime subsets; reference finance/report and separate source-built MFA; AWS blocked",
+  "steps": [
+    {
+      "label": "fresh-cli-db-mfa-setup",
+      "exit": 0,
+      "seconds": 46.866826165998646,
+      "stop_reason": null,
+      "peak_sampled_owned_go_rss_mib": 469.42,
+      "observed_processes": 90,
+      "remaining_owned_processes": []
+    },
+    {
+      "label": "mfa-db-migrations",
+      "exit": 0,
+      "seconds": 7.2821805410021625,
+      "stop_reason": null,
+      "peak_sampled_owned_go_rss_mib": 219.22,
+      "observed_processes": 5,
+      "remaining_owned_processes": []
+    },
+    {
+      "label": "finance-report-offline",
+      "exit": 124,
+      "seconds": 27.4802169579998,
+      "stop_reason": "owned Go RSS above512MiB",
+      "peak_sampled_owned_go_rss_mib": 521.75,
+      "observed_processes": 25,
+      "remaining_owned_processes": []
+    }
+  ],
+  "authority": "owner ok do2026-12-27 to onePG18 1CPU768MiB localhost/browser proposal",
+  "database": {
+    "image": "sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280",
+    "settings": [
+      "18.6 (Debian 18.6-1.pgdg13+2)",
+      "on",
+      "on",
+      "on"
+    ],
+    "cpu": 1,
+    "memory_mib": 768
+  },
+  "outcome": "FAILED_OR_BLOCKED",
+  "error": "owned cleanup or resource/deadline stop: finance-report-offline",
+  "cleanup_exit": 0,
+  "cleanup": {
+    "container_removed": true,
+    "volume_removed": true,
+    "baseline_preserved": true,
+    "remaining_owned_processes": [],
+    "remaining_profile_processes": 0,
+    "chrome_profile_removed": true
+  },
+  "mfa_recovery": null,
+  "baseline_preserved": true,
+  "source_unchanged": true,
+  "seconds": 82.91238362500007,
+  "cleanup_verified": true,
+  "baseline_summary": {
+    "containers": 9,
+    "volumes": 9,
+    "inventory_sha256": "51d2d5fa373a1159d900ec87fb054c8a1a0cec2092ceac9865df0fb0ae8a6d46"
+  },
+  "after_summary": {
+    "containers": 9,
+    "volumes": 9,
+    "inventory_sha256": "51d2d5fa373a1159d900ec87fb054c8a1a0cec2092ceac9865df0fb0ae8a6d46"
+  },
+  "source_file_count": 303,
+  "source_map_sha256": "4717ae080a0dd581531c9a1172f290eb04f84718eee02eb912b44b0673c798a1",
+  "adapter_sha256": {
+    "run.py": "542e6d0290bc1dd06281295c98a3b4aab88804486e9fb2731287c449672701a9",
+    "fixture.py": "550c925bfdc5c426bac23e21b096dedd0b61a1da6d1d17b93c2bb832d3a8150b",
+    "PLAN.json": "80e21d479ef9a800a3281defc2a15d25685facb66458fc6543ab5b1024911543"
+  },
+  "build_sha256": {
+    "auditproof": "b76b6b21d7c0b2875f2711840aa0a6588fd4654fd3eeae69c9bcae033cac18f5"
+  },
+  "observed_test_json": {
+    "lanes/finance-report-offline.txt": {
+      "test_cases": {
+        "pass": 10
+      },
+      "packages": {
+        "pass": 1
+      },
+      "skips": []
+    },
+    "results/mfa-postgres-tests.txt": {
+      "test_cases": {
+        "pass": 48
+      },
+      "packages": {
+        "pass": 2
+      },
+      "skips": []
+    }
+  },
+  "owned_build_binaries_and_private_fixture_directories_removed": true
+}

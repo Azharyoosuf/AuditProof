@@ -1,0 +1,18 @@
+{
+  "scope": "final structural/source/artifact reconciliation only",
+  "base_revision_unchanged": true,
+  "binary_build_inputs_verified": 276,
+  "artifact_files_verified": 45,
+  "artifact_checksums_previously_and_currently_verified": 42,
+  "notice_files_verified": 49,
+  "handoff_materials_verified": 30,
+  "local_links_and_anchors_verified": 668,
+  "gate_requirement_references_verified": true,
+  "all_nine_requirements_unwaived": true,
+  "snapshot_exclusion_explicit": true,
+  "private_full_hash_map_ignored": true,
+  "new_services_or_runtime_tests": false,
+  "new_source_commit_or_publication": false,
+  "candidate_frozen": false,
+  "release_accepted": false
+}

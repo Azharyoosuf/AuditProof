@@ -1,0 +1,56 @@
+{
+  "scope": "bounded local current/reachable-history and final changed-file privacy review",
+  "base_revision": "dd66a47dafd350c383e26481c1ec1da133d27cfc",
+  "gitleaks_version": "8.30.1",
+  "initial_current": {
+    "eligible_files": 3299,
+    "bytes": 95573505,
+    "gitleaks_candidates": 1675
+  },
+  "reachable_history": {
+    "unique_blobs": 2611,
+    "bytes": 78568515,
+    "gitleaks_candidates": 1869,
+    "planning_versions_still_reachable": 3
+  },
+  "confirmed_genuine_credentials_or_private_keys": 0,
+  "personal_home_path_findings": {
+    "current_occurrences": 505,
+    "current_files": 120,
+    "historical_occurrences": 464,
+    "historical_blobs": 110,
+    "severity": "low privacy exposure; owner disposition required"
+  },
+  "current_private_planning_remediation": {
+    "documents": 2,
+    "originals_byte_identical": true,
+    "private_originals_mode": "0600",
+    "private_originals_ignored": true,
+    "current_neutral_pointers_hash_verified": true,
+    "historical_blobs_unchanged": true
+  },
+  "final_reviewed_delta": {
+    "files": 68,
+    "bytes": 753987,
+    "added": 52,
+    "changed": 16,
+    "gitleaks_candidates": 1,
+    "confirmed_genuine_credentials": 0,
+    "high_confidence_credential_or_home_path_hits": 0,
+    "exact_original_paragraph_duplicates_at_least_250_bytes": 0
+  },
+  "owned_scan_snapshot_cleanup": {
+    "bytes_removed": 96327492,
+    "file_instances_removed": 3367,
+    "private_originals_and_reports_preserved": true
+  },
+  "history_rewritten": false,
+  "publication_approved": false,
+  "limits": [
+    "No absence-of-secrets certification",
+    "Screenshot pixels/OCR/compressed contents and semantic private ideas not fully inspected",
+    "No unreachable/dangling/reflog/remote-only/LFS/submodule/archive payload scan",
+    "13 current public project Codex config/role files omitted from live directory reads; their committed blobs were history-scanned",
+    "Final metadata closure edits after the delta snapshot receive separate structural/pattern checks, not a new full-history scan"
+  ]
+}

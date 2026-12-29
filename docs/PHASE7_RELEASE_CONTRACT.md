@@ -1,8 +1,10 @@
 # Phase 7 release preparation contract
 
-## Current status — December 23, 2026
+## Current status — December 28, 2026
 
-[Phase7.1 scope and source identity](PHASE7_CANDIDATE_SCOPE.md) are now recorded:301 selected inputs include the current MFA implementation, while the twelve December21 binaries remain stale. Candidate freeze is blocked by mandatory verification/acceptance gaps; supported-platform runtime, fresh installation/user demo and final release acceptance remain open. No publication or submission occurred. See the [release readiness matrix](RELEASE_READINESS.md) for current gate status and evidence. This documentation consolidation runs no tests and grants no service or account authority.
+Phase7.1 selected scope/source preparation is recorded in the [December27 identity](evidence/phase7/2026-12-27/scope/README.md); older snapshots are historical. [December27 local7.2 subsets](evidence/phase7/2026-12-27/local-runtime/README.md) and [December28 twelve-binary preparation](evidence/phase7/2026-12-28/artifacts/README.md) passed within their stated scope. [Phase7.4](evidence/phase7/2026-12-28/operations/README.md) prepared operator/notices/privacy records. Current binary inputs remain bound to the observed working tree, not a clean accepted Git revision. [Final readiness/handoff](RELEASE_HANDOFF.md) records the latest decision and open gates.
+
+Candidate freeze, full retained-MFA setup/demo, final-candidate platform/security/reliability acceptance, distribution-notice approval and historical privacy disposition remain open. Native full-source scanning and reference in-flight drain checks have later bounded evidence; they do not replace current-candidate hardened/retained/MFA acceptance. No release, publication, submission or new operating authority follows from the documentation or subset passes. See the [release readiness matrix](RELEASE_READINESS.md).
 
 ## Original contract and dated amendments
 
@@ -28,8 +30,8 @@ Checksums bind bytes, not independent identity/authenticity. The local manifest 
 
 - B2 burst failed before final drain/durability oracle; short B1/F1 passes do not close original 60-minute/large-history/24-hour/independent AWS/resource budgets.
 - Independent administration/custody is unverified; original/newaccounts are differentorganizations and AWSprojectrestrictions need resolution. No new account/policy/storage mutation here.
-- Whole-source SSA scan stopped at its memorybound; current candidate clean-install/runtime/remoteCI/image validation and applicable security/reliability gates remain incomplete.
-- Physical power loss/fsync fault, active-request draining, full externalassessment and remaining operatingtargets are unverified; explicit owner decisions cannot be silently replaced by a README disclaimer.
+- Initial whole-source SSA stopped at its memory bound; a later [December22 native-source scan](evidence/phase6/2026-12-22/security/hardening/README.md) completed within its recorded target/database scope. Final-candidate security/dependency refresh, clean-install/runtime/remoteCI/image validation and applicable broader gates remain incomplete.
+- Physical power-loss/fsync fault, full external assessment and remaining operating targets are unverified. [December27 reference-mode drain/deadline verification](evidence/reviews/2026-12-27-shutdown-fix/README.md) passed; hardened-retained/systemd/active-MFA behavior and separate lost-response acceptance remain open. Existing requirements cannot be silently replaced by a README disclaimer.
 - Year2000demo samples cannot produce a retroactive production report schedule. A known suitable capture/report is required; otherwise that demo step is blocked. No clock change/history manufacture/auto businessapproval.
 - Post-development responsive redesign, shadow expansion/intake/AIgovernance and commercial licensing are separate deferred work. No future product ideas are included in candidate packages.
 

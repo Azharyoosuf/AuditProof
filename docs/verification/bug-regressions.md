@@ -495,10 +495,12 @@ BUG065/066 final verification,2026-12-20: final source-bound zero-upload fixture
 - Verification-harness defect, not an application bypass: actual guest generic service drop-in reset NoNewPrivileges/ProtectSystem/PrivateTmp after base-unit directives. Attempt1's effective-property assertions rejected it before health/acceptance.
 - Fixture correction: late per-unit zzzz-required.conf restores required settings; attempts2–3 observed correct effective values. Same deterministic assertions preserve rejection protection. Overall Linux runtime remains blocked by BUG-073; no completed test claim. [Evidence](../evidence/phase6/2026-12-22/linux-shutdown/README.md).
 
-## BUG-073 — OPEN: local service launcher loses isolation-precheck diagnostics
+## BUG-073 — Local launcher diagnostics corrected in the December26 rerun
 
 - Confirmed harness diagnostic gap: bare UID/NNP/namespace assertions become an empty str(AssertionError), without stage, observed proc fields or namespace return/stderr. Actual final run failed before API health; exact failed assertion cannot be attributed.
 - Potential Type=simple startup/readiness race remains unproven. Required next fix: explicit diagnostic stages and bounded actual PID/executable/readiness convergence, preserving isolation requirements. Stopped this path after two correction attempts; no additional runtime retry or claimed fix. Final positive/negative acceptance remains pending. [Evidence](../evidence/phase6/2026-12-22/linux-shutdown/README.md).
+
+- December26 scoped correction: fresh private launcher adds named stages, bounded exact API executable/all4UID/NNP convergence, explicit namespace return/stderr and strict absence classification; coordinator reserves cleanup and rejects overbudget/credential-cleanup failure. All isolation assertions retained. Three real service observations and both reference-mode Linux shutdown tests now reach their oracles; the old pre-health failure did not recur. Original cause is still unproven; Type=simple timing remains a hypothesis. Deadline run needed systemd SIGKILL at15s rather than10s graceful completion; no production shutdown fix or retained-mode acceptance claimed. [Rerun proof and exact harness](../evidence/phase6/2026-12-26/linux-shutdown/README.md).
 
 ## BUG-074 — Security runtime coordinator could strand nested fixture processes
 
@@ -572,3 +574,48 @@ BUG065/066 final verification,2026-12-20: final source-bound zero-upload fixture
 
 - First actual phase55driver failed its second schedule201count: no second POST observed despite correct displayed fields. Precise missed-activation cause remains unconfirmed; this is not a demonstrated financial/application defect.
 - Helper now instant-scrolls, checks two-frame stable geometry/idle-enabled unobstructed hit target, dispatches native mouse events and records trusted click/submit/validity diagnostics. Every business assertion remains. Full report journey and Go schedule/report-count oracle pass. Exact passed helper promoted into scripts/verify_report_ui_browser.mjs; independent review confirms byte identity and assertion preservation. First failure preserved in linked evidence.
+
+## BUG-088 — Fresh-checkout handoff omitted canonical bootstrap preparation
+
+- Operator instructions required an internal Go `EncodeKeyring` call without a complete recipe and did not explain extracting canonical receipt/state files from signer stdout. Redirecting the outer envelope into publisher input fails the existing strict decoder. Current runbooks also contained stale schema/toolchain instructions and assumed an ignored personal compiler directory.
+- Added the ordered fresh-checkout guide and offline `scripts/prepare-trust-inputs` utility using existing encoders/decoders. Corrected current schema009, Go1.26.12 and mode/platform directions. `TestStateEnvelopePreservesCanonicalBytes` explicitly proves outer-envelope rejection and exact canonical output acceptance; keyring/receipt fixture and invalid/no-output regressions cover the helper. Link/shell-syntax checks and independent review support the documentation fix. No signer/protocol/runtime behavior changed. Full installation remains unverified. [Evidence](../evidence/phase7/2026-12-26/handoff/README.md).
+
+## BUG-089 — Readiness monitoring instructions omitted MFA bearer restriction
+
+- Deployment instructions suggested an existing reader/auditor bearer token for readiness without qualifying required-mode MFA. Central authorization rejects human/legacy bearer requests with403 `mfa_required`; machine policy has no events:read scope, so no allowed token exists for that CLI in required mode.
+- Documented token-only readiness CLI versus enrolled same-origin session readiness and unauthenticated liveness. Added `/api/readiness` to `TestMFARequiredCentralBearerAndOldCookieFence`; targeted in-memory race test passes and confirms rejection without starting a listener. This corrects operator guidance, not authentication policy. A noninteractive MFA readiness identity remains unimplemented. [Evidence](../evidence/phase7/2026-12-26/handoff/README.md).
+
+
+## BUG-090 — Fixed and verified within reference-SQL shutdown scope
+
+- Existing Linux deadline run required systemd SIGKILL after15s. Focused source review confirms Shutdown's10s context does not cancel the active HTTP request's20s context; deferred ledger pool Close waits for its acquired transaction connection after HTTP grace expires. Exact runtime goroutine stacks were not captured. No source-truth/integrity bypass or data loss is claimed.
+- Proposed correction: preserve normal drain with an independent request lifecycle, cancel/close outstanding requests only after grace exhaustion, and account for rollback plus ledger/MFA cleanup under an explicit total budget. Preserve nonzero exhaustion and exact retry after ambiguous commit; do not merely extend supervisor timeout. No implementation authorized or performed during the quick check.
+- Existing TestDeploymentShutdownDeadlinePostgres reproduces the held-write failure classification but currently accepts the forced supervisor outcome. A fix must strengthen it to require application-owned exit within budget, no systemd timeout/SIGKILL and no persisted blocked write, while retaining normal drain/restart/idempotency acceptance. [Diagnosis and inspected sources](../evidence/reviews/2026-12-26-shutdown/README.md).
+
+- December27 BUG-090 implementation follow-up: independent request BaseContext, preserved10s drain, shared3s cancellation/HTTP/pool cleanup and original-error preservation are applied. Six pure cleanup functions/three subtests pass with race detection; make check/build pass; independent source review has no correctness finding. Held-lock acceptance is strengthened to reject15s outcomes but unrun. Fresh before/after PG/Linux and full loopback regression are pending; BUG-090 remains OPEN for runtime acceptance. [Implementation and checks](../evidence/reviews/2026-12-27-shutdown-fix/README.md).
+
+- December27 runtime attempt1: pinned old API fails strengthened deadline bound at15.17s/systemdSIGKILL; fixed API exits itself at10.04s/exit-code1 and both Go cases pass. Overall strict fixture FALSE because a fast restart outpaced launcher identity capture (BUG-091). Core behavior observed; final strict acceptance remains pending. Original FALSE report is preserved; no product change followed the run.
+
+- Final BUG-090 scoped verification: fixed-only Linux retest now passes all strict process proofs and both Go cases. Held-query API exits itself at10.0467s/exit1, no supervisor kill; normal acknowledgement/restart/exact retry remains valid. Prior forced before-result and rejected attempt are preserved. Broader active-MFA/TLS/hardened-retained and independent lost-response acceptance remain separate. [Final evidence](../evidence/reviews/2026-12-27-shutdown-fix/README.md).
+
+## BUG-091 — Fixed and verified: launcher proof raced fast restart
+
+- The API could become healthy, complete its exact retry and stop before the launcher finished process/namespace/hash capture. Go assertions passed, but the coordinator correctly rejected the missing restart-unit identity instead of weakening isolation acceptance.
+- Test-only correction: launcher opt-in creates a unique per-start readiness path; parent waits for exact marker before health/actions and fails early child exit/read errors. Launcher atomically/exclusively publishes0600 marker only after every proof/hash check. Disabled/missing/valid/invalid/read-error pure cases pass with race detection. Product API unchanged. The corrected Linux retest is prepared but unrun pending fresh fixture approval. [Attempt and correction](../evidence/reviews/2026-12-27-shutdown-fix/README.md).
+
+- December27 final scoped acceptance: readiness-handshake retest Go2PASS/0skips with all3strict service proofs. Normal units exit cleanly; deadline unit actual API exit-code/Code1/Status1 at10.0467s, no supervisor kill and no persisted blocked write. APIbyte-identical to first fixedrun; source/stage/cleanup independently verified, guest37.926s/exactbaseline. BUG-090 reference-SQL and BUG-091 test-gate are accepted within this scope. Active MFA/TLS/hardened-retained/independent lost-response and broader release acceptance are not inferred. [Final evidence](../evidence/reviews/2026-12-27-shutdown-fix/README.md).
+
+
+## BUG-092 — Operator handoff omitted MFA recovery assets and retained stale phase status
+
+- Confirmed documentation finding: backup assets did not explicitly include the separate MFA state key/realm/required-mode marker or restoration of epochs, counters, revocations and capabilities. Backup/deployment status and migration feature notes also retained superseded phase limitations. No demonstrated runtime defect or deployed recovery incident.
+- Fixed the recovery checklist and linked current MFA recovery/implementation boundaries, later bounded recovery/deployment evidence and implemented financial operations. Clarified that arbitrary authentication rollback is not independently detectable and operators must hold intake closed until reconciled. Before-bytes preserved privately.
+- Regression protection: explicit asset/job checklist in [operator handoff](../OPERATOR_HANDOFF.md), source/CLI/contract cross-check and deterministic document-link/hash checks, plus independent reviewer verification. This is documentation-level protection, not a new automated MFA restore test; end-to-end authentication restore remains unverified. [Evidence](../evidence/phase7/2026-12-28/operations/README.md).
+
+- December28 Phase7.5 follow-up: stale Phase7 contract status/rebuild guidance now credits the current twelve artifacts and later scoped SSA/reference drain, without closing unverified gates. Current decision-register references and source/artifact hash checks protect readiness wording; no new runtime defect or test pass is claimed.
+
+## BUG-093 — Future proposals remained in Git-eligible current planning documents
+
+- Owner required future ideas to stay private. Independent local review identified two current proposal documents and three reachable historical versions; this is a confidentiality/publication issue, not a confirmed credential leak.
+- Root preserved exact current bytes in ignored private records, checked original hashes and replaced public current prose with neutral implemented-state pointers. No private proposal contents appear in this record. Historical copies remain reachable; no rewrite or publication was authorized/performed.
+- Regression protection: byte-identity preservation and current-pointer verification, ignore-boundary probes, bounded privacy scanning and explicit owner history-disposition gate. These are snapshot/pattern checks, not automatic semantic detection of future business ideas. Historical privacy remains **OPEN** until owner disposition. [Evidence](../evidence/phase7/2026-12-28/operations/README.md).

@@ -108,6 +108,10 @@ func deploymentShutdownAcceptance(t *testing.T, exhaustDeadline bool) {
 	}
 	start := func() (*child, string) {
 		t.Helper()
+		var readyFile string
+		if os.Getenv("AUDITPROOF_TEST_SHUTDOWN_LAUNCHER_READY") == "1" {
+			readyFile = filepath.Join(t.TempDir(), "launcher-ready")
+		}
 		listener, err := net.Listen("tcp", "127.0.0.1:0")
 		if err != nil {
 			t.Fatal(err)
@@ -120,6 +124,9 @@ func deploymentShutdownAcceptance(t *testing.T, exhaustDeadline bool) {
 		c := &child{done: make(chan error, 1)}
 		c.cmd = exec.CommandContext(f.Ctx, binary, "serve", "--deployment-mode", "reference", "--addr", addr, "--origin", origin, "--config", config, "--checkpoints", anchors.Path, "--database-url-file", dsn)
 		c.cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "TMPDIR=" + os.TempDir(), "GOMAXPROCS=1"}
+		if readyFile != "" {
+			c.cmd.Env = append(c.cmd.Env, "AUDITPROOF_TEST_SHUTDOWN_READY_FILE="+readyFile)
+		}
 		c.cmd.Stdout = &c.logs
 		c.cmd.Stderr = &c.logs
 		if err = c.cmd.Start(); err != nil {
@@ -151,6 +158,14 @@ func deploymentShutdownAcceptance(t *testing.T, exhaustDeadline bool) {
 				c.stopped = true
 				t.Fatal("process exited before health")
 			default:
+			}
+			ready, err := shutdownLauncherReady(readyFile)
+			if err != nil {
+				t.Fatal("shutdown launcher readiness", err)
+			}
+			if !ready {
+				time.Sleep(20 * time.Millisecond)
+				continue
 			}
 			resp, e := client.Get(origin + "/healthz")
 			if e == nil {
@@ -271,15 +286,16 @@ func deploymentShutdownAcceptance(t *testing.T, exhaustDeadline bool) {
 			t.Fatalf("shutdown did not finish within bounded observation: elapsed=%s", time.Since(drainStarted))
 		}
 		elapsed := time.Since(drainStarted)
-		t.Logf("deadline-exhausted shutdown elapsed=%s nonzero=%t (configured grace=10s; HTTP budget=20s)", elapsed, err != nil)
-		if elapsed >= 15*time.Second {
-			t.Log("OBSERVED LIMIT: process final exit exceeded 10s grace; store close/request timeout may extend shutdown toward 20s; wrapper-forced termination must be classified separately")
-		}
-		if err == nil {
-			t.Fatal("deadline exhaustion falsely reported successful shutdown")
+		t.Logf("deadline-exhausted shutdown elapsed=%s (configured grace=10s; shared cleanup budget=3s)", elapsed)
+		var exitErr *exec.ExitError
+		if !errors.As(err, &exitErr) || exitErr.ExitCode() != 1 {
+			t.Fatalf("deadline exhaustion must produce application-owned exit 1, not success or forced termination: %v", err)
 		}
 		if elapsed < 9*time.Second {
 			t.Fatal("process exited before shutdown grace elapsed")
+		}
+		if elapsed >= 14*time.Second {
+			t.Fatal("process exceeded 10s drain plus 3s shared cleanup and 1s scheduling margin")
 		}
 		r := <-response
 		if r.status >= 200 && r.status < 300 {
@@ -347,4 +363,52 @@ func deploymentShutdownAcceptance(t *testing.T, exhaustDeadline bool) {
 	}
 	assertStored()
 	t.Log("Source-built reference-mode SIGTERM drains database-proven in-flight append; exact acknowledgement survives process restart and retry once. Retained/cloud custody and drain deadline exhaustion are outside this check.")
+}
+
+func shutdownLauncherReady(path string) (bool, error) {
+	if path == "" {
+		return true, nil
+	}
+	marker, err := os.ReadFile(path)
+	if errors.Is(err, os.ErrNotExist) {
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	if string(marker) != "isolation-verified\n" {
+		return false, errors.New("invalid shutdown launcher readiness marker")
+	}
+	return true, nil
+}
+
+func TestShutdownLauncherReady(t *testing.T) {
+	root := t.TempDir()
+	valid := filepath.Join(root, "valid")
+	invalid := filepath.Join(root, "invalid")
+	if err := os.WriteFile(valid, []byte("isolation-verified\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(invalid, []byte("isolation-verified"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	for _, tt := range []struct {
+		name    string
+		path    string
+		ready   bool
+		wantErr bool
+	}{
+		{name: "disabled", ready: true},
+		{name: "missing", path: filepath.Join(root, "missing")},
+		{name: "valid", path: valid, ready: true},
+		{name: "invalid", path: invalid, wantErr: true},
+		{name: "read error", path: root, wantErr: true},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			ready, err := shutdownLauncherReady(tt.path)
+			if ready != tt.ready || (err != nil) != tt.wantErr {
+				t.Fatalf("readiness=(%t, %v), want ready=%t error=%t", ready, err, tt.ready, tt.wantErr)
+			}
+		})
+	}
 }

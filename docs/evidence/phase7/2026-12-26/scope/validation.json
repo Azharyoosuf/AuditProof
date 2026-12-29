@@ -1,0 +1,33 @@
+{
+  "base_revision_matches": true,
+  "blocker_groups": 7,
+  "builder_selected_count": 274,
+  "candidate_frozen": false,
+  "git_diff_check": "PASS",
+  "historical_snapshot_sha256_unchanged": {
+    "README.md": "05fa7f89d11b5146c2cd7615f2d963b1855cb0f91a84cd55033b5bf247ed4cfc",
+    "candidate-inputs.json": "389be9aef301779f4b504e9b150a4548f3ed29b4b7551d9147240c8fd36673c5",
+    "validation.json": "01f360ec3b9b1747d4527d9c4c54858b8e8332468039a8f99f02b980971af884"
+  },
+  "independent_review": "PASS: final independent recomputation of357files,274builder/83supplemental coverage, historical preservation, blockers and acceptance flags; no findings",
+  "initial_link_check": "Failed because this validation.json had not yet been generated; write-before-final-link-check order corrected. No source/product defect inferred.",
+  "local_document_links_checked": 169,
+  "make_finish_check": "PASS; {}",
+  "new_artifact_builds": 0,
+  "new_go_runtime_browser_security_tests": "not run; documentation/identity task",
+  "owner_waivers": [],
+  "packaging_safety_tests": {
+    "failed": 0,
+    "passed": 4,
+    "runtime_services": false
+  },
+  "private_runtime_paths_selected": false,
+  "public_release_ready": false,
+  "revision": "dd66a47dafd350c383e26481c1ec1da133d27cfc",
+  "runtime_verified": false,
+  "scope": "Phase7.1 selected identity/document/packaging checks only",
+  "selected_inputs_match_current_bytes": true,
+  "source_digest_matches": true,
+  "source_input_count": 357,
+  "supplemental_count": 83
+}

@@ -1,0 +1,30 @@
+{
+  "tests_passed": 2,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "prior_startup_block_reproduced": false,
+  "fixture_kind": "OrbStack LXC Ubuntu24.04 Linux arm64; reference legacy checkpoint trust; no MFA or retainedAWS",
+  "normal_drain": "PASS; exact acknowledged append survives process restart/idempotent retry",
+  "deadline_classification": "PASS for nonzero/forced termination classification; NOT graceful API exit within10s",
+  "systemd_forced_deadline_exit": {
+    "Result": "timeout",
+    "ExecMainCode": "2",
+    "ExecMainStatus": "9",
+    "stop_seconds": 15.044319117999976,
+    "go_elapsed_seconds": 15.140621239
+  },
+  "owned_guest_removed": true,
+  "baseline_preserved": true,
+  "baseline_counts": {
+    "machines": 0,
+    "containers": 9,
+    "volumes": 9
+  },
+  "guest_lifecycle_seconds": 71.74449070799983,
+  "active_test_seconds": 15.928374416000224,
+  "total_coordinator_seconds": 134.36629509925842,
+  "private_fixture_credentials_removed": true,
+  "application_sources_unchanged": true,
+  "source_frozen": false,
+  "independent_review": "PASS: raw outcomes, exact-process properties, source/binary hashes, sanitized artifacts and cleanup reviewed; forced deadline limit retained"
+}

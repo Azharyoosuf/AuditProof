@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -188,7 +189,7 @@ func migrate(ctx context.Context, args []string) error {
 	return nil
 }
 
-func serve(ctx context.Context, args []string) error {
+func serve(ctx context.Context, args []string) (result error) {
 	f := flag.NewFlagSet("serve", flag.ContinueOnError)
 	mfaRequired := f.Bool("mfa-required", false, "require built-in human MFA; must match protected live policy")
 	mfaRPID := f.String("mfa-rp-id", "", "stable MFA relying party ID")
@@ -240,6 +241,14 @@ func serve(ctx context.Context, args []string) error {
 	if e != nil {
 		return e
 	}
+	// Requests may drain after the signal context is cancelled. Cancel them only
+	// when HTTP shutdown returns, before bounded process-owned cleanup.
+	requestCtx, cancelRequests := context.WithCancel(context.Background())
+	var closeHTTP func() error
+	var closeStores []func()
+	defer func() {
+		result = errors.Join(result, cleanupAPI(cancelRequests, closeHTTP, closeStores, apiCleanupTimeout))
+	}()
 	mfaConfig, e := prepareMFA(ctx, policy, *mfaRequired, *mfaRPID, *mfaKeyFile, *origin)
 	if e != nil {
 		return e
@@ -250,7 +259,7 @@ func serve(ctx context.Context, args []string) error {
 		if err != nil {
 			return errors.New("MFA database unavailable or runtime role unsafe")
 		}
-		defer authStore.Close()
+		closeStores = append(closeStores, authStore.Close)
 		manager, err = mfa.New(ctx, authStore, *mfaConfig)
 		if err != nil {
 			return errors.New("MFA startup failed; verify protected state key, RP configuration and schema")
@@ -260,12 +269,14 @@ func serve(ctx context.Context, args []string) error {
 	if e != nil {
 		return errors.New("database startup failed; verify connectivity, schema and restricted role")
 	}
-	defer store.Close()
+	closeStores = append(closeStores, store.Close)
 	handler, e := httpapi.New(httpapi.Config{MFA: manager, HSTSIncludeSubDomains: *hstsIncludeSubDomains, Store: store, Retained: retained, PolicySource: policy, PublicKey: pub, Checkpoints: evidence.Directory{Path: *anchors}, Origin: *origin, MaxCheckpointAge: *maxAge, Static: web.Handler()})
 	if e != nil {
 		return e
 	}
 	server := &http.Server{Addr: *addr, Handler: handler, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 30 * time.Second, WriteTimeout: 30 * time.Second, IdleTimeout: 60 * time.Second, MaxHeaderBytes: 16384, TLSConfig: transport}
+	server.BaseContext = func(net.Listener) context.Context { return requestCtx }
+	closeHTTP = server.Close
 	errs := make(chan error, 1)
 	go func() {
 		if transport != nil {

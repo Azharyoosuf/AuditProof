@@ -1,0 +1,15 @@
+{
+  "helper_race": "PASS; 4 parent tests + 12 subtests, 0 skips",
+  "readiness_race": "PASS; TestMFARequiredCentralBearerAndOldCookieFence includes /api/readiness; 1.510s package result",
+  "make_check": "PASS",
+  "go_build": "exit 0 with nonfatal sandbox module stat-cache warning",
+  "git_diff_check": "PASS",
+  "make_finish_check": "PASS, {}",
+  "independent_review": "No remaining in-scope blockers; separate final review of readiness regression",
+  "guide_sha256": "9d6e4e2d9717921e62213a5012e026583d0250f5f066c4b677b7aeb6bae165a4",
+  "service_startups": 0,
+  "cloud_operations": 0,
+  "downloads": 0,
+  "full_installation": "NOT RUN",
+  "commit_or_push": "NOT PERFORMED"
+}

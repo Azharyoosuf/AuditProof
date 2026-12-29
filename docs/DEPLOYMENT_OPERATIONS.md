@@ -4,7 +4,7 @@ Phase6.1 provides a bounded deployment profile and local verification. It does n
 
 ## Runtime and startup modes
 
-Use customer-managed supported maintenance patches in the existing Go1.26/PostgreSQL18 series after compatibility verification. The development tests reuse cached Go1.26.0/PostgreSQL18.6. Those test versions are observed identities rather than a security patch recommendation. No major upgrade or download is part of6.1.
+For current builds, provision Go 1.26.12 as described in [security toolchain](SECURITY_TOOLCHAIN.md); the ignored owner-local compiler is absent from a fresh clone. PostgreSQL 18 remains required. Earlier Phase6.1 tests used Go1.26.0/PostgreSQL18.6; those are historical observations, not current toolchain recommendations. Use customer-managed supported PostgreSQL maintenance patches after compatibility verification. Follow [getting started](GETTING_STARTED.md) for ordered setup; no major upgrade or download is authorized by this document.
 
 `serve --deployment-mode reference` preserves existing development/proxy compatibility. The startup log labels this explicitly. HTTPS origin alone does not enable TLS. Without certificate flags the reference listener is HTTP and needs a correctly isolated operator TLS ingress. Forwarded headers never change authorization or cookie trust. Keep plaintext listeners on loopback or an independently protected private network. This profile does not enforce a production network boundary.
 
@@ -23,7 +23,9 @@ HTTPS retains a one-year HSTS max-age. `serve --hsts-include-subdomains` additio
 
 ## Operator preparation and command
 
-Apply checksummed migrations through schema8 with separate migration credentials. Create restricted service logins using the established migrations/capability rules. Follow [signer operations](SIGNER_OPERATIONS.md) and [publication operations](PUBLICATION_OPERATIONS.md) to bootstrap and retain the pinned genesis before starting the retained API.
+Apply checksummed migrations through schema009 (version 9) with separate migration credentials. Create restricted service logins using the established migrations/capability rules. Follow [signer operations](SIGNER_OPERATIONS.md) and [publication operations](PUBLICATION_OPERATIONS.md) to bootstrap and retain the pinned genesis before starting the retained API.
+
+Choose human authentication separately from deployment mode. Neither `reference` nor `hardened` enables MFA automatically. For MFA-required operation, complete [MFA setup and enrollment](MFA_OPERATIONS.md), including the separate MFA-admin login, protected state key, matching live policy marker/RP ID/origin and startup flags. Token-only operation is a reference authentication choice; do not treat the hardened listener as evidence of MFA.
 
 Provision certificate chain and private key, exact DNS origin and network policy. Publicly exposed deployments need certificate expiry monitoring, a renewal procedure and upstream admission/rate controls. Direct TLS acceptsTLS1.2 or newer. Certificate/key files are loaded at startup; renewal requires a controlled restart and invalidates process-local sessions. Test renewed certificates before replacing them. No automatic renewal is implemented.
 
@@ -39,6 +41,8 @@ bin/auditproof serve --deployment-mode hardened \
   --tls-key /etc/auditproof-api/private/tls-key.pem
 ```
 
+The example omits MFA flags and is a deployment placeholder, not a complete MFA-required command. After the MFA procedure, add `--mfa-required --mfa-rp-id auditproof.example.invalid --mfa-key-file /etc/auditproof-api/private/mfa.key` with the exact matching policy/realm configuration. The MFA state key is separate from the signer private key.
+
 The example binds loopback deliberately. To expose a reviewed installation, choose a binding, firewall and ingress configuration explicitly. When proxying to direct TLS, preserve the exact Host and verify upstream certificates. Origin and HTTP request Host remain application-controlled checks. A trusted reverse proxy does not automatically supply distributed rate limiting or TLS upstream verification.
 
 ## Linux service example and isolation
@@ -52,6 +56,12 @@ The API needs a read-only accepted journal with the exact ownership/modes requir
 For API isolation verify an actual process cannot write auth/trust inputs, read the signing key or connect with publisher/migration capabilities. Enforce host firewall/egress separately. systemd path restrictions are not a network allowlist and cannot protect against a host administrator. Disk/backups encryption under customer-controlled keys and independently protected restart floors require deployment-specific proof.
 
 ## Monitoring
+
+### Shutdown and exit classification
+
+The API retains a ten-second HTTP drain window after a stop signal. Requests remain live during that window. Once HTTP shutdown returns, remaining requests are cancelled and HTTP connections plus the ledger/MFA pools receive one shared three-second cleanup budget. Exhausted grace, HTTP-close failure or incomplete cleanup produces a nonzero exit; it is not reported as a clean stop. Timers do not provide hard real-time guarantees, so keep supervisor headroom rather than configuring it to kill at the drain boundary. The example fifteen-second supervisor limit was unchanged by this correction.
+
+Controlled Linux reference-mode verification observed normal draining/restart/exact retry and application-owned deadline exit at about10.05s without supervisor SIGKILL. This is not final hardened-retained/TLS/active-MFA shutdown acceptance. See the [shutdown contract](PHASE6_SHUTDOWN_CONTRACT.md) and [before/after evidence](evidence/reviews/2026-12-27-shutdown-fix/README.md). An interrupted response can still follow a committed transaction: inspect/retry the same immutable request ID/body. A nonzero process result or cleanup timeout alone is not proof of rollback completion.
 
 Keep three signals separate:
 
@@ -69,7 +79,7 @@ bin/auditproof probe --origin https://auditproof.example.invalid:8443 --mode liv
 
 For a private CA add `--ca-file /etc/auditproof-monitor/private/ca.pem`. The CA file and its immediate directory deliberately follow private-file rules because changing the trust anchor could expose the token. Never disable certificate validation. Probe rejects redirects and bounds response bodies to4KiB. Retained GET `/api/export` has a25-second handler budget for its two trust checks; other routes keep20seconds. Readiness has a15-second server budget; its CLI allows20seconds for response headers and25seconds total. Liveness retains5-second response headers and10seconds total. It emits only the probe kind and success status. Failure returns a static error and nonzero exit. Liveness never sends credentials. Host proxy environment variables do not configure this client.
 
-Provision a dedicated existing read credential for monitoring and account for all capabilities of that credential. Current named machine policy does not support events:read. A legacy reader has evidence-export capability, while a named auditor also has financial read/export scopes. This phase does not claim a new readiness-only machine identity. Protect and rotate the chosen credential accordingly; a narrower future scope needs a separate auth design. The probe performs no mutations or exports.
+The bearer-token readiness example above applies to token-only installations. Provision a dedicated existing read credential there and account for all its capabilities: a legacy reader has evidence-export capability, while a named auditor also has financial read/export scopes. **MFA-required mode rejects human/legacy bearer requests, so the readiness CLI cannot authenticate in that mode.** Current named machine policy does not support events:read and is not a workaround. Use an enrolled authenticated same-origin browser session to GET `/api/readiness` (see [getting started](GETTING_STARTED.md)); liveness CLI needs no token and remains available. No noninteractive MFA readiness credential is implemented. Do not disable MFA or expand scopes to enable a probe. A narrower future monitoring identity needs a separate authorization design. The probe performs no mutations or exports.
 
 Configure the customer's supervisor/monitor to alert on probe failures, repeated worker exits, approaching certificate expiry, stale publication and growing backlog. Retain bounded timestamped observations without tokens, DSNs, customer data or response payloads. Existing logs use static error messages where deployment/probe failures can include secrets. Raw third-party log transports require review; no vendor telemetry is added. Automated alert delivery, uptime/soak and long-window SLO evidence remain later work.
 
@@ -86,4 +96,4 @@ The new tests run a source-built production `serve` process in reference TLS mod
 
 The [actual Linux guest test](evidence/phase6/2026-12-15/recovery/linux-guest/README.md) found a managed runtime drop-in resetting security directives and LoadCredential. Inspect systemctl cat/show AND actual process namespaces, NoNewPrivs, credential access and read-only write denial. Configuration presence is insufficient. Where needed, operator-review the optional deploy/systemd/auditproof-api.service.d/zzzz-required.conf.example and verify its precedence after daemon-reload. Do not edit managed host/global settings as a shortcut.
 
-Auth authority directory/file must be service-readable0700/0600 or0400 with trusted ownership; group-readable auth is deliberately rejected. Enforce root-controlled read-only mounting to prevent runtime mutation despite service-readable ownership. Private DSN/TLS keys use LoadCredential. Keep the signer key outside API visibility. The test used a private network only to force AWS outage; do not copy that network restriction into a healthy AWS deployment without a reviewed access plan. A healthy live-AWS deployment remains deferred; clean graceful-exit status assertions were strengthened after the guest run and still need execution.
+Auth authority directory/file must be service-readable0700/0600 or0400 with trusted ownership; group-readable auth is deliberately rejected. Enforce root-controlled read-only mounting to prevent runtime mutation despite service-readable ownership. Private DSN/TLS keys use LoadCredential. Keep the signer key outside API visibility. The test used a private network only to force AWS outage; do not copy that network restriction into a healthy AWS deployment without a reviewed access plan. That December15 observation was superseded by [December19 Linux isolation/normal-exit checks](evidence/phase6/2026-12-19/linux-deployment/README.md), [December20 healthy local API/live-AWS checks](evidence/phase6/2026-12-20/export-continuation/README.md) and [December27 corrected reference-mode in-flight drain/deadline checks](evidence/reviews/2026-12-27-shutdown-fix/README.md). These are dated bounded observations, not current healthy AWS access or final-candidate acceptance. Hardened retained/systemd/active-MFA in-flight behavior, independent custody and representative recovery objectives remain open.

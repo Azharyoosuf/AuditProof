@@ -660,3 +660,104 @@ Sanitized logs, results/version/cleanup and source fingerprints: [checked-append
 | V254 | Failed oracles and resource protection | Four initial login failures, the report interaction failure and the 538.97 MiB RSS stop remain recorded. BUG-086/087 fixes preserve assertions. Retry used a 128 MiB Go heap target and GOGC=40; the same 512 MiB RSS stop applied, with 446.61 MiB peak sampled RSS. |
 | V255 | UI effects and limits | Reports, downloads, offline financial/report verification and the 103-event user oracle passed. Safari 27.3 passed 17 bounded checks; native select remains unverified and Option-Tab limitations apply. Screenshots were inspected. No complete accessibility or MFA-Safari/TLS claim. |
 | V256 | Identity, cleanup and review | Coordinators took 382.462297 seconds combined, within 20 minutes; cache warming was separate. Application source stayed unchanged; the exact tested report helper was promoted afterward. Both fixtures and owned processes/temporary keys were removed; original 9-container/9-volume baseline preserved. Independent review accepted this bounded result. [Evidence](phase7/2026-12-24/browser-regression/README.md). |
+
+
+## Fresh-checkout handoff corrections — 2026-12-26
+
+| ID | Check | Outcome |
+| --- | --- | --- |
+| V257 | Canonical preparation helper | Race tests PASS: 4 parents/12 subtests, no skips; literal canonical bytes preserved, outer envelope rejected by publisher decoder, invalid inputs emit no artifact. Independent offline helper tests also pass. |
+| V258 | Required-MFA readiness guidance | Targeted `TestMFARequiredCentralBearerAndOldCookieFence` race test PASS with readiness included; human/legacy bearer denied403. In-memory requests only, no listener. |
+| V259 | Static/build/document checks | make check/build PASS; build has nonfatal sandbox stat-cache warning. Selected 13 docs / 120 file targets / 24 shell blocks pass structural/syntax checks; no example commands or installation executed. |
+| V260 | Independent review and limits | Freshness/bootstrap order, MFA ceremony/readiness, current signer/scopes corrected; final review no in-scope blocker. No services/cloud/downloads or final clean-install/platform/security acceptance. [Evidence](phase7/2026-12-26/handoff/README.md). |
+
+
+## Phase7.1 source identity refresh — 2026-12-26
+
+| ID | Check | Outcome |
+| --- | --- | --- |
+| V261 | Selected source identity |357 current file hashes and canonical map digest match; dd66a47 base plus working tree;274 builder +83 supplemental inputs include setup/helper/tests. Selection is not a binary packaging expansion. |
+| V262 | History and requirements |All3December23 scope files unchanged; seven blocker groups retained, no owner waivers, freeze/runtime/public-ready false. Older artifacts remain stale/historical. |
+| V263 | Pure/static safeguards |Four existing packaging safety tests PASS;169document links resolve. Initial missing-report link check corrected by creating the report before final validation; recorded explicitly. No new runtime/build/security checks claimed. |
+| V264 | Review and acceptance boundary |Independent read-only selected-source/blocker review agrees; preparation complete while freeze blocked. No services/cloud/downloads/commits/publication. [Evidence](phase7/2026-12-26/scope/README.md). |
+
+
+## Linux/systemd reference shutdown rerun — 2026-12-26
+
+| ID | Check | Outcome |
+| --- | --- | --- |
+| V265 | Startup and actual isolation | Old pre-health failure not reproduced. All3service observations show exact API executable/all4UID999/NNP1, required effective policies and expected namespace probe outcomes. Original failure cause remains unproven. |
+| V266 | Normal shutdown | TestDeploymentInFlightShutdownPostgres PASS: acknowledged append survives normal SIGTERM/restart/idempotent retry; exact process exits success/Code1/Status0. |
+| V267 | Deadline classification | TestDeploymentShutdownDeadlinePostgres PASS for expected unsuccessful bounded stop. Actual systemd timeout/Code2/Status9 at15.044s; NOT proof of API10s graceful exit. No shutdown fix attempted. |
+| V268 | Provenance, limits and cleanup | Offline Go1.26.12 Linuxarm64/CGO0 test artifacts, PG18.7 and71.744s guest lifecycle.257application hashes unchanged; exact0VM/9container/9volume baseline and credential cleanup confirmed independently. No retainedAWS/MFA/physical/fullrelease claim. [Evidence](phase6/2026-12-26/linux-shutdown/README.md). |
+
+
+| V269 | Focused shutdown source review | Root/independent reviewer agree HTTP10s shutdown does not cancel active20s request before pool Close waits for acquired connection. Inspected current source and exact cached Go1.26.12/pgx5.13.0/puddle2.2.3. No new runtime test, fix or stack capture; BUG-090 remains OPEN. [Evidence](reviews/2026-12-26-shutdown/README.md). |
+
+
+## BUG-090 implementation — 2026-12-27
+
+| ID | Check | Outcome |
+| --- | --- | --- |
+| V270 | Pure shutdown cleanup race checks |9passes:6functions+3startup subsets; no failures/skips. Cancel-before-close, one shared timeout, both pools, HTTP error/timeout preservation and blocked-fake cleanup verified. Not actual serve/PG proof. |
+| V271 | Static/build/integration test preparation |make check/build/finish/diff PASS. Existing held-lock case now requires exit1 and9s<=elapsed<14s with nofalse2xx/nopersist; authored, not executed. Linux wrapper additionally needs actual systemd exit classification. |
+| V272 | Review and pending runtime |Independent final source/test/preflight review no correctness blocker; no new services started. Fresh before/after PG/Linux and full loopback race suite remain pending authorization, BUG-090 runtime acceptance OPEN. [Evidence](reviews/2026-12-27-shutdown-fix/README.md). |
+
+
+| V273 | Host race regression |24packages/1125tests-subtestsPASS,118skip/0fail, DB/external optins cleared; exactsource/skip list retained as attempt1. No transferred pass for later test-only handshake source. |
+| V274 | Before/fix Linux deadline |OldpinnedAPI fails15.1709s/actualsystemdtimeout9. FixedAPI Go2PASS and actualdeadlineexit-code/Code1/Status1at10.0411s. Strict coordinatorFALSE onmissingfast-restartidentity; no assertion waived. |
+| V275 | Fixture cleanup |Guest77.499s, deleted/privatecredsremoved, exact0VM9container9volumebaseline and ownedhostgroupsreaped. Raw/sanitized independentreview agrees. |
+| V276 | Test-only readiness correction |Opt-inper-launchatomic0600marker afterallproofs, parentwaitbeforehealth/actions.6pure racepasses, packagevet/diffPASS, independentpreflightnoblocker. Fixed-onlyLinuxretestNOTRUN pendingfreshapproval. [Evidence](reviews/2026-12-27-shutdown-fix/README.md). |
+
+
+| V277 | Fixed-only Linux retest |Go2PASS/0skip; all3units readiness/isolation/APIhash/finalprocess proofs complete. Normal units success0; held-query deadline actualAPI exit-code/Code1/Status1at10.0467s, no supervisor timeout/SIGKILL. |
+| V278 | Final identity and cleanup |APIbyte-identical to firstfixed3d77145...; all259source hashes andstageidentitiesmatch. Guest37.926s removed/privatecredsremoved/exactbaseline; independentrawreview accepts scopedBUG090/091closure. |
+| V279 | Honest remaining coverage |Attempt1 remainsFALSE; earlierhost24pkg/1125pass/118skip isnotrelabeledfinaltesthelperfullsuite. NoactiveMFA/TLS/hardenedretained/lostresponse/physical/fullrelease acceptance; nocommit/push. [Evidence](reviews/2026-12-27-shutdown-fix/README.md). |
+
+
+## Phase7.1 preparation completion — 2026-12-27
+
+| ID | Check | Outcome |
+| --- | --- | --- |
+| V280 | Current selected source identity |360files/276builder+84supplemental; canonicaldigest andcurrentbytesmatch, dd66a47+workingtree. NewshutdownGo/test/contract andtestreadygate included. |
+| V281 | Scoped evidence/history binding |LatestreferenceLinuxproofsource/hashbindscurrentinputs; scopedtrue vsfinal-runtime/freeze/publicreadyfalse. Dec23/26recordbytespreserved;7broadergroups/no ownerwaivers retained. |
+| V282 | Structural/safeguard checks |4existingpackagingtestsPASS;177localfiletargetsresolve. No newbuild/runtime/services; finaldiff/finishchecks applyonlystructural scope. [Evidence](phase7/2026-12-27/scope/README.md). |
+
+| V283 | Final independent identity review |Final360map digest718c27c645a558edf5ca106ab827f3ece0c89c934e345b9de296a1076a9a8d66 confirmed; only release-contract heading changed from explicitly preserved reviewdraft.276+84coverage/259runtimebinding/9historicalhashes/falsefinalflags PASS; no remaining finding. Preparation complete, freeze blocked. |
+
+
+| V284 | Isolated source reproduction |395-file export includes current360selectedinputs; fresh caches/local archive proxy; four executables/helper builds and module verification PASS. Not internet installation or runtime proof. |
+| V285 | Pre-database CLI setup |Separate synthetic identities, signing key, canonical keyring/genesis/receipt; digest matches. Finance/helper retest PASS after preserved missing-fixture export failure. |
+| V286 | Cleanup/limits |Owned source/cache/key/token workspace removed;0services/AWS/browser. Complete7.2 runtime/retention/platform acceptance NOT RUN. [Evidence](phase7/2026-12-27/clean-reproduction/README.md). |
+
+
+| V287 | Fresh local database/MFA setup |SourceCLI migration/restrictedroles/identity/operatorgrant PASS;48MFA/migrationcases0skips; PG18.6 durabilitysettingson. |
+| V288 | Finance/report/TLS/browser |13furtherselectedGo cases0fail0skip; finance/reportChrome and33MFAchecks/recovery200→401PASS. Source/artifact hashesbound; testcustody/referenceprofiles, not realretainedMFAworkflow. |
+| V289 | Resource retry/cleanup |Initial521.75MiBGo stop preservedFAIL; separatecompile/processretryPASS71.13s/peak460.59MiB under512. Bothownedfixtures/volumes/privatefiles/newbinariesremoved,0ownedprocesses/exact9/9baseline. AWS/full7.2stillopen. [Evidence](phase7/2026-12-27/local-runtime/README.md). |
+
+| V290 | Independent final subset review |Raw/public attempts, adapters,303current source hashes,61case/33MFA totals, initialfailure and cleanup agree; no materialissue. FreshrootDocker/processcheckexact9/9and0owned; finish/diff/JSON/linksPASS. Full7.2 remains open. |
+
+
+| V291 | Packaging/static/frontend |4existingpackagingguards,makecheck,57frontendtests0skipPASS; startup/MFA/helper/storagepointersrefreshed. |
+| V292 | Twelve artifacts |276sourcehashesunchanged;3targets4commands,exact45files/42checksums/metadata/samplesPASS;4native no-serviceCLI smoke checksPASS. Unfrozen/publicfalse/runtimefalse. |
+| V293 | Matched demo and preserved attempts |Initialsandboxpsfailure andwrongpackagezero-test runpreserved/uncredited; exactintegrationoracle racePASS withnamed-eventassertion. Independentartifactreview nofinding; runtime/fullretaineddemo notrun. [Evidence](phase7/2026-12-28/artifacts/README.md). |
+
+| V294 | Final independent packaging/evidence review |Public/private manifests/12metadata sets/42checksums/operator hashes/correct oracle events agree; no actionablefinding. Source/operator/JSON/links/finish/diffPASS. Narrow privacy checks only; fullhistory/license/security/runtime acceptance remain open. |
+
+
+| V295 | Operator documentation |MFArecoveryassets/rollback/intake checklist andlaterboundedstatus corrected; CLI/source review noflagmismatch. No end-to-endMFArestore claim. |
+| V296 | Notices/provenance |36declared/compiledmoduleversionsagreeacross12binaries;42module+2Go+3skillnotices preserved/hashbound. OriginalfindskillsHEADunknown; matchingpinnedsnapshotverified. Ownerlicense/legalcompatibilityopen. |
+| V297 | Privacy review/remediation |Initial3299current/2611reachableblobscan; nogenuinecredentialconfirmed. Two currentproposals preserved privately/neutralpointers;3historicalversionsremain. Homepaths/history/semanticprivacyownerdispositionopen. [Evidence](phase7/2026-12-28/operations/README.md). |
+
+| V298 | Final operator/provenance/privacy subset |Independentdocs/36module/42notice reviewaccepted; finaldelta68files753987bytes oneprosefalsepositive/nogenuinecredentialconfirmed. Two originalshashverified0600/ignored,3historycopiesremain;96MBownedscan copiesremoved. Source/operator/links/notices/finish/diffchecksPASS; no fullrelease/privacy/legalcertification. |
+
+
+| V299 | Readiness artifact reconciliation |12actualbinaries/42checksums/45targetfiles/276currentbinaryinputs/49noticefiles match; no rebuild/new runtime needed. Workingtree modified; candidate notfrozen. |
+| V300 | Final handoff/decision register |Owner filelist/setup/operator/recovery/evidence references prepared;9unwaivedgates remainopen/blocked/incomplete. No release/publication/submission acceptance. |
+| V301 | Independent review carry-forward |Stalecurrentcontract/rebuild wording corrected. Privacy originals/pointers/history and priornotice evidence rechecked; narrow newdocument review/finalsourcechecks recorded separately, no fullhistory/runtime rescan. [Evidence](phase7/2026-12-28/readiness/README.md). |
+
+| V302 | Final preparation review/closure |Independentrelease andnarrowprivacy reviewaccepted scopedhandoff; source/artifact/notice/gate/link/JSON/source-snapshot checks recorded. Current/ignored/history limits explicit; candidate/freeze/release/publication flags remainfalse. |
+
+| V303 | Owner MIT application |CanonicalMIT body/owner copyright2026AzharYoosufSadiq; currentstatus/link/hashchecks. Thirdparty47noticebodies/276binaryinputsunchanged; no runtime/history/visibility/release approval. [Evidence](phase7/2026-12-28/mit-license/README.md). |
+
+| V304 | README presentation |4existingrealcapturepixelsinspected/bytestillbound;alttext/captions/50localrefs/PNG/Markdownstructure/276unchangedbinaryinputsPASS. Independentcommand/claimreviewaccepted; no newruntime/GitHubrender/releasepass. [Evidence](phase7/2026-12-28/readme/README.md). |

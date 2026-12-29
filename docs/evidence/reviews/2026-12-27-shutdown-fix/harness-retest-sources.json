@@ -1,0 +1,11 @@
+{
+  "purpose": "test-only readiness race correction, NOT runtime-tested",
+  "source_sha256": {
+    "internal/integration/shutdown_acceptance_test.go": "bb84210975ec9fff42a43ec68839380662f1b2b6fcd1e1228647a9e4bf3073cd",
+    ".local/shutdown-fix-20261227-retest/run.py": "e1a3dafd76a0941d8268bbd70051ee4998134e576c8bdaa633adbb6aa296afa9",
+    ".local/shutdown-fix-20261227-retest/stage/shutdown-service.py": "f6d972168cfe8676bb3a0ac4c93d7d6111678004c5a3a735120fbc5e148c9df9"
+  },
+  "production_api_unchanged_from_attempt1": true,
+  "new_guest_started": false,
+  "independent_preflight_review": "no blocking finding"
+}

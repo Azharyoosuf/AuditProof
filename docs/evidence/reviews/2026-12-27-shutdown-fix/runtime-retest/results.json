@@ -1,0 +1,41 @@
+{
+  "coordinator_accepted": true,
+  "go_tests_passed": 2,
+  "go_tests_failed": 0,
+  "go_tests_skipped": 0,
+  "normal_drain_restart_retry": "PASS; actual clean exit status0 for both normal units",
+  "deadline": {
+    "go_elapsed_seconds": 10.125295045,
+    "systemd_stop_seconds": 10.046692014000087,
+    "Result": "exit-code",
+    "ExecMainCode": 1,
+    "ExecMainStatus": 1,
+    "supervisor_kill": false
+  },
+  "all_three_unit_identity_isolation_and_readiness_proofs": true,
+  "source_unchanged": true,
+  "fixed_api_sha256": "3d77145d76991338fbd4ae0d39e9b95b018f356fe537179d74ea616aa4dca4fa",
+  "byte_identical_to_attempt1_fixed_api": true,
+  "guest_lifecycle_seconds": 37.92644858299991,
+  "active_test_seconds": 10.915615417000026,
+  "total_coordinator_seconds": 42.290674924850464,
+  "guest_removed": true,
+  "private_credentials_removed": true,
+  "baseline_preserved": true,
+  "baseline_counts": {
+    "machines": 0,
+    "containers": 9,
+    "volumes": 9
+  },
+  "owned_host_go_groups_reaped": [
+    "build-api",
+    "build-tests"
+  ],
+  "independent_raw_review": "PASS within scoped referenceSQL/testlauncher acceptance",
+  "remaining_limits": [
+    "hardened-retained/TLS/liveMFA shutdown",
+    "separate lost-response ambiguity acceptance",
+    "broader security/performance/recovery/custody/release gates",
+    "Phase7.1 selected identity and final release binaries need refresh"
+  ]
+}

@@ -2,14 +2,17 @@
 
 Prepared December 21, 2026 for operator-approved execution. **Demo execution was NOT RUN by this documentation task.** This describes existing interfaces, not a release acceptance result. See the [Phase 7 release contract](PHASE7_RELEASE_CONTRACT.md), [current state](PROJECT_STATE.md) and [Evidence Pack](BUILD_EVIDENCE.md).
 
+December28 artifact refresh: [Phase7.3 local candidates and literal sample checks](evidence/phase7/2026-12-28/artifacts/README.md) passed; the full retained walkthrough below remains unexecuted. December27 [local browser/finance/report/MFA subsets](evidence/phase7/2026-12-27/local-runtime/README.md) are separate test-custody/reference observations, not execution of this complete production demo.
+
 ## Prepare the environment
 
 Use synthetic data only and obtain explicit operator authorization for the selected services and any retained-object writes. This document grants no startup, provisioning, download or cloud-write permission. Use the current Go 1.26.12 candidate and PostgreSQL 18. The [calibration handoff](../handoff/windows-calibration/HANDOFF.md) explains sample provenance but contains historical toolchain guidance and unverified Windows/WSL execution; it is not the application installer.
 
-Before opening the dashboard, the operator must complete:
+Follow [getting started](GETTING_STARTED.md) for the ordered build/bootstrap procedure. Before opening the dashboard, the operator must complete:
 
-- [Database migrations](DATABASE_MIGRATIONS.md) through schema8 with separate migration credentials and restricted runtime/reader/publisher logins; no runtime table ownership or direct history mutation privileges.
+- [Database migrations](DATABASE_MIGRATIONS.md) through schema009 (version 9) with separate migration credentials and restricted runtime/reader/publisher logins; no runtime table ownership or direct history mutation privileges.
 - [Named identity provisioning](ACCESS_OPERATIONS.md) for the same synthetic tenant: a preparer, a genuinely separate reviewer/approver and optionally an auditor. Protect token delivery/configuration; do not record tokens, DSNs or private keys in evidence. No anonymous hosted admin or browser tenant override is available.
+- [MFA preparation](MFA_OPERATIONS.md) for an MFA-required demo: independently verified named people, separate enrollment capabilities, protected state key and matching policy/realm/startup configuration. A token-only reference demo must be explicitly recorded as such; `--deployment-mode hardened` does not itself enable MFA.
 - [Isolated signer preparation](SIGNER_OPERATIONS.md), public keyring/policy pins and protected journal state; the API must not read the signing private key.
 - [Vault setup](VAULT_AWS_SETUP.md) and [retained publication](PUBLICATION_OPERATIONS.md), including retained genesis and fresh, consistent required trust. Supply only verifier access to runtime. Same-account/local synthetic custody does not establish independent administration.
 - [Reviewed deployment](DEPLOYMENT_OPERATIONS.md), protected configuration/credentials and TLS/network boundaries. The legacy Compose example does not bootstrap retained finance mode. Missing/stale/inconsistent trust must fail closed; never relax freshness or bypass checks to make the demo work.
@@ -18,7 +21,7 @@ Record candidate identity, actual tool/database versions, named actor assignment
 
 ## Import and reconcile
 
-1. Open the approved instance. Enter the operator-issued preparer credential at **Access credential**, then **Connect securely**. Browser secrets are exchanged for an HttpOnly session and are not saved in browser storage.
+1. Open the approved instance. Enter the operator-issued preparer credential at **Access credential**, then **Connect securely**. In MFA-required mode, first-time enrollment also needs the separately delivered enrollment capability under **Have an enrollment code?** and the browser's authenticator ceremony; enrollment is followed by a separate passkey sign-in verification. Later sign-ins require the credential and passkey verification. Token possession alone grants no human session in this mode. In an explicitly recorded token-only reference demo, the credential alone establishes the session. Sessions use HttpOnly cookies; the console does not save credentials in browser storage. Repeat the applicable sign-in procedure for the genuinely separate reviewer/approver.
 2. Open **Imports**, choose invoice source kind and upload [sample-invoices.csv](../handoff/windows-calibration/sample-invoices.csv). Use **Preview CSV**; inspect diagnostics, duplicate counts, expiration and original/manifest hashes. Explicitly confirm the manifest digest before permanent acceptance. Repeat with payment source kind and [sample-payments.csv](../handoff/windows-calibration/sample-payments.csv). Preserve both accepted source IDs. Duplicate assertions are intentional; do not clean or silently merge the samples.
 3. Open **Reconciliation** and create a run using those IDs. Set invoice start `2000-01-01` inclusive, invoice end `2001-01-01` exclusive and payment cutoff `2001-01-01` exclusive. The payment exactly on the cutoff is excluded. Record the returned run ID, manifest hash and review head.
 4. Compare the result with the committed [literal oracle](../handoff/windows-calibration/sample-financial-oracle.json):

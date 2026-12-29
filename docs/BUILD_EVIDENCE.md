@@ -1,4 +1,24 @@
+Latest README presentation: [December28 product overview and screenshots](evidence/phase7/2026-12-28/readme/README.md) adds four actual synthetic dashboard captures, workflow/architecture, setup/offline verification and operator links. Image/link/source checks and independent claims review passed; no new runtime or GitHub-render acceptance is claimed.
+
+Latest readiness/owner handoff: [December28 Phase7.5](evidence/phase7/2026-12-28/readiness/README.md) reconciles local source/artifact/operator/evidence identities and records the [open-gate decision](RELEASE_HANDOFF.md). Local handoff preparation is complete; freeze/release/publication acceptance is withheld pending existing verification and owner privacy/license decisions. No new runtime services or publication.
+
+Latest operator/provenance/privacy preparation: [December28 Phase7.4](evidence/phase7/2026-12-28/operations/README.md) adds an operator handoff, fixes recovery/status documentation, preserves36compiled-module notices and recovers development-skill provenance. Current private proposals were preserved privately/replaced by neutral pointers; historical copies/personal paths and owner source-license approval remain publication gates. No runtime services or publication.
+
+Latest runnable artifact preparation: [December28 Phase7.3](evidence/phase7/2026-12-28/artifacts/README.md) rebuilt12binaries/three targets with current source hashes, all42checksums/metadata/content checks, native no-service CLI smoke and matched synthetic oracle. Independent packaging review accepted; preserved sandbox/empty-test-selector attempts. Unfrozen/unpublished; complete retained demo and final runtime/release acceptance remain open.
+
+Latest local runtime verification: [December27 Phase7.2 subsets](evidence/phase7/2026-12-27/local-runtime/README.md) passed fresh PostgreSQL/MFA/migration, reference TLS, finance/report/offline and Chrome flows,61selected Go cases/0skips plus33MFA browser checks. Preserved memory-stop attempt, unchanged limits, independent preflight and verified fixture cleanup; real retained MFA installation/AWS custody and final acceptance remain open.
+
+Latest clean-reproduction preparation: [December27 isolated build](evidence/phase7/2026-12-27/clean-reproduction/README.md) passed executable builds and pre-database CLI setup after correcting the public-fixture export selection. Owned temporary copy/caches/keys removed; integrated runtime acceptance remains pending.
+
 # Auditproof — Codex Evidence Pack
+
+Latest onboarding corrections: [December26 fresh-checkout handoff](evidence/phase7/2026-12-26/handoff/README.md) records the ordered setup guide, canonical public-artifact preparation helper, schema/toolchain/MFA fixes, scoped offline checks and independent review. Full clean-install execution and final release acceptance remain pending.
+
+Latest Linux shutdown check: [December26 reference/systemd rerun](evidence/phase6/2026-12-26/linux-shutdown/README.md) passes normal in-flight drain/restart and correctly classifies deadline failure. The old startup block did not recur; deadline exhaustion required systemd SIGKILL at15s and does not establish10s graceful exit. Owned guest/credentials removed with exact baseline preservation; no product fix or full6.4a closure.
+
+Focused shutdown diagnosis: [December26 BUG-090](evidence/reviews/2026-12-26-shutdown/README.md) traces HTTP-grace/request-context/pool-cleanup mismatch in a bounded source-only review. Application code is unchanged; the proposed cancellation/cleanup fix and regression strengthening remain unimplemented.
+
+Latest shutdown implementation: [December27 BUG-090](evidence/reviews/2026-12-27-shutdown-fix/README.md) preserves normal drain and bounds remaining cancellation/HTTP/pool cleanup. Pure race/static/build and host noDB race checks pass within their recorded versions. After preserving a rejected first fixture, final fixed-only PostgreSQL/Linux verification passes normal drain/restart/exact retry and application-owned deadline exit1 at10.05s, all strict service proofs and exact cleanup. Broader profile/release gates remain open. December26 candidate identity and older binaries now need refresh after verification.
 
 Current completion/blockers: [release readiness matrix](RELEASE_READINESS.md). Detailed historical evidence and original acceptance requirements remain authoritative for their stated scope.
 
@@ -14,7 +34,7 @@ Phase7 local preparation: [contract](PHASE7_RELEASE_CONTRACT.md), [demo](DEMO_WA
 
 Latest security continuation: [December23 MFA/ASVS](evidence/phase6/2026-12-23/security/README.md): all134 pending source assessments recorded; required-mode MFA implementation/pure checks and bounded reviews complete. [Bounded MFA runtime](evidence/phase6/2026-12-23/security/mfa-runtime/README.md) now passes after two fixes. Production/profile-specific coverage, refreshed scans, assessed gaps and independent custody remain open.
 
-Latest Phase7.1: [scope and source identity](evidence/phase7/2026-12-23/scope/README.md) records301 selected inputs and intended artifact matrix. Preparation is complete; final candidate freeze remains blocked. No new artifacts/services or publication.
+Latest Phase7.1: [December27 scope/identity completion](evidence/phase7/2026-12-27/scope/README.md) binds current selected inputs after verified BUG-090/091 correction. Earlier identities/failures are preserved. Preparation complete; final candidate freeze and broader mandatory gates remain open. No new release artifacts, services, commit/tag or publication in this identity task.
 
 Latest browser regression: [December24 remaining browser coverage](evidence/phase7/2026-12-24/browser-regression/README.md) accepts all11broader browser workflows plus signerparent across preserved attempts. Safari native select remains unverified; test-helper synchronization was corrected, resource stops and exact cleanup retained. No complete7.2/freeze claim.
 

@@ -1,0 +1,43 @@
+{
+  "added": [
+    "cmd/auditproof/mfa.go",
+    "cmd/auditproof/mfa_test.go",
+    "cmd/auditproof/session_hardening_test.go",
+    "cmd/auditproof/shutdown.go",
+    "cmd/auditproof/shutdown_test.go",
+    "internal/httpapi/mfa.go",
+    "internal/httpapi/mfa_test.go",
+    "internal/httpapi/session_hardening_test.go",
+    "internal/integration/shutdown_acceptance_test.go",
+    "internal/mfa/manager.go",
+    "internal/mfa/manager_test.go",
+    "internal/mfa/types.go",
+    "internal/mfastore/postgres_test.go",
+    "internal/mfastore/store.go",
+    "internal/mfastore/store_test.go",
+    "internal/mfastore/transitions_postgres_test.go",
+    "migrations/009_human_mfa.sql",
+    "migrations/human_mfa_postgres_test.go",
+    "migrations/human_mfa_test.go",
+    "web/mfa_test.mjs",
+    "web/public/mfa.mjs"
+  ],
+  "removed": [],
+  "changed": [
+    "cmd/auditproof/main.go",
+    "go.mod",
+    "go.sum",
+    "internal/httpapi/auth.go",
+    "internal/httpapi/policy.go",
+    "internal/httpapi/server.go",
+    "internal/integration/deployment_acceptance_test.go",
+    "migrations/apply.go",
+    "migrations/embed.go",
+    "scripts/build_release_candidates.py",
+    "web/app_test.mjs",
+    "web/assets.go",
+    "web/public/app.js",
+    "web/public/index.html",
+    "web/public/styles.css"
+  ]
+}

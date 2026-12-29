@@ -1,0 +1,19 @@
+{
+  "implementation": "applied; real PostgreSQL/Linux verification pending fresh startup authorization",
+  "pure_race_passes": 9,
+  "pure_race_functions": 6,
+  "pure_race_subtests": 3,
+  "pure_race_failures": 0,
+  "pure_race_skips": 0,
+  "make_check": "PASS",
+  "go_build_all": "PASS",
+  "finish_check": "PASS",
+  "diff_check": "PASS",
+  "independent_implementation_review": "no correctness finding; timing test budgets widened",
+  "fixture_startup_approved": false,
+  "postgres_linux_before_after": "NOT RUN",
+  "full_host_race_with_loopback_fixtures": "NOT RUN",
+  "broader_release_gates": "unchanged",
+  "committed": false,
+  "published": false
+}

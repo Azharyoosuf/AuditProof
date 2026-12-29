@@ -1,0 +1,135 @@
+{
+  "kind": "isolated source-export cold build with locally preseeded dependency archive proxy",
+  "started": 1798368392.28104,
+  "commands": [
+    {
+      "label": "compiler",
+      "exit": 0,
+      "seconds": 0.022
+    },
+    {
+      "label": "module-download-from-local-archives",
+      "exit": 0,
+      "seconds": 0.832
+    },
+    {
+      "label": "module-verify",
+      "exit": 0,
+      "seconds": 0.333
+    },
+    {
+      "label": "four-product-builds",
+      "exit": 0,
+      "seconds": 46.786
+    },
+    {
+      "label": "public-input-helper-build",
+      "exit": 0,
+      "seconds": 0.256
+    },
+    {
+      "label": "metadata-auditproof",
+      "exit": 0,
+      "seconds": 0.008
+    },
+    {
+      "label": "metadata-auditproof-signer",
+      "exit": 0,
+      "seconds": 0.006
+    },
+    {
+      "label": "metadata-auditproof-publisher",
+      "exit": 0,
+      "seconds": 0.007
+    },
+    {
+      "label": "metadata-auditproof-vault",
+      "exit": 0,
+      "seconds": 0.007
+    },
+    {
+      "label": "metadata-prepare-trust-inputs",
+      "exit": 0,
+      "seconds": 0.005
+    },
+    {
+      "label": "pure-finance-and-preparation",
+      "exit": 1,
+      "seconds": 25.311
+    },
+    {
+      "label": "pure-finance-and-preparation",
+      "exit": 0,
+      "seconds": 0.554
+    },
+    {
+      "label": "identity-preparer",
+      "exit": 0,
+      "seconds": 0.482
+    },
+    {
+      "label": "identity-reviewer",
+      "exit": 0,
+      "seconds": 0.027
+    },
+    {
+      "label": "identity-list",
+      "exit": 0,
+      "seconds": 0.012
+    },
+    {
+      "label": "signer-keygen",
+      "exit": 0,
+      "seconds": 0.425
+    },
+    {
+      "label": "initial-keyring",
+      "exit": 0,
+      "seconds": 0.369
+    },
+    {
+      "label": "signer-genesis",
+      "exit": 0,
+      "seconds": 0.013
+    },
+    {
+      "label": "canonical-genesis-receipt",
+      "exit": 0,
+      "seconds": 0.008
+    }
+  ],
+  "fresh_build_cache_initially_absent": true,
+  "fresh_module_cache_initially_absent": true,
+  "global_go_configuration": "disabled",
+  "git_metadata_copied": false,
+  "external_network_dependency_bootstrap": "NOT RUN",
+  "runtime_services_started": 0,
+  "complete_installation_verified": false,
+  "cleanup_pending": false,
+  "binary_sha256": {
+    "auditproof": "ecba7c9986ac776a96a827d125a64a99e86bdbe22cc058b3a46089a32a9ddd65",
+    "auditproof-signer": "915c9d8bc938bd54bb0810ae5c55efbedcb2ad52ec6945994368e1a3db2c6bba",
+    "auditproof-publisher": "7175439e72a084db67664baec5b3aa7487632e5da9e9362173c14ed2d6009056",
+    "auditproof-vault": "165e6b9026c8ab5e3c47fcafe3a4316019205891390d7a2a850c91b80da9504f",
+    "prepare-trust-inputs": "0f677082aa71bc7531d7379b5b46adf15ff6a7f610ad83b2f23e530e02e86885"
+  },
+  "standalone_build_and_preDB_preparation_pass": true,
+  "elapsed_seconds": 163.47261881828308,
+  "initial_failure_preserved_at": "attempt1/build-results.json",
+  "initial_failure": "pure-finance-and-preparation failed; private bounded output retained",
+  "continuation": "synthetic fixture dependencies added; unchanged production binaries reused",
+  "initial_public_artifact_checks": {
+    "policy_sha256": "3688d24004b03c3875301030c1cd16638e4b3c6c9e4c3cb73f6da6e2920387d6",
+    "genesis_receipt_sha256": "b4afbd83b91f322754ad67391a3d99154e0a83c93641e22c1ac029a92b009b64",
+    "signer_declared_receipt_digest_matches": true,
+    "independent_custody": false
+  },
+  "source_copy_unchanged": true,
+  "cleanup": {
+    "owned_temporary_workspace_removed": true,
+    "source_copy_build_and_module_caches_test_keys_and_tokens_removed": true,
+    "services_started": 0,
+    "existing_project_or_resources_deleted": false,
+    "cleanup_note": "Go module cache read-only directories required owner-write permission before removal; confined to owned workspace."
+  }
+}

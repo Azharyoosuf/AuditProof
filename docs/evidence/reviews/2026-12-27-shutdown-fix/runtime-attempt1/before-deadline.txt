@@ -1,0 +1,7 @@
+=== RUN   TestDeploymentShutdownDeadlinePostgres
+    shutdown_acceptance_test.go:40: Using operator-supplied executable or execution launcher; SHA256 below binds the selected child, API binary provenance is runner-owned
+    shutdown_acceptance_test.go:40: selected child executable sha256=b2f309439938e03c75d38442f5b02907a08be963fb241acaa7be72dbb2c8fc67 test-runtime=go1.26.12 target=linux/arm64
+    shutdown_acceptance_test.go:40: deadline-exhausted shutdown elapsed=15.170851776s (configured grace=10s; shared cleanup budget=3s)
+    shutdown_acceptance_test.go:40: process exceeded 10s drain plus 3s shared cleanup and 1s scheduling margin
+--- FAIL: TestDeploymentShutdownDeadlinePostgres (15.40s)
+FAIL

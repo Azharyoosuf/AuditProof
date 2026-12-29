@@ -79,7 +79,7 @@ func mfaTransportServer(t *testing.T) (*Server, *mfaTransportRepo, string) {
 
 func TestMFARequiredCentralBearerAndOldCookieFence(t *testing.T) {
 	s, _, _ := mfaTransportServer(t)
-	for _, path := range []string{"/api/session", "/api/events", "/api/status", "/api/finance/runs/any", "/api/export"} {
+	for _, path := range []string{"/api/session", "/api/events", "/api/status", "/api/readiness", "/api/finance/runs/any", "/api/export"} {
 		for _, token := range []string{"synthetic-alice", "synthetic-legacy"} {
 			r := httptest.NewRequest("GET", "http://localhost"+path, nil)
 			r.Header.Set("Authorization", "Bearer "+token)
