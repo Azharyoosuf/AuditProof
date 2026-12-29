@@ -1,0 +1,18 @@
+{
+  "checked_date": "2026-12-29",
+  "official_challenge_url": "https://www.geeksforgeeks.org/build-with-codex-access-code",
+  "public_requirements_rechecked": true,
+  "requirements": [
+    "public GitHub repository with real history and AGENTS.md",
+    "Codex evidence for lifecycle and actual model use",
+    "live URL or runnable release"
+  ],
+  "repository": "Azharyoosuf/AuditProof",
+  "repository_visibility": "private",
+  "published_releases": 0,
+  "submission_form_access": "tool inaccessible; fields and submission must be checked by owner",
+  "workshop_based_deadline": "owner workshop date not verified",
+  "required_files_present": true,
+  "complete_submission_claim": false,
+  "visibility_or_release_mutations": false
+}

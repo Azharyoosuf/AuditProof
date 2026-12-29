@@ -201,3 +201,7 @@ The [sanitized-copy record](evidence/publication/2026-12-29/README.md) records c
 ## December 29 CI dependency advisory remediation
 
 The first hosted CI run blocked four module-level x/crypto advisories. The focused dependency update preserves the strict gate, refreshes affected notices and passes local package scans, full real-PG race checks, separate MFA persistence checks, frontend/tooling and native/Linux builds. [Observed results, exact skips, source identities and limits](evidence/ci-dependency-update/2026-12-29/README.md). Hosted verification is pending the fix push at this evidence capture; historical failures and broader release gaps remain.
+
+## December 29 hosted-CI hook fixture correction
+
+The dependency fix passed hosted security,24Go packages and frontend checks, then exposed five ambient-Git-configuration failures in the hook test fixture. Test-only isolation and two deterministic regressions now pass all12focused tests and full tooling with global/env filters injected. Production hook safeguards and workflow are unchanged. [Before/after evidence and limits](evidence/ci-hook-isolation/2026-12-29/README.md). The next hosted run determines final-commit CI status; submission/publication and broader release gates remain separate.

@@ -2,6 +2,9 @@
 
 December 28, 2026. **Local handoff preparation is complete; release acceptance, freeze and publication approval are withheld.** This is an evidence-based status decision, not a production or organizer certification. [Decision register](evidence/phase7/2026-12-28/readiness/gates.json), [identity checks](evidence/phase7/2026-12-28/readiness/identity-checks.json), [review record](evidence/phase7/2026-12-28/readiness/README.md).
 
+
+December29 submission-preflight amendment: sanitized development history is now pushed to the owner’s private repository and the dependency advisory fix is verified locally, with its hosted application tests passing. The hook-test environment correction is recorded separately; see the final revision’s Actions status. The [current submission checklist](evidence/SUBMISSION.md) records that public visibility and a runnable release/live link remain unresolved. Earlier tables below describe their dated capture state; broader release acceptance remains withheld.
+
 Owner license amendment: [MIT](../LICENSE), copyright 2026 Azhar Yoosuf Sadiq, is now selected and applied. The [dated license update](evidence/phase7/2026-12-28/mit-license/README.md) supersedes the source-choice-pending part of earlier gate/manifests; distribution-notice review, privacy and other release gates remain open.
 
 ## What is ready locally

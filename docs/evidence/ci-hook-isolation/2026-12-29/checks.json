@@ -1,0 +1,65 @@
+{
+  "before_hosted": {
+    "run_id": 52464740690,
+    "commit": "5c88fccfe345d0ac5162c6227a726fd4bf9bbad4",
+    "status": "failure",
+    "security_step": "success",
+    "Go_packages_passed": 24,
+    "frontend_TAP_summary": {
+      "tests": "57",
+      "pass": "57",
+      "fail": "0"
+    },
+    "failing_hook_tests": [
+      "test_clean_and_formatted_untracked_files_pass_without_writes",
+      "test_subdirectory_hook_and_json_protocol",
+      "test_symlink_escape_and_size_limit_fail_safely",
+      "test_tracked_whitespace_failure_and_ignored_files",
+      "test_untracked_unformatted_file_blocks_without_formatting_it"
+    ],
+    "failure_message": "Custom Git clean/process filters are configured; hook refuses to execute them. Run checks manually.",
+    "exact_runner_filter_names": "not retained in this failure output; temporary global/env filter injection reproduces it"
+  },
+  "before_regression": {
+    "command": [
+      "python3",
+      "scripts/test_codex_finish_check.py",
+      "FinishCheckTests.test_fixture_ignores_inherited_git_configuration",
+      "-v"
+    ],
+    "exit": 1,
+    "expected_filter_refusal_reproduced": true
+  },
+  "after_targeted": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts",
+      "-p",
+      "test_codex_finish_check.py",
+      "-v"
+    ],
+    "exit": 0,
+    "tests": 12,
+    "failures": 0
+  },
+  "full_tooling": {
+    "command": [
+      "make",
+      "tooling-test",
+      "vault-template-test"
+    ],
+    "exit": 0,
+    "seconds": 3.812,
+    "test_environment": "temporary injected global clean/process filters plus GIT_CONFIG_COUNT filter; real user configuration unchanged",
+    "local_services_started": false
+  },
+  "production_hook_unchanged": true,
+  "workflow_unchanged": true,
+  "local_services_started": false,
+  "user_global_configuration_modified": false,
+  "remote_CI_for_new_commit": "pending push"
+}

@@ -1,0 +1,8 @@
+{
+  "scripts/test_codex_finish_check.py": "ac260dcefbab732cc7ce5d2fb000f3b47b35c056435c85b5539c8b267842bbb3",
+  "scripts/codex_finish_check.py": "0cc02c646c7ba1e93806b7e60a6306890ec3b56336ad4bac06ab388106b749e8",
+  ".github/workflows/ci.yml": "7c86052bc6423d5337f99e37da29b905c60e7b60f926e8bd6462a7f6ae705d6c",
+  "Makefile": "65aa26dcf3175b9c907157f80081cc77a5db30e6ceeacded4a7fbc31b688524a",
+  "go.mod": "af80cbb264d972a38ade3f7ec40476c3f52ed07f72b05a443c07c48ca9290bc7",
+  "go.sum": "f9e7a6345b7fe86a30f07e637643f717f3f235c25fbc50fa0d6494520ea84b10"
+}

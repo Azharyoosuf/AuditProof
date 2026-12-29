@@ -1,31 +1,25 @@
 # Submission checklist
 
-Updated December28,2026 for local preparation. External organizer requirements were last checked December26; no new form/repository reachability check occurred here. The public [challenge page](https://www.geeksforgeeks.org/build-with-codex-access-code) was last rechecked during the preceding handoff review: public GitHub/history/AGENTS, Codex Evidence Pack and live URL or runnable release remain listed. Deadline is one month from the participant workshop date; that date is not verified here. The linked Google Form was inaccessible in that check; historical form wording below is not newly verified. No form was filled or submitted.
+Updated December 29, 2026 after a bounded submission preflight. The [organizer page](https://www.geeksforgeeks.org/build-with-codex-access-code) was rechecked: an accessible public GitHub repository with history/AGENTS.md, a Codex Evidence Pack and a live URL or runnable release are required. The deadline is relative to the participant’s workshop; the owner’s workshop date is not verified here. The linked Google Form remains inaccessible through the review tool, so current form fields need manual confirmation. No form was filled or submitted.
 
-The [Phase7.5 handoff](../RELEASE_HANDOFF.md) supplies the current local inventory and open-gate decision. No accepted release/freeze, organizer approval, owner publication or submission is claimed.
+This is a submission-preparation checklist, not organizer approval or production release acceptance. The [readiness matrix](../RELEASE_READINESS.md) and [release handoff](../RELEASE_HANDOFF.md) retain the open engineering gates. The owner controls visibility changes, release publication and form submission.
 
-## What the owner supplies
+## Links and deliverables
 
-1. The accessible repository URL, identifying the final submission revision. A local commit alone is not an upload or submission.
-2. A repository link to `docs/BUILD_EVIDENCE.md`, the Evidence Pack entry point. Its lifecycle, usage, validation, decisions and dated artifacts substantiate actual Codex work. Unknown model/effort metadata stays unknown; the pack is not a full automatic prompt transcript or an OpenAI-certified template.
-3. A live URL **or** an owner-published runnable release/setup link. For this customer-hosted product, include the selected binaries/source revision, checksums, [fresh-checkout setup](../GETTING_STARTED.md), [synthetic demo](../DEMO_WALKTHROUGH.md), prerequisites and explicit remaining limits. A local build or calibration archive is not a published runnable release.
-
-Check the actual submission form before submitting for any additional fields or attachments; the inaccessible form cannot be replaced by an inferred specification. Do not include keys, DSNs, enrollment tickets, customer data or private planning. No universal requirement to upload full chat history was established by the checked public page.
-
-## Preparation status
-
-| Item | Current state |
+| Item | Checked status / next action |
 | --- | --- |
-|Public repository/history | Owner remote supplied; current external accessibility NOT rechecked. Local commits require authorization; owner alone pushes/publishes. |
-|Evidence Pack | [Working record](../BUILD_EVIDENCE.md) includes current dated build/review/test/failure records; its latest links identify the scope of each result. Unknown model/reasoning metadata remains unknown; no automatic full-prompt transcript export claimed. |
-|Runnable release/live URL | December28 local12-binary candidates built and checked; no published release/live URL or final clean-install acceptance. Check [Phase 7 contract](../PHASE7_RELEASE_CONTRACT.md) and actual build evidence. |
-|Quality/readiness | F1/short B1 passed; B2 failed/incomplete. Broader browser and bounded MFA runtime evidence are linked in [current state](../PROJECT_STATE.md). Independent custody, long load/soak, refreshed final-candidate security and clean-install acceptance remain open. |
-|Demo | [Setup guide](../GETTING_STARTED.md) and synthetic finance [walkthrough](../DEMO_WALKTHROUGH.md) prepared. Documentation and the offline public-artifact helper do not establish a full clean-install/demo pass. |
-|Privacy/publication | Private ideas/runtime/customer data must stay out. Current future proposals preserved privately/replaced by neutral pointers; historical copies/personal paths need owner disposition. [Review](phase7/2026-12-28/operations/README.md); no publication-safe certification. |
-|License/provenance | [36compiled module notice/provenance inventory](../../THIRD_PARTY_NOTICES/README.md) prepared; owner-selected [MIT](../../LICENSE), copyright 2026 Azhar Yoosuf Sadiq, now applies to AuditProof code. Notice/distribution approval remains open. |
-|Deadline/identity | Owner targets Dec 28 with Dec 29 contingency; official participant workshop deadline and personal/contact details remain owner-confirmed/private. |
+| Repository and real history | [AuditProof](https://github.com/Azharyoosuf/AuditProof) contains the sanitized development history and authorized updates. GitHub metadata still reports **private**. Public access required by the challenge is not yet enabled. |
+| Contributor instructions | [AGENTS.md](../../AGENTS.md) is present with project workflow and safety boundaries. |
+| Codex Evidence Pack | [BUILD_EVIDENCE.md](../BUILD_EVIDENCE.md) links actual lifecycle work, implementation ownership, decisions, results, failures, regressions and reviews. Unknown model/reasoning/token metadata stays unknown; no automatic full-prompt transcript or organizer-certified template is claimed. |
+| Runnable result | No GitHub release was listed in the read-only check, and no live deployment URL is supplied. Provide a matching runnable release/setup link or live URL before submission. The older twelve local binaries predate the dependency patch and must not be represented as updated artifacts. |
+| Setup and demo | [Fresh-checkout setup](../GETTING_STARTED.md), [synthetic walkthrough](../DEMO_WALKTHROUGH.md) and [operator handoff](../OPERATOR_HANDOFF.md) are present. Separate observed local workflows do not establish a complete retained-MFA clean installation. |
+| CI | Read the final submission revision’s [Actions status](https://github.com/Azharyoosuf/AuditProof/actions). The dependency fix passed hosted security, all24Go packages and frontend checks; the earlier hook-test environment failure and its deterministic correction are preserved in [BUG-095 evidence](ci-hook-isolation/2026-12-29/README.md). Local tests do not substitute for the subsequent hosted run. |
+| Privacy and screenshots | [Sanitized-history disclosure](../../PUBLIC_HISTORY_REDACTIONS.md) explains removed known private proposals, normalized paths, changed historical identities and withheld images. Only four owner-reviewed screenshot images were retained. Original private material remains device-only. Bounded checks are not a universal confidentiality guarantee. |
+| License and notices | Owner-selected [MIT](../../LICENSE), copyright 2026 Azhar Yoosuf Sadiq. [Current notices](../../THIRD_PARTY_NOTICES/README.md) include the updated dependencies and preserve the old artifact inventory. No legal compatibility certification. |
+| Scope and limitations | AWS retention/independent custody, broader recovery, long performance/soak, final security/platform and integrated retained installation acceptance remain open. Submit the actual development scope; do not claim production certification or passed skipped tests. |
+| Participant details and deadline | The owner supplies personal/contact/workshop information privately in the actual form and confirms the workshop-based deadline. A personal target date is not a verified organizer deadline. |
 
-Before submission: freeze an accepted source/artifact identity, reproduce setup and demo, reconcile mandatory blockers, verify public links and candidate checksums, attach actual Codex lifecycle/model evidence available, and obtain owner publication/submission instruction. No current row means production or organizer certification.
+Use the final source revision and its evidence link. Confirm public accessibility and the runnable deliverable, review the actual [submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform), then submit under the owner’s authority. Do not upload keys, DSNs, enrollment tickets, customer records, private plans or full private chat history. Green CI does not waive unverified product acceptance gates.
 
 ## Historical December 1 checklist (preserved)
 

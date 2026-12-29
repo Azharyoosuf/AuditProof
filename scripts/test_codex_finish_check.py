@@ -1,6 +1,7 @@
 """Synthetic, isolated tests for the development hook; no project Git mutation."""
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -17,6 +18,15 @@ class FinishCheckTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix='auditproof-hook-test-')
         self.addCleanup(self.temp.cleanup)
+        template = Path(self.temp.name) / 'empty-template'
+        template.mkdir()
+        fixture_env = {key: value for key, value in os.environ.items()
+                       if not key.startswith('GIT_')}
+        fixture_env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1',
+                           GIT_TEMPLATE_DIR=str(template))
+        isolated_env = mock.patch.dict(os.environ, fixture_env, clear=True)
+        self.addCleanup(isolated_env.stop)
+        isolated_env.start()
         self.root = Path(self.temp.name).resolve() / 'repository with spaces'
         self.root.mkdir()
         self.git('init', '-q')
@@ -116,6 +126,35 @@ class FinishCheckTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             hook.command(self.root, [sys.executable, '-c',
                          'import sys; sys.stdout.write("x" * 131072)'])
+
+    def test_fixture_ignores_inherited_git_configuration(self):
+        ambient = self.root.parent / 'ambient.gitconfig'
+        ambient.write_text('[filter "lfs"]\n\tclean = python3 filter.py\n')
+        before = ambient.read_bytes()
+        inherited = dict(os.environ, GIT_CONFIG_GLOBAL=str(ambient),
+                         GIT_CONFIG_COUNT='1',
+                         GIT_CONFIG_KEY_0='filter.environment.clean',
+                         GIT_CONFIG_VALUE_0='python3 filter.py')
+        result = subprocess.run(
+            [sys.executable, str(Path(__file__).resolve()),
+             'FinishCheckTests.test_clean_and_formatted_untracked_files_pass_without_writes'],
+            env=inherited, capture_output=True, text=True, timeout=20)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(ambient.read_bytes(), before)
+
+    def test_global_executable_filter_refused_before_it_can_run(self):
+        marker = self.root / 'global-filter-ran'
+        driver = self.root / 'filter.py'
+        driver.write_text('from pathlib import Path\nPath("global-filter-ran").touch()\n')
+        ambient = self.root.parent / 'guard.gitconfig'
+        self.git('config', '--file', str(ambient), 'filter.fixture.clean', 'python3 filter.py')
+        self.git('config', '--file', str(ambient), 'filter.fixture.process', 'python3 filter.py')
+        (self.root / '.gitattributes').write_text('*.go filter=fixture\n')
+        (self.root / 'base.go').write_text('package example;var Value=5\n')
+        with mock.patch.dict(os.environ, {'GIT_CONFIG_GLOBAL': str(ambient)}):
+            issues = hook.check(self.root)
+        self.assertTrue(any('filters' in issue for issue in issues))
+        self.assertFalse(marker.exists())
 
     def test_subdirectory_hook_and_json_protocol(self):
         scripts = self.root / 'scripts'
