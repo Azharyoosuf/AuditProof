@@ -1,0 +1,30 @@
+{
+  "source_commit": "3790a7fbf90b7589e786bdb8e544524a24acb7be",
+  "results": [
+    {
+      "target": "darwin-arm64",
+      "archive_sha256": "3656283c5b9c6f18a72776f726ea560691aa8cff5049a8221d77760596b43d0f",
+      "checksums_verified": 95,
+      "archive_paths_safe": true,
+      "native_replay": "PASS",
+      "exit": 0,
+      "package_unchanged": true,
+      "minimal_PATH_no_Go_Python_AWS_or_DB_configuration": true
+    },
+    {
+      "target": "linux-amd64",
+      "archive_sha256": "4da84e3feec89917497836e11597386caec763d6ee7c2c1dfc60e9f1757fa88f",
+      "checksums_verified": 95,
+      "archive_paths_safe": true,
+      "native_replay": "NOT_RUN_CROSS_TARGET"
+    },
+    {
+      "target": "linux-arm64",
+      "archive_sha256": "43f3cc561dc4e179e3db54b5e0b7a7f45ded7b1738f8c99ff0f2866dadb6cf1d",
+      "checksums_verified": 95,
+      "archive_paths_safe": true,
+      "native_replay": "NOT_RUN_CROSS_TARGET"
+    }
+  ],
+  "scope": "native offline replay plus all-target artifact/checksum inspection; no services or network"
+}

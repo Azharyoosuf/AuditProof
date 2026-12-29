@@ -43,3 +43,7 @@ The form requires a new individual project and no confidential material. The own
 The live URL/runnable release field is an alternative, not a requirement to operate a public service. See [repository/release policy](../REPOSITORY_POLICY.md) for the proposed owner-published runnable release.
 
 Before submission: verify a real release revision and clean setup; attach redacted logs/CI and actual model evidence where available; reconcile claims with results; confirm public access to links; keep identity/secrets private. Owner instruction is required to push, publish, publicly deploy or submit.
+
+### Prototype material preparation update
+
+Fresh packages now exist locally from source `3790a7f`, including a passing Apple Silicon offline replay and three original reviewed diagrams. They replace neither the recorded source CI result nor open production gates. No release/download URL was published by this task; earlier no-runnable-release statements remain historical until owner publication. See [preparation evidence](prototype-release-20261229/README.md).

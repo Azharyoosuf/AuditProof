@@ -1,0 +1,45 @@
+flowchart TB
+  subgraph api_process["API process"]
+    api["Go API + embedded UI<br/>Credential policy, CSRF, MFA"]
+    finance["Finance + report modules<br/>Rules, review and immutable versions"]
+    core["Reusable integrity library<br/>Existing v2 commitments + verification"]
+  end
+  subgraph customer_storage["Customer-controlled retained storage"]
+    storage["S3 Object Lock + SSE-KMS<br/>Retention is customer configured"]
+  end
+  browser["Browser console<br/>Named users + scoped sessions"]
+  db["PostgreSQL 18<br/>Business history + auth state<br/>Restricted service capabilities"]
+  signer["Isolated signer<br/>Reader login + signing-only key"]
+  journal["Public signer result journal<br/>Immutable signed results"]
+  publisher["Separate publisher<br/>Queue lease + publication accounting"]
+  pins["Operator-supplied public pins<br/>Keyring, policy digest, minimum cycle"]
+  verifier["Offline verifier<br/>Financial/report JSON + expected identity"]
+  ai["Planned AI / OWASP adapter<br/>Future domain-specific controls"]
+  browser -->|"same-origin requests"| api
+  api -->|"domain operations"| finance
+  finance -->|"commit and verify"| core
+  core -->|"controlled<br/>writes / reads"| db
+  db -->|"restricted history read"| signer
+  signer -->|"signed public results"| journal
+  journal -->|"consume results"| publisher
+  publisher -->|"queue /<br/>accounting only"| db
+  publisher -->|"vault module / SDK"| storage
+  storage -->|"verifier-only trust checks"| api
+  api -->|"export covered JSON"| verifier
+  pins -->|"trusted expectations"| verifier
+  ai -.->|"planned adapter"| core
+  classDef client fill:#eff6ff,stroke:#50719b,color:#17394c;
+  class browser,pins client
+  classDef runtime fill:#e8f5f1,stroke:#24836c,color:#17394c;
+  class api,finance runtime
+  classDef core fill:#17394c,stroke:#17394c,color:#ffffff;
+  class core,verifier core
+  classDef data fill:#f2f4f7,stroke:#64768a,color:#17394c;
+  class db,journal,storage data
+  classDef signer fill:#fff5e5,stroke:#ab7629,color:#17394c;
+  class signer,publisher signer
+  classDef planned fill:#f8f5fc,stroke:#8973a4,color:#17394c,stroke-dasharray:7 5;
+  class ai planned
+  %% The vault executable is an operator CLI; the API and publisher also use the vault library. It is not an extra HTTP server.
+  %% Signing private keys do not enter the API. Database commit is separate from independently retained checkpoint coverage.
+  %% Runtime history remains bounded: 10,000 events / 16 MiB per tenant, with additional financial/report/export budgets.

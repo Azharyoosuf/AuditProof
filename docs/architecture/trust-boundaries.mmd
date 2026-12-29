@@ -1,0 +1,49 @@
+flowchart TB
+  subgraph clients["Client boundary"]
+    input["Customer-provided inputs<br/>Validate shape, limits and authority"]
+    people["Named people / machines<br/>Scoped actions + explicit human review"]
+  end
+  subgraph runtime["Application / database boundary"]
+    api["API authorization + MFA<br/>Tenant comes from server policy"]
+    db["PostgreSQL business/auth state<br/>Append via controlled functions<br/>No direct runtime history DML"]
+    accepted["Read-only accepted trust state<br/>Fail closed if required trust is invalid"]
+  end
+  subgraph signing["Signing boundary"]
+    key["Signer-only private key<br/>Excluded from the API process"]
+    signer["Separate signer identity<br/>Read history, freeze signed result"]
+  end
+  subgraph custody["Publication / custody boundary"]
+    publisher["Separate publisher capability<br/>No signing key or event append"]
+    retained["Customer retained objects<br/>Object Lock / SSE-KMS storage"]
+  end
+  subgraph verify_boundary["Offline verification boundary"]
+    pins["Independent public expectations<br/>Tenant / run / report, policy + floor"]
+    verify["Offline verifier executable<br/>Authenticates + recomputes selected evidence"]
+    json["Exported historical JSON<br/>No private signing key required"]
+  end
+  input -->|"untrusted business input"| api
+  people -->|"authorized requests"| api
+  api -->|"restricted DB capability"| db
+  accepted -->|"trust gate"| api
+  db -->|"restricted history read"| signer
+  key -->|"signing only"| signer
+  signer -->|"public signed result"| publisher
+  publisher -->|"conditional publication"| retained
+  retained -->|"verify / accepted pointer"| accepted
+  pins -->|"separately supplied pins"| verify
+  json -->|"selected evidence"| verify
+  classDef client fill:#eff6ff,stroke:#50719b,color:#17394c;
+  class input,people,pins client
+  classDef runtime fill:#e8f5f1,stroke:#24836c,color:#17394c;
+  class api,json runtime
+  classDef core fill:#17394c,stroke:#17394c,color:#ffffff;
+  class verify core
+  classDef data fill:#f2f4f7,stroke:#64768a,color:#17394c;
+  class db,accepted,retained data
+  classDef signer fill:#fff5e5,stroke:#ab7629,color:#17394c;
+  class key,signer,publisher signer
+  classDef planned fill:#f8f5fc,stroke:#8973a4,color:#17394c,stroke-dasharray:7 5;
+  %% HTTP tenant authorization is not database RLS against a compromised API credential.
+  %% Administrators can delete data or rewrite an unanchored tail; independently held commitments and floors bound detection.
+  %% Signatures and retention do not establish source truth, completeness, latest state or independent human administration.
+  %% Local signing/accepted journals are not WORM storage or proof of independent custody.

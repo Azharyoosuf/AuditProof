@@ -45,3 +45,7 @@ No external telemetry/customer-data access, test-fake runtime fallback, chain-by
 ## History and evidence
 
 The previous 54KB recovery file is preserved **byte for byte** in the [historical snapshot](evidence/documentation/2026-12-21/before/docs/PROJECT_STATE.md); resolve its relative links against original_path in the snapshot manifest, not the archive location. [Snapshot hashes](evidence/documentation/2026-12-21/before-manifest.json) and the [Evidence Pack](BUILD_EVIDENCE.md) retain commands, failures, skips, contributions and earlier decisions. Historical pending statements are not current authority. Update this summary and the readiness matrix; append detailed history to the existing evidence records instead of growing this file again.
+
+## December 29 prototype packaging
+
+[Runnable prototype preparation](evidence/prototype-release-20261229/README.md): twelve rebuilt binaries, three packages/diagrams, native offline replay passed; Linux runtime unrun, publication and production acceptance remain open. CI status is owner-reported, not polled.

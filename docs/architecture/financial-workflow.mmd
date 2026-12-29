@@ -1,0 +1,46 @@
+flowchart TB
+  csv["Invoice + payment CSVs<br/>Preview diagnostics + source digests"]
+  accept["Explicit digest acceptance<br/>Immutable source snapshots"]
+  reconcile["Deterministic reconciliation<br/>INR paise, selected period + cutoff"]
+  exceptions["Findings + source references<br/>Outstanding, overpayment, exceptions"]
+  propose["Attributed proposals<br/>Preparer investigates exceptions"]
+  review["Reviewer dispositions<br/>Distinct authorized identity"]
+  approval["Eligible human approval<br/>Can retain unresolved differences"]
+  history["Append-only review history<br/>Later review invalidates approval"]
+  publish["Signer + publisher<br/>Cover the selected history"]
+  coverage["Retained checkpoint coverage<br/>Commit alone is insufficient"]
+  export["Financial JSON / derived CSV<br/>Bind actual review/approval state"]
+  offline["Offline financial verification<br/>Recompute + verify against public pins"]
+  schedule["Separate report schedule<br/>Requires a real eligible capture"]
+  capture["Captured report inputs<br/>No invented historical capture"]
+  version["Immutable report versions<br/>Explicit predecessor + amendment"]
+  report["Report JSON / derived CSV<br/>Coverage + offline report verification"]
+  csv -->|"preview and confirm"| accept
+  accept -->|"accepted sources"| reconcile
+  reconcile -->|"computed results"| exceptions
+  exceptions -->|"investigate"| propose
+  propose -->|"append proposals"| review
+  review -->|"when eligible"| approval
+  approval -->|"record decision"| history
+  review -->|"all review state"| history
+  history -->|"selected history"| publish
+  publish -->|"retain commitments"| coverage
+  coverage -->|"required trust covered"| export
+  export -->|"JSON + external pins"| offline
+  schedule -->|"actual close/capture"| capture
+  capture -->|"captured inputs"| version
+  version -->|"covered selected history"| report
+  classDef client fill:#eff6ff,stroke:#50719b,color:#17394c;
+  class csv,propose,review,approval client
+  classDef runtime fill:#e8f5f1,stroke:#24836c,color:#17394c;
+  class accept,exceptions,export,schedule,version runtime
+  classDef core fill:#17394c,stroke:#17394c,color:#ffffff;
+  class reconcile,offline,report core
+  classDef data fill:#f2f4f7,stroke:#64768a,color:#17394c;
+  class history,coverage,capture data
+  classDef signer fill:#fff5e5,stroke:#ab7629,color:#17394c;
+  class publish signer
+  classDef planned fill:#f8f5fc,stroke:#8973a4,color:#17394c,stroke-dasharray:7 5;
+  %% Reports remain unapproved / not_assessed; reconciliation approval does not approve a report.
+  %% Human decisions are explicit. Source amounts and earlier review records are not rewritten by approval.
+  %% Verification establishes recorded historical assertions within the trust model, not source truth or current custody.

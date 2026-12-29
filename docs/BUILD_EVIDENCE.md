@@ -205,3 +205,7 @@ The first hosted CI run blocked four module-level x/crypto advisories. The focus
 ## December 29 hosted-CI hook fixture correction
 
 The dependency fix passed hosted security,24Go packages and frontend checks, then exposed five ambient-Git-configuration failures in the hook test fixture. Test-only isolation and two deterministic regressions now pass all12focused tests and full tooling with global/env filters injected. Production hook safeguards and workflow are unchanged. [Before/after evidence and limits](evidence/ci-hook-isolation/2026-12-29/README.md). The next hosted run determines final-commit CI status; submission/publication and broader release gates remain separate.
+
+## December 29 prototype packaging
+
+[Runnable prototype preparation](evidence/prototype-release-20261229/README.md): twelve rebuilt binaries, three packages/diagrams, native offline replay passed; Linux runtime unrun, publication and production acceptance remain open. CI status is owner-reported, not polled.

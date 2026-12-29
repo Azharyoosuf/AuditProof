@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1110" role="img" aria-labelledby="title desc">
+<title id="title">AuditProof: components and responsibilities</title>
+<desc id="desc">Implemented financial workflows use a reusable integrity library. Components shown are responsibilities, not one process per box. The vault executable is an operator CLI; the API and publisher also use the vault library. It is not an extra HTTP server. Signing private keys do not enter the API. Database commit is separate from independently retained checkpoint coverage. Runtime history remains bounded: 10,000 events / 16 MiB per tenant, with additional financial/report/export budgets.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#718096"/></marker></defs>
+<rect width="1500" height="100%" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="35" y="60" font-size="32" font-weight="700" fill="#17394c">AuditProof: components and responsibilities</text>
+<text x="35" y="94" font-size="18" fill="#536174">Implemented financial workflows use a reusable integrity library. Components shown are responsibilities, not one process per box.</text>
+<rect x="350" y="145" width="350" height="465" rx="16" fill="#fafbfd" stroke="#d7dee6" stroke-dasharray="6 5"/>
+<text x="366" y="171" font-size="18" font-weight="700" fill="#536174">API process</text>
+<rect x="990" y="655" width="470" height="165" rx="16" fill="#fafbfd" stroke="#d7dee6" stroke-dasharray="6 5"/>
+<text x="1006" y="681" font-size="18" font-weight="700" fill="#536174">Customer-controlled retained storage</text>
+<path d="M305,222 L375,222" fill="none" stroke="#718096" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="251.0" y="125" width="178.0" height="24" rx="4" fill="white"/>
+<text x="340" y="142" text-anchor="middle" font-size="15" fill="#536174">same-origin requests</text>
+<path d="M525,290 L525,335" fill="none" stroke="#718096" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M525,440 L525,480" fill="none" stroke="#718096" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M675,532 L715,532 L715,315 L755,315" fill="none" stroke="#718096" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="670.3" y="394" width="129.39999999999998" height="48" rx="4" fill="white"/>
+<text x="735" y="411" text-anchor="middle" font-size="15" fill="#536174">controlled</text>
+<text x="735" y="433" text-anchor="middle" font-size="15" fill="#536174">writes / reads</text>
+<path d="M1040,280 L1100,280" fill="none" stroke="#718096" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="968.85" y="190" width="202.29999999999998" height="24" rx="4" fill="white"/>
+<text x="1070" y="207" text-anchor="middle" font-size="15" fill="#536174">restricted history read</text>
+<path d="M1265,345 L1265,410" fill="none" stroke="#718096" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1100,460 L1065,460 L1065,535 L1040,535" fill="none" stroke="#718096" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M900,480 L900,365" fill="none" stroke="#718096" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="846.25" y="394" width="137.5" height="48" rx="4" fill="white"/>
+<text x="915" y="411" text-anchor="middle" font-size="15" fill="#536174">queue /</text>
+<text x="915" y="433" text-anchor="middle" font-size="15" fill="#536174">accounting only</text>
+<path d="M1040,550 L1230,550 L1230,700" fill="none" stroke="#718096" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1139.1" y="600" width="161.79999999999998" height="24" rx="4" fill="white"/>
+<text x="1220" y="617" text-anchor="middle" font-size="15" fill="#536174">vault module / SDK</text>
+<path d="M1015,745 L725,745 L725,225 L675,225" fill="none" stroke="#718096" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="646.7" y="675" width="226.6" height="24" rx="4" fill="white"/>
+<text x="760" y="692" text-anchor="middle" font-size="15" fill="#536174">verifier-only trust checks</text>
+<path d="M675,265 L695,265 L695,885" fill="none" stroke="#718096" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="610.05" y="835" width="169.9" height="24" rx="4" fill="white"/>
+<text x="695" y="852" text-anchor="middle" font-size="15" fill="#536174">export covered JSON</text>
+<path d="M210,800 L210,935 L430,935" fill="none" stroke="#718096" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="121.0" y="860" width="178.0" height="24" rx="4" fill="white"/>
+<text x="210" y="877" text-anchor="middle" font-size="15" fill="#536174">trusted expectations</text>
+<path d="M305,535 L375,535" fill="none" stroke="#718096" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<rect x="35" y="170" width="270" height="105" rx="12" fill="#eff6ff" stroke="#50719b" stroke-width="2"/>
+<text x="170.0" y="204.0" text-anchor="middle" font-size="20" fill="#17394c" font-weight="700">Browser console</text>
+<text x="170.0" y="229.0" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">Named users + scoped</text>
+<text x="170.0" y="254.0" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">sessions</text>
+<rect x="375" y="190" width="300" height="100" rx="12" fill="#e8f5f1" stroke="#24836c" stroke-width="2"/>
+<text x="525.0" y="221.5" text-anchor="middle" font-size="20" fill="#17394c" font-weight="700">Go API + embedded UI</text>
+<text x="525.0" y="246.5" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">Credential policy, CSRF,</text>
+<text x="525.0" y="271.5" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">MFA</text>
+<rect x="375" y="335" width="300" height="105" rx="12" fill="#e8f5f1" stroke="#24836c" stroke-width="2"/>
+<text x="525.0" y="369.0" text-anchor="middle" font-size="20" fill="#17394c" font-weight="700">Finance + report modules</text>
+<text x="525.0" y="394.0" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">Rules, review and</text>
+<text x="525.0" y="419.0" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">immutable versions</text>
+<rect x="375" y="480" width="300" height="105" rx="12" fill="#17394c" stroke="#17394c" stroke-width="2"/>
+<text x="525.0" y="501.5" text-anchor="middle" font-size="20" fill="#ffffff" font-weight="700">Reusable integrity</text>
+<text x="525.0" y="526.5" text-anchor="middle" font-size="20" fill="#ffffff" font-weight="400">library</text>
+<text x="525.0" y="551.5" text-anchor="middle" font-size="20" fill="#ffffff" font-weight="400">Existing v2 commitments +</text>
+<text x="525.0" y="576.5" text-anchor="middle" font-size="20" fill="#ffffff" font-weight="400">verification</text>
+<rect x="755" y="235" width="285" height="130" rx="12" fill="#f2f4f7" stroke="#64768a" stroke-width="2"/>
+<text x="897.5" y="256.5" text-anchor="middle" font-size="20" fill="#17394c" font-weight="700">PostgreSQL 18</text>
+<text x="897.5" y="281.5" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">Business history + auth</text>
+<text x="897.5" y="306.5" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">state</text>
+<text x="897.5" y="331.5" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">Restricted service</text>
+<text x="897.5" y="356.5" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">capabilities</text>
+<rect x="1100" y="235" width="330" height="110" rx="12" fill="#fff5e5" stroke="#ab7629" stroke-width="2"/>
+<text x="1265.0" y="271.5" text-anchor="middle" font-size="20" fill="#17394c" font-weight="700">Isolated signer</text>
+<text x="1265.0" y="296.5" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">Reader login + signing-only</text>
+<text x="1265.0" y="321.5" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">key</text>
+<rect x="1100" y="410" width="330" height="100" rx="12" fill="#f2f4f7" stroke="#64768a" stroke-width="2"/>
+<text x="1265.0" y="454.0" text-anchor="middle" font-size="20" fill="#17394c" font-weight="700">Public signer result journal</text>
+<text x="1265.0" y="479.0" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">Immutable signed results</text>
+<rect x="755" y="480" width="285" height="110" rx="12" fill="#fff5e5" stroke="#ab7629" stroke-width="2"/>
+<text x="897.5" y="516.5" text-anchor="middle" font-size="20" fill="#17394c" font-weight="700">Separate publisher</text>
+<text x="897.5" y="541.5" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">Queue lease +</text>
+<text x="897.5" y="566.5" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">publication accounting</text>
+<rect x="1015" y="700" width="420" height="95" rx="12" fill="#f2f4f7" stroke="#64768a" stroke-width="2"/>
+<text x="1225.0" y="741.5" text-anchor="middle" font-size="20" fill="#17394c" font-weight="700">S3 Object Lock + SSE-KMS</text>
+<text x="1225.0" y="766.5" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">Retention is customer configured</text>
+<rect x="35" y="700" width="350" height="100" rx="12" fill="#eff6ff" stroke="#50719b" stroke-width="2"/>
+<text x="210.0" y="731.5" text-anchor="middle" font-size="20" fill="#17394c" font-weight="700">Operator-supplied public pins</text>
+<text x="210.0" y="756.5" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">Keyring, policy digest,</text>
+<text x="210.0" y="781.5" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">minimum cycle</text>
+<rect x="430" y="885" width="400" height="105" rx="12" fill="#17394c" stroke="#17394c" stroke-width="2"/>
+<text x="630.0" y="919.0" text-anchor="middle" font-size="20" fill="#ffffff" font-weight="700">Offline verifier</text>
+<text x="630.0" y="944.0" text-anchor="middle" font-size="20" fill="#ffffff" font-weight="400">Financial/report JSON + expected</text>
+<text x="630.0" y="969.0" text-anchor="middle" font-size="20" fill="#ffffff" font-weight="400">identity</text>
+<rect x="35" y="480" width="270" height="110" rx="12" fill="#f8f5fc" stroke="#8973a4" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="170.0" y="504.0" text-anchor="middle" font-size="20" fill="#17394c" font-weight="700">Planned AI / OWASP</text>
+<text x="170.0" y="529.0" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">adapter</text>
+<text x="170.0" y="554.0" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">Future domain-specific</text>
+<text x="170.0" y="579.0" text-anchor="middle" font-size="20" fill="#17394c" font-weight="400">controls</text>
+<text x="35" y="1034" font-size="17" fill="#536174">The vault executable is an operator CLI; the API and publisher also use the vault library. It is not an extra HTTP server.</text>
+<text x="35" y="1059" font-size="17" fill="#536174">Signing private keys do not enter the API. Database commit is separate from independently retained checkpoint coverage.</text>
+<text x="35" y="1084" font-size="17" fill="#536174">Runtime history remains bounded: 10,000 events / 16 MiB per tenant, with additional financial/report/export budgets.</text>
+</g></svg>

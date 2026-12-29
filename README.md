@@ -6,7 +6,7 @@ AuditProof is a customer-hosted audit-integrity application with invoice/payment
 
 [Public history and evidence redactions](PUBLIC_HISTORY_REDACTIONS.md)
 
-[Get started](docs/GETTING_STARTED.md) · [Synthetic demo](docs/DEMO_WALKTHROUGH.md) · [Operator handoff](docs/OPERATOR_HANDOFF.md) · [Evidence Pack](docs/BUILD_EVIDENCE.md) · [MIT license](LICENSE)
+[Runnable prototype](docs/PROTOTYPE_RELEASE.md) · [Architecture](docs/architecture/README.md) · [Get started](docs/GETTING_STARTED.md) · [Synthetic demo](docs/DEMO_WALKTHROUGH.md) · [Operator handoff](docs/OPERATOR_HANDOFF.md) · [Evidence Pack](docs/BUILD_EVIDENCE.md) · [MIT license](LICENSE)
 
 > **Development candidate.** Local builds and scoped workflows have verification evidence. Complete retained-MFA installation, independent custody, final security/reliability/performance acceptance and publication remain open. See [release readiness](docs/RELEASE_READINESS.md).
 
